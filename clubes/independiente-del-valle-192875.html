@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Independiente del Valle: rating, ranking, próximos jogos e resultados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Independiente del Valle · Futebol sul-americano">
+<meta property="og:description" content="Independiente del Valle: rating, ranking, próximos jogos e resultados.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/clubes/independiente-del-valle-192875.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Independiente del Valle · Futebol sul-americano">
+<meta name="twitter:description" content="Independiente del Valle: rating, ranking, próximos jogos e resultados.">
+<title>Independiente del Valle · Futebol sul-americano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "title strip status clear" "gen gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the buttons (up to four) get a row of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "title strip status" "clear clear clear" "gen gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-end; gap: 0 8px; white-space: normal; text-align: right; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .hub-nav { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
+  .hub-group { display: flex; flex-direction: column; gap: 6px; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-pick[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) !important; }
+  .hub-pick[aria-current="true"] small { color: var(--accent-ink); }
+  .hub-pick .dot { font-size: 9px; vertical-align: 2px; color: var(--accent); }
+  .hub-pick[aria-current="true"] .dot { color: var(--accent-ink); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Club page: on top of the simulator's and the hub's styles. */
+  .club .top { align-items: flex-start; }
+  .club .back { font-weight: 600; text-decoration: none; }
+  .club-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .club-tiles .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .club-tiles .k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .club-tiles strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .club-tiles .sub, .club .sub { color: var(--ink-3); font-size: 12px; }
+  .club-table td .sub { display: block; }
+  .club-table td.l { white-space: normal; }
+  .club-table td.opp { font-weight: 600; }
+  .club-table td.na { color: var(--ink-3); text-align: center; }
+  .club-table td.score { font-weight: 600; white-space: nowrap; }
+  .club-table td.score .sub { font-weight: 400; white-space: normal; max-width: 8em; margin-left: auto; }
+  .club-table tbody td.l:first-child { white-space: nowrap; }
+  .club-table td.score.win { color: var(--up); }
+  .club-table td.score.loss { color: var(--down); }
+  .club-table td.chg.up { color: var(--up); }
+  .club-table td.chg.down { color: var(--down); }
+  .club .hub-table { max-width: 900px; }
+  .club details.season { border-top: 1px solid var(--line); padding: 8px 0; }
+  .club details.season summary { cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 600; }
+  .club-chart { position: relative; max-width: 900px; }
+  .club-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .club-chart text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .club-chart .evo-tip .up { color: var(--up); }
+  .club-chart .evo-tip .down { color: var(--down); }
+  @media (max-width: 640px) {
+    .club-table .venue, .club-table .after { display: none; }
+    .club-table { font-size: 13px; }
+    .club-table th, .club-table td { padding-left: 3px; padding-right: 3px; }
+    .club-tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .club-tiles .tile { padding: 8px 10px; }
+    .club-tiles .k { font-size: 10px; letter-spacing: 0.02em; }
+    .club-tiles strong { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub club">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/#ranking">← Futebol sul-americano</a>
+      <h1>Independiente del Valle</h1>
+      <p class="meta">Serie A · Equador. Atualizado em 16 dez 2026.</p>
+    </div>
+  </header>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1866</strong><span class="sub">rating nacional +305 · nível do país 1561</span></div><div class="tile"><span class="k">Ranking</span><strong>5º</strong><span class="sub">na América do Sul · 1º no Equador</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−38</strong><span class="sub">variação do rating</span></div></div>
+  <section class="panel hub-comp">
+    <h2>Rating desde 2019</h2>
+    <div class="club-chart" id="club-chart"></div>
+    <p class="note">Rating do time depois de cada jogo; o último ponto é o de hoje. Ele também muda sem jogos do clube, quando o nível do país sobe ou desce com os jogos de outros clubes na Libertadores e na Sul-Americana. Passe o mouse ou toque no gráfico para ver cada jogo.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Próximos jogos</h2>
+    <p class="note">Nenhum jogo marcado nas competições acompanhadas.</p>
+    <p class="note">Chances de vitória (V), empate (E) e derrota (D) pela diferença de rating, com a vantagem de jogar em casa. A Série A tem as suas no simulador, com xG e odds.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Jogos</h2>
+    <details class="season" open><summary>2026 <span class="sub">50 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">13 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1866</td><td class="chg down">−5</td></tr><tr><td class="l">5 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">1–2</td><td class="after">1871</td><td class="chg down">−12</td></tr><tr><td class="l">28 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">1–1</td><td class="after">1883</td><td class="chg down">−2</td></tr><tr><td class="l">25 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1885</td><td class="chg down">−2</td></tr><tr><td class="l">20 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score loss">0–1</td><td class="after">1887</td><td class="chg down">−17</td></tr><tr><td class="l">8 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">4–2</td><td class="after">1904</td><td class="chg up">+8</td></tr><tr><td class="l">1 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">2–0</td><td class="after">1896</td><td class="chg up">+8</td></tr><tr><td class="l">23 out</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">0–0</td><td class="after">1888</td><td class="chg down">−4</td></tr><tr><td class="l">17 out</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score loss">0–1</td><td class="after">1892</td><td class="chg down">−14</td></tr><tr><td class="l">10 out</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">2–1</td><td class="after">1906</td><td class="chg up">+4</td></tr><tr><td class="l">17 set</td><td class="l">Copa Libertadores<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="score draw">1–1</td><td class="after">1902</td><td class="chg up">+5</td></tr><tr><td class="l">13 set</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score win">3–2</td><td class="after">1888</td><td class="chg up">+7</td></tr><tr><td class="l">10 set</td><td class="l">Copa Libertadores<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="score loss">0–2</td><td class="after">1881</td><td class="chg down">−20</td></tr><tr><td class="l">5 set</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">3–1</td><td class="after">1904</td><td class="chg up">+6</td></tr><tr><td class="l">2 set</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">1–2</td><td class="after">1898</td><td class="chg down">−15</td></tr><tr><td class="l">29 ago</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">2–2</td><td class="after">1913</td><td class="chg down">−5</td></tr><tr><td class="l">25 ago</td><td class="l">Copa Libertadores<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tolima-1894.html">Tolima</a></td><td class="score win">3–1</td><td class="after">1918</td><td class="chg up">+9</td></tr><tr><td class="l">21 ago</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/leones-del-norte-1370528.html">Leones del Norte</a></td><td class="score win">3–2</td><td class="after">1909</td><td class="chg up">+6</td></tr><tr><td class="l">18 ago</td><td class="l">Copa Libertadores<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tolima-1894.html">Tolima</a></td><td class="score win">1–0</td><td class="after">1905</td><td class="chg up">+15</td></tr><tr><td class="l">14 ago</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">3–2</td><td class="after">1890</td><td class="chg up">+2</td></tr><tr><td class="l">7 ago</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">2–0</td><td class="after">1892</td><td class="chg up">+13</td></tr><tr><td class="l">2 ago</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">1–0</td><td class="after">1879</td><td class="chg up">+4</td></tr><tr><td class="l">26 jul</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">3–2</td><td class="after">1875</td><td class="chg up">+6</td></tr><tr><td class="l">22 jul</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">3–0</td><td class="after">1869</td><td class="chg up">+4</td></tr><tr><td class="l">19 jul</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">6–1</td><td class="after">1865</td><td class="chg up">+7</td></tr><tr><td class="l">16 jul</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">3–0</td><td class="after">1858</td><td class="chg up">+12</td></tr><tr><td class="l">11 jul</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">4–1</td><td class="after">1846</td><td class="chg up">+9</td></tr><tr><td class="l">3 jul</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score win">4–0</td><td class="after">1837</td><td class="chg up">+4</td></tr><tr><td class="l">31 mai</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">4–2</td><td class="after">1833</td><td class="chg up">+6</td></tr><tr><td class="l">27 mai</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/rosario-central-10084.html">Rosario Central</a></td><td class="score win">1–0</td><td class="after">1831</td><td class="chg up">+13</td></tr><tr><td class="l">22 mai</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score loss">2–3</td><td class="after">1821</td><td class="chg down">−19</td></tr><tr><td class="l">19 mai</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-6620.html">Libertad</a></td><td class="score win">4–1</td><td class="after">1845</td><td class="chg up">+7</td></tr><tr><td class="l">16 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">3–0</td><td class="after">1840</td><td class="chg up">+13</td></tr><tr><td class="l">9 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">1–0</td><td class="after">1827</td><td class="chg up">+7</td></tr><tr><td class="l">5 mai</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-central-188213.html">Universidad Central</a></td><td class="score loss">0–2</td><td class="after">1820</td><td class="chg down">−36</td></tr><tr><td class="l">1 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">3–2</td><td class="after">1856</td><td class="chg up">+11</td></tr><tr><td class="l">28 abr</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-6620.html">Libertad</a></td><td class="score win">3–2</td><td class="after">1849</td><td class="chg up">+10</td></tr><tr><td class="l">25 abr</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/leones-del-norte-1370528.html">Leones del Norte</a></td><td class="score win">2–1</td><td class="after">1845</td><td class="chg up">+3</td></tr><tr><td class="l">22 abr</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">1–0</td><td class="after">1842</td><td class="chg up">+6</td></tr><tr><td class="l">19 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">0–2</td><td class="after">1836</td><td class="chg down">−18</td></tr><tr><td class="l">15 abr</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-central-188213.html">Universidad Central</a></td><td class="score win">3–1</td><td class="after">1850</td><td class="chg up">+4</td></tr><tr><td class="l">12 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">3–2</td><td class="after">1846</td><td class="chg up">+8</td></tr><tr><td class="l">9 abr</td><td class="l">Copa Libertadores<span class="sub">Fase de grupos · Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/rosario-central-10084.html">Rosario Central</a></td><td class="score draw">0–0</td><td class="after">1838</td><td class="chg up">+1</td></tr><tr><td class="l">4 abr</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–0</td><td class="after">1832</td><td class="chg up">+5</td></tr><tr><td class="l">22 mar</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">2–1</td><td class="after">1827</td><td class="chg up">+6</td></tr><tr><td class="l">19 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score loss">0–2</td><td class="after">1821</td><td class="chg down">−19</td></tr><tr><td class="l">14 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score draw">2–2</td><td class="after">1840</td><td class="chg down">−5</td></tr><tr><td class="l">7 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">3–1</td><td class="after">1836</td><td class="chg up">+5</td></tr><tr><td class="l">2 mar</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score win">2–0</td><td class="after">1831</td><td class="chg up">+6</td></tr><tr><td class="l">22 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">2–0</td><td class="after">1816</td><td class="chg up">+3</td></tr></tbody></table></div></details><details class="season"><summary>2025 <span class="sub">54 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">21 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">1–0</td><td class="after">1827</td><td class="chg up">+7</td></tr><tr><td class="l">14 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">1–0</td><td class="after">1820</td><td class="chg up">+11</td></tr><tr><td class="l">10 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">0–0</td><td class="after">1809</td><td class="chg down">−1</td></tr><tr><td class="l">6 dez</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score draw">1–1</td><td class="after">1810</td><td class="chg down">−5</td></tr><tr><td class="l">28 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">1–2</td><td class="after">1815</td><td class="chg down">−9</td></tr><tr><td class="l">23 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score draw">0–0</td><td class="after">1824</td><td class="chg down">−5</td></tr><tr><td class="l">8 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">0–2</td><td class="after">1829</td><td class="chg down">−20</td></tr><tr><td class="l">3 nov</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score win">3–1</td><td class="after">1849</td><td class="chg up">+8</td></tr><tr><td class="l">28 out</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/atletico-mg-10272.html">Atlético-MG</a></td><td class="score loss">1–3</td><td class="after">1846</td><td class="chg down">−24</td></tr><tr><td class="l">21 out</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/atletico-mg-10272.html">Atlético-MG</a></td><td class="score draw">1–1</td><td class="after">1859</td><td class="chg down">−6</td></tr><tr><td class="l">17 out</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–1</td><td class="after">1865</td><td class="chg up">+7</td></tr><tr><td class="l">5 out</td><td class="l">Serie A<span class="sub">Fase do título · Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">3–0</td><td class="after">1858</td><td class="chg up">+15</td></tr><tr><td class="l">28 set</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">0–0</td><td class="after">1843</td><td class="chg down">−6</td></tr><tr><td class="l">24 set</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/once-caldas-6024.html">Once Caldas</a></td><td class="score win">2–0<span class="sub">venceu nos pênaltis</span></td><td class="after">1841</td><td class="chg up">+19</td></tr><tr><td class="l">20 set</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score draw">2–2</td><td class="after">1822</td><td class="chg down">−3</td></tr><tr><td class="l">17 set</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/once-caldas-6024.html">Once Caldas</a></td><td class="score loss">0–2</td><td class="after">1818</td><td class="chg down">−34</td></tr><tr><td class="l">13 set</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp">Vinotinto del Ecuador</td><td class="score win">3–1</td><td class="after">1852</td><td class="chg up">+4</td></tr><tr><td class="l">30 ago</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">4–0</td><td class="after">1848</td><td class="chg up">+5</td></tr><tr><td class="l">24 ago</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">1–0</td><td class="after">1843</td><td class="chg up">+8</td></tr><tr><td class="l">19 ago</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score loss">1–2<span class="sub">venceu nos pênaltis</span></td><td class="after">1836</td><td class="chg down">−17</td></tr><tr><td class="l">16 ago</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–1</td><td class="after">1853</td><td class="chg up">+4</td></tr><tr><td class="l">12 ago</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">1–0</td><td class="after">1862</td><td class="chg up">+3</td></tr><tr><td class="l">9 ago</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score draw">0–0</td><td class="after">1859</td><td class="chg down">−4</td></tr><tr><td class="l">2 ago</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">1–0</td><td class="after">1863</td><td class="chg up">+3</td></tr><tr><td class="l">27 jul</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">3–0</td><td class="after">1860</td><td class="chg up">+11</td></tr><tr><td class="l">22 jul</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="score draw">1–1</td><td class="after">1849</td><td class="chg down">−3</td></tr><tr><td class="l">18 jul</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">2–1</td><td class="after">1852</td><td class="chg up">+5</td></tr><tr><td class="l">15 jul</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="score win">4–0</td><td class="after">1847</td><td class="chg up">+14</td></tr><tr><td class="l">11 jul</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">2–1</td><td class="after">1833</td><td class="chg up">+6</td></tr><tr><td class="l">5 jul</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1827</td><td class="chg down">−3</td></tr><tr><td class="l">29 jun</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">3–0</td><td class="after">1830</td><td class="chg up">+15</td></tr><tr><td class="l">22 jun</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">1–1</td><td class="after">1815</td><td class="chg up">+2</td></tr><tr><td class="l">14 jun</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score draw">1–1</td><td class="after">1813</td><td class="chg down">−6</td></tr><tr><td class="l">31 mai</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">1–1</td><td class="after">1819</td><td class="chg down">−3</td></tr><tr><td class="l">27 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">2–1</td><td class="after">1801</td><td class="chg up">+7</td></tr><tr><td class="l">23 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–1</td><td class="after">1794</td><td class="chg up">+5</td></tr><tr><td class="l">18 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp">Vinotinto del Ecuador</td><td class="score win">3–1</td><td class="after">1789</td><td class="chg up">+10</td></tr><tr><td class="l">15 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/river-plate-10076.html">River Plate</a></td><td class="score loss">2–6</td><td class="after">1783</td><td class="chg down">−14</td></tr><tr><td class="l">11 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">2–1</td><td class="after">1794</td><td class="chg up">+7</td></tr><tr><td class="l">8 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universitario-de-deportes-4409.html">Universitario de Deportes</a></td><td class="score draw">1–1</td><td class="after">1787</td><td class="chg down">−2</td></tr><tr><td class="l">4 mai</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score loss">1–2</td><td class="after">1783</td><td class="chg down">−18</td></tr><tr><td class="l">27 abr</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–1</td><td class="after">1801</td><td class="chg up">+7</td></tr><tr><td class="l">23 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/river-plate-10076.html">River Plate</a></td><td class="score draw">2–2</td><td class="after">1779</td><td class="chg up">+1</td></tr><tr><td class="l">19 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score win">2–0</td><td class="after">1785</td><td class="chg up">+3</td></tr><tr><td class="l">14 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">3–1</td><td class="after">1782</td><td class="chg up">+10</td></tr><tr><td class="l">8 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universitario-de-deportes-4409.html">Universitario de Deportes</a></td><td class="score win">1–0</td><td class="after">1756</td><td class="chg up">+9</td></tr><tr><td class="l">5 abr</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">4–0</td><td class="after">1744</td><td class="chg up">+6</td></tr><tr><td class="l">1 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">0–1</td><td class="after">1729</td><td class="chg down">−11</td></tr><tr><td class="l">28 mar</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">2–1</td><td class="after">1740</td><td class="chg up">+10</td></tr><tr><td class="l">16 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score draw">1–1</td><td class="after">1730</td><td class="chg down">−5</td></tr><tr><td class="l">8 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">4–0</td><td class="after">1735</td><td class="chg up">+20</td></tr><tr><td class="l">2 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">1–1</td><td class="after">1715</td><td class="chg down">−3</td></tr><tr><td class="l">22 fev</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">1–1</td><td class="after">1718</td><td class="chg down">−1</td></tr><tr><td class="l">15 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score loss">0–2</td><td class="after">1719</td><td class="chg down">−21</td></tr></tbody></table></div></details><details class="season"><summary>2024 <span class="sub">40 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">14 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">1–0</td><td class="after">1740</td><td class="chg up">+10</td></tr><tr><td class="l">7 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">0–3</td><td class="after">1730</td><td class="chg down">−13</td></tr><tr><td class="l">1 dez</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score draw">0–0</td><td class="after">1743</td><td class="chg down">−3</td></tr><tr><td class="l">24 nov</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">7–0</td><td class="after">1746</td><td class="chg up">+7</td></tr><tr><td class="l">9 nov</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">1–2</td><td class="after">1739</td><td class="chg down">−10</td></tr><tr><td class="l">3 nov</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">2–0</td><td class="after">1749</td><td class="chg up">+6</td></tr><tr><td class="l">25 out</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–0</td><td class="after">1743</td><td class="chg up">+9</td></tr><tr><td class="l">19 out</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp">Imbabura S.C.</td><td class="score win">3–1</td><td class="after">1734</td><td class="chg up">+4</td></tr><tr><td class="l">5 out</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score draw">1–1</td><td class="after">1730</td><td class="chg down">−3</td></tr><tr><td class="l">28 set</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">5–2</td><td class="after">1733</td><td class="chg up">+11</td></tr><tr><td class="l">20 set</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score draw">1–1</td><td class="after">1722</td><td class="chg down">−5</td></tr><tr><td class="l">14 set</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">2–1</td><td class="after">1727</td><td class="chg up">+6</td></tr><tr><td class="l">1 set</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">2–0</td><td class="after">1721</td><td class="chg up">+14</td></tr><tr><td class="l">25 ago</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">1–0</td><td class="after">1707</td><td class="chg up">+4</td></tr><tr><td class="l">17 ago</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp">Cumbayá</td><td class="score win">3–1</td><td class="after">1709</td><td class="chg up">+7</td></tr><tr><td class="l">10 ago</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">2–3</td><td class="after">1710</td><td class="chg down">−10</td></tr><tr><td class="l">3 ago</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score loss">1–2</td><td class="after">1720</td><td class="chg down">−19</td></tr><tr><td class="l">24 jul</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/boca-juniors-10077.html">Boca Juniors</a></td><td class="score loss">0–1</td><td class="after">1749</td><td class="chg down">−13</td></tr><tr><td class="l">17 jul</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/boca-juniors-10077.html">Boca Juniors</a></td><td class="score draw">0–0</td><td class="after">1762</td><td class="chg down">−1</td></tr><tr><td class="l">2 jun</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">1–0</td><td class="after">1769</td><td class="chg up">+4</td></tr><tr><td class="l">30 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/liverpool-fc-2219.html">Liverpool FC</a></td><td class="score win">2–1</td><td class="after">1769</td><td class="chg up">+11</td></tr><tr><td class="l">25 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">1–0</td><td class="after">1749</td><td class="chg up">+7</td></tr><tr><td class="l">18 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">1–1</td><td class="after">1742</td><td class="chg down">−1</td></tr><tr><td class="l">15 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palmeiras-10283.html">Palmeiras</a></td><td class="score loss">1–2</td><td class="after">1743</td><td class="chg down">−7</td></tr><tr><td class="l">12 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">2–1</td><td class="after">1760</td><td class="chg up">+9</td></tr><tr><td class="l">9 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/san-lorenzo-10083.html">San Lorenzo</a></td><td class="score loss">0–2</td><td class="after">1745</td><td class="chg down">−20</td></tr><tr><td class="l">5 mai</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">1–0</td><td class="after">1775</td><td class="chg up">+4</td></tr><tr><td class="l">28 abr</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp">Imbabura S.C.</td><td class="score win">1–0</td><td class="after">1771</td><td class="chg up">+7</td></tr><tr><td class="l">24 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palmeiras-10283.html">Palmeiras</a></td><td class="score loss">2–3</td><td class="after">1775</td><td class="chg down">−14</td></tr><tr><td class="l">18 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–1</td><td class="after">1786</td><td class="chg up">+4</td></tr><tr><td class="l">14 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">2–2</td><td class="after">1782</td><td class="chg ">0</td></tr><tr><td class="l">10 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/san-lorenzo-10083.html">San Lorenzo</a></td><td class="score win">2–0</td><td class="after">1773</td><td class="chg up">+18</td></tr><tr><td class="l">7 abr</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score win">3–0</td><td class="after">1755</td><td class="chg up">+5</td></tr><tr><td class="l">4 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/liverpool-fc-2219.html">Liverpool FC</a></td><td class="score draw">1–1</td><td class="after">1745</td><td class="chg ">0</td></tr><tr><td class="l">31 mar</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score draw">0–0</td><td class="after">1754</td><td class="chg down">−1</td></tr><tr><td class="l">24 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score draw">1–1</td><td class="after">1755</td><td class="chg down">−2</td></tr><tr><td class="l">21 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score draw">1–1</td><td class="after">1757</td><td class="chg down">−3</td></tr><tr><td class="l">15 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp">Cumbayá</td><td class="score win">3–0</td><td class="after">1760</td><td class="chg up">+5</td></tr><tr><td class="l">9 mar</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">3–1</td><td class="after">1755</td><td class="chg up">+9</td></tr><tr><td class="l">1 mar</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">1–0</td><td class="after">1746</td><td class="chg up">+11</td></tr></tbody></table></div></details><details class="season"><summary>2023 <span class="sub">40 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">17 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">1–1<span class="sub">perdeu nos pênaltis</span></td><td class="after">1735</td><td class="chg up">+3</td></tr><tr><td class="l">10 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">0–0</td><td class="after">1732</td><td class="chg down">−1</td></tr><tr><td class="l">2 dez</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score loss">1–2</td><td class="after">1733</td><td class="chg down">−14</td></tr><tr><td class="l">25 nov</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score draw">2–2</td><td class="after">1747</td><td class="chg down">−5</td></tr><tr><td class="l">11 nov</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score loss">0–2</td><td class="after">1752</td><td class="chg down">−15</td></tr><tr><td class="l">4 nov</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">0–2</td><td class="after">1767</td><td class="chg down">−11</td></tr><tr><td class="l">28 out</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–0</td><td class="after">1776</td><td class="chg up">+5</td></tr><tr><td class="l">22 out</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">2–0</td><td class="after">1771</td><td class="chg up">+7</td></tr><tr><td class="l">8 out</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp">Gualaceo SC</td><td class="score win">2–0</td><td class="after">1764</td><td class="chg up">+4</td></tr><tr><td class="l">30 set</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">2–1</td><td class="after">1758</td><td class="chg up">+6</td></tr><tr><td class="l">23 set</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score draw">2–2</td><td class="after">1743</td><td class="chg down">−2</td></tr><tr><td class="l">17 set</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score win">2–0</td><td class="after">1745</td><td class="chg up">+5</td></tr><tr><td class="l">1 set</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score loss">0–1</td><td class="after">1740</td><td class="chg down">−13</td></tr><tr><td class="l">26 ago</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">0–1</td><td class="after">1757</td><td class="chg down">−16</td></tr><tr><td class="l">18 ago</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1766</td><td class="chg down">−1</td></tr><tr><td class="l">13 ago</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp">Cumbayá</td><td class="score win">2–0</td><td class="after">1767</td><td class="chg up">+5</td></tr><tr><td class="l">9 ago</td><td class="l">Copa Libertadores<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-pereira-4404.html">Deportivo Pereira</a></td><td class="score draw">1–1</td><td class="after">1773</td><td class="chg down">−8</td></tr><tr><td class="l">6 ago</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score loss">0–1</td><td class="after">1784</td><td class="chg down">−17</td></tr><tr><td class="l">2 ago</td><td class="l">Copa Libertadores<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-pereira-4404.html">Deportivo Pereira</a></td><td class="score loss">0–1</td><td class="after">1796</td><td class="chg down">−27</td></tr><tr><td class="l">28 jun</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/argentinos-juniors-10086.html">Argentinos Juniors</a></td><td class="score win">3–2</td><td class="after">1824</td><td class="chg up">+11</td></tr><tr><td class="l">16 jun</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score loss">3–4</td><td class="after">1809</td><td class="chg down">−19</td></tr><tr><td class="l">11 jun</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–0</td><td class="after">1828</td><td class="chg up">+8</td></tr><tr><td class="l">7 jun</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td class="score win">3–0</td><td class="after">1826</td><td class="chg up">+20</td></tr><tr><td class="l">2 jun</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">2–0</td><td class="after">1806</td><td class="chg up">+8</td></tr><tr><td class="l">28 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">2–3</td><td class="after">1798</td><td class="chg down">−16</td></tr><tr><td class="l">24 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/liverpool-fc-2219.html">Liverpool FC</a></td><td class="score loss">0–1</td><td class="after">1813</td><td class="chg down">−23</td></tr><tr><td class="l">20 mai</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–1</td><td class="after">1853</td><td class="chg up">+6</td></tr><tr><td class="l">14 mai</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">4–0</td><td class="after">1847</td><td class="chg up">+5</td></tr><tr><td class="l">6 mai</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp">Gualaceo SC</td><td class="score win">2–1</td><td class="after">1842</td><td class="chg up">+6</td></tr><tr><td class="l">2 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td class="score win">2–1</td><td class="after">1838</td><td class="chg up">+22</td></tr><tr><td class="l">28 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–2</td><td class="after">1825</td><td class="chg up">+10</td></tr><tr><td class="l">22 abr</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">1–0</td><td class="after">1815</td><td class="chg up">+4</td></tr><tr><td class="l">18 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/liverpool-fc-2219.html">Liverpool FC</a></td><td class="score win">2–0</td><td class="after">1803</td><td class="chg up">+10</td></tr><tr><td class="l">14 abr</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/libertad-1345405.html">Libertad</a></td><td class="score draw">0–0</td><td class="after">1793</td><td class="chg down">−3</td></tr><tr><td class="l">8 abr</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">3–0</td><td class="after">1796</td><td class="chg up">+7</td></tr><tr><td class="l">4 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/argentinos-juniors-10086.html">Argentinos Juniors</a></td><td class="score loss">0–1</td><td class="after">1790</td><td class="chg down">−19</td></tr><tr><td class="l">31 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">3–2</td><td class="after">1809</td><td class="chg up">+11</td></tr><tr><td class="l">18 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">1–0</td><td class="after">1798</td><td class="chg up">+7</td></tr><tr><td class="l">6 mar</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp">Cumbayá</td><td class="score loss">0–1</td><td class="after">1791</td><td class="chg down">−17</td></tr><tr><td class="l">25 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">3–1</td><td class="after">1808</td><td class="chg up">+4</td></tr></tbody></table></div></details><details class="season"><summary>2022 <span class="sub">43 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">23 out</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp">Nueve de Octubre</td><td class="score win">1–0</td><td class="after">1804</td><td class="chg up">+4</td></tr><tr><td class="l">16 out</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">1–0</td><td class="after">1800</td><td class="chg up">+6</td></tr><tr><td class="l">10 out</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score loss">0–1</td><td class="after">1794</td><td class="chg down">−19</td></tr><tr><td class="l">1 out</td><td class="l">Copa Sudamericana<span class="sub">Final</span></td><td class="l venue">Neutro</td><td class="l opp"><a href="/clubes/sao-paulo-10277.html">São Paulo</a></td><td class="score win">2–0</td><td class="after">1813</td><td class="chg up">+30</td></tr><tr><td class="l">24 set</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">1–0</td><td class="after">1783</td><td class="chg up">+4</td></tr><tr><td class="l">17 set</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">2–2</td><td class="after">1779</td><td class="chg ">0</td></tr><tr><td class="l">11 set</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">2–0</td><td class="after">1779</td><td class="chg up">+6</td></tr><tr><td class="l">7 set</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/fbc-melgar-4417.html">FBC Melgar</a></td><td class="score win">3–0</td><td class="after">1773</td><td class="chg up">+19</td></tr><tr><td class="l">3 set</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score loss">1–2</td><td class="after">1754</td><td class="chg down">−15</td></tr><tr><td class="l">31 ago</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/fbc-melgar-4417.html">FBC Melgar</a></td><td class="score win">3–0</td><td class="after">1769</td><td class="chg up">+11</td></tr><tr><td class="l">28 ago</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">1–2</td><td class="after">1758</td><td class="chg down">−16</td></tr><tr><td class="l">22 ago</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">1–0</td><td class="after">1774</td><td class="chg up">+7</td></tr><tr><td class="l">13 ago</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp">Gualaceo SC</td><td class="score win">2–0</td><td class="after">1767</td><td class="chg up">+5</td></tr><tr><td class="l">9 ago</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-tachira-1896.html">Deportivo Táchira</a></td><td class="score win">4–1</td><td class="after">1762</td><td class="chg up">+8</td></tr><tr><td class="l">6 ago</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">2–1</td><td class="after">1754</td><td class="chg up">+7</td></tr><tr><td class="l">2 ago</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-tachira-1896.html">Deportivo Táchira</a></td><td class="score win">1–0</td><td class="after">1747</td><td class="chg up">+12</td></tr><tr><td class="l">30 jul</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1735</td><td class="chg down">−2</td></tr><tr><td class="l">23 jul</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score loss">0–5</td><td class="after">1737</td><td class="chg down">−24</td></tr><tr><td class="l">17 jul</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–2</td><td class="after">1761</td><td class="chg up">+13</td></tr><tr><td class="l">10 jul</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp">Cumbayá</td><td class="score win">2–0</td><td class="after">1748</td><td class="chg up">+4</td></tr><tr><td class="l">7 jul</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/lanus-10082.html">Lanús</a></td><td class="score draw">0–0</td><td class="after">1744</td><td class="chg ">0</td></tr><tr><td class="l">30 jun</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/lanus-10082.html">Lanús</a></td><td class="score win">2–1</td><td class="after">1746</td><td class="chg up">+13</td></tr><tr><td class="l">29 mai</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp">Nueve de Octubre</td><td class="score draw">1–1</td><td class="after">1731</td><td class="chg down">−3</td></tr><tr><td class="l">25 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/america-mg-1757.html">América-MG</a></td><td class="score win">3–0</td><td class="after">1734</td><td class="chg up">+23</td></tr><tr><td class="l">22 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score loss">0–1</td><td class="after">1719</td><td class="chg down">−19</td></tr><tr><td class="l">19 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/atletico-mg-10272.html">Atlético-MG</a></td><td class="score loss">1–3</td><td class="after">1740</td><td class="chg down">−7</td></tr><tr><td class="l">15 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">3–2</td><td class="after">1757</td><td class="chg up">+7</td></tr><tr><td class="l">9 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">1–0</td><td class="after">1750</td><td class="chg up">+8</td></tr><tr><td class="l">4 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tolima-1894.html">Tolima</a></td><td class="score loss">0–1</td><td class="after">1749</td><td class="chg down">−18</td></tr><tr><td class="l">1 mai</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">1–0</td><td class="after">1752</td><td class="chg up">+8</td></tr><tr><td class="l">26 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/atletico-mg-10272.html">Atlético-MG</a></td><td class="score draw">1–1</td><td class="after">1739</td><td class="chg up">+6</td></tr><tr><td class="l">23 abr</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">1–0</td><td class="after">1733</td><td class="chg up">+10</td></tr><tr><td class="l">20 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–0</td><td class="after">1723</td><td class="chg up">+6</td></tr><tr><td class="l">16 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">1–3</td><td class="after">1717</td><td class="chg down">−13</td></tr><tr><td class="l">13 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tolima-1894.html">Tolima</a></td><td class="score draw">2–2</td><td class="after">1745</td><td class="chg down">−6</td></tr><tr><td class="l">10 abr</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score draw">0–0</td><td class="after">1751</td><td class="chg down">−6</td></tr><tr><td class="l">6 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/america-mg-1757.html">América-MG</a></td><td class="score win">2–0</td><td class="after">1754</td><td class="chg up">+29</td></tr><tr><td class="l">2 abr</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp">Gualaceo SC</td><td class="score win">3–1</td><td class="after">1732</td><td class="chg up">+9</td></tr><tr><td class="l">18 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score draw">1–1</td><td class="after">1723</td><td class="chg down">−5</td></tr><tr><td class="l">12 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">0–2</td><td class="after">1728</td><td class="chg down">−12</td></tr><tr><td class="l">6 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">1–0</td><td class="after">1740</td><td class="chg up">+5</td></tr><tr><td class="l">27 fev</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score loss">0–1</td><td class="after">1735</td><td class="chg down">−14</td></tr><tr><td class="l">20 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp">Cumbayá</td><td class="score win">1–0</td><td class="after">1749</td><td class="chg up">+8</td></tr></tbody></table></div></details><details class="season"><summary>2021 <span class="sub">40 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">12 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score draw">1–1</td><td class="after">1741</td><td class="chg up">+1</td></tr><tr><td class="l">5 dez</td><td class="l">Serie A<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–1</td><td class="after">1740</td><td class="chg up">+11</td></tr><tr><td class="l">27 nov</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score draw">1–1</td><td class="after">1729</td><td class="chg down">−2</td></tr><tr><td class="l">20 nov</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–2</td><td class="after">1731</td><td class="chg up">+9</td></tr><tr><td class="l">7 nov</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">2–0</td><td class="after">1722</td><td class="chg up">+8</td></tr><tr><td class="l">31 out</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp">Olmedo</td><td class="score win">5–0</td><td class="after">1714</td><td class="chg up">+5</td></tr><tr><td class="l">23 out</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">2–0</td><td class="after">1709</td><td class="chg up">+17</td></tr><tr><td class="l">18 out</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score draw">1–1</td><td class="after">1692</td><td class="chg down">−5</td></tr><tr><td class="l">2 out</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp">Nueve de Octubre</td><td class="score loss">0–1</td><td class="after">1697</td><td class="chg down">−13</td></tr><tr><td class="l">24 set</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score draw">1–1</td><td class="after">1714</td><td class="chg down">−5</td></tr><tr><td class="l">13 set</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">3–1</td><td class="after">1721</td><td class="chg up">+15</td></tr><tr><td class="l">29 ago</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">1–0</td><td class="after">1706</td><td class="chg up">+10</td></tr><tr><td class="l">22 ago</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">0–0</td><td class="after">1696</td><td class="chg down">−1</td></tr><tr><td class="l">14 ago</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">1–0</td><td class="after">1701</td><td class="chg up">+5</td></tr><tr><td class="l">7 ago</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–0</td><td class="after">1687</td><td class="chg up">+11</td></tr><tr><td class="l">1 ago</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score win">4–0</td><td class="after">1676</td><td class="chg up">+12</td></tr><tr><td class="l">25 jul</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">3–2</td><td class="after">1664</td><td class="chg up">+4</td></tr><tr><td class="l">21 jul</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/rb-bragantino-109705.html">RB Bragantino</a></td><td class="score draw">1–1</td><td class="after">1660</td><td class="chg up">+7</td></tr><tr><td class="l">17 jul</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score draw">0–0</td><td class="after">1637</td><td class="chg down">−4</td></tr><tr><td class="l">14 jul</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/rb-bragantino-109705.html">RB Bragantino</a></td><td class="score loss">0–2</td><td class="after">1641</td><td class="chg down">−17</td></tr><tr><td class="l">10 jul</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">2–3</td><td class="after">1669</td><td class="chg down">−15</td></tr><tr><td class="l">30 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score draw">0–0</td><td class="after">1684</td><td class="chg up">+2</td></tr><tr><td class="l">27 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/defensa-y-justicia-161730.html">Defensa y Justicia</a></td><td class="score draw">1–1</td><td class="after">1682</td><td class="chg up">+5</td></tr><tr><td class="l">22 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">3–0</td><td class="after">1682</td><td class="chg up">+6</td></tr><tr><td class="l">18 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universitario-de-deportes-4409.html">Universitario de Deportes</a></td><td class="score loss">2–3</td><td class="after">1663</td><td class="chg down">−26</td></tr><tr><td class="l">15 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp">Olmedo</td><td class="score win">3–1</td><td class="after">1689</td><td class="chg up">+9</td></tr><tr><td class="l">11 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palmeiras-10283.html">Palmeiras</a></td><td class="score loss">0–1</td><td class="after">1683</td><td class="chg down">−13</td></tr><tr><td class="l">8 mai</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">3–1</td><td class="after">1711</td><td class="chg up">+13</td></tr><tr><td class="l">5 mai</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universitario-de-deportes-4409.html">Universitario de Deportes</a></td><td class="score win">4–0</td><td class="after">1699</td><td class="chg up">+8</td></tr><tr><td class="l">2 mai</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/manta-162922.html">Manta</a></td><td class="score loss">1–2</td><td class="after">1697</td><td class="chg down">−15</td></tr><tr><td class="l">27 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palmeiras-10283.html">Palmeiras</a></td><td class="score loss">0–5</td><td class="after">1707</td><td class="chg down">−15</td></tr><tr><td class="l">21 abr</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/defensa-y-justicia-161730.html">Defensa y Justicia</a></td><td class="score draw">1–1</td><td class="after">1712</td><td class="chg down">−1</td></tr><tr><td class="l">18 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp">Nueve de Octubre</td><td class="score win">2–1</td><td class="after">1708</td><td class="chg up">+6</td></tr><tr><td class="l">3 abr</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">2–2</td><td class="after">1702</td><td class="chg up">+2</td></tr><tr><td class="l">31 mar</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">2–0</td><td class="after">1700</td><td class="chg up">+10</td></tr><tr><td class="l">20 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">2–0</td><td class="after">1690</td><td class="chg up">+8</td></tr><tr><td class="l">13 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">4–3</td><td class="after">1682</td><td class="chg up">+11</td></tr><tr><td class="l">5 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–0</td><td class="after">1671</td><td class="chg up">+6</td></tr><tr><td class="l">27 fev</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score loss">1–3</td><td class="after">1665</td><td class="chg down">−13</td></tr><tr><td class="l">21 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score loss">0–2</td><td class="after">1678</td><td class="chg down">−18</td></tr></tbody></table></div></details><details class="season"><summary>2020 <span class="sub">38 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">20 dez</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score loss">0–1</td><td class="after">1696</td><td class="chg down">−12</td></tr><tr><td class="l">17 dez</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">4–0</td><td class="after">1708</td><td class="chg up">+8</td></tr><tr><td class="l">13 dez</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">2–0</td><td class="after">1700</td><td class="chg up">+9</td></tr><tr><td class="l">9 dez</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–0</td><td class="after">1691</td><td class="chg up">+12</td></tr><tr><td class="l">6 dez</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">2–0</td><td class="after">1679</td><td class="chg up">+6</td></tr><tr><td class="l">2 dez</td><td class="l">Copa Libertadores<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nacional-8304.html">Nacional</a></td><td class="score draw">0–0<span class="sub">perdeu nos pênaltis</span></td><td class="after">1676</td><td class="chg up">+3</td></tr><tr><td class="l">28 nov</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score loss">0–1</td><td class="after">1663</td><td class="chg down">−12</td></tr><tr><td class="l">25 nov</td><td class="l">Copa Libertadores<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nacional-8304.html">Nacional</a></td><td class="score draw">0–0</td><td class="after">1679</td><td class="chg down">−1</td></tr><tr><td class="l">21 nov</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">1–0</td><td class="after">1687</td><td class="chg up">+5</td></tr><tr><td class="l">18 nov</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score draw">3–3</td><td class="after">1682</td><td class="chg ">0</td></tr><tr><td class="l">15 nov</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp">LDU Portoviejo</td><td class="score loss">2–3</td><td class="after">1682</td><td class="chg down">−19</td></tr><tr><td class="l">10 nov</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">0–2</td><td class="after">1701</td><td class="chg down">−12</td></tr><tr><td class="l">5 nov</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–1</td><td class="after">1713</td><td class="chg up">+4</td></tr><tr><td class="l">31 out</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score loss">1–3</td><td class="after">1717</td><td class="chg down">−13</td></tr><tr><td class="l">25 out</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp">Olmedo</td><td class="score loss">1–2</td><td class="after">1723</td><td class="chg down">−16</td></tr><tr><td class="l">21 out</td><td class="l">Copa Libertadores<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">2–0</td><td class="after">1739</td><td class="chg up">+10</td></tr><tr><td class="l">17 out</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">3–2</td><td class="after">1725</td><td class="chg up">+10</td></tr><tr><td class="l">14 out</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score loss">2–3</td><td class="after">1715</td><td class="chg down">−16</td></tr><tr><td class="l">3 out</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/orense-1014174.html">Orense</a></td><td class="score win">3–1</td><td class="after">1731</td><td class="chg up">+9</td></tr><tr><td class="l">30 set</td><td class="l">Copa Libertadores<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="score loss">0–4</td><td class="after">1704</td><td class="chg down">−11</td></tr><tr><td class="l">26 set</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score draw">1–1</td><td class="after">1712</td><td class="chg down">−3</td></tr><tr><td class="l">22 set</td><td class="l">Copa Libertadores<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/junior-fc-2254.html">Junior FC</a></td><td class="score loss">1–4</td><td class="after">1712</td><td class="chg down">−28</td></tr><tr><td class="l">17 set</td><td class="l">Copa Libertadores<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="score win">5–0</td><td class="after">1753</td><td class="chg up">+43</td></tr><tr><td class="l">13 set</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">4–2</td><td class="after">1713</td><td class="chg up">+8</td></tr><tr><td class="l">9 set</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">3–1</td><td class="after">1705</td><td class="chg up">+10</td></tr><tr><td class="l">6 set</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score draw">2–2</td><td class="after">1695</td><td class="chg ">0</td></tr><tr><td class="l">2 set</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp">LDU Portoviejo</td><td class="score win">2–1</td><td class="after">1695</td><td class="chg up">+8</td></tr><tr><td class="l">30 ago</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">3–0</td><td class="after">1687</td><td class="chg up">+6</td></tr><tr><td class="l">25 ago</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score draw">1–1</td><td class="after">1681</td><td class="chg down">−4</td></tr><tr><td class="l">22 ago</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">1–0</td><td class="after">1685</td><td class="chg up">+8</td></tr><tr><td class="l">18 ago</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score draw">4–4</td><td class="after">1677</td><td class="chg down">−2</td></tr><tr><td class="l">15 ago</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">4–2</td><td class="after">1679</td><td class="chg up">+11</td></tr><tr><td class="l">11 mar</td><td class="l">Copa Libertadores<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/junior-fc-2254.html">Junior FC</a></td><td class="score win">3–0</td><td class="after">1676</td><td class="chg up">+16</td></tr><tr><td class="l">7 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score draw">2–2</td><td class="after">1662</td><td class="chg down">−3</td></tr><tr><td class="l">4 mar</td><td class="l">Copa Libertadores<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">3–0</td><td class="after">1654</td><td class="chg up">+20</td></tr><tr><td class="l">1 mar</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp">Olmedo</td><td class="score loss">1–2</td><td class="after">1634</td><td class="chg down">−18</td></tr><tr><td class="l">22 fev</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score win">3–2</td><td class="after">1645</td><td class="chg up">+15</td></tr><tr><td class="l">14 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–1</td><td class="after">1623</td><td class="chg up">+4</td></tr></tbody></table></div></details><details class="season"><summary>2019 <span class="sub">43 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">28 nov</td><td class="l">Serie A<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">2–2</td><td class="after">1631</td><td class="chg up">+1</td></tr><tr><td class="l">24 nov</td><td class="l">Serie A<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">0–0</td><td class="after">1630</td><td class="chg down">−1</td></tr><tr><td class="l">9 nov</td><td class="l">Copa Sudamericana<span class="sub">Final</span></td><td class="l venue">Neutro</td><td class="l opp">Colón</td><td class="score win">3–1</td><td class="after">1631</td><td class="chg up">+14</td></tr><tr><td class="l">2 nov</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score draw">0–0</td><td class="after">1617</td><td class="chg down">−2</td></tr><tr><td class="l">26 out</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score loss">2–4</td><td class="after">1619</td><td class="chg down">−16</td></tr><tr><td class="l">23 out</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp">Olmedo</td><td class="score loss">0–1</td><td class="after">1635</td><td class="chg down">−14</td></tr><tr><td class="l">19 out</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score win">4–0</td><td class="after">1649</td><td class="chg up">+12</td></tr><tr><td class="l">30 set</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score loss">0–1</td><td class="after">1637</td><td class="chg down">−14</td></tr><tr><td class="l">25 set</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td class="score draw">2–2</td><td class="after">1651</td><td class="chg up">+1</td></tr><tr><td class="l">18 set</td><td class="l">Copa Sudamericana<span class="sub">Semifinal</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td class="score win">2–0</td><td class="after">1650</td><td class="chg up">+32</td></tr><tr><td class="l">11 set</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score loss">0–2</td><td class="after">1618</td><td class="chg down">−16</td></tr><tr><td class="l">31 ago</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">1–0</td><td class="after">1634</td><td class="chg up">+13</td></tr><tr><td class="l">26 ago</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp">Fuerza Amarilla SC</td><td class="score win">2–0</td><td class="after">1618</td><td class="chg up">+4</td></tr><tr><td class="l">18 ago</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">3–1</td><td class="after">1621</td><td class="chg up">+17</td></tr><tr><td class="l">13 ago</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/independiente-10078.html">Independiente</a></td><td class="score win">1–0</td><td class="after">1604</td><td class="chg up">+18</td></tr><tr><td class="l">10 ago</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score loss">2–3</td><td class="after">1586</td><td class="chg down">−18</td></tr><tr><td class="l">6 ago</td><td class="l">Copa Sudamericana<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/independiente-10078.html">Independiente</a></td><td class="score loss">1–2</td><td class="after">1604</td><td class="chg down">−11</td></tr><tr><td class="l">3 ago</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp">CD America de Quito</td><td class="score draw">1–1</td><td class="after">1615</td><td class="chg down">−3</td></tr><tr><td class="l">28 jul</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score loss">1–4</td><td class="after">1612</td><td class="chg down">−12</td></tr><tr><td class="l">21 jul</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score draw">2–2</td><td class="after">1607</td><td class="chg down">−6</td></tr><tr><td class="l">17 jul</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/caracas-7850.html">Caracas</a></td><td class="score win">2–0</td><td class="after">1613</td><td class="chg up">+10</td></tr><tr><td class="l">13 jul</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score draw">1–1</td><td class="after">1603</td><td class="chg down">−3</td></tr><tr><td class="l">10 jul</td><td class="l">Copa Sudamericana<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/caracas-7850.html">Caracas</a></td><td class="score draw">0–0</td><td class="after">1606</td><td class="chg down">−3</td></tr><tr><td class="l">4 jul</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score win">2–0</td><td class="after">1609</td><td class="chg up">+6</td></tr><tr><td class="l">30 mai</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">2–3</td><td class="after">1603</td><td class="chg down">−18</td></tr><tr><td class="l">26 mai</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/delfin-519457.html">Delfín</a></td><td class="score win">1–0</td><td class="after">1619</td><td class="chg up">+13</td></tr><tr><td class="l">23 mai</td><td class="l">Copa Sudamericana<span class="sub">16 avos de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score win">5–0</td><td class="after">1606</td><td class="chg up">+24</td></tr><tr><td class="l">17 mai</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/el-nacional-6612.html">El Nacional</a></td><td class="score win">1–0</td><td class="after">1585</td><td class="chg up">+6</td></tr><tr><td class="l">11 mai</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/aucas-6608.html">Aucas</a></td><td class="score loss">1–2</td><td class="after">1579</td><td class="chg down">−13</td></tr><tr><td class="l">4 mai</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/ldu-de-quito-6721.html">LDU de Quito</a></td><td class="score draw">1–1</td><td class="after">1576</td><td class="chg up">+2</td></tr><tr><td class="l">27 abr</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp">Olmedo</td><td class="score win">2–1</td><td class="after">1565</td><td class="chg up">+7</td></tr><tr><td class="l">21 abr</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/csd-macara-6609.html">CSD Macará</a></td><td class="score draw">1–1</td><td class="after">1542</td><td class="chg up">+2</td></tr><tr><td class="l">17 abr</td><td class="l">Copa Sudamericana<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-10096.html">Unión</a></td><td class="score win">2–0<span class="sub">venceu nos pênaltis</span></td><td class="after">1540</td><td class="chg up">+22</td></tr><tr><td class="l">13 abr</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-113053.html">Universidad Católica</a></td><td class="score win">2–1</td><td class="after">1518</td><td class="chg up">+7</td></tr><tr><td class="l">7 abr</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp">Fuerza Amarilla SC</td><td class="score win">1–0</td><td class="after">1517</td><td class="chg up">+7</td></tr><tr><td class="l">30 mar</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/emelec-1850.html">Emelec</a></td><td class="score win">1–0</td><td class="after">1522</td><td class="chg up">+11</td></tr><tr><td class="l">20 mar</td><td class="l">Copa Sudamericana<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-10096.html">Unión</a></td><td class="score loss">0–2</td><td class="after">1511</td><td class="chg down">−15</td></tr><tr><td class="l">15 mar</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/mushuc-runa-304929.html">Mushuc Runa</a></td><td class="score win">2–0</td><td class="after">1524</td><td class="chg up">+11</td></tr><tr><td class="l">10 mar</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp">CD America de Quito</td><td class="score draw">0–0</td><td class="after">1517</td><td class="chg down">−4</td></tr><tr><td class="l">3 mar</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/barcelona-sc-6453.html">Barcelona SC</a></td><td class="score win">3–0</td><td class="after">1515</td><td class="chg up">+16</td></tr><tr><td class="l">25 fev</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/guayaquil-city-194754.html">Guayaquil City</a></td><td class="score win">1–0</td><td class="after">1492</td><td class="chg up">+8</td></tr><tr><td class="l">18 fev</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/tecnico-universitario-113054.html">Técnico Universitario</a></td><td class="score win">1–0</td><td class="after">1484</td><td class="chg up">+6</td></tr><tr><td class="l">10 fev</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportivo-cuenca-4144.html">Deportivo Cuenca</a></td><td class="score loss">2–3</td><td class="after">1476</td><td class="chg down">−12</td></tr></tbody></table></div></details>
+  </section>
+</div>
+<script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+    var yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+    var yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+    if (yHi === yLo) yHi = yLo + step;
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>");
+    }
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + end[1] });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2019-02-10","rating":1476,"change":-12,"match":["Serie A · Rodada 1","Fora · Deportivo Cuenca · 2–3"]},{"date":"2019-02-18","rating":1484,"change":6,"match":["Serie A · Rodada 2","Casa · Técnico Universitario · 1–0"]},{"date":"2019-02-25","rating":1492,"change":8,"match":["Serie A · Rodada 3","Fora · Guayaquil City · 1–0"]},{"date":"2019-03-03","rating":1515,"change":16,"match":["Serie A · Rodada 4","Casa · Barcelona SC · 3–0"]},{"date":"2019-03-10","rating":1517,"change":-4,"match":["Serie A · Rodada 5","Casa · CD America de Quito · 0–0"]},{"date":"2019-03-15","rating":1524,"change":11,"match":["Serie A · Rodada 6","Fora · Mushuc Runa · 2–0"]},{"date":"2019-03-20","rating":1511,"change":-15,"match":["Copa Sudamericana · Rodada 1","Fora · Unión · 0–2"]},{"date":"2019-03-30","rating":1522,"change":11,"match":["Serie A · Rodada 7","Casa · Emelec · 1–0"]},{"date":"2019-04-07","rating":1517,"change":7,"match":["Serie A · Rodada 8","Fora · Fuerza Amarilla SC · 1–0"]},{"date":"2019-04-13","rating":1518,"change":7,"match":["Serie A · Rodada 9","Casa · Universidad Católica · 2–1"]},{"date":"2019-04-17","rating":1540,"change":22,"match":["Copa Sudamericana · Rodada 1","Casa · Unión · 2–0"]},{"date":"2019-04-21","rating":1542,"change":2,"match":["Serie A · Rodada 10","Fora · CSD Macará · 1–1"]},{"date":"2019-04-27","rating":1565,"change":7,"match":["Serie A · Rodada 11","Casa · Olmedo · 2–1"]},{"date":"2019-05-04","rating":1576,"change":2,"match":["Serie A · Rodada 12","Fora · LDU de Quito · 1–1"]},{"date":"2019-05-11","rating":1579,"change":-13,"match":["Serie A · Rodada 13","Fora · Aucas · 1–2"]},{"date":"2019-05-17","rating":1585,"change":6,"match":["Serie A · Rodada 14","Casa · El Nacional · 1–0"]},{"date":"2019-05-23","rating":1606,"change":24,"match":["Copa Sudamericana · 16 avos de final","Casa · Universidad Católica · 5–0"]},{"date":"2019-05-26","rating":1619,"change":13,"match":["Serie A · Rodada 15","Fora · Delfín · 1–0"]},{"date":"2019-05-30","rating":1603,"change":-18,"match":["Copa Sudamericana · 16 avos de final","Fora · Universidad Católica · 2–3"]},{"date":"2019-07-04","rating":1609,"change":6,"match":["Serie A · Rodada 16","Casa · Deportivo Cuenca · 2–0"]},{"date":"2019-07-10","rating":1606,"change":-3,"match":["Copa Sudamericana · Oitavas de final","Fora · Caracas · 0–0"]},{"date":"2019-07-13","rating":1603,"change":-3,"match":["Serie A · Rodada 17","Fora · Técnico Universitario · 1–1"]},{"date":"2019-07-17","rating":1613,"change":10,"match":["Copa Sudamericana · Oitavas de final","Casa · Caracas · 2–0"]},{"date":"2019-07-21","rating":1607,"change":-6,"match":["Serie A · Rodada 18","Casa · Guayaquil City · 2–2"]},{"date":"2019-07-28","rating":1612,"change":-12,"match":["Serie A · Rodada 19","Fora · Barcelona SC · 1–4"]},{"date":"2019-08-03","rating":1615,"change":-3,"match":["Serie A · Rodada 20","Fora · CD America de Quito · 1–1"]},{"date":"2019-08-06","rating":1604,"change":-11,"match":["Copa Sudamericana · Quartas de final","Fora · Independiente · 1–2"]},{"date":"2019-08-10","rating":1586,"change":-18,"match":["Serie A · Rodada 21","Casa · Mushuc Runa · 2–3"]},{"date":"2019-08-13","rating":1604,"change":18,"match":["Copa Sudamericana · Quartas de final","Casa · Independiente · 1–0"]},{"date":"2019-08-18","rating":1621,"change":17,"match":["Serie A · Rodada 22","Fora · Emelec · 3–1"]},{"date":"2019-08-26","rating":1618,"change":4,"match":["Serie A · Rodada 23","Casa · Fuerza Amarilla SC · 2–0"]},{"date":"2019-08-31","rating":1634,"change":13,"match":["Serie A · Rodada 24","Fora · Universidad Católica · 1–0"]},{"date":"2019-09-11","rating":1618,"change":-16,"match":["Serie A · Rodada 25","Casa · CSD Macará · 0–2"]},{"date":"2019-09-18","rating":1650,"change":32,"match":["Copa Sudamericana · Semifinal","Fora · Corinthians · 2–0"]},{"date":"2019-09-25","rating":1651,"change":1,"match":["Copa Sudamericana · Semifinal","Casa · Corinthians · 2–2"]},{"date":"2019-09-30","rating":1637,"change":-14,"match":["Serie A · Rodada 27","Casa · LDU de Quito · 0–1"]},{"date":"2019-10-19","rating":1649,"change":12,"match":["Serie A · Rodada 28","Casa · Aucas · 4–0"]},{"date":"2019-10-23","rating":1635,"change":-14,"match":["Serie A · Rodada 26","Fora · Olmedo · 0–1"]},{"date":"2019-10-26","rating":1619,"change":-16,"match":["Serie A · Rodada 29","Fora · El Nacional · 2–4"]},{"date":"2019-11-02","rating":1617,"change":-2,"match":["Serie A · Rodada 30","Casa · Delfín · 0–0"]},{"date":"2019-11-09","rating":1631,"change":14,"match":["Copa Sudamericana · Final","Neutro · Colón · 3–1"]},{"date":"2019-11-24","rating":1630,"change":-1,"match":["Serie A · Quartas de final","Casa · Delfín · 0–0"]},{"date":"2019-11-28","rating":1631,"change":1,"match":["Serie A · Quartas de final","Fora · Delfín · 2–2"]},{"date":"2020-02-14","rating":1623,"change":4,"match":["Serie A · Rodada 1","Casa · Mushuc Runa · 2–1"]},{"date":"2020-02-22","rating":1645,"change":15,"match":["Serie A · Rodada 2","Fora · LDU de Quito · 3–2"]},{"date":"2020-03-01","rating":1634,"change":-18,"match":["Serie A · Rodada 3","Casa · Olmedo · 1–2"]},{"date":"2020-03-04","rating":1654,"change":20,"match":["Copa Libertadores · Rodada 1","Fora · Barcelona SC · 3–0"]},{"date":"2020-03-07","rating":1662,"change":-3,"match":["Serie A · Rodada 4","Casa · Universidad Católica · 2–2"]},{"date":"2020-03-11","rating":1676,"change":16,"match":["Copa Libertadores · Rodada 2","Casa · Junior FC · 3–0"]},{"date":"2020-08-15","rating":1679,"change":11,"match":["Serie A · Rodada 5","Fora · El Nacional · 4–2"]},{"date":"2020-08-18","rating":1677,"change":-2,"match":["Serie A · Rodada 6","Casa · CSD Macará · 4–4"]},{"date":"2020-08-22","rating":1685,"change":8,"match":["Serie A · Rodada 7","Fora · Técnico Universitario · 1–0"]},{"date":"2020-08-25","rating":1681,"change":-4,"match":["Serie A · Rodada 8","Casa · Aucas · 1–1"]},{"date":"2020-08-30","rating":1687,"change":6,"match":["Serie A · Rodada 9","Casa · Guayaquil City · 3–0"]},{"date":"2020-09-02","rating":1695,"change":8,"match":["Serie A · Rodada 10","Fora · LDU Portoviejo · 2–1"]},{"date":"2020-09-06","rating":1695,"change":0,"match":["Serie A · Rodada 11","Fora · Emelec · 2–2"]},{"date":"2020-09-09","rating":1705,"change":10,"match":["Serie A · Rodada 13","Fora · Deportivo Cuenca · 3–1"]},{"date":"2020-09-13","rating":1713,"change":8,"match":["Serie A · Rodada 12","Casa · Delfín · 4–2"]},{"date":"2020-09-17","rating":1753,"change":43,"match":["Copa Libertadores · Rodada 3","Casa · Flamengo · 5–0"]},{"date":"2020-09-22","rating":1712,"change":-28,"match":["Copa Libertadores · Rodada 4","Fora · Junior FC · 1–4"]},{"date":"2020-09-26","rating":1712,"change":-3,"match":["Serie A · Rodada 14","Casa · Barcelona SC · 1–1"]},{"date":"2020-09-30","rating":1704,"change":-11,"match":["Copa Libertadores · Rodada 5","Fora · Flamengo · 0–4"]},{"date":"2020-10-03","rating":1731,"change":9,"match":["Serie A · Rodada 15","Fora · Orense · 3–1"]},{"date":"2020-10-14","rating":1715,"change":-16,"match":["Serie A · Rodada 16","Fora · Mushuc Runa · 2–3"]},{"date":"2020-10-17","rating":1725,"change":10,"match":["Serie A · Rodada 17","Casa · LDU de Quito · 3–2"]},{"date":"2020-10-21","rating":1739,"change":10,"match":["Copa Libertadores · Rodada 6","Casa · Barcelona SC · 2–0"]},{"date":"2020-10-25","rating":1723,"change":-16,"match":["Serie A · Rodada 18","Fora · Olmedo · 1–2"]},{"date":"2020-10-31","rating":1717,"change":-13,"match":["Serie A · Rodada 19","Fora · Universidad Católica · 1–3"]},{"date":"2020-11-05","rating":1713,"change":4,"match":["Serie A · Rodada 20","Casa · Deportivo Cuenca · 2–1"]},{"date":"2020-11-10","rating":1701,"change":-12,"match":["Serie A · Rodada 21","Fora · Barcelona SC · 0–2"]},{"date":"2020-11-15","rating":1682,"change":-19,"match":["Serie A · Rodada 22","Casa · LDU Portoviejo · 2–3"]},{"date":"2020-11-18","rating":1682,"change":0,"match":["Serie A · Rodada 23","Fora · Aucas · 3–3"]},{"date":"2020-11-21","rating":1687,"change":5,"match":["Serie A · Rodada 24","Casa · Técnico Universitario · 1–0"]},{"date":"2020-11-25","rating":1679,"change":-1,"match":["Copa Libertadores · Oitavas de final","Casa · Nacional · 0–0"]},{"date":"2020-11-28","rating":1663,"change":-12,"match":["Serie A · Rodada 25","Fora · Delfín · 0–1"]},{"date":"2020-12-02","rating":1676,"change":3,"match":["Copa Libertadores · Oitavas de final","Fora · Nacional · 0–0"]},{"date":"2020-12-06","rating":1679,"change":6,"match":["Serie A · Rodada 26","Casa · El Nacional · 2–0"]},{"date":"2020-12-09","rating":1691,"change":12,"match":["Serie A · Rodada 27","Casa · Emelec · 3–0"]},{"date":"2020-12-13","rating":1700,"change":9,"match":["Serie A · Rodada 28","Fora · Guayaquil City · 2–0"]},{"date":"2020-12-17","rating":1708,"change":8,"match":["Serie A · Rodada 29","Casa · Orense · 4–0"]},{"date":"2020-12-20","rating":1696,"change":-12,"match":["Serie A · Rodada 30","Fora · CSD Macará · 0–1"]},{"date":"2021-02-21","rating":1678,"change":-18,"match":["Serie A · Rodada 1","Fora · Orense · 0–2"]},{"date":"2021-02-27","rating":1665,"change":-13,"match":["Serie A · Rodada 2","Fora · CSD Macará · 1–3"]},{"date":"2021-03-05","rating":1671,"change":6,"match":["Serie A · Rodada 3","Casa · Mushuc Runa · 2–0"]},{"date":"2021-03-13","rating":1682,"change":11,"match":["Serie A · Rodada 4","Fora · Aucas · 4–3"]},{"date":"2021-03-20","rating":1690,"change":8,"match":["Serie A · Rodada 5","Casa · Delfín · 2–0"]},{"date":"2021-03-31","rating":1700,"change":10,"match":["Serie A · Rodada 8","Fora · Técnico Universitario · 2–0"]},{"date":"2021-04-03","rating":1702,"change":2,"match":["Serie A · Rodada 6","Fora · Barcelona SC · 2–2"]},{"date":"2021-04-18","rating":1708,"change":6,"match":["Serie A · Rodada 9","Casa · Nueve de Octubre · 2–1"]},{"date":"2021-04-21","rating":1712,"change":-1,"match":["Copa Libertadores · Rodada 1","Casa · Defensa y Justicia · 1–1"]},{"date":"2021-04-27","rating":1707,"change":-15,"match":["Copa Libertadores · Rodada 2","Fora · Palmeiras · 0–5"]},{"date":"2021-05-02","rating":1697,"change":-15,"match":["Serie A · Rodada 10","Fora · Manta · 1–2"]},{"date":"2021-05-05","rating":1699,"change":8,"match":["Copa Libertadores · Rodada 3","Casa · Universitario de Deportes · 4–0"]},{"date":"2021-05-08","rating":1711,"change":13,"match":["Serie A · Rodada 11","Casa · LDU de Quito · 3–1"]},{"date":"2021-05-11","rating":1683,"change":-13,"match":["Copa Libertadores · Rodada 4","Casa · Palmeiras · 0–1"]},{"date":"2021-05-15","rating":1689,"change":9,"match":["Serie A · Rodada 12","Fora · Olmedo · 3–1"]},{"date":"2021-05-18","rating":1663,"change":-26,"match":["Copa Libertadores · Rodada 5","Fora · Universitario de Deportes · 2–3"]},{"date":"2021-05-22","rating":1682,"change":6,"match":["Serie A · Rodada 13","Casa · Guayaquil City · 3–0"]},{"date":"2021-05-27","rating":1682,"change":5,"match":["Copa Libertadores · Rodada 6","Fora · Defensa y Justicia · 1–1"]},{"date":"2021-05-30","rating":1684,"change":2,"match":["Serie A · Rodada 14","Fora · Emelec · 0–0"]},{"date":"2021-07-10","rating":1669,"change":-15,"match":["Serie A · Rodada 7","Casa · Universidad Católica · 2–3"]},{"date":"2021-07-14","rating":1641,"change":-17,"match":["Copa Sudamericana · Oitavas de final","Casa · RB Bragantino · 0–2"]},{"date":"2021-07-17","rating":1637,"change":-4,"match":["Serie A · Rodada 15","Casa · Deportivo Cuenca · 0–0"]},{"date":"2021-07-21","rating":1660,"change":7,"match":["Copa Sudamericana · Oitavas de final","Fora · RB Bragantino · 1–1"]},{"date":"2021-07-25","rating":1664,"change":4,"match":["Serie A · Rodada 16","Casa · Orense · 3–2"]},{"date":"2021-08-01","rating":1676,"change":12,"match":["Serie A · Rodada 17","Casa · CSD Macará · 4–0"]},{"date":"2021-08-07","rating":1687,"change":11,"match":["Serie A · Rodada 18","Fora · Mushuc Runa · 2–0"]},{"date":"2021-08-14","rating":1701,"change":5,"match":["Serie A · Rodada 19","Casa · Aucas · 1–0"]},{"date":"2021-08-22","rating":1696,"change":-1,"match":["Serie A · Rodada 20","Fora · Delfín · 0–0"]},{"date":"2021-08-29","rating":1706,"change":10,"match":["Serie A · Rodada 21","Casa · Barcelona SC · 1–0"]},{"date":"2021-09-13","rating":1721,"change":15,"match":["Serie A · Rodada 22","Fora · Universidad Católica · 3–1"]},{"date":"2021-09-24","rating":1714,"change":-5,"match":["Serie A · Rodada 23","Casa · Técnico Universitario · 1–1"]},{"date":"2021-10-02","rating":1697,"change":-13,"match":["Serie A · Rodada 24","Fora · Nueve de Octubre · 0–1"]},{"date":"2021-10-18","rating":1692,"change":-5,"match":["Serie A · Rodada 25","Casa · Manta · 1–1"]},{"date":"2021-10-23","rating":1709,"change":17,"match":["Serie A · Rodada 26","Fora · LDU de Quito · 2–0"]},{"date":"2021-10-31","rating":1714,"change":5,"match":["Serie A · Rodada 27","Casa · Olmedo · 5–0"]},{"date":"2021-11-07","rating":1722,"change":8,"match":["Serie A · Rodada 28","Fora · Guayaquil City · 2–0"]},{"date":"2021-11-20","rating":1731,"change":9,"match":["Serie A · Rodada 29","Casa · Emelec · 3–2"]},{"date":"2021-11-27","rating":1729,"change":-2,"match":["Serie A · Rodada 30","Fora · Deportivo Cuenca · 1–1"]},{"date":"2021-12-05","rating":1740,"change":11,"match":["Serie A · Final","Casa · Emelec · 3–1"]},{"date":"2021-12-12","rating":1741,"change":1,"match":["Serie A · Final","Fora · Emelec · 1–1"]},{"date":"2022-02-20","rating":1749,"change":8,"match":["Serie A · Rodada 1","Fora · Cumbayá · 1–0"]},{"date":"2022-02-27","rating":1735,"change":-14,"match":["Serie A · Rodada 2","Casa · Emelec · 0–1"]},{"date":"2022-03-06","rating":1740,"change":5,"match":["Serie A · Rodada 3","Casa · Aucas · 1–0"]},{"date":"2022-03-12","rating":1728,"change":-12,"match":["Serie A · Rodada 4","Fora · Barcelona SC · 0–2"]},{"date":"2022-03-18","rating":1723,"change":-5,"match":["Serie A · Rodada 5","Casa · Orense · 1–1"]},{"date":"2022-04-02","rating":1732,"change":9,"match":["Serie A · Rodada 6","Fora · Gualaceo SC · 3–1"]},{"date":"2022-04-06","rating":1754,"change":29,"match":["Copa Libertadores · Rodada 1","Fora · América-MG · 2–0"]},{"date":"2022-04-10","rating":1751,"change":-6,"match":["Serie A · Rodada 7","Casa · Guayaquil City · 0–0"]},{"date":"2022-04-13","rating":1745,"change":-6,"match":["Copa Libertadores · Rodada 2","Casa · Tolima · 2–2"]},{"date":"2022-04-16","rating":1717,"change":-13,"match":["Serie A · Rodada 8","Fora · Universidad Católica · 1–3"]},{"date":"2022-04-20","rating":1723,"change":6,"match":["Serie A · Rodada 9","Casa · Deportivo Cuenca · 2–0"]},{"date":"2022-04-23","rating":1733,"change":10,"match":["Serie A · Rodada 10","Fora · Delfín · 1–0"]},{"date":"2022-04-26","rating":1739,"change":6,"match":["Copa Libertadores · Rodada 3","Casa · Atlético-MG · 1–1"]},{"date":"2022-05-01","rating":1752,"change":8,"match":["Serie A · Rodada 11","Casa · LDU de Quito · 1–0"]},{"date":"2022-05-04","rating":1749,"change":-18,"match":["Copa Libertadores · Rodada 4","Fora · Tolima · 0–1"]},{"date":"2022-05-09","rating":1750,"change":8,"match":["Serie A · Rodada 12","Fora · CSD Macará · 1–0"]},{"date":"2022-05-15","rating":1757,"change":7,"match":["Serie A · Rodada 13","Fora · Técnico Universitario · 3–2"]},{"date":"2022-05-19","rating":1740,"change":-7,"match":["Copa Libertadores · Rodada 5","Fora · Atlético-MG · 1–3"]},{"date":"2022-05-22","rating":1719,"change":-19,"match":["Serie A · Rodada 14","Casa · Mushuc Runa · 0–1"]},{"date":"2022-05-25","rating":1734,"change":23,"match":["Copa Libertadores · Rodada 6","Casa · América-MG · 3–0"]},{"date":"2022-05-29","rating":1731,"change":-3,"match":["Serie A · Rodada 15","Fora · Nueve de Octubre · 1–1"]},{"date":"2022-06-30","rating":1746,"change":13,"match":["Copa Sudamericana · Oitavas de final","Casa · Lanús · 2–1"]},{"date":"2022-07-07","rating":1744,"change":0,"match":["Copa Sudamericana · Oitavas de final","Fora · Lanús · 0–0"]},{"date":"2022-07-10","rating":1748,"change":4,"match":["Serie A · Rodada 16","Casa · Cumbayá · 2–0"]},{"date":"2022-07-17","rating":1761,"change":13,"match":["Serie A · Rodada 17","Fora · Emelec · 3–2"]},{"date":"2022-07-23","rating":1737,"change":-24,"match":["Serie A · Rodada 18","Fora · Aucas · 0–5"]},{"date":"2022-07-30","rating":1735,"change":-2,"match":["Serie A · Rodada 19","Casa · Barcelona SC · 1–1"]},{"date":"2022-08-02","rating":1747,"change":12,"match":["Copa Sudamericana · Quartas de final","Fora · Deportivo Táchira · 1–0"]},{"date":"2022-08-06","rating":1754,"change":7,"match":["Serie A · Rodada 20","Fora · Orense · 2–1"]},{"date":"2022-08-09","rating":1762,"change":8,"match":["Copa Sudamericana · Quartas de final","Casa · Deportivo Táchira · 4–1"]},{"date":"2022-08-13","rating":1767,"change":5,"match":["Serie A · Rodada 21","Casa · Gualaceo SC · 2–0"]},{"date":"2022-08-22","rating":1774,"change":7,"match":["Serie A · Rodada 22","Fora · Guayaquil City · 1–0"]},{"date":"2022-08-28","rating":1758,"change":-16,"match":["Serie A · Rodada 23","Casa · Universidad Católica · 1–2"]},{"date":"2022-08-31","rating":1769,"change":11,"match":["Copa Sudamericana · Semifinal","Casa · FBC Melgar · 3–0"]},{"date":"2022-09-03","rating":1754,"change":-15,"match":["Serie A · Rodada 24","Fora · Deportivo Cuenca · 1–2"]},{"date":"2022-09-07","rating":1773,"change":19,"match":["Copa Sudamericana · Semifinal","Fora · FBC Melgar · 3–0"]},{"date":"2022-09-11","rating":1779,"change":6,"match":["Serie A · Rodada 25","Casa · Delfín · 2–0"]},{"date":"2022-09-17","rating":1779,"change":0,"match":["Serie A · Rodada 26","Fora · LDU de Quito · 2–2"]},{"date":"2022-09-24","rating":1783,"change":4,"match":["Serie A · Rodada 27","Casa · CSD Macará · 1–0"]},{"date":"2022-10-01","rating":1813,"change":30,"match":["Copa Sudamericana · Final","Neutro · São Paulo · 2–0"]},{"date":"2022-10-10","rating":1794,"change":-19,"match":["Serie A · Rodada 28","Casa · Técnico Universitario · 0–1"]},{"date":"2022-10-16","rating":1800,"change":6,"match":["Serie A · Rodada 29","Fora · Mushuc Runa · 1–0"]},{"date":"2022-10-23","rating":1804,"change":4,"match":["Serie A · Rodada 30","Casa · Nueve de Octubre · 1–0"]},{"date":"2023-02-25","rating":1808,"change":4,"match":["Serie A · Rodada 1","Casa · Mushuc Runa · 3–1"]},{"date":"2023-03-06","rating":1791,"change":-17,"match":["Serie A · Rodada 2","Fora · Cumbayá · 0–1"]},{"date":"2023-03-18","rating":1798,"change":7,"match":["Serie A · Rodada 3","Casa · Barcelona SC · 1–0"]},{"date":"2023-03-31","rating":1809,"change":11,"match":["Serie A · Rodada 4","Fora · Universidad Católica · 3–2"]},{"date":"2023-04-04","rating":1790,"change":-19,"match":["Copa Libertadores · Rodada 1","Fora · Argentinos Juniors · 0–1"]},{"date":"2023-04-08","rating":1796,"change":7,"match":["Serie A · Rodada 5","Casa · Delfín · 3–0"]},{"date":"2023-04-14","rating":1793,"change":-3,"match":["Serie A · Rodada 6","Fora · Libertad · 0–0"]},{"date":"2023-04-18","rating":1803,"change":10,"match":["Copa Libertadores · Rodada 2","Casa · Liverpool FC · 2–0"]},{"date":"2023-04-22","rating":1815,"change":4,"match":["Serie A · Rodada 7","Casa · Técnico Universitario · 1–0"]},{"date":"2023-04-28","rating":1825,"change":10,"match":["Serie A · Rodada 8","Fora · Emelec · 3–2"]},{"date":"2023-05-02","rating":1838,"change":22,"match":["Copa Libertadores · Rodada 3","Fora · Corinthians · 2–1"]},{"date":"2023-05-06","rating":1842,"change":6,"match":["Serie A · Rodada 9","Fora · Gualaceo SC · 2–1"]},{"date":"2023-05-14","rating":1847,"change":5,"match":["Serie A · Rodada 10","Casa · Guayaquil City · 4–0"]},{"date":"2023-05-20","rating":1853,"change":6,"match":["Serie A · Rodada 11","Fora · Deportivo Cuenca · 2–1"]},{"date":"2023-05-24","rating":1813,"change":-23,"match":["Copa Libertadores · Rodada 4","Fora · Liverpool FC · 0–1"]},{"date":"2023-05-28","rating":1798,"change":-16,"match":["Serie A · Rodada 12","Casa · LDU de Quito · 2–3"]},{"date":"2023-06-02","rating":1806,"change":8,"match":["Serie A · Rodada 13","Casa · Aucas · 2–0"]},{"date":"2023-06-07","rating":1826,"change":20,"match":["Copa Libertadores · Rodada 5","Casa · Corinthians · 3–0"]},{"date":"2023-06-11","rating":1828,"change":8,"match":["Serie A · Rodada 14","Fora · Orense · 2–0"]},{"date":"2023-06-16","rating":1809,"change":-19,"match":["Serie A · Rodada 15","Casa · El Nacional · 3–4"]},{"date":"2023-06-28","rating":1824,"change":11,"match":["Copa Libertadores · Rodada 6","Casa · Argentinos Juniors · 3–2"]},{"date":"2023-08-02","rating":1796,"change":-27,"match":["Copa Libertadores · Oitavas de final","Fora · Deportivo Pereira · 0–1"]},{"date":"2023-08-06","rating":1784,"change":-17,"match":["Serie A · Rodada 16","Fora · Mushuc Runa · 0–1"]},{"date":"2023-08-09","rating":1773,"change":-8,"match":["Copa Libertadores · Oitavas de final","Casa · Deportivo Pereira · 1–1"]},{"date":"2023-08-13","rating":1767,"change":5,"match":["Serie A · Rodada 17","Casa · Cumbayá · 2–0"]},{"date":"2023-08-18","rating":1766,"change":-1,"match":["Serie A · Rodada 18","Fora · Barcelona SC · 1–1"]},{"date":"2023-08-26","rating":1757,"change":-16,"match":["Serie A · Rodada 19","Casa · Universidad Católica · 0–1"]},{"date":"2023-09-01","rating":1740,"change":-13,"match":["Serie A · Rodada 20","Fora · Delfín · 0–1"]},{"date":"2023-09-17","rating":1745,"change":5,"match":["Serie A · Rodada 21","Casa · Libertad · 2–0"]},{"date":"2023-09-23","rating":1743,"change":-2,"match":["Serie A · Rodada 22","Fora · Técnico Universitario · 2–2"]},{"date":"2023-09-30","rating":1758,"change":6,"match":["Serie A · Rodada 23","Casa · Emelec · 2–1"]},{"date":"2023-10-08","rating":1764,"change":4,"match":["Serie A · Rodada 24","Casa · Gualaceo SC · 2–0"]},{"date":"2023-10-22","rating":1771,"change":7,"match":["Serie A · Rodada 25","Fora · Guayaquil City · 2–0"]},{"date":"2023-10-28","rating":1776,"change":5,"match":["Serie A · Rodada 26","Casa · Deportivo Cuenca · 2–0"]},{"date":"2023-11-04","rating":1767,"change":-11,"match":["Serie A · Rodada 27","Fora · LDU de Quito · 0–2"]},{"date":"2023-11-11","rating":1752,"change":-15,"match":["Serie A · Rodada 28","Fora · Aucas · 0–2"]},{"date":"2023-11-25","rating":1747,"change":-5,"match":["Serie A · Rodada 29","Casa · Orense · 2–2"]},{"date":"2023-12-02","rating":1733,"change":-14,"match":["Serie A · Rodada 30","Fora · El Nacional · 1–2"]},{"date":"2023-12-10","rating":1732,"change":-1,"match":["Serie A · Final","Casa · LDU de Quito · 0–0"]},{"date":"2023-12-17","rating":1735,"change":3,"match":["Serie A · Final","Fora · LDU de Quito · 1–1"]},{"date":"2024-03-01","rating":1746,"change":11,"match":["Serie A · Rodada 1","Fora · Delfín · 1–0"]},{"date":"2024-03-09","rating":1755,"change":9,"match":["Serie A · Rodada 2","Casa · Barcelona SC · 3–1"]},{"date":"2024-03-15","rating":1760,"change":5,"match":["Serie A · Rodada 3","Casa · Cumbayá · 3–0"]},{"date":"2024-03-21","rating":1757,"change":-3,"match":["Serie A · Rodada 4","Fora · Técnico Universitario · 1–1"]},{"date":"2024-03-24","rating":1755,"change":-2,"match":["Serie A · Rodada 5","Casa · Aucas · 1–1"]},{"date":"2024-03-31","rating":1754,"change":-1,"match":["Serie A · Rodada 6","Fora · Emelec · 0–0"]},{"date":"2024-04-04","rating":1745,"change":0,"match":["Copa Libertadores · Rodada 1","Fora · Liverpool FC · 1–1"]},{"date":"2024-04-07","rating":1755,"change":5,"match":["Serie A · Rodada 7","Casa · Libertad · 3–0"]},{"date":"2024-04-10","rating":1773,"change":18,"match":["Copa Libertadores · Rodada 2","Casa · San Lorenzo · 2–0"]},{"date":"2024-04-14","rating":1782,"change":0,"match":["Serie A · Rodada 8","Fora · Universidad Católica · 2–2"]},{"date":"2024-04-18","rating":1786,"change":4,"match":["Serie A · Rodada 9","Casa · Mushuc Runa · 2–1"]},{"date":"2024-04-24","rating":1775,"change":-14,"match":["Copa Libertadores · Rodada 3","Casa · Palmeiras · 2–3"]},{"date":"2024-04-28","rating":1771,"change":7,"match":["Serie A · Rodada 10","Fora · Imbabura S.C. · 1–0"]},{"date":"2024-05-05","rating":1775,"change":4,"match":["Serie A · Rodada 11","Casa · Deportivo Cuenca · 1–0"]},{"date":"2024-05-09","rating":1745,"change":-20,"match":["Copa Libertadores · Rodada 4","Fora · San Lorenzo · 0–2"]},{"date":"2024-05-12","rating":1760,"change":9,"match":["Serie A · Rodada 12","Fora · El Nacional · 2–1"]},{"date":"2024-05-15","rating":1743,"change":-7,"match":["Copa Libertadores · Rodada 5","Fora · Palmeiras · 1–2"]},{"date":"2024-05-18","rating":1742,"change":-1,"match":["Serie A · Rodada 13","Casa · LDU de Quito · 1–1"]},{"date":"2024-05-25","rating":1749,"change":7,"match":["Serie A · Rodada 14","Fora · CSD Macará · 1–0"]},{"date":"2024-05-30","rating":1769,"change":11,"match":["Copa Libertadores · Rodada 6","Casa · Liverpool FC · 2–1"]},{"date":"2024-06-02","rating":1769,"change":4,"match":["Serie A · Rodada 15","Casa · Orense · 1–0"]},{"date":"2024-07-17","rating":1762,"change":-1,"match":["Copa Sudamericana · 16 avos de final","Casa · Boca Juniors · 0–0"]},{"date":"2024-07-24","rating":1749,"change":-13,"match":["Copa Sudamericana · 16 avos de final","Fora · Boca Juniors · 0–1"]},{"date":"2024-08-03","rating":1720,"change":-19,"match":["Serie A · Rodada 16","Casa · Delfín · 1–2"]},{"date":"2024-08-10","rating":1710,"change":-10,"match":["Serie A · Rodada 17","Fora · Barcelona SC · 2–3"]},{"date":"2024-08-17","rating":1709,"change":7,"match":["Serie A · Rodada 18","Fora · Cumbayá · 3–1"]},{"date":"2024-08-25","rating":1707,"change":4,"match":["Serie A · Rodada 19","Casa · Técnico Universitario · 1–0"]},{"date":"2024-09-01","rating":1721,"change":14,"match":["Serie A · Rodada 20","Fora · Aucas · 2–0"]},{"date":"2024-09-14","rating":1727,"change":6,"match":["Serie A · Rodada 21","Casa · Emelec · 2–1"]},{"date":"2024-09-20","rating":1722,"change":-5,"match":["Serie A · Rodada 22","Fora · Libertad · 1–1"]},{"date":"2024-09-28","rating":1733,"change":11,"match":["Serie A · Rodada 23","Casa · Universidad Católica · 5–2"]},{"date":"2024-10-05","rating":1730,"change":-3,"match":["Serie A · Rodada 24","Fora · Mushuc Runa · 1–1"]},{"date":"2024-10-19","rating":1734,"change":4,"match":["Serie A · Rodada 25","Casa · Imbabura S.C. · 3–1"]},{"date":"2024-10-25","rating":1743,"change":9,"match":["Serie A · Rodada 26","Fora · Deportivo Cuenca · 2–0"]},{"date":"2024-11-03","rating":1749,"change":6,"match":["Serie A · Rodada 27","Casa · El Nacional · 2–0"]},{"date":"2024-11-09","rating":1739,"change":-10,"match":["Serie A · Rodada 28","Fora · LDU de Quito · 1–2"]},{"date":"2024-11-24","rating":1746,"change":7,"match":["Serie A · Rodada 29","Casa · CSD Macará · 7–0"]},{"date":"2024-12-01","rating":1743,"change":-3,"match":["Serie A · Rodada 30","Fora · Orense · 0–0"]},{"date":"2024-12-07","rating":1730,"change":-13,"match":["Serie A · Final","Fora · LDU de Quito · 0–3"]},{"date":"2024-12-14","rating":1740,"change":10,"match":["Serie A · Final","Casa · LDU de Quito · 1–0"]},{"date":"2025-02-15","rating":1719,"change":-21,"match":["Serie A · Rodada 1","Fora · Libertad · 0–2"]},{"date":"2025-02-22","rating":1718,"change":-1,"match":["Serie A · Rodada 2","Casa · LDU de Quito · 1–1"]},{"date":"2025-03-02","rating":1715,"change":-3,"match":["Serie A · Rodada 3","Casa · Universidad Católica · 1–1"]},{"date":"2025-03-08","rating":1735,"change":20,"match":["Serie A · Rodada 4","Fora · Barcelona SC · 4–0"]},{"date":"2025-03-16","rating":1730,"change":-5,"match":["Serie A · Rodada 5","Casa · CSD Macará · 1–1"]},{"date":"2025-03-28","rating":1740,"change":10,"match":["Serie A · Rodada 6","Fora · Aucas · 2–1"]},{"date":"2025-04-01","rating":1729,"change":-11,"match":["Copa Libertadores · Rodada 1","Fora · Barcelona SC · 0–1"]},{"date":"2025-04-05","rating":1744,"change":6,"match":["Serie A · Rodada 7","Casa · Deportivo Cuenca · 4–0"]},{"date":"2025-04-08","rating":1756,"change":9,"match":["Copa Libertadores · Rodada 2","Casa · Universitario de Deportes · 1–0"]},{"date":"2025-04-14","rating":1782,"change":10,"match":["Serie A · Rodada 8","Fora · El Nacional · 3–1"]},{"date":"2025-04-19","rating":1785,"change":3,"match":["Serie A · Rodada 9","Casa · Manta · 2–0"]},{"date":"2025-04-23","rating":1779,"change":1,"match":["Copa Libertadores · Rodada 3","Casa · River Plate · 2–2"]},{"date":"2025-04-27","rating":1801,"change":7,"match":["Serie A · Rodada 10","Fora · Orense · 2–1"]},{"date":"2025-05-04","rating":1783,"change":-18,"match":["Serie A · Rodada 11","Casa · Emelec · 1–2"]},{"date":"2025-05-08","rating":1787,"change":-2,"match":["Copa Libertadores · Rodada 4","Fora · Universitario de Deportes · 1–1"]},{"date":"2025-05-11","rating":1794,"change":7,"match":["Serie A · Rodada 12","Fora · Técnico Universitario · 2–1"]},{"date":"2025-05-15","rating":1783,"change":-14,"match":["Copa Libertadores · Rodada 5","Fora · River Plate · 2–6"]},{"date":"2025-05-18","rating":1789,"change":10,"match":["Serie A · Rodada 13","Fora · Vinotinto del Ecuador · 3–1"]},{"date":"2025-05-23","rating":1794,"change":5,"match":["Serie A · Rodada 14","Casa · Mushuc Runa · 2–1"]},{"date":"2025-05-27","rating":1801,"change":7,"match":["Copa Libertadores · Rodada 6","Casa · Barcelona SC · 2–1"]},{"date":"2025-05-31","rating":1819,"change":-3,"match":["Serie A · Rodada 15","Fora · Delfín · 1–1"]},{"date":"2025-06-14","rating":1813,"change":-6,"match":["Serie A · Rodada 16","Casa · Libertad · 1–1"]},{"date":"2025-06-22","rating":1815,"change":2,"match":["Serie A · Rodada 17","Fora · LDU de Quito · 1–1"]},{"date":"2025-06-29","rating":1830,"change":15,"match":["Serie A · Rodada 18","Fora · Universidad Católica · 3–0"]},{"date":"2025-07-05","rating":1827,"change":-3,"match":["Serie A · Rodada 19","Casa · Barcelona SC · 1–1"]},{"date":"2025-07-11","rating":1833,"change":6,"match":["Serie A · Rodada 20","Fora · CSD Macará · 2–1"]},{"date":"2025-07-15","rating":1847,"change":14,"match":["Copa Sudamericana · 16 avos de final","Casa · Vasco da Gama · 4–0"]},{"date":"2025-07-18","rating":1852,"change":5,"match":["Serie A · Rodada 21","Casa · Aucas · 2–1"]},{"date":"2025-07-22","rating":1849,"change":-3,"match":["Copa Sudamericana · 16 avos de final","Fora · Vasco da Gama · 1–1"]},{"date":"2025-07-27","rating":1860,"change":11,"match":["Serie A · Rodada 22","Fora · Deportivo Cuenca · 3–0"]},{"date":"2025-08-02","rating":1863,"change":3,"match":["Serie A · Rodada 23","Casa · El Nacional · 1–0"]},{"date":"2025-08-09","rating":1859,"change":-4,"match":["Serie A · Rodada 24","Fora · Manta · 0–0"]},{"date":"2025-08-12","rating":1862,"change":3,"match":["Copa Sudamericana · Oitavas de final","Casa · Mushuc Runa · 1–0"]},{"date":"2025-08-16","rating":1853,"change":4,"match":["Serie A · Rodada 25","Casa · Orense · 2–1"]},{"date":"2025-08-19","rating":1836,"change":-17,"match":["Copa Sudamericana · Oitavas de final","Fora · Mushuc Runa · 1–2"]},{"date":"2025-08-24","rating":1843,"change":8,"match":["Serie A · Rodada 26","Fora · Emelec · 1–0"]},{"date":"2025-08-30","rating":1848,"change":5,"match":["Serie A · Rodada 27","Casa · Técnico Universitario · 4–0"]},{"date":"2025-09-13","rating":1852,"change":4,"match":["Serie A · Rodada 28","Casa · Vinotinto del Ecuador · 3–1"]},{"date":"2025-09-17","rating":1818,"change":-34,"match":["Copa Sudamericana · Quartas de final","Casa · Once Caldas · 0–2"]},{"date":"2025-09-20","rating":1822,"change":-3,"match":["Serie A · Rodada 29","Fora · Mushuc Runa · 2–2"]},{"date":"2025-09-24","rating":1841,"change":19,"match":["Copa Sudamericana · Quartas de final","Fora · Once Caldas · 2–0"]},{"date":"2025-09-28","rating":1843,"change":-6,"match":["Serie A · Rodada 30","Casa · Delfín · 0–0"]},{"date":"2025-10-05","rating":1858,"change":15,"match":["Serie A · Fase do título · Rodada 1","Fora · Barcelona SC · 3–0"]},{"date":"2025-10-17","rating":1865,"change":7,"match":["Serie A · Fase do título · Rodada 2","Fora · Orense · 2–1"]},{"date":"2025-10-21","rating":1859,"change":-6,"match":["Copa Sudamericana · Semifinal","Casa · Atlético-MG · 1–1"]},{"date":"2025-10-28","rating":1846,"change":-24,"match":["Copa Sudamericana · Semifinal","Fora · Atlético-MG · 1–3"]},{"date":"2025-11-03","rating":1849,"change":8,"match":["Serie A · Fase do título · Rodada 4","Fora · Libertad · 3–1"]},{"date":"2025-11-08","rating":1829,"change":-20,"match":["Serie A · Fase do título · Rodada 5","Casa · Universidad Católica · 0–2"]},{"date":"2025-11-23","rating":1824,"change":-5,"match":["Serie A · Fase do título · Rodada 6","Casa · Orense · 0–0"]},{"date":"2025-11-28","rating":1815,"change":-9,"match":["Serie A · Fase do título · Rodada 7","Fora · LDU de Quito · 1–2"]},{"date":"2025-12-06","rating":1810,"change":-5,"match":["Serie A · Fase do título · Rodada 8","Casa · Libertad · 1–1"]},{"date":"2025-12-10","rating":1809,"change":-1,"match":["Serie A · Fase do título · Rodada 3","Casa · LDU de Quito · 0–0"]},{"date":"2025-12-14","rating":1820,"change":11,"match":["Serie A · Fase do título · Rodada 9","Fora · Universidad Católica · 1–0"]},{"date":"2025-12-21","rating":1827,"change":7,"match":["Serie A · Fase do título · Rodada 10","Casa · Barcelona SC · 1–0"]},{"date":"2026-02-22","rating":1816,"change":3,"match":["Serie A · Rodada 1","Casa · Guayaquil City · 2–0"]},{"date":"2026-03-02","rating":1831,"change":6,"match":["Serie A · Rodada 2","Fora · Manta · 2–0"]},{"date":"2026-03-07","rating":1836,"change":5,"match":["Serie A · Rodada 3","Casa · Mushuc Runa · 3–1"]},{"date":"2026-03-14","rating":1840,"change":-5,"match":["Serie A · Rodada 4","Casa · Aucas · 2–2"]},{"date":"2026-03-19","rating":1821,"change":-19,"match":["Serie A · Rodada 5","Fora · Emelec · 0–2"]},{"date":"2026-03-22","rating":1827,"change":6,"match":["Serie A · Rodada 6","Fora · Técnico Universitario · 2–1"]},{"date":"2026-04-04","rating":1832,"change":5,"match":["Serie A · Rodada 7","Casa · Orense · 2–0"]},{"date":"2026-04-09","rating":1838,"change":1,"match":["Copa Libertadores · Fase de grupos · Rodada 1","Fora · Rosario Central · 0–0"]},{"date":"2026-04-12","rating":1846,"change":8,"match":["Serie A · Rodada 8","Fora · Deportivo Cuenca · 3–2"]},{"date":"2026-04-15","rating":1850,"change":4,"match":["Copa Libertadores · Fase de grupos · Rodada 2","Casa · Universidad Central · 3–1"]},{"date":"2026-04-19","rating":1836,"change":-18,"match":["Serie A · Rodada 9","Casa · LDU de Quito · 0–2"]},{"date":"2026-04-22","rating":1842,"change":6,"match":["Serie A · Rodada 10","Fora · Delfín · 1–0"]},{"date":"2026-04-25","rating":1845,"change":3,"match":["Serie A · Rodada 11","Casa · Leones del Norte · 2–1"]},{"date":"2026-04-28","rating":1849,"change":10,"match":["Copa Libertadores · Fase de grupos · Rodada 3","Fora · Libertad · 3–2"]},{"date":"2026-05-01","rating":1856,"change":11,"match":["Serie A · Rodada 12","Fora · Universidad Católica · 3–2"]},{"date":"2026-05-05","rating":1820,"change":-36,"match":["Copa Libertadores · Fase de grupos · Rodada 4","Fora · Universidad Central · 0–2"]},{"date":"2026-05-09","rating":1827,"change":7,"match":["Serie A · Rodada 13","Casa · Barcelona SC · 1–0"]},{"date":"2026-05-16","rating":1840,"change":13,"match":["Serie A · Rodada 14","Fora · CSD Macará · 3–0"]},{"date":"2026-05-19","rating":1845,"change":7,"match":["Copa Libertadores · Fase de grupos · Rodada 5","Casa · Libertad · 4–1"]},{"date":"2026-05-22","rating":1821,"change":-19,"match":["Serie A · Rodada 15","Casa · Libertad · 2–3"]},{"date":"2026-05-27","rating":1831,"change":13,"match":["Copa Libertadores · Fase de grupos · Rodada 6","Casa · Rosario Central · 1–0"]},{"date":"2026-05-31","rating":1833,"change":6,"match":["Serie A · Rodada 16","Fora · Guayaquil City · 4–2"]},{"date":"2026-07-03","rating":1837,"change":4,"match":["Serie A · Rodada 17","Casa · Manta · 4–0"]},{"date":"2026-07-11","rating":1846,"change":9,"match":["Serie A · Rodada 18","Fora · Mushuc Runa · 4–1"]},{"date":"2026-07-16","rating":1858,"change":12,"match":["Serie A · Rodada 19","Fora · Aucas · 3–0"]},{"date":"2026-07-19","rating":1865,"change":7,"match":["Serie A · Rodada 20","Casa · Emelec · 6–1"]},{"date":"2026-07-22","rating":1869,"change":4,"match":["Serie A · Rodada 21","Casa · Técnico Universitario · 3–0"]},{"date":"2026-07-26","rating":1875,"change":6,"match":["Serie A · Rodada 22","Fora · Orense · 3–2"]},{"date":"2026-08-02","rating":1879,"change":4,"match":["Serie A · Rodada 23","Casa · Deportivo Cuenca · 1–0"]},{"date":"2026-08-07","rating":1892,"change":13,"match":["Serie A · Rodada 24","Fora · LDU de Quito · 2–0"]},{"date":"2026-08-14","rating":1890,"change":2,"match":["Serie A · Rodada 25","Casa · Delfín · 3–2"]},{"date":"2026-08-18","rating":1905,"change":15,"match":["Copa Libertadores · Rodada 8","Fora · Tolima · 1–0"]},{"date":"2026-08-21","rating":1909,"change":6,"match":["Serie A · Rodada 26","Fora · Leones del Norte · 3–2"]},{"date":"2026-08-25","rating":1918,"change":9,"match":["Copa Libertadores · Rodada 8","Casa · Tolima · 3–1"]},{"date":"2026-08-29","rating":1913,"change":-5,"match":["Serie A · Rodada 27","Casa · Universidad Católica · 2–2"]},{"date":"2026-09-02","rating":1898,"change":-15,"match":["Serie A · Rodada 28","Fora · Barcelona SC · 1–2"]},{"date":"2026-09-05","rating":1904,"change":6,"match":["Serie A · Rodada 29","Casa · CSD Macará · 3–1"]},{"date":"2026-09-10","rating":1881,"change":-20,"match":["Copa Libertadores · Quartas de final","Casa · Flamengo · 0–2"]},{"date":"2026-09-13","rating":1888,"change":7,"match":["Serie A · Rodada 30","Fora · Libertad · 3–2"]},{"date":"2026-09-17","rating":1902,"change":5,"match":["Copa Libertadores · Quartas de final","Fora · Flamengo · 1–1"]},{"date":"2026-10-10","rating":1906,"change":4,"match":["Serie A · Fase do título · Rodada 2","Casa · Aucas · 2–1"]},{"date":"2026-10-17","rating":1892,"change":-14,"match":["Serie A · Fase do título · Rodada 3","Fora · CSD Macará · 0–1"]},{"date":"2026-10-23","rating":1888,"change":-4,"match":["Serie A · Fase do título · Rodada 4","Casa · Universidad Católica · 0–0"]},{"date":"2026-11-01","rating":1896,"change":8,"match":["Serie A · Fase do título · Rodada 5","Casa · LDU de Quito · 2–0"]},{"date":"2026-11-08","rating":1904,"change":8,"match":["Serie A · Fase do título · Rodada 6","Fora · Aucas · 4–2"]},{"date":"2026-11-20","rating":1887,"change":-17,"match":["Serie A · Fase do título · Rodada 7","Casa · CSD Macará · 0–1"]},{"date":"2026-11-25","rating":1885,"change":-2,"match":["Serie A · Fase do título · Rodada 1","Fora · Barcelona SC · 1–1"]},{"date":"2026-11-28","rating":1883,"change":-2,"match":["Serie A · Fase do título · Rodada 8","Fora · Universidad Católica · 1–1"]},{"date":"2026-12-05","rating":1871,"change":-12,"match":["Serie A · Fase do título · Rodada 9","Fora · LDU de Quito · 1–2"]},{"date":"2026-12-13","rating":1866,"change":-5,"match":["Serie A · Fase do título · Rodada 10","Casa · Barcelona SC · 1–1"]},{"date":"2026-12-16","rating":1866,"change":null}]}</script>
+<script>
+  (function () {
+    var data = JSON.parse(document.getElementById("club-data").textContent);
+    var box = document.getElementById("club-chart");
+    var pts = data.points, days = pts.map(function (p) { return HubCharts.day(p.date); });
+    var chart, svg, tip, cross, dot, g, drawnWidth = 0;
+    function draw() {
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      chart = HubCharts.lineChart({
+        series: [{ name: "", slot: 1, points: pts.map(function (p, i) { return [days[i], p.rating]; }) }],
+        labels: false,
+        width: width,
+        height: width < 600 ? 240 : 320,
+        aria: "Rating do time depois de cada jogo, desde 2019",
+      });
+      box.innerHTML = chart.svg + '<div class="evo-tip" hidden></div>';
+      svg = box.querySelector("svg"); tip = box.querySelector(".evo-tip");
+      cross = svg.querySelector(".cross"); dot = svg.querySelector(".dot"); g = chart.geom;
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        tip.hidden = true;
+        cross.setAttribute("visibility", "hidden");
+        dot.setAttribute("visibility", "hidden");
+      });
+    }
+    var months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+    function esc(t) {
+      return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function hover(e) {
+      var rect = svg.getBoundingClientRect();
+      var sx = (e.clientX - rect.left) * g.width / rect.width;
+      var i = HubCharts.nearest(days, g.dayAt(sx)), p = pts[i];
+      if (i < 0) return;
+      var x = g.x(days[i]), y = g.y(p.rating);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible");
+      var change = p.change === null ? "" : ' <span class="' + (p.change > 0 ? "up" : p.change < 0 ? "down" : "") + '">(' +
+        (p.change > 0 ? "+" : p.change < 0 ? "−" : "") + Math.abs(p.change) + ")</span>";
+      tip.innerHTML = "<strong>" + (p.match ? when(p.date) : "Hoje") + "</strong>" +
+        (p.match ? esc(p.match[0]) + "<br>" + esc(p.match[1]) + "<br>" : "") + "Rating " + p.rating + change;
+      tip.hidden = false;
+      var wrap = box.getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    draw();
+    window.addEventListener("resize", draw);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Everton CD: rating, ranking, próximos jogos e resultados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Everton CD · Futebol sul-americano">
+<meta property="og:description" content="Everton CD: rating, ranking, próximos jogos e resultados.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/clubes/everton-cd-1890.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Everton CD · Futebol sul-americano">
+<meta name="twitter:description" content="Everton CD: rating, ranking, próximos jogos e resultados.">
+<title>Everton CD · Futebol sul-americano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "title strip status clear" "gen gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the buttons (up to four) get a row of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "title strip status" "clear clear clear" "gen gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-end; gap: 0 8px; white-space: normal; text-align: right; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .hub-nav { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
+  .hub-group { display: flex; flex-direction: column; gap: 6px; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-pick[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) !important; }
+  .hub-pick[aria-current="true"] small { color: var(--accent-ink); }
+  .hub-pick .dot { font-size: 9px; vertical-align: 2px; color: var(--accent); }
+  .hub-pick[aria-current="true"] .dot { color: var(--accent-ink); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Club page: on top of the simulator's and the hub's styles. */
+  .club .top { align-items: flex-start; }
+  .club .back { font-weight: 600; text-decoration: none; }
+  .club-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .club-tiles .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .club-tiles .k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .club-tiles strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .club-tiles .sub, .club .sub { color: var(--ink-3); font-size: 12px; }
+  .club-table td .sub { display: block; }
+  .club-table td.l { white-space: normal; }
+  .club-table td.opp { font-weight: 600; }
+  .club-table td.na { color: var(--ink-3); text-align: center; }
+  .club-table td.score { font-weight: 600; white-space: nowrap; }
+  .club-table td.score .sub { font-weight: 400; white-space: normal; max-width: 8em; margin-left: auto; }
+  .club-table tbody td.l:first-child { white-space: nowrap; }
+  .club-table td.score.win { color: var(--up); }
+  .club-table td.score.loss { color: var(--down); }
+  .club-table td.chg.up { color: var(--up); }
+  .club-table td.chg.down { color: var(--down); }
+  .club .hub-table { max-width: 900px; }
+  .club details.season { border-top: 1px solid var(--line); padding: 8px 0; }
+  .club details.season summary { cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 600; }
+  .club-chart { position: relative; max-width: 900px; }
+  .club-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .club-chart text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .club-chart .evo-tip .up { color: var(--up); }
+  .club-chart .evo-tip .down { color: var(--down); }
+  @media (max-width: 640px) {
+    .club-table .venue, .club-table .after { display: none; }
+    .club-table { font-size: 13px; }
+    .club-table th, .club-table td { padding-left: 3px; padding-right: 3px; }
+    .club-tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .club-tiles .tile { padding: 8px 10px; }
+    .club-tiles .k { font-size: 10px; letter-spacing: 0.02em; }
+    .club-tiles strong { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub club">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/#ranking">← Futebol sul-americano</a>
+      <h1>Everton CD</h1>
+      <p class="meta">Liga de Primera · Chile. Atualizado em 16 dez 2026.</p>
+    </div>
+  </header>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1486</strong><span class="sub">rating nacional −13 · nível do país 1499</span></div><div class="tile"><span class="k">Ranking</span><strong>123º</strong><span class="sub">na América do Sul · 6º no Chile</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>+12</strong><span class="sub">variação do rating</span></div></div>
+  <section class="panel hub-comp">
+    <h2>Rating desde 2019</h2>
+    <div class="club-chart" id="club-chart"></div>
+    <p class="note">Rating do time depois de cada jogo; o último ponto é o de hoje. Ele também muda sem jogos do clube, quando o nível do país sobe ou desce com os jogos de outros clubes na Libertadores e na Sul-Americana. Passe o mouse ou toque no gráfico para ver cada jogo.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Próximos jogos</h2>
+    <p class="note">Nenhum jogo marcado nas competições acompanhadas.</p>
+    <p class="note">Chances de vitória (V), empate (E) e derrota (D) pela diferença de rating, com a vantagem de jogar em casa. A Série A tem as suas no simulador, com xG e odds.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Jogos</h2>
+    <details class="season" open><summary>2026 <span class="sub">30 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">5 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score win">3–0</td><td class="after">1486</td><td class="chg up">+20</td></tr><tr><td class="l">29 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score draw">2–2</td><td class="after">1466</td><td class="chg down">−2</td></tr><tr><td class="l">21 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">1–2</td><td class="after">1468</td><td class="chg down">−6</td></tr><tr><td class="l">7 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportes-concepcion-4134.html">Deportes Concepción</a></td><td class="score loss">0–2</td><td class="after">1474</td><td class="chg down">−18</td></tr><tr><td class="l">1 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">2–2</td><td class="after">1492</td><td class="chg up">+1</td></tr><tr><td class="l">26 out</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score loss">1–4</td><td class="after">1491</td><td class="chg down">−8</td></tr><tr><td class="l">11 out</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score win">3–2</td><td class="after">1499</td><td class="chg up">+6</td></tr><tr><td class="l">12 set</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score win">3–1</td><td class="after">1493</td><td class="chg up">+17</td></tr><tr><td class="l">5 set</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–1</td><td class="after">1476</td><td class="chg down">−10</td></tr><tr><td class="l">29 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportes-limache-584840.html">Deportes Limache</a></td><td class="score win">3–0</td><td class="after">1486</td><td class="chg up">+19</td></tr><tr><td class="l">24 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score win">3–1</td><td class="after">1467</td><td class="chg up">+9</td></tr><tr><td class="l">15 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score draw">1–1</td><td class="after">1470</td><td class="chg down">−1</td></tr><tr><td class="l">8 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score win">4–1</td><td class="after">1470</td><td class="chg up">+20</td></tr><tr><td class="l">1 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">3–4</td><td class="after">1450</td><td class="chg down">−8</td></tr><tr><td class="l">27 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score draw">1–1</td><td class="after">1450</td><td class="chg up">+1</td></tr><tr><td class="l">13 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">1–2</td><td class="after">1452</td><td class="chg down">−12</td></tr><tr><td class="l">31 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score win">3–2</td><td class="after">1464</td><td class="chg up">+16</td></tr><tr><td class="l">22 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score draw">1–1</td><td class="after">1439</td><td class="chg up">+3</td></tr><tr><td class="l">17 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportes-concepcion-4134.html">Deportes Concepción</a></td><td class="score win">2–0</td><td class="after">1422</td><td class="chg up">+14</td></tr><tr><td class="l">26 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score win">3–1</td><td class="after">1401</td><td class="chg up">+12</td></tr><tr><td class="l">18 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">0–0</td><td class="after">1389</td><td class="chg up">+2</td></tr><tr><td class="l">11 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score loss">0–1</td><td class="after">1370</td><td class="chg down">−12</td></tr><tr><td class="l">4 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score draw">0–0</td><td class="after">1381</td><td class="chg down">−1</td></tr><tr><td class="l">14 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score draw">2–2</td><td class="after">1382</td><td class="chg up">+4</td></tr><tr><td class="l">7 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportes-limache-584840.html">Deportes Limache</a></td><td class="score win">1–0</td><td class="after">1381</td><td class="chg up">+10</td></tr><tr><td class="l">1 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score win">3–0</td><td class="after">1363</td><td class="chg up">+20</td></tr><tr><td class="l">22 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score loss">0–1</td><td class="after">1353</td><td class="chg down">−7</td></tr><tr><td class="l">13 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–3</td><td class="after">1357</td><td class="chg down">−17</td></tr><tr><td class="l">7 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–2</td><td class="after">1374</td><td class="chg down">−7</td></tr><tr><td class="l">2 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score win">3–0<span class="sub">W.O.</span></td><td class="after">–</td><td></td></tr></tbody></table></div></details><details class="season"><summary>2025 <span class="sub">30 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">6 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–1</td><td class="after">1381</td><td class="chg down">−7</td></tr><tr><td class="l">30 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Iquique</td><td class="score loss">0–1</td><td class="after">1388</td><td class="chg down">−16</td></tr><tr><td class="l">21 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score loss">0–2</td><td class="after">1404</td><td class="chg down">−10</td></tr><tr><td class="l">9 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score win">2–1</td><td class="after">1414</td><td class="chg up">+15</td></tr><tr><td class="l">5 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score loss">0–2</td><td class="after">1399</td><td class="chg down">−7</td></tr><tr><td class="l">2 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score draw">0–0</td><td class="after">1406</td><td class="chg down">−3</td></tr><tr><td class="l">24 out</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">1–2</td><td class="after">1412</td><td class="chg down">−7</td></tr><tr><td class="l">19 out</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–3</td><td class="after">1419</td><td class="chg down">−15</td></tr><tr><td class="l">12 set</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">0–1</td><td class="after">1428</td><td class="chg down">−11</td></tr><tr><td class="l">28 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score win">3–1</td><td class="after">1439</td><td class="chg up">+7</td></tr><tr><td class="l">17 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">1–2</td><td class="after">1432</td><td class="chg down">−6</td></tr><tr><td class="l">10 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score draw">1–1</td><td class="after">1431</td><td class="chg up">+2</td></tr><tr><td class="l">3 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score loss">0–1</td><td class="after">1429</td><td class="chg down">−10</td></tr><tr><td class="l">26 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score win">4–1</td><td class="after">1439</td><td class="chg up">+13</td></tr><tr><td class="l">18 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/deportes-limache-584840.html">Deportes Limache</a></td><td class="score draw">0–0</td><td class="after">1441</td><td class="chg down">−3</td></tr><tr><td class="l">22 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–1</td><td class="after">1443</td><td class="chg down">−15</td></tr><tr><td class="l">16 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Iquique</td><td class="score win">2–1</td><td class="after">1458</td><td class="chg up">+11</td></tr><tr><td class="l">31 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score draw">1–1</td><td class="after">1447</td><td class="chg down">−2</td></tr><tr><td class="l">24 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">2–2</td><td class="after">1455</td><td class="chg down">−1</td></tr><tr><td class="l">19 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score win">3–0</td><td class="after">1456</td><td class="chg up">+17</td></tr><tr><td class="l">3 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">1–2</td><td class="after">1456</td><td class="chg down">−12</td></tr><tr><td class="l">25 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–6</td><td class="after">1468</td><td class="chg down">−14</td></tr><tr><td class="l">20 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score draw">1–1</td><td class="after">1475</td><td class="chg down">−2</td></tr><tr><td class="l">13 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score loss">1–2</td><td class="after">1477</td><td class="chg down">−13</td></tr><tr><td class="l">27 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score win">2–0</td><td class="after">1489</td><td class="chg up">+15</td></tr><tr><td class="l">15 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score draw">0–0</td><td class="after">1474</td><td class="chg down">−2</td></tr><tr><td class="l">9 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–2</td><td class="after">1476</td><td class="chg down">−6</td></tr><tr><td class="l">1 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score loss">1–2</td><td class="after">1482</td><td class="chg down">−14</td></tr><tr><td class="l">23 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–4</td><td class="after">1496</td><td class="chg down">−17</td></tr><tr><td class="l">16 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/deportes-limache-584840.html">Deportes Limache</a></td><td class="score draw">1–1</td><td class="after">1513</td><td class="chg ">0</td></tr></tbody></table></div></details><details class="season"><summary>2024 <span class="sub">30 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">10 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">1–1</td><td class="after">1513</td><td class="chg up">+3</td></tr><tr><td class="l">2 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score win">1–0</td><td class="after">1510</td><td class="chg up">+8</td></tr><tr><td class="l">20 out</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Copiapó</td><td class="score win">5–3</td><td class="after">1502</td><td class="chg up">+12</td></tr><tr><td class="l">12 out</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">0–1</td><td class="after">1490</td><td class="chg down">−15</td></tr><tr><td class="l">5 out</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score loss">1–2</td><td class="after">1505</td><td class="chg down">−11</td></tr><tr><td class="l">28 set</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp">Cobreloa</td><td class="score win">2–0</td><td class="after">1516</td><td class="chg up">+7</td></tr><tr><td class="l">24 set</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score draw">2–2</td><td class="after">1512</td><td class="chg up">+1</td></tr><tr><td class="l">31 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score win">3–2</td><td class="after">1510</td><td class="chg up">+9</td></tr><tr><td class="l">28 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">2–1</td><td class="after">1501</td><td class="chg up">+12</td></tr><tr><td class="l">25 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–1</td><td class="after">1489</td><td class="chg down">−10</td></tr><tr><td class="l">17 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score draw">1–1</td><td class="after">1502</td><td class="chg up">+2</td></tr><tr><td class="l">11 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score draw">0–0</td><td class="after">1500</td><td class="chg down">−1</td></tr><tr><td class="l">3 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score draw">1–1</td><td class="after">1501</td><td class="chg down">−2</td></tr><tr><td class="l">26 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Iquique</td><td class="score draw">1–1</td><td class="after">1503</td><td class="chg down">−3</td></tr><tr><td class="l">21 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score win">4–1</td><td class="after">1488</td><td class="chg up">+21</td></tr><tr><td class="l">2 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score loss">1–2</td><td class="after">1477</td><td class="chg down">−14</td></tr><tr><td class="l">25 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–1</td><td class="after">1492</td><td class="chg down">−10</td></tr><tr><td class="l">18 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Copiapó</td><td class="score win">1–0</td><td class="after">1502</td><td class="chg up">+6</td></tr><tr><td class="l">11 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">3–3</td><td class="after">1507</td><td class="chg down">−2</td></tr><tr><td class="l">5 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp">Cobreloa</td><td class="score win">2–1</td><td class="after">1513</td><td class="chg up">+12</td></tr><tr><td class="l">28 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">1–2</td><td class="after">1501</td><td class="chg down">−15</td></tr><tr><td class="l">19 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score win">1–0</td><td class="after">1518</td><td class="chg up">+13</td></tr><tr><td class="l">13 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score loss">2–4</td><td class="after">1505</td><td class="chg down">−13</td></tr><tr><td class="l">6 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">2–0</td><td class="after">1513</td><td class="chg up">+9</td></tr><tr><td class="l">30 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">1–4</td><td class="after">1502</td><td class="chg down">−9</td></tr><tr><td class="l">23 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score draw">0–0</td><td class="after">1511</td><td class="chg down">−2</td></tr><tr><td class="l">16 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score win">3–2</td><td class="after">1513</td><td class="chg up">+9</td></tr><tr><td class="l">11 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score win">4–2</td><td class="after">1504</td><td class="chg up">+18</td></tr><tr><td class="l">2 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">1–2</td><td class="after">1486</td><td class="chg down">−9</td></tr><tr><td class="l">25 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Iquique</td><td class="score draw">1–1</td><td class="after">1495</td><td class="chg down">−1</td></tr></tbody></table></div></details><details class="season"><summary>2023 <span class="sub">30 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">9 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Copiapó</td><td class="score loss">0–2</td><td class="after">1496</td><td class="chg down">−15</td></tr><tr><td class="l">2 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–2</td><td class="after">1511</td><td class="chg down">−19</td></tr><tr><td class="l">23 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score win">2–0</td><td class="after">1530</td><td class="chg up">+17</td></tr><tr><td class="l">12 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp">Curicó Unido</td><td class="score draw">1–1</td><td class="after">1513</td><td class="chg down">−4</td></tr><tr><td class="l">6 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score win">2–1</td><td class="after">1517</td><td class="chg up">+11</td></tr><tr><td class="l">30 set</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp">Magallanes</td><td class="score win">4–1</td><td class="after">1506</td><td class="chg up">+16</td></tr><tr><td class="l">23 set</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">1–2</td><td class="after">1490</td><td class="chg down">−15</td></tr><tr><td class="l">3 set</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score loss">0–1</td><td class="after">1505</td><td class="chg down">−9</td></tr><tr><td class="l">28 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">2–2</td><td class="after">1514</td><td class="chg down">−1</td></tr><tr><td class="l">13 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">1–0</td><td class="after">1515</td><td class="chg up">+13</td></tr><tr><td class="l">6 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">1–2</td><td class="after">1491</td><td class="chg down">−11</td></tr><tr><td class="l">30 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score win">2–0</td><td class="after">1507</td><td class="chg up">+14</td></tr><tr><td class="l">23 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score win">1–0</td><td class="after">1493</td><td class="chg up">+9</td></tr><tr><td class="l">16 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">1–2</td><td class="after">1490</td><td class="chg down">−14</td></tr><tr><td class="l">8 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score win">1–0</td><td class="after">1497</td><td class="chg up">+16</td></tr><tr><td class="l">20 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Copiapó</td><td class="score win">2–1</td><td class="after">1463</td><td class="chg up">+7</td></tr><tr><td class="l">15 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score draw">1–1</td><td class="after">1456</td><td class="chg up">+1</td></tr><tr><td class="l">11 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score draw">2–2</td><td class="after">1455</td><td class="chg down">−2</td></tr><tr><td class="l">29 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp">Curicó Unido</td><td class="score win">3–2</td><td class="after">1452</td><td class="chg up">+12</td></tr><tr><td class="l">22 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score loss">1–2</td><td class="after">1440</td><td class="chg down">−15</td></tr><tr><td class="l">14 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp">Magallanes</td><td class="score win">2–0</td><td class="after">1450</td><td class="chg up">+9</td></tr><tr><td class="l">18 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–3</td><td class="after">1452</td><td class="chg down">−14</td></tr><tr><td class="l">11 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score win">1–0</td><td class="after">1466</td><td class="chg up">+10</td></tr><tr><td class="l">5 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score loss">2–3</td><td class="after">1456</td><td class="chg down">−10</td></tr><tr><td class="l">27 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">3–1</td><td class="after">1466</td><td class="chg up">+12</td></tr><tr><td class="l">19 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score draw">1–1</td><td class="after">1454</td><td class="chg up">+4</td></tr><tr><td class="l">11 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score win">2–0</td><td class="after">1450</td><td class="chg up">+9</td></tr><tr><td class="l">4 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score draw">1–1</td><td class="after">1441</td><td class="chg ">0</td></tr><tr><td class="l">27 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">2–3</td><td class="after">1441</td><td class="chg down">−9</td></tr><tr><td class="l">22 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–3</td><td class="after">1450</td><td class="chg down">−16</td></tr></tbody></table></div></details><details class="season"><summary>2022 <span class="sub">36 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">5 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–2</td><td class="after">1466</td><td class="chg down">−12</td></tr><tr><td class="l">30 out</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp">Antofagasta</td><td class="score win">3–0</td><td class="after">1478</td><td class="chg up">+11</td></tr><tr><td class="l">22 out</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">1–1</td><td class="after">1467</td><td class="chg ">0</td></tr><tr><td class="l">9 out</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">3–3</td><td class="after">1467</td><td class="chg down">−2</td></tr><tr><td class="l">1 out</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score win">4–1</td><td class="after">1469</td><td class="chg up">+19</td></tr><tr><td class="l">14 set</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score draw">1–1</td><td class="after">1450</td><td class="chg down">−1</td></tr><tr><td class="l">9 set</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score draw">1–1</td><td class="after">1451</td><td class="chg ">0</td></tr><tr><td class="l">26 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score win">4–0</td><td class="after">1451</td><td class="chg up">+11</td></tr><tr><td class="l">13 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score loss">0–1</td><td class="after">1440</td><td class="chg down">−9</td></tr><tr><td class="l">6 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score draw">1–1</td><td class="after">1449</td><td class="chg down">−1</td></tr><tr><td class="l">30 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp">Curicó Unido</td><td class="score win">4–0</td><td class="after">1450</td><td class="chg up">+23</td></tr><tr><td class="l">23 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">0–1</td><td class="after">1427</td><td class="chg down">−13</td></tr><tr><td class="l">16 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score win">2–1</td><td class="after">1440</td><td class="chg up">+10</td></tr><tr><td class="l">9 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score draw">1–1</td><td class="after">1430</td><td class="chg ">0</td></tr><tr><td class="l">1 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score draw">1–1</td><td class="after">1437</td><td class="chg up">+1</td></tr><tr><td class="l">30 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score draw">0–0</td><td class="after">1431</td><td class="chg down">−2</td></tr><tr><td class="l">25 mai</td><td class="l">Copa Sudamericana<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp">Jorge Wilstermann</td><td class="score win">2–0</td><td class="after">1433</td><td class="chg up">+22</td></tr><tr><td class="l">21 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp">Antofagasta</td><td class="score draw">2–2</td><td class="after">1401</td><td class="chg up">+2</td></tr><tr><td class="l">18 mai</td><td class="l">Copa Sudamericana<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp">Ayacucho FC</td><td class="score win">2–0</td><td class="after">1404</td><td class="chg up">+19</td></tr><tr><td class="l">14 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score win">2–1</td><td class="after">1389</td><td class="chg up">+10</td></tr><tr><td class="l">9 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">0–0</td><td class="after">1379</td><td class="chg up">+1</td></tr><tr><td class="l">5 mai</td><td class="l">Copa Sudamericana<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/sao-paulo-10277.html">São Paulo</a></td><td class="score draw">0–0</td><td class="after">1369</td><td class="chg up">+9</td></tr><tr><td class="l">26 abr</td><td class="l">Copa Sudamericana<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp">Ayacucho FC</td><td class="score win">2–1</td><td class="after">1357</td><td class="chg up">+10</td></tr><tr><td class="l">22 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score draw">0–0</td><td class="after">1347</td><td class="chg down">−1</td></tr><tr><td class="l">18 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score loss">1–2</td><td class="after">1348</td><td class="chg down">−7</td></tr><tr><td class="l">14 abr</td><td class="l">Copa Sudamericana<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/sao-paulo-10277.html">São Paulo</a></td><td class="score loss">0–2</td><td class="after">1355</td><td class="chg down">−3</td></tr><tr><td class="l">9 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–1</td><td class="after">1347</td><td class="chg down">−14</td></tr><tr><td class="l">5 abr</td><td class="l">Copa Sudamericana<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp">Jorge Wilstermann</td><td class="score draw">1–1</td><td class="after">1358</td><td class="chg down">−1</td></tr><tr><td class="l">1 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score win">3–1</td><td class="after">1356</td><td class="chg up">+15</td></tr><tr><td class="l">20 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score draw">0–0</td><td class="after">1341</td><td class="chg down">−1</td></tr><tr><td class="l">12 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score win">1–0</td><td class="after">1342</td><td class="chg up">+19</td></tr><tr><td class="l">5 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp">Curicó Unido</td><td class="score draw">1–1</td><td class="after">1323</td><td class="chg down">−2</td></tr><tr><td class="l">25 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score draw">1–1</td><td class="after">1325</td><td class="chg up">+2</td></tr><tr><td class="l">18 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score draw">1–1</td><td class="after">1323</td><td class="chg up">+3</td></tr><tr><td class="l">11 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score win">2–0</td><td class="after">1320</td><td class="chg up">+11</td></tr><tr><td class="l">6 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–2</td><td class="after">1309</td><td class="chg down">−7</td></tr></tbody></table></div></details><details class="season"><summary>2021 <span class="sub">40 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">4 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–3</td><td class="after">1316</td><td class="chg down">−10</td></tr><tr><td class="l">27 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp">Melipilla</td><td class="score loss">0–1</td><td class="after">1326</td><td class="chg down">−9</td></tr><tr><td class="l">13 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">1–2</td><td class="after">1335</td><td class="chg down">−12</td></tr><tr><td class="l">7 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">2–2</td><td class="after">1347</td><td class="chg up">+1</td></tr><tr><td class="l">2 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score loss">1–2</td><td class="after">1346</td><td class="chg down">−12</td></tr><tr><td class="l">30 out</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score loss">2–3</td><td class="after">1358</td><td class="chg down">−9</td></tr><tr><td class="l">23 out</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score draw">1–1</td><td class="after">1367</td><td class="chg up">+2</td></tr><tr><td class="l">20 out</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score win">1–0</td><td class="after">1365</td><td class="chg up">+8</td></tr><tr><td class="l">16 out</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp">Santiago Wanderers</td><td class="score loss">1–2</td><td class="after">1357</td><td class="chg down">−12</td></tr><tr><td class="l">9 out</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score win">1–0</td><td class="after">1369</td><td class="chg up">+11</td></tr><tr><td class="l">28 set</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score win">2–0</td><td class="after">1358</td><td class="chg up">+16</td></tr><tr><td class="l">25 set</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp">Curicó Unido</td><td class="score draw">0–0</td><td class="after">1342</td><td class="chg down">−3</td></tr><tr><td class="l">14 set</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–2</td><td class="after">1345</td><td class="chg down">−8</td></tr><tr><td class="l">8 set</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score win">1–0</td><td class="after">1353</td><td class="chg up">+9</td></tr><tr><td class="l">29 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp">Antofagasta</td><td class="score draw">1–1</td><td class="after">1344</td><td class="chg down">−1</td></tr><tr><td class="l">26 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–1</td><td class="after">1345</td><td class="chg down">−9</td></tr><tr><td class="l">22 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–2</td><td class="after">1354</td><td class="chg down">−7</td></tr><tr><td class="l">14 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp">Melipilla</td><td class="score loss">1–2</td><td class="after">1361</td><td class="chg down">−14</td></tr><tr><td class="l">8 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">0–1</td><td class="after">1375</td><td class="chg down">−8</td></tr><tr><td class="l">3 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score win">3–0</td><td class="after">1383</td><td class="chg up">+12</td></tr><tr><td class="l">27 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">2–0</td><td class="after">1371</td><td class="chg up">+17</td></tr><tr><td class="l">23 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score win">2–0</td><td class="after">1354</td><td class="chg up">+12</td></tr><tr><td class="l">19 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/nublense-49559.html">Ñublense</a></td><td class="score draw">0–0</td><td class="after">1343</td><td class="chg down">−1</td></tr><tr><td class="l">5 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score draw">0–0</td><td class="after">1347</td><td class="chg up">+1</td></tr><tr><td class="l">30 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp">Santiago Wanderers</td><td class="score win">1–0</td><td class="after">1346</td><td class="chg up">+8</td></tr><tr><td class="l">23 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score win">1–0</td><td class="after">1345</td><td class="chg up">+16</td></tr><tr><td class="l">30 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score loss">0–4</td><td class="after">1323</td><td class="chg down">−23</td></tr><tr><td class="l">23 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp">Curicó Unido</td><td class="score draw">1–1</td><td class="after">1361</td><td class="chg up">+1</td></tr><tr><td class="l">18 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–2</td><td class="after">1358</td><td class="chg down">−16</td></tr><tr><td class="l">12 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score draw">1–1</td><td class="after">1374</td><td class="chg up">+2</td></tr><tr><td class="l">2 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp">Antofagasta</td><td class="score win">2–1</td><td class="after">1372</td><td class="chg up">+15</td></tr><tr><td class="l">27 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score draw">1–1</td><td class="after">1357</td><td class="chg down">−1</td></tr><tr><td class="l">14 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score win">1–0</td><td class="after">1358</td><td class="chg up">+10</td></tr><tr><td class="l">11 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">0–3</td><td class="after">1348</td><td class="chg down">−14</td></tr><tr><td class="l">6 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">1–3</td><td class="after">1362</td><td class="chg down">−15</td></tr><tr><td class="l">19 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score draw">1–1</td><td class="after">1377</td><td class="chg up">+5</td></tr><tr><td class="l">14 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">2–1</td><td class="after">1374</td><td class="chg up">+9</td></tr><tr><td class="l">10 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score loss">0–1</td><td class="after">1363</td><td class="chg down">−9</td></tr><tr><td class="l">6 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score draw">1–1</td><td class="after">1372</td><td class="chg up">+1</td></tr><tr><td class="l">2 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Iquique</td><td class="score win">1–0</td><td class="after">1371</td><td class="chg up">+7</td></tr></tbody></table></div></details><details class="season"><summary>2020 <span class="sub">26 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">28 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score draw">0–0</td><td class="after">1364</td><td class="chg up">+2</td></tr><tr><td class="l">22 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score win">3–0</td><td class="after">1362</td><td class="chg up">+12</td></tr><tr><td class="l">16 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score loss">1–2</td><td class="after">1356</td><td class="chg down">−12</td></tr><tr><td class="l">13 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp">Santiago Wanderers</td><td class="score loss">1–2</td><td class="after">1377</td><td class="chg down">−11</td></tr><tr><td class="l">10 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp">Curicó Unido</td><td class="score win">3–1</td><td class="after">1388</td><td class="chg up">+12</td></tr><tr><td class="l">6 dez</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">2–6</td><td class="after">1358</td><td class="chg down">−11</td></tr><tr><td class="l">22 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">1–1</td><td class="after">1364</td><td class="chg down">−1</td></tr><tr><td class="l">19 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp">Antofagasta</td><td class="score draw">1–1</td><td class="after">1365</td><td class="chg up">+3</td></tr><tr><td class="l">13 nov</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">0–1</td><td class="after">1362</td><td class="chg down">−16</td></tr><tr><td class="l">31 out</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score win">2–1</td><td class="after">1370</td><td class="chg up">+14</td></tr><tr><td class="l">28 out</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score draw">1–1</td><td class="after">1357</td><td class="chg down">−1</td></tr><tr><td class="l">14 out</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score loss">0–1</td><td class="after">1347</td><td class="chg down">−9</td></tr><tr><td class="l">10 out</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp">Santiago Wanderers</td><td class="score draw">2–2</td><td class="after">1356</td><td class="chg down">−3</td></tr><tr><td class="l">3 out</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp">Curicó Unido</td><td class="score win">3–1</td><td class="after">1359</td><td class="chg up">+16</td></tr><tr><td class="l">26 set</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score draw">2–2</td><td class="after">1351</td><td class="chg up">+2</td></tr><tr><td class="l">13 set</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score win">2–1</td><td class="after">1333</td><td class="chg up">+13</td></tr><tr><td class="l">10 set</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp">Antofagasta</td><td class="score draw">0–0</td><td class="after">1320</td><td class="chg ">0</td></tr><tr><td class="l">3 set</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">0–1</td><td class="after">1320</td><td class="chg down">−8</td></tr><tr><td class="l">14 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/la-serena-1891.html">La Serena</a></td><td class="score draw">0–0</td><td class="after">1328</td><td class="chg down">−3</td></tr><tr><td class="l">5 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">0–0</td><td class="after">1329</td><td class="chg up">+3</td></tr><tr><td class="l">29 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score loss">0–2</td><td class="after">1335</td><td class="chg down">−11</td></tr><tr><td class="l">22 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">0–1</td><td class="after">1331</td><td class="chg down">−13</td></tr><tr><td class="l">16 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score draw">1–1</td><td class="after">1348</td><td class="chg ">0</td></tr><tr><td class="l">10 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score win">1–0</td><td class="after">1349</td><td class="chg up">+10</td></tr><tr><td class="l">2 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Iquique</td><td class="score draw">2–2</td><td class="after">1329</td><td class="chg ">0</td></tr><tr><td class="l">24 jan</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score win">2–1</td><td class="after">1329</td><td class="chg up">+9</td></tr></tbody></table></div></details><details class="season"><summary>2019 <span class="sub">24 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">17 out</td><td class="l">Liga de Primera<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp">Curicó Unido</td><td class="score win">2–1</td><td class="after">1320</td><td class="chg up">+9</td></tr><tr><td class="l">6 out</td><td class="l">Liga de Primera<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp">Deportes Iquique</td><td class="score draw">0–0</td><td class="after">1311</td><td class="chg ">0</td></tr><tr><td class="l">27 set</td><td class="l">Liga de Primera<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score win">1–0</td><td class="after">1311</td><td class="chg up">+10</td></tr><tr><td class="l">15 set</td><td class="l">Liga de Primera<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score loss">1–2</td><td class="after">1301</td><td class="chg down">−11</td></tr><tr><td class="l">30 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score draw">0–0</td><td class="after">1312</td><td class="chg up">+1</td></tr><tr><td class="l">24 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">0–2</td><td class="after">1311</td><td class="chg down">−15</td></tr><tr><td class="l">17 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">0–1</td><td class="after">1326</td><td class="chg down">−5</td></tr><tr><td class="l">10 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp">Unión Española</td><td class="score win">1–0</td><td class="after">1331</td><td class="chg up">+9</td></tr><tr><td class="l">4 ago</td><td class="l">Liga de Primera<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp">Antofagasta</td><td class="score draw">1–1</td><td class="after">1322</td><td class="chg up">+2</td></tr><tr><td class="l">28 jul</td><td class="l">Liga de Primera<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/colo-colo-7815.html">Colo Colo</a></td><td class="score draw">0–0</td><td class="after">1320</td><td class="chg up">+4</td></tr><tr><td class="l">13 jun</td><td class="l">Liga de Primera<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/cobresal-4055.html">Cobresal</a></td><td class="score win">2–1</td><td class="after">1316</td><td class="chg up">+6</td></tr><tr><td class="l">24 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/huachipato-4056.html">Huachipato</a></td><td class="score draw">0–0</td><td class="after">1319</td><td class="chg down">−1</td></tr><tr><td class="l">18 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/o-higgins-6296.html">O&#x27;Higgins</a></td><td class="score loss">1–2</td><td class="after">1335</td><td class="chg down">−9</td></tr><tr><td class="l">12 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/audax-italiano-4058.html">Audax Italiano</a></td><td class="score loss">0–2</td><td class="after">1344</td><td class="chg down">−16</td></tr><tr><td class="l">3 mai</td><td class="l">Liga de Primera<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/palestino-6455.html">Palestino</a></td><td class="score loss">0–1</td><td class="after">1359</td><td class="chg down">−11</td></tr><tr><td class="l">27 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-de-chile-6310.html">Universidad de Chile</a></td><td class="score draw">1–1</td><td class="after">1378</td><td class="chg down">−1</td></tr><tr><td class="l">21 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp">Unión Española</td><td class="score win">4–0</td><td class="after">1379</td><td class="chg up">+24</td></tr><tr><td class="l">12 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp">Curicó Unido</td><td class="score draw">2–2</td><td class="after">1355</td><td class="chg up">+1</td></tr><tr><td class="l">7 abr</td><td class="l">Liga de Primera<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/universidad-catolica-6458.html">Universidad Católica</a></td><td class="score loss">1–2</td><td class="after">1367</td><td class="chg down">−10</td></tr><tr><td class="l">17 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp">Antofagasta</td><td class="score win">1–0</td><td class="after">1360</td><td class="chg up">+11</td></tr><tr><td class="l">10 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp">Deportes Iquique</td><td class="score win">2–0</td><td class="after">1336</td><td class="chg up">+10</td></tr><tr><td class="l">3 mar</td><td class="l">Liga de Primera<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/coquimbo-unido-4062.html">Coquimbo Unido</a></td><td class="score loss">0–4</td><td class="after">1327</td><td class="chg down">−15</td></tr><tr><td class="l">23 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/union-la-calera-192435.html">Unión La Calera</a></td><td class="score loss">1–2</td><td class="after">1340</td><td class="chg down">−15</td></tr><tr><td class="l">16 fev</td><td class="l">Liga de Primera<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/universidad-de-concepcion-4054.html">Universidad de Concepción</a></td><td class="score draw">0–0</td><td class="after">1352</td><td class="chg up">+3</td></tr></tbody></table></div></details>
+  </section>
+</div>
+<script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+    var yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+    var yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+    if (yHi === yLo) yHi = yLo + step;
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>");
+    }
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + end[1] });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2019-02-16","rating":1352,"change":3,"match":["Liga de Primera · Rodada 1","Fora · Universidad de Concepción · 0–0"]},{"date":"2019-02-23","rating":1340,"change":-15,"match":["Liga de Primera · Rodada 2","Casa · Unión La Calera · 1–2"]},{"date":"2019-03-03","rating":1327,"change":-15,"match":["Liga de Primera · Rodada 3","Fora · Coquimbo Unido · 0–4"]},{"date":"2019-03-10","rating":1336,"change":10,"match":["Liga de Primera · Rodada 4","Casa · Deportes Iquique · 2–0"]},{"date":"2019-03-17","rating":1360,"change":11,"match":["Liga de Primera · Rodada 5","Casa · Antofagasta · 1–0"]},{"date":"2019-04-07","rating":1367,"change":-10,"match":["Liga de Primera · Rodada 7","Casa · Universidad Católica · 1–2"]},{"date":"2019-04-12","rating":1355,"change":1,"match":["Liga de Primera · Rodada 8","Fora · Curicó Unido · 2–2"]},{"date":"2019-04-21","rating":1379,"change":24,"match":["Liga de Primera · Rodada 9","Fora · Unión Española · 4–0"]},{"date":"2019-04-27","rating":1378,"change":-1,"match":["Liga de Primera · Rodada 10","Casa · Universidad de Chile · 1–1"]},{"date":"2019-05-03","rating":1359,"change":-11,"match":["Liga de Primera · Rodada 11","Fora · Palestino · 0–1"]},{"date":"2019-05-12","rating":1344,"change":-16,"match":["Liga de Primera · Rodada 12","Casa · Audax Italiano · 0–2"]},{"date":"2019-05-18","rating":1335,"change":-9,"match":["Liga de Primera · Rodada 13","Fora · O'Higgins · 1–2"]},{"date":"2019-05-24","rating":1319,"change":-1,"match":["Liga de Primera · Rodada 14","Casa · Huachipato · 0–0"]},{"date":"2019-06-13","rating":1316,"change":6,"match":["Liga de Primera · Rodada 6","Casa · Cobresal · 2–1"]},{"date":"2019-07-28","rating":1320,"change":4,"match":["Liga de Primera · Rodada 15","Fora · Colo Colo · 0–0"]},{"date":"2019-08-04","rating":1322,"change":2,"match":["Liga de Primera · Rodada 16","Fora · Antofagasta · 1–1"]},{"date":"2019-08-10","rating":1331,"change":9,"match":["Liga de Primera · Rodada 17","Casa · Unión Española · 1–0"]},{"date":"2019-08-17","rating":1326,"change":-5,"match":["Liga de Primera · Rodada 18","Fora · Universidad Católica · 0–1"]},{"date":"2019-08-24","rating":1311,"change":-15,"match":["Liga de Primera · Rodada 19","Casa · Coquimbo Unido · 0–2"]},{"date":"2019-08-30","rating":1312,"change":1,"match":["Liga de Primera · Rodada 20","Fora · Unión La Calera · 0–0"]},{"date":"2019-09-15","rating":1301,"change":-11,"match":["Liga de Primera · Rodada 21","Fora · Cobresal · 1–2"]},{"date":"2019-09-27","rating":1311,"change":10,"match":["Liga de Primera · Rodada 22","Casa · Universidad de Concepción · 1–0"]},{"date":"2019-10-06","rating":1311,"change":0,"match":["Liga de Primera · Rodada 23","Fora · Deportes Iquique · 0–0"]},{"date":"2019-10-17","rating":1320,"change":9,"match":["Liga de Primera · Rodada 24","Casa · Curicó Unido · 2–1"]},{"date":"2020-01-24","rating":1329,"change":9,"match":["Liga de Primera · Rodada 1","Casa · Universidad de Concepción · 2–1"]},{"date":"2020-02-02","rating":1329,"change":0,"match":["Liga de Primera · Rodada 2","Fora · Deportes Iquique · 2–2"]},{"date":"2020-02-10","rating":1349,"change":10,"match":["Liga de Primera · Rodada 3","Casa · Coquimbo Unido · 1–0"]},{"date":"2020-02-16","rating":1348,"change":0,"match":["Liga de Primera · Rodada 4","Fora · Cobresal · 1–1"]},{"date":"2020-02-22","rating":1331,"change":-13,"match":["Liga de Primera · Rodada 5","Casa · Unión La Calera · 0–1"]},{"date":"2020-02-29","rating":1335,"change":-11,"match":["Liga de Primera · Rodada 6","Fora · Unión Española · 0–2"]},{"date":"2020-03-05","rating":1329,"change":3,"match":["Liga de Primera · Rodada 7","Fora · Universidad de Chile · 0–0"]},{"date":"2020-03-14","rating":1328,"change":-3,"match":["Liga de Primera · Rodada 8","Casa · La Serena · 0–0"]},{"date":"2020-09-03","rating":1320,"change":-8,"match":["Liga de Primera · Rodada 9","Fora · Palestino · 0–1"]},{"date":"2020-09-10","rating":1320,"change":0,"match":["Liga de Primera · Rodada 10","Casa · Antofagasta · 0–0"]},{"date":"2020-09-13","rating":1333,"change":13,"match":["Liga de Primera · Rodada 11","Fora · O'Higgins · 2–1"]},{"date":"2020-09-26","rating":1351,"change":2,"match":["Liga de Primera · Rodada 12","Casa · Universidad Católica · 2–2"]},{"date":"2020-10-03","rating":1359,"change":16,"match":["Liga de Primera · Rodada 13","Fora · Curicó Unido · 3–1"]},{"date":"2020-10-10","rating":1356,"change":-3,"match":["Liga de Primera · Rodada 14","Casa · Santiago Wanderers · 2–2"]},{"date":"2020-10-14","rating":1347,"change":-9,"match":["Liga de Primera · Rodada 15","Fora · Huachipato · 0–1"]},{"date":"2020-10-28","rating":1357,"change":-1,"match":["Liga de Primera · Rodada 16","Casa · Colo Colo · 1–1"]},{"date":"2020-10-31","rating":1370,"change":14,"match":["Liga de Primera · Rodada 17","Fora · Audax Italiano · 2–1"]},{"date":"2020-11-13","rating":1362,"change":-16,"match":["Liga de Primera · Rodada 18","Casa · O'Higgins · 0–1"]},{"date":"2020-11-19","rating":1365,"change":3,"match":["Liga de Primera · Rodada 19","Fora · Antofagasta · 1–1"]},{"date":"2020-11-22","rating":1364,"change":-1,"match":["Liga de Primera · Rodada 20","Casa · Universidad de Chile · 1–1"]},{"date":"2020-12-06","rating":1358,"change":-11,"match":["Liga de Primera · Rodada 21","Fora · Unión La Calera · 2–6"]},{"date":"2020-12-10","rating":1388,"change":12,"match":["Liga de Primera · Rodada 22","Casa · Curicó Unido · 3–1"]},{"date":"2020-12-13","rating":1377,"change":-11,"match":["Liga de Primera · Rodada 23","Fora · Santiago Wanderers · 1–2"]},{"date":"2020-12-16","rating":1356,"change":-12,"match":["Liga de Primera · Rodada 24","Casa · Unión Española · 1–2"]},{"date":"2020-12-22","rating":1362,"change":12,"match":["Liga de Primera · Rodada 25","Casa · Cobresal · 3–0"]},{"date":"2020-12-28","rating":1364,"change":2,"match":["Liga de Primera · Rodada 26","Fora · Universidad de Concepción · 0–0"]},{"date":"2021-01-02","rating":1371,"change":7,"match":["Liga de Primera · Rodada 27","Casa · Deportes Iquique · 1–0"]},{"date":"2021-01-06","rating":1372,"change":1,"match":["Liga de Primera · Rodada 28","Fora · La Serena · 1–1"]},{"date":"2021-01-10","rating":1363,"change":-9,"match":["Liga de Primera · Rodada 29","Fora · Colo Colo · 0–1"]},{"date":"2021-01-14","rating":1374,"change":9,"match":["Liga de Primera · Rodada 30","Casa · Audax Italiano · 2–1"]},{"date":"2021-01-19","rating":1377,"change":5,"match":["Liga de Primera · Rodada 31","Fora · Universidad Católica · 1–1"]},{"date":"2021-02-06","rating":1362,"change":-15,"match":["Liga de Primera · Rodada 32","Casa · Palestino · 1–3"]},{"date":"2021-02-11","rating":1348,"change":-14,"match":["Liga de Primera · Rodada 33","Fora · Coquimbo Unido · 0–3"]},{"date":"2021-02-14","rating":1358,"change":10,"match":["Liga de Primera · Rodada 34","Casa · Huachipato · 1–0"]},{"date":"2021-03-27","rating":1357,"change":-1,"match":["Liga de Primera · Rodada 1","Casa · O'Higgins · 1–1"]},{"date":"2021-04-02","rating":1372,"change":15,"match":["Liga de Primera · Rodada 2","Fora · Antofagasta · 2–1"]},{"date":"2021-04-12","rating":1374,"change":2,"match":["Liga de Primera · Rodada 3","Fora · Palestino · 1–1"]},{"date":"2021-04-18","rating":1358,"change":-16,"match":["Liga de Primera · Rodada 4","Casa · Colo Colo · 0–2"]},{"date":"2021-04-23","rating":1361,"change":1,"match":["Liga de Primera · Rodada 5","Fora · Curicó Unido · 1–1"]},{"date":"2021-04-30","rating":1323,"change":-23,"match":["Liga de Primera · Rodada 6","Casa · La Serena · 0–4"]},{"date":"2021-05-23","rating":1345,"change":16,"match":["Liga de Primera · Rodada 8","Fora · Universidad de Chile · 1–0"]},{"date":"2021-05-30","rating":1346,"change":8,"match":["Liga de Primera · Rodada 9","Casa · Santiago Wanderers · 1–0"]},{"date":"2021-06-05","rating":1347,"change":1,"match":["Liga de Primera · Rodada 10","Fora · Huachipato · 0–0"]},{"date":"2021-07-19","rating":1343,"change":-1,"match":["Liga de Primera · Rodada 11","Casa · Ñublense · 0–0"]},{"date":"2021-07-23","rating":1354,"change":12,"match":["Liga de Primera · Rodada 12","Casa · Unión Española · 2–0"]},{"date":"2021-07-27","rating":1371,"change":17,"match":["Liga de Primera · Rodada 13","Fora · Audax Italiano · 2–0"]},{"date":"2021-08-03","rating":1383,"change":12,"match":["Liga de Primera · Rodada 14","Casa · Cobresal · 3–0"]},{"date":"2021-08-08","rating":1375,"change":-8,"match":["Liga de Primera · Rodada 15","Fora · Unión La Calera · 0–1"]},{"date":"2021-08-14","rating":1361,"change":-14,"match":["Liga de Primera · Rodada 16","Casa · Melipilla · 1–2"]},{"date":"2021-08-22","rating":1354,"change":-7,"match":["Liga de Primera · Rodada 17","Fora · Universidad Católica · 0–2"]},{"date":"2021-08-26","rating":1345,"change":-9,"match":["Liga de Primera · Rodada 18","Fora · O'Higgins · 0–1"]},{"date":"2021-08-29","rating":1344,"change":-1,"match":["Liga de Primera · Rodada 19","Casa · Antofagasta · 1–1"]},{"date":"2021-09-08","rating":1353,"change":9,"match":["Liga de Primera · Rodada 20","Casa · Palestino · 1–0"]},{"date":"2021-09-14","rating":1345,"change":-8,"match":["Liga de Primera · Rodada 21","Fora · Colo Colo · 0–2"]},{"date":"2021-09-25","rating":1342,"change":-3,"match":["Liga de Primera · Rodada 22","Casa · Curicó Unido · 0–0"]},{"date":"2021-09-28","rating":1358,"change":16,"match":["Liga de Primera · Rodada 23","Fora · La Serena · 2–0"]},{"date":"2021-10-09","rating":1369,"change":11,"match":["Liga de Primera · Rodada 25","Casa · Universidad de Chile · 1–0"]},{"date":"2021-10-16","rating":1357,"change":-12,"match":["Liga de Primera · Rodada 26","Fora · Santiago Wanderers · 1–2"]},{"date":"2021-10-20","rating":1365,"change":8,"match":["Liga de Primera · Rodada 27","Casa · Huachipato · 1–0"]},{"date":"2021-10-23","rating":1367,"change":2,"match":["Liga de Primera · Rodada 28","Fora · Ñublense · 1–1"]},{"date":"2021-10-30","rating":1358,"change":-9,"match":["Liga de Primera · Rodada 29","Fora · Unión Española · 2–3"]},{"date":"2021-11-02","rating":1346,"change":-12,"match":["Liga de Primera · Rodada 30","Casa · Audax Italiano · 1–2"]},{"date":"2021-11-07","rating":1347,"change":1,"match":["Liga de Primera · Rodada 31","Fora · Cobresal · 2–2"]},{"date":"2021-11-13","rating":1335,"change":-12,"match":["Liga de Primera · Rodada 32","Casa · Unión La Calera · 1–2"]},{"date":"2021-11-27","rating":1326,"change":-9,"match":["Liga de Primera · Rodada 33","Fora · Melipilla · 0–1"]},{"date":"2021-12-04","rating":1316,"change":-10,"match":["Liga de Primera · Rodada 34","Casa · Universidad Católica · 0–3"]},{"date":"2022-02-06","rating":1309,"change":-7,"match":["Liga de Primera · Rodada 1","Fora · Colo Colo · 0–2"]},{"date":"2022-02-11","rating":1320,"change":11,"match":["Liga de Primera · Rodada 2","Casa · Coquimbo Unido · 2–0"]},{"date":"2022-02-18","rating":1323,"change":3,"match":["Liga de Primera · Rodada 3","Fora · Unión Española · 1–1"]},{"date":"2022-02-25","rating":1325,"change":2,"match":["Liga de Primera · Rodada 4","Fora · Unión La Calera · 1–1"]},{"date":"2022-03-05","rating":1323,"change":-2,"match":["Liga de Primera · Rodada 5","Casa · Curicó Unido · 1–1"]},{"date":"2022-03-12","rating":1342,"change":19,"match":["Liga de Primera · Rodada 6","Fora · Universidad Católica · 1–0"]},{"date":"2022-03-20","rating":1341,"change":-1,"match":["Liga de Primera · Rodada 7","Casa · Audax Italiano · 0–0"]},{"date":"2022-04-01","rating":1356,"change":15,"match":["Liga de Primera · Rodada 8","Fora · La Serena · 3–1"]},{"date":"2022-04-05","rating":1358,"change":-1,"match":["Copa Sudamericana · Rodada 1","Casa · Jorge Wilstermann · 1–1"]},{"date":"2022-04-09","rating":1347,"change":-14,"match":["Liga de Primera · Rodada 9","Casa · Huachipato · 0–1"]},{"date":"2022-04-14","rating":1355,"change":-3,"match":["Copa Sudamericana · Rodada 2","Fora · São Paulo · 0–2"]},{"date":"2022-04-18","rating":1348,"change":-7,"match":["Liga de Primera · Rodada 10","Fora · Ñublense · 1–2"]},{"date":"2022-04-22","rating":1347,"change":-1,"match":["Liga de Primera · Rodada 11","Casa · Palestino · 0–0"]},{"date":"2022-04-26","rating":1357,"change":10,"match":["Copa Sudamericana · Rodada 3","Casa · Ayacucho FC · 2–1"]},{"date":"2022-05-05","rating":1369,"change":9,"match":["Copa Sudamericana · Rodada 4","Casa · São Paulo · 0–0"]},{"date":"2022-05-09","rating":1379,"change":1,"match":["Liga de Primera · Rodada 12","Fora · Cobresal · 0–0"]},{"date":"2022-05-14","rating":1389,"change":10,"match":["Liga de Primera · Rodada 13","Casa · Universidad de Chile · 2–1"]},{"date":"2022-05-18","rating":1404,"change":19,"match":["Copa Sudamericana · Rodada 5","Fora · Ayacucho FC · 2–0"]},{"date":"2022-05-21","rating":1401,"change":2,"match":["Liga de Primera · Rodada 14","Fora · Antofagasta · 2–2"]},{"date":"2022-05-25","rating":1433,"change":22,"match":["Copa Sudamericana · Rodada 6","Fora · Jorge Wilstermann · 2–0"]},{"date":"2022-05-30","rating":1431,"change":-2,"match":["Liga de Primera · Rodada 15","Casa · O'Higgins · 0–0"]},{"date":"2022-07-01","rating":1437,"change":1,"match":["Liga de Primera · Rodada 16","Casa · Colo Colo · 1–1"]},{"date":"2022-07-09","rating":1430,"change":0,"match":["Liga de Primera · Rodada 17","Fora · Coquimbo Unido · 1–1"]},{"date":"2022-07-16","rating":1440,"change":10,"match":["Liga de Primera · Rodada 18","Casa · Unión Española · 2–1"]},{"date":"2022-07-23","rating":1427,"change":-13,"match":["Liga de Primera · Rodada 19","Casa · Unión La Calera · 0–1"]},{"date":"2022-07-30","rating":1450,"change":23,"match":["Liga de Primera · Rodada 20","Fora · Curicó Unido · 4–0"]},{"date":"2022-08-06","rating":1449,"change":-1,"match":["Liga de Primera · Rodada 21","Casa · Universidad Católica · 1–1"]},{"date":"2022-08-13","rating":1440,"change":-9,"match":["Liga de Primera · Rodada 22","Fora · Audax Italiano · 0–1"]},{"date":"2022-08-26","rating":1451,"change":11,"match":["Liga de Primera · Rodada 23","Casa · La Serena · 4–0"]},{"date":"2022-09-09","rating":1451,"change":0,"match":["Liga de Primera · Rodada 24","Fora · Huachipato · 1–1"]},{"date":"2022-09-14","rating":1450,"change":-1,"match":["Liga de Primera · Rodada 25","Casa · Ñublense · 1–1"]},{"date":"2022-10-01","rating":1469,"change":19,"match":["Liga de Primera · Rodada 26","Fora · Palestino · 4–1"]},{"date":"2022-10-09","rating":1467,"change":-2,"match":["Liga de Primera · Rodada 27","Casa · Cobresal · 3–3"]},{"date":"2022-10-22","rating":1467,"change":0,"match":["Liga de Primera · Rodada 28","Fora · Universidad de Chile · 1–1"]},{"date":"2022-10-30","rating":1478,"change":11,"match":["Liga de Primera · Rodada 29","Casa · Antofagasta · 3–0"]},{"date":"2022-11-05","rating":1466,"change":-12,"match":["Liga de Primera · Rodada 30","Fora · O'Higgins · 0–2"]},{"date":"2023-01-22","rating":1450,"change":-16,"match":["Liga de Primera · Rodada 1","Casa · Universidad Católica · 0–3"]},{"date":"2023-01-27","rating":1441,"change":-9,"match":["Liga de Primera · Rodada 2","Fora · Unión La Calera · 2–3"]},{"date":"2023-02-04","rating":1441,"change":0,"match":["Liga de Primera · Rodada 3","Fora · Unión Española · 1–1"]},{"date":"2023-02-11","rating":1450,"change":9,"match":["Liga de Primera · Rodada 4","Casa · Coquimbo Unido · 2–0"]},{"date":"2023-02-19","rating":1454,"change":4,"match":["Liga de Primera · Rodada 5","Fora · Colo Colo · 1–1"]},{"date":"2023-02-27","rating":1466,"change":12,"match":["Liga de Primera · Rodada 6","Casa · Audax Italiano · 3–1"]},{"date":"2023-03-05","rating":1456,"change":-10,"match":["Liga de Primera · Rodada 7","Fora · Cobresal · 2–3"]},{"date":"2023-03-11","rating":1466,"change":10,"match":["Liga de Primera · Rodada 8","Casa · Ñublense · 1–0"]},{"date":"2023-03-18","rating":1452,"change":-14,"match":["Liga de Primera · Rodada 9","Fora · Huachipato · 0–3"]},{"date":"2023-04-14","rating":1450,"change":9,"match":["Liga de Primera · Rodada 10","Casa · Magallanes · 2–0"]},{"date":"2023-04-22","rating":1440,"change":-15,"match":["Liga de Primera · Rodada 11","Casa · Universidad de Chile · 1–2"]},{"date":"2023-04-29","rating":1452,"change":12,"match":["Liga de Primera · Rodada 12","Fora · Curicó Unido · 3–2"]},{"date":"2023-05-11","rating":1455,"change":-2,"match":["Liga de Primera · Rodada 13","Casa · Palestino · 2–2"]},{"date":"2023-05-15","rating":1456,"change":1,"match":["Liga de Primera · Rodada 14","Fora · O'Higgins · 1–1"]},{"date":"2023-05-20","rating":1463,"change":7,"match":["Liga de Primera · Rodada 15","Casa · Deportes Copiapó · 2–1"]},{"date":"2023-07-08","rating":1497,"change":16,"match":["Liga de Primera · Rodada 16","Fora · Universidad Católica · 1–0"]},{"date":"2023-07-16","rating":1490,"change":-14,"match":["Liga de Primera · Rodada 17","Casa · Unión La Calera · 1–2"]},{"date":"2023-07-23","rating":1493,"change":9,"match":["Liga de Primera · Rodada 18","Casa · Unión Española · 1–0"]},{"date":"2023-07-30","rating":1507,"change":14,"match":["Liga de Primera · Rodada 19","Fora · Coquimbo Unido · 2–0"]},{"date":"2023-08-06","rating":1491,"change":-11,"match":["Liga de Primera · Rodada 20","Casa · Colo Colo · 1–2"]},{"date":"2023-08-13","rating":1515,"change":13,"match":["Liga de Primera · Rodada 21","Fora · Audax Italiano · 1–0"]},{"date":"2023-08-28","rating":1514,"change":-1,"match":["Liga de Primera · Rodada 22","Casa · Cobresal · 2–2"]},{"date":"2023-09-03","rating":1505,"change":-9,"match":["Liga de Primera · Rodada 23","Fora · Ñublense · 0–1"]},{"date":"2023-09-23","rating":1490,"change":-15,"match":["Liga de Primera · Rodada 24","Casa · Huachipato · 1–2"]},{"date":"2023-09-30","rating":1506,"change":16,"match":["Liga de Primera · Rodada 25","Fora · Magallanes · 4–1"]},{"date":"2023-11-06","rating":1517,"change":11,"match":["Liga de Primera · Rodada 26","Fora · Universidad de Chile · 2–1"]},{"date":"2023-11-12","rating":1513,"change":-4,"match":["Liga de Primera · Rodada 27","Casa · Curicó Unido · 1–1"]},{"date":"2023-11-23","rating":1530,"change":17,"match":["Liga de Primera · Rodada 28","Fora · Palestino · 2–0"]},{"date":"2023-12-02","rating":1511,"change":-19,"match":["Liga de Primera · Rodada 29","Casa · O'Higgins · 0–2"]},{"date":"2023-12-09","rating":1496,"change":-15,"match":["Liga de Primera · Rodada 30","Fora · Deportes Copiapó · 0–2"]},{"date":"2024-02-25","rating":1495,"change":-1,"match":["Liga de Primera · Rodada 2","Fora · Deportes Iquique · 1–1"]},{"date":"2024-03-02","rating":1486,"change":-9,"match":["Liga de Primera · Rodada 3","Fora · O'Higgins · 1–2"]},{"date":"2024-03-11","rating":1504,"change":18,"match":["Liga de Primera · Rodada 4","Fora · Universidad Católica · 4–2"]},{"date":"2024-03-16","rating":1513,"change":9,"match":["Liga de Primera · Rodada 5","Casa · Ñublense · 3–2"]},{"date":"2024-03-23","rating":1511,"change":-2,"match":["Liga de Primera · Rodada 1","Casa · Palestino · 0–0"]},{"date":"2024-03-30","rating":1502,"change":-9,"match":["Liga de Primera · Rodada 6","Fora · Colo Colo · 1–4"]},{"date":"2024-04-06","rating":1513,"change":9,"match":["Liga de Primera · Rodada 7","Casa · Audax Italiano · 2–0"]},{"date":"2024-04-13","rating":1505,"change":-13,"match":["Liga de Primera · Rodada 8","Fora · Unión Española · 2–4"]},{"date":"2024-04-19","rating":1518,"change":13,"match":["Liga de Primera · Rodada 9","Fora · Unión La Calera · 1–0"]},{"date":"2024-04-28","rating":1501,"change":-15,"match":["Liga de Primera · Rodada 10","Casa · Coquimbo Unido · 1–2"]},{"date":"2024-05-05","rating":1513,"change":12,"match":["Liga de Primera · Rodada 11","Fora · Cobreloa · 2–1"]},{"date":"2024-05-11","rating":1507,"change":-2,"match":["Liga de Primera · Rodada 12","Casa · Cobresal · 3–3"]},{"date":"2024-05-18","rating":1502,"change":6,"match":["Liga de Primera · Rodada 13","Casa · Deportes Copiapó · 1–0"]},{"date":"2024-05-25","rating":1492,"change":-10,"match":["Liga de Primera · Rodada 14","Fora · Huachipato · 0–1"]},{"date":"2024-06-02","rating":1477,"change":-14,"match":["Liga de Primera · Rodada 15","Casa · Universidad de Chile · 1–2"]},{"date":"2024-07-21","rating":1488,"change":21,"match":["Liga de Primera · Rodada 16","Fora · Palestino · 4–1"]},{"date":"2024-07-26","rating":1503,"change":-3,"match":["Liga de Primera · Rodada 17","Casa · Deportes Iquique · 1–1"]},{"date":"2024-08-03","rating":1501,"change":-2,"match":["Liga de Primera · Rodada 18","Casa · O'Higgins · 1–1"]},{"date":"2024-08-11","rating":1500,"change":-1,"match":["Liga de Primera · Rodada 19","Casa · Universidad Católica · 0–0"]},{"date":"2024-08-17","rating":1502,"change":2,"match":["Liga de Primera · Rodada 20","Fora · Ñublense · 1–1"]},{"date":"2024-08-25","rating":1489,"change":-10,"match":["Liga de Primera · Rodada 21","Casa · Colo Colo · 0–1"]},{"date":"2024-08-28","rating":1501,"change":12,"match":["Liga de Primera · Rodada 22","Fora · Audax Italiano · 2–1"]},{"date":"2024-08-31","rating":1510,"change":9,"match":["Liga de Primera · Rodada 23","Casa · Unión Española · 3–2"]},{"date":"2024-09-24","rating":1512,"change":1,"match":["Liga de Primera · Rodada 25","Fora · Coquimbo Unido · 2–2"]},{"date":"2024-09-28","rating":1516,"change":7,"match":["Liga de Primera · Rodada 26","Casa · Cobreloa · 2–0"]},{"date":"2024-10-05","rating":1505,"change":-11,"match":["Liga de Primera · Rodada 27","Fora · Cobresal · 1–2"]},{"date":"2024-10-12","rating":1490,"change":-15,"match":["Liga de Primera · Rodada 24","Casa · Unión La Calera · 0–1"]},{"date":"2024-10-20","rating":1502,"change":12,"match":["Liga de Primera · Rodada 28","Fora · Deportes Copiapó · 5–3"]},{"date":"2024-11-02","rating":1510,"change":8,"match":["Liga de Primera · Rodada 29","Casa · Huachipato · 1–0"]},{"date":"2024-11-10","rating":1513,"change":3,"match":["Liga de Primera · Rodada 30","Fora · Universidad de Chile · 1–1"]},{"date":"2025-02-16","rating":1513,"change":0,"match":["Liga de Primera · Rodada 1","Fora · Deportes Limache · 1–1"]},{"date":"2025-02-23","rating":1496,"change":-17,"match":["Liga de Primera · Rodada 2","Fora · Huachipato · 0–4"]},{"date":"2025-03-01","rating":1482,"change":-14,"match":["Liga de Primera · Rodada 3","Casa · Ñublense · 1–2"]},{"date":"2025-03-09","rating":1476,"change":-6,"match":["Liga de Primera · Rodada 4","Fora · Colo Colo · 0–2"]},{"date":"2025-03-15","rating":1474,"change":-2,"match":["Liga de Primera · Rodada 5","Casa · Coquimbo Unido · 0–0"]},{"date":"2025-03-27","rating":1489,"change":15,"match":["Liga de Primera · Rodada 6","Casa · Universidad de Chile · 2–0"]},{"date":"2025-04-13","rating":1477,"change":-13,"match":["Liga de Primera · Rodada 7","Fora · La Serena · 1–2"]},{"date":"2025-04-20","rating":1475,"change":-2,"match":["Liga de Primera · Rodada 8","Casa · Unión La Calera · 1–1"]},{"date":"2025-04-25","rating":1468,"change":-14,"match":["Liga de Primera · Rodada 9","Fora · Universidad Católica · 0–6"]},{"date":"2025-05-03","rating":1456,"change":-12,"match":["Liga de Primera · Rodada 10","Casa · Palestino · 1–2"]},{"date":"2025-05-19","rating":1456,"change":17,"match":["Liga de Primera · Rodada 11","Fora · Unión Española · 3–0"]},{"date":"2025-05-24","rating":1455,"change":-1,"match":["Liga de Primera · Rodada 12","Casa · Cobresal · 2–2"]},{"date":"2025-05-31","rating":1447,"change":-2,"match":["Liga de Primera · Rodada 13","Casa · Audax Italiano · 1–1"]},{"date":"2025-06-16","rating":1458,"change":11,"match":["Liga de Primera · Rodada 14","Fora · Deportes Iquique · 2–1"]},{"date":"2025-06-22","rating":1443,"change":-15,"match":["Liga de Primera · Rodada 15","Casa · O'Higgins · 0–1"]},{"date":"2025-07-18","rating":1441,"change":-3,"match":["Liga de Primera · Rodada 16","Casa · Deportes Limache · 0–0"]},{"date":"2025-07-26","rating":1439,"change":13,"match":["Liga de Primera · Rodada 17","Casa · Huachipato · 4–1"]},{"date":"2025-08-03","rating":1429,"change":-10,"match":["Liga de Primera · Rodada 18","Fora · Ñublense · 0–1"]},{"date":"2025-08-10","rating":1431,"change":2,"match":["Liga de Primera · Rodada 19","Casa · Colo Colo · 1–1"]},{"date":"2025-08-17","rating":1432,"change":-6,"match":["Liga de Primera · Rodada 20","Fora · Coquimbo Unido · 1–2"]},{"date":"2025-08-28","rating":1439,"change":7,"match":["Liga de Primera · Rodada 22","Casa · La Serena · 3–1"]},{"date":"2025-09-12","rating":1428,"change":-11,"match":["Liga de Primera · Rodada 23","Fora · Unión La Calera · 0–1"]},{"date":"2025-10-19","rating":1419,"change":-15,"match":["Liga de Primera · Rodada 24","Casa · Universidad Católica · 0–3"]},{"date":"2025-10-24","rating":1412,"change":-7,"match":["Liga de Primera · Rodada 25","Fora · Palestino · 1–2"]},{"date":"2025-11-02","rating":1406,"change":-3,"match":["Liga de Primera · Rodada 26","Casa · Unión Española · 0–0"]},{"date":"2025-11-05","rating":1399,"change":-7,"match":["Liga de Primera · Rodada 21","Fora · Universidad de Chile · 0–2"]},{"date":"2025-11-09","rating":1414,"change":15,"match":["Liga de Primera · Rodada 27","Fora · Cobresal · 2–1"]},{"date":"2025-11-21","rating":1404,"change":-10,"match":["Liga de Primera · Rodada 28","Fora · Audax Italiano · 0–2"]},{"date":"2025-11-30","rating":1388,"change":-16,"match":["Liga de Primera · Rodada 29","Casa · Deportes Iquique · 0–1"]},{"date":"2025-12-06","rating":1381,"change":-7,"match":["Liga de Primera · Rodada 30","Fora · O'Higgins · 0–1"]},{"date":"2026-02-07","rating":1374,"change":-7,"match":["Liga de Primera · Rodada 2","Fora · Colo Colo · 0–2"]},{"date":"2026-02-13","rating":1357,"change":-17,"match":["Liga de Primera · Rodada 3","Casa · Huachipato · 0–3"]},{"date":"2026-02-22","rating":1353,"change":-7,"match":["Liga de Primera · Rodada 4","Fora · Audax Italiano · 0–1"]},{"date":"2026-03-01","rating":1363,"change":20,"match":["Liga de Primera · Rodada 5","Fora · Universidad de Concepción · 3–0"]},{"date":"2026-03-07","rating":1381,"change":10,"match":["Liga de Primera · Rodada 6","Casa · Deportes Limache · 1–0"]},{"date":"2026-03-14","rating":1382,"change":4,"match":["Liga de Primera · Rodada 7","Fora · Universidad Católica · 2–2"]},{"date":"2026-04-04","rating":1381,"change":-1,"match":["Liga de Primera · Rodada 8","Casa · Ñublense · 0–0"]},{"date":"2026-04-11","rating":1370,"change":-12,"match":["Liga de Primera · Rodada 9","Fora · La Serena · 0–1"]},{"date":"2026-04-18","rating":1389,"change":2,"match":["Liga de Primera · Rodada 10","Casa · Universidad de Chile · 0–0"]},{"date":"2026-04-26","rating":1401,"change":12,"match":["Liga de Primera · Rodada 11","Casa · Cobresal · 3–1"]},{"date":"2026-05-17","rating":1422,"change":14,"match":["Liga de Primera · Rodada 12","Fora · Deportes Concepción · 2–0"]},{"date":"2026-05-22","rating":1439,"change":3,"match":["Liga de Primera · Rodada 13","Casa · Coquimbo Unido · 1–1"]},{"date":"2026-05-31","rating":1464,"change":16,"match":["Liga de Primera · Rodada 14","Fora · O'Higgins · 3–2"]},{"date":"2026-06-13","rating":1452,"change":-12,"match":["Liga de Primera · Rodada 15","Casa · Palestino · 1–2"]},{"date":"2026-07-27","rating":1450,"change":1,"match":["Liga de Primera · Rodada 16","Fora · Unión La Calera · 1–1"]},{"date":"2026-08-01","rating":1450,"change":-8,"match":["Liga de Primera · Rodada 17","Casa · Colo Colo · 3–4"]},{"date":"2026-08-08","rating":1470,"change":20,"match":["Liga de Primera · Rodada 18","Fora · Huachipato · 4–1"]},{"date":"2026-08-15","rating":1470,"change":-1,"match":["Liga de Primera · Rodada 19","Casa · Audax Italiano · 1–1"]},{"date":"2026-08-24","rating":1467,"change":9,"match":["Liga de Primera · Rodada 20","Casa · Universidad de Concepción · 3–1"]},{"date":"2026-08-29","rating":1486,"change":19,"match":["Liga de Primera · Rodada 21","Fora · Deportes Limache · 3–0"]},{"date":"2026-09-05","rating":1476,"change":-10,"match":["Liga de Primera · Rodada 22","Casa · Universidad Católica · 0–1"]},{"date":"2026-09-12","rating":1493,"change":17,"match":["Liga de Primera · Rodada 23","Fora · Ñublense · 3–1"]},{"date":"2026-10-11","rating":1499,"change":6,"match":["Liga de Primera · Rodada 24","Casa · La Serena · 3–2"]},{"date":"2026-10-26","rating":1491,"change":-8,"match":["Liga de Primera · Rodada 25","Fora · Universidad de Chile · 1–4"]},{"date":"2026-11-01","rating":1492,"change":1,"match":["Liga de Primera · Rodada 26","Fora · Cobresal · 2–2"]},{"date":"2026-11-07","rating":1474,"change":-18,"match":["Liga de Primera · Rodada 27","Casa · Deportes Concepción · 0–2"]},{"date":"2026-11-21","rating":1468,"change":-6,"match":["Liga de Primera · Rodada 28","Fora · Coquimbo Unido · 1–2"]},{"date":"2026-11-29","rating":1466,"change":-2,"match":["Liga de Primera · Rodada 29","Casa · O'Higgins · 2–2"]},{"date":"2026-12-05","rating":1486,"change":20,"match":["Liga de Primera · Rodada 30","Fora · Palestino · 3–0"]},{"date":"2026-12-16","rating":1486,"change":null}]}</script>
+<script>
+  (function () {
+    var data = JSON.parse(document.getElementById("club-data").textContent);
+    var box = document.getElementById("club-chart");
+    var pts = data.points, days = pts.map(function (p) { return HubCharts.day(p.date); });
+    var chart, svg, tip, cross, dot, g, drawnWidth = 0;
+    function draw() {
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      chart = HubCharts.lineChart({
+        series: [{ name: "", slot: 1, points: pts.map(function (p, i) { return [days[i], p.rating]; }) }],
+        labels: false,
+        width: width,
+        height: width < 600 ? 240 : 320,
+        aria: "Rating do time depois de cada jogo, desde 2019",
+      });
+      box.innerHTML = chart.svg + '<div class="evo-tip" hidden></div>';
+      svg = box.querySelector("svg"); tip = box.querySelector(".evo-tip");
+      cross = svg.querySelector(".cross"); dot = svg.querySelector(".dot"); g = chart.geom;
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        tip.hidden = true;
+        cross.setAttribute("visibility", "hidden");
+        dot.setAttribute("visibility", "hidden");
+      });
+    }
+    var months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+    function esc(t) {
+      return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function hover(e) {
+      var rect = svg.getBoundingClientRect();
+      var sx = (e.clientX - rect.left) * g.width / rect.width;
+      var i = HubCharts.nearest(days, g.dayAt(sx)), p = pts[i];
+      if (i < 0) return;
+      var x = g.x(days[i]), y = g.y(p.rating);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible");
+      var change = p.change === null ? "" : ' <span class="' + (p.change > 0 ? "up" : p.change < 0 ? "down" : "") + '">(' +
+        (p.change > 0 ? "+" : p.change < 0 ? "−" : "") + Math.abs(p.change) + ")</span>";
+      tip.innerHTML = "<strong>" + (p.match ? when(p.date) : "Hoje") + "</strong>" +
+        (p.match ? esc(p.match[0]) + "<br>" + esc(p.match[1]) + "<br>" : "") + "Rating " + p.rating + change;
+      tip.hidden = false;
+      var wrap = box.getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    draw();
+    window.addEventListener("resize", draw);
+  })();
+</script>
+
+</body>
+</html>
