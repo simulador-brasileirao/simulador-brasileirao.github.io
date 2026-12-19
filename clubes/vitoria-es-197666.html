@@ -821,13 +821,43 @@
     return labels;
   }
 
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  /** A line and label at each new year (charts over several years). */
+  function yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H) {
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+  }
+
+  /** A line and label at each month start after the first day (charts within a season). */
+  function monthTicks(out, xMin, xMax, x, mt, ph, H) {
+    var d = new Date(xMin * DAY_MS);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;; m++) {
+      if (m === 12) { m = 0; y++; }
+      var start = Math.round(Date.UTC(y, m, 1) / DAY_MS);
+      if (start > xMax) break;
+      var xd = x(start);
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + MONTHS[m] + "</text>");
+    }
+  }
+
   /**
    * A rating chart: one line per series, over dates.
    *
    * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
    *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
    * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
-   *   end (default true); spec.aria: accessible description
+   *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
+   *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
+   *   value (default String); spec.months: label month starts instead of years
    *
    * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
    * height, for the page's crosshair and tooltip.
@@ -845,25 +875,25 @@
       });
     });
     var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
-    var step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
-    var yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
-    var yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
-    if (yHi === yLo) yHi = yLo + step;
+    var fmt = spec.format || String;
+    var step, yLo, yHi;
+    if (spec.yRange) {
+      yLo = spec.yRange[0]; yHi = spec.yRange[1]; step = spec.yRange[2];
+    } else {
+      step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+      yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+      yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+      if (yHi === yLo) yHi = yLo + step;
+    }
     var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
     var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
     var out = [];
     for (var g = yLo; g <= yHi; g += step) {
       out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
-      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>");
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + esc(fmt(g)) + "</text>");
     }
-    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
-    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
-    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
-    for (var yr = first + 1; yr <= last; yr++) {
-      var xd = x(day(yr + "-01-01"));
-      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
-      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
-    }
+    if (spec.months) monthTicks(out, xMin, xMax, x, mt, ph, H);
+    else yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H);
     var path = function (points) {
       var parts = [], cur = [];
       points.forEach(function (p) {
@@ -888,7 +918,7 @@
       for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
       if (!end) return;
       out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
-      labels.push({ y: y(end[1]), c: c, text: s.name + " " + end[1] });
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + fmt(end[1]) });
     });
     if (withLabels) {
       spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
