@@ -148,6 +148,7 @@
     text-wrap: balance;
   }
   .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
   .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
   .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
   .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
@@ -745,10 +746,10 @@
     <div>
       <a class="eyebrow back" href="/#ranking">← Futebol sul-americano</a>
       <h1>Capivariano</h1>
-      <p class="meta">Brasil. Atualizado em 19 dez 2026.</p>
+      <p class="meta">Brasil. Atualizado em 20 dez 2026.</p>
     </div>
   </header>
-  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1412</strong><span class="sub">rating nacional −332 · nível do país 1744</span></div><div class="tile"><span class="k">Ranking</span><strong>186º</strong><span class="sub">na América do Sul · 86º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−2</strong><span class="sub">variação do rating</span></div></div>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1412</strong><span class="sub">rating nacional −355 · nível do país 1767</span></div><div class="tile"><span class="k">Ranking</span><strong>185º</strong><span class="sub">na América do Sul · 86º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−2</strong><span class="sub">variação do rating</span></div></div>
   <section class="panel hub-comp">
     <h2>Rating desde 2019</h2>
     <div class="club-chart" id="club-chart"></div>
@@ -944,7 +945,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
-<script id="club-data" type="application/json">{"points":[{"date":"2026-01-10","rating":1366,"change":-20,"match":["Paulista · Rodada 1","Fora · São Bernardo · 0–4"]},{"date":"2026-01-13","rating":1388,"change":22,"match":["Paulista · Rodada 2","Casa · Portuguesa · 1–0"]},{"date":"2026-01-17","rating":1417,"change":29,"match":["Paulista · Rodada 3","Casa · Ponte Preta · 2–0"]},{"date":"2026-01-21","rating":1418,"change":1,"match":["Paulista · Rodada 4","Fora · Noroeste · 1–1"]},{"date":"2026-01-25","rating":1391,"change":-27,"match":["Paulista · Rodada 5","Casa · Primavera SP · 1–2"]},{"date":"2026-02-05","rating":1383,"change":-8,"match":["Paulista · Rodada 6","Fora · Corinthians · 0–3"]},{"date":"2026-02-08","rating":1401,"change":18,"match":["Paulista · Rodada 7","Casa · Mirassol · 1–0"]},{"date":"2026-02-15","rating":1415,"change":14,"match":["Paulista · Rodada 8","Fora · Botafogo SP · 1–0"]},{"date":"2026-02-21","rating":1394,"change":-3,"match":["Paulista · Quartas de final","Fora · Palmeiras · 0–4"]},{"date":"2026-12-19","rating":1412,"change":null}]}</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2026-01-10","rating":1366,"change":-20,"match":["Paulista · Rodada 1","Fora · São Bernardo · 0–4"]},{"date":"2026-01-13","rating":1388,"change":22,"match":["Paulista · Rodada 2","Casa · Portuguesa · 1–0"]},{"date":"2026-01-17","rating":1417,"change":29,"match":["Paulista · Rodada 3","Casa · Ponte Preta · 2–0"]},{"date":"2026-01-21","rating":1418,"change":1,"match":["Paulista · Rodada 4","Fora · Noroeste · 1–1"]},{"date":"2026-01-25","rating":1391,"change":-27,"match":["Paulista · Rodada 5","Casa · Primavera SP · 1–2"]},{"date":"2026-02-05","rating":1383,"change":-8,"match":["Paulista · Rodada 6","Fora · Corinthians · 0–3"]},{"date":"2026-02-08","rating":1401,"change":18,"match":["Paulista · Rodada 7","Casa · Mirassol · 1–0"]},{"date":"2026-02-15","rating":1415,"change":14,"match":["Paulista · Rodada 8","Fora · Botafogo SP · 1–0"]},{"date":"2026-02-21","rating":1394,"change":-3,"match":["Paulista · Quartas de final","Fora · Palmeiras · 0–4"]},{"date":"2026-12-20","rating":1412,"change":null}]}</script>
 <script>
   (function () {
     var data = JSON.parse(document.getElementById("club-data").textContent);

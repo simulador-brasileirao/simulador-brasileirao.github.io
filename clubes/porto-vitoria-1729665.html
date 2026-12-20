@@ -148,6 +148,7 @@
     text-wrap: balance;
   }
   .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
   .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
   .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
   .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
@@ -745,10 +746,10 @@
     <div>
       <a class="eyebrow back" href="/#ranking">← Futebol sul-americano</a>
       <h1>Porto Vitória</h1>
-      <p class="meta">Série D · Brasil. Atualizado em 19 dez 2026.</p>
+      <p class="meta">Série D · Brasil. Atualizado em 20 dez 2026.</p>
     </div>
   </header>
-  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1380</strong><span class="sub">rating nacional −364 · nível do país 1744</span></div><div class="tile"><span class="k">Ranking</span><strong>229º</strong><span class="sub">na América do Sul · 114º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−2</strong><span class="sub">variação do rating</span></div></div>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1380</strong><span class="sub">rating nacional −387 · nível do país 1767</span></div><div class="tile"><span class="k">Ranking</span><strong>228º</strong><span class="sub">na América do Sul · 114º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−2</strong><span class="sub">variação do rating</span></div></div>
   <section class="panel hub-comp">
     <h2>Rating desde 2019</h2>
     <div class="club-chart" id="club-chart"></div>
@@ -944,7 +945,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
-<script id="club-data" type="application/json">{"points":[{"date":"2025-04-19","rating":1462,"change":0,"match":["Série D · Rodada 1","Casa · Nova Iguaçu · 1–1"]},{"date":"2025-04-26","rating":1444,"change":0,"match":["Série D · Rodada 2","Fora · Pouso Alegre · 1–1"]},{"date":"2025-05-03","rating":1420,"change":-24,"match":["Série D · Rodada 3","Fora · Rio Branco ES · 0–2"]},{"date":"2025-05-10","rating":1401,"change":26,"match":["Série D · Rodada 4","Casa · Água Santa · 2–0"]},{"date":"2025-05-17","rating":1388,"change":-35,"match":["Série D · Rodada 5","Casa · Portuguesa · 1–3"]},{"date":"2025-05-24","rating":1371,"change":-17,"match":["Série D · Rodada 6","Fora · Maricá · 1–2"]},{"date":"2025-05-31","rating":1396,"change":24,"match":["Série D · Rodada 7","Casa · Boavista RJ · 2–0"]},{"date":"2025-06-07","rating":1423,"change":27,"match":["Série D · Rodada 8","Fora · Boavista RJ · 1–0"]},{"date":"2025-06-14","rating":1419,"change":-4,"match":["Série D · Rodada 9","Casa · Maricá · 0–0"]},{"date":"2025-06-28","rating":1401,"change":-18,"match":["Série D · Rodada 10","Fora · Portuguesa · 1–2"]},{"date":"2025-07-05","rating":1403,"change":2,"match":["Série D · Rodada 11","Fora · Água Santa · 0–0"]},{"date":"2025-07-12","rating":1390,"change":-13,"match":["Série D · Rodada 12","Casa · Rio Branco ES · 0–1"]},{"date":"2025-07-19","rating":1391,"change":11,"match":["Série D · Rodada 13","Casa · Pouso Alegre · 3–0"]},{"date":"2025-07-26","rating":1376,"change":3,"match":["Série D · Rodada 14","Fora · Nova Iguaçu · 1–1"]},{"date":"2026-03-04","rating":1367,"change":-8,"match":["Copa do Brasil · Rodada 2","Fora · Avaí · 0–3"]},{"date":"2026-12-19","rating":1380,"change":null}]}</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2025-04-19","rating":1462,"change":0,"match":["Série D · Rodada 1","Casa · Nova Iguaçu · 1–1"]},{"date":"2025-04-26","rating":1444,"change":0,"match":["Série D · Rodada 2","Fora · Pouso Alegre · 1–1"]},{"date":"2025-05-03","rating":1420,"change":-24,"match":["Série D · Rodada 3","Fora · Rio Branco ES · 0–2"]},{"date":"2025-05-10","rating":1401,"change":26,"match":["Série D · Rodada 4","Casa · Água Santa · 2–0"]},{"date":"2025-05-17","rating":1388,"change":-35,"match":["Série D · Rodada 5","Casa · Portuguesa · 1–3"]},{"date":"2025-05-24","rating":1371,"change":-17,"match":["Série D · Rodada 6","Fora · Maricá · 1–2"]},{"date":"2025-05-31","rating":1396,"change":24,"match":["Série D · Rodada 7","Casa · Boavista RJ · 2–0"]},{"date":"2025-06-07","rating":1423,"change":27,"match":["Série D · Rodada 8","Fora · Boavista RJ · 1–0"]},{"date":"2025-06-14","rating":1419,"change":-4,"match":["Série D · Rodada 9","Casa · Maricá · 0–0"]},{"date":"2025-06-28","rating":1401,"change":-18,"match":["Série D · Rodada 10","Fora · Portuguesa · 1–2"]},{"date":"2025-07-05","rating":1403,"change":2,"match":["Série D · Rodada 11","Fora · Água Santa · 0–0"]},{"date":"2025-07-12","rating":1390,"change":-13,"match":["Série D · Rodada 12","Casa · Rio Branco ES · 0–1"]},{"date":"2025-07-19","rating":1391,"change":11,"match":["Série D · Rodada 13","Casa · Pouso Alegre · 3–0"]},{"date":"2025-07-26","rating":1376,"change":3,"match":["Série D · Rodada 14","Fora · Nova Iguaçu · 1–1"]},{"date":"2026-03-04","rating":1367,"change":-8,"match":["Copa do Brasil · Rodada 2","Fora · Avaí · 0–3"]},{"date":"2026-12-20","rating":1380,"change":null}]}</script>
 <script>
   (function () {
     var data = JSON.parse(document.getElementById("club-data").textContent);
