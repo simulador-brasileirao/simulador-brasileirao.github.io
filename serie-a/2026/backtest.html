@@ -182,22 +182,23 @@
     box-shadow: var(--shadow);
     padding: 8px 12px;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "title strip status clear" "gen gen gen gen";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
     align-items: center;
     gap: 6px 12px;
   }
-  /* Narrow screens: the buttons (up to four) get a row of their own. */
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
   @media (max-width: 1080px) {
     .scenario {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      grid-template-areas: "title strip status" "clear clear clear" "gen gen gen";
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
     }
   }
   @media (max-width: 640px) {
     .scenario {
       grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas: "title status" "clear clear" "strip strip" "gen gen";
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
     }
   }
   .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
@@ -211,6 +212,7 @@
   .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
   .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
   .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
   .plaus.low::before {
     content: "!";
     display: inline-flex;
@@ -228,7 +230,7 @@
   .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
   @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
   @media (max-width: 640px) {
-    .scenario .status { flex-wrap: wrap; justify-content: flex-end; gap: 0 8px; white-space: normal; text-align: right; }
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
     .scenario-actions { justify-content: flex-start; }
     .scenario-actions .btn-clear { padding: 5px 10px; }
   }
