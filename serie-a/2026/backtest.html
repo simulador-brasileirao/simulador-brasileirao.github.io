@@ -403,6 +403,16 @@
   .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
   .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
   .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
   .teamcell { font-weight: 600; }
