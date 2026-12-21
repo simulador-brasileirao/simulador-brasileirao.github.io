@@ -817,6 +817,13 @@
   }
 
   /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  /** Index of the last day at or before d (the first when d is before them all). */
+  function atOrBefore(days, d) {
+    var k = 0;
+    for (var i = 0; i < days.length; i++) if (days[i] <= d) k = i;
+    return k;
+  }
+
   function nearest(days, d) {
     if (!days.length) return -1;
     var lo = 0, hi = days.length - 1;
@@ -878,7 +885,9 @@
    * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
    *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
    *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
-   *   value (default String); spec.months: label month starts instead of years
+   *   value (default String); spec.months: label month starts instead of years;
+   *   spec.steps: each value holds until the next point, then the line jumps (for values
+   *   recorded on some days only)
    *
    * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
    * height, for the page's crosshair and tooltip.
@@ -921,7 +930,11 @@
         if (p[1] === null) {
           if (cur.length) parts.push(cur);
           cur = [];
-        } else cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        } else {
+          // Steps: the last value holds until this day, then the line jumps to the new one.
+          if (spec.steps && cur.length) cur.push(x(p[0]).toFixed(1) + "," + cur[cur.length - 1].split(",")[1]);
+          cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        }
       });
       if (cur.length) parts.push(cur);
       return parts.map(function (c) { return "M" + c.join("L"); }).join("");
@@ -960,7 +973,7 @@
     };
   }
 
-  var api = { day: day, gridStep: gridStep, nearest: nearest, spreadLabels: spreadLabels, lineChart: lineChart };
+  var api = { day: day, gridStep: gridStep, nearest: nearest, atOrBefore: atOrBefore, spreadLabels: spreadLabels, lineChart: lineChart };
   root.HubCharts = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1032,7 +1045,7 @@
       });
       series.sort(function (a, b) { return (a.slot ? 1 : 0) - (b.slot ? 1 : 0); });  // highlighted on top
       var chart = HubCharts.lineChart({
-        series: series, width: width, height: width < 600 ? 280 : 360, labels: width >= 600,
+        series: series, width: width, height: width < 600 ? 280 : 360, labels: width >= 600, steps: true,
         yRange: [0, 100, 25], months: true, format: fmt,
         aria: "Chance de cada clube ao longo da Copa",
       });
@@ -1050,7 +1063,8 @@
       var svg = e.currentTarget, rect = svg.getBoundingClientRect(), tip = document.getElementById("cup-hist-tip");
       var cross = svg.querySelector(".cross");
       if (!lit.length) { tip.hidden = true; cross.setAttribute("visibility", "hidden"); return; }
-      var k = HubCharts.nearest(days, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
+      // Step lines: the value in force at the pointer is the last recorded day's.
+      var k = HubCharts.atOrBefore(days, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
       var x = geom.x(days[k]);
       cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
       var shown = lit.slice().sort(function (a, b) { return (H.clubs[b][stage][k] || 0) - (H.clubs[a][stage][k] || 0); });
