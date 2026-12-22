@@ -768,6 +768,13 @@
   .hub .tour-games button.pick:enabled { cursor: pointer; }
   .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
   .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
   .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
   .tour-round summary { cursor: pointer; font-weight: 600; }
   .tour-round summary small { color: var(--ink-3); font-weight: 400; }
