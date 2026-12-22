@@ -447,7 +447,7 @@
   .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
   .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
   .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
-  #km-gx-select, #hist-gx-select { font-size: 13px; padding: 3px 4px; }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
   .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
   .km-summary b { color: var(--ink); }
   .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
@@ -520,6 +520,8 @@
   .str-table td.l { font-weight: 600; }
   .str-table tbody tr { cursor: default; }
   .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
   .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
   .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
   .evo-tip strong { display: block; margin-bottom: 4px; }
