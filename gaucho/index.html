@@ -761,7 +761,28 @@
   .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
   #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
   #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
   @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
     .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
     .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
     .cup-table th { font-size: 10px; letter-spacing: 0; }
@@ -780,14 +801,771 @@
       <p class="meta">Outras edições: <a href="/gaucho/2026/">2026</a>.</p>
     </div>
   </header>
-  <section class="panel hub-comp"><h2>Chances</h2><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp c-next">Quartas</th><th class="cp">Semi</th><th class="cp">Final</th><th class="cp">Título</th><th class="cp c-first">Quadr.</th><th class="cp">Queda</th></tr></thead><tbody><tr><td class="l club"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="c-rating">1719</td><td class="cp cp-hi c-next">93%</td><td class="cp cp-hi">76%</td><td class="cp cp-hi">53%</td><td class="cp ">33%</td><td class="cp  c-first">8%</td><td class="cp "><1%</td></tr><tr><td class="l club"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="c-rating">1686</td><td class="cp cp-hi c-next">97%</td><td class="cp cp-hi">72%</td><td class="cp cp-hi">52%</td><td class="cp ">29%</td><td class="cp  c-first">3%</td><td class="cp "><1%</td></tr><tr><td class="l club"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="c-rating">1722</td><td class="cp cp-hi c-next">84%</td><td class="cp cp-hi">59%</td><td class="cp ">42%</td><td class="cp ">25%</td><td class="cp  c-first">16%</td><td class="cp "><1%</td></tr><tr><td class="l club"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="c-rating">1464</td><td class="cp cp-hi c-next">83%</td><td class="cp ">37%</td><td class="cp ">17%</td><td class="cp ">5%</td><td class="cp  c-first">17%</td><td class="cp ">3%</td></tr><tr><td class="l club"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="c-rating">1419</td><td class="cp cp-hi c-next">87%</td><td class="cp ">48%</td><td class="cp ">15%</td><td class="cp ">4%</td><td class="cp  c-first">13%</td><td class="cp ">4%</td></tr><tr><td class="l club"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="c-rating">1401</td><td class="cp cp-hi c-next">65%</td><td class="cp ">24%</td><td class="cp ">5%</td><td class="cp ">1%</td><td class="cp  c-first">35%</td><td class="cp ">17%</td></tr><tr><td class="l club"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="c-rating">1358</td><td class="cp cp-hi c-next">52%</td><td class="cp ">13%</td><td class="cp ">4%</td><td class="cp ">1%</td><td class="cp  c-first">48%</td><td class="cp ">20%</td></tr><tr><td class="l club"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="c-rating">1368</td><td class="cp cp-hi c-next">67%</td><td class="cp ">24%</td><td class="cp ">4%</td><td class="cp ">1%</td><td class="cp  c-first">33%</td><td class="cp ">16%</td></tr><tr><td class="l club">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="c-rating">1250</td><td class="cp cp-hi c-next">61%</td><td class="cp ">21%</td><td class="cp ">3%</td><td class="cp ">1%</td><td class="cp  c-first">39%</td><td class="cp ">20%</td></tr><tr><td class="l club"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="c-rating">1342</td><td class="cp  c-next">47%</td><td class="cp ">11%</td><td class="cp ">3%</td><td class="cp "><1%</td><td class="cp cp-hi c-first">53%</td><td class="cp ">25%</td></tr><tr><td class="l club"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="c-rating">1317</td><td class="cp  c-next">37%</td><td class="cp ">8%</td><td class="cp ">2%</td><td class="cp "><1%</td><td class="cp cp-hi c-first">63%</td><td class="cp ">36%</td></tr><tr><td class="l club"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="c-rating">1257</td><td class="cp  c-next">29%</td><td class="cp ">6%</td><td class="cp ">1%</td><td class="cp cp-zero">–</td><td class="cp cp-hi c-first">71%</td><td class="cp cp-hi">60%</td></tr></tbody></table></div><p class="note">Chance de chegar a cada fase, de ganhar o título, de ir ao quadrangular do rebaixamento e de cair.</p></section><section class="panel hub-comp"><h2>Primeira fase</h2><div class="cup-groups"><div class="cup-group"><h3>Grupo A</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/caxias-172206.html">Caxias</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">5</td><td class="l club">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div><div class="cup-group"><h3>Grupo B</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/internacional-8702.html">Internacional</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/juventude-10274.html">Juventude</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div></div><details open><summary>Jogos</summary><h3>1ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">9 jan 2027</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-ch">15% · 25% · 60%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:15"></i><i class="d" style="flex:25"></i><i class="a" style="flex:60"></i></div></td></tr><tr><td class="g-date">9 jan 2027</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-ch">48% · 27% · 25%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:27"></i><i class="a" style="flex:25"></i></div></td></tr><tr><td class="g-date">9 jan 2027</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-score">x</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-ch">40% · 30% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">9 jan 2027</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-ch">48% · 28% · 24%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:28"></i><i class="a" style="flex:24"></i></div></td></tr><tr><td class="g-date">9 jan 2027</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-ch">14% · 26% · 60%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:26"></i><i class="a" style="flex:60"></i></div></td></tr><tr><td class="g-date">9 jan 2027</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-ch">53% · 30% · 17%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:53"></i><i class="d" style="flex:30"></i><i class="a" style="flex:17"></i></div></td></tr></tbody></table><h3>2ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-ch">26% · 32% · 42%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:26"></i><i class="d" style="flex:32"></i><i class="a" style="flex:42"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-score">x</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-ch">44% · 30% · 26%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:30"></i><i class="a" style="flex:26"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-ch">79% · 14% · 7%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:79"></i><i class="d" style="flex:14"></i><i class="a" style="flex:7"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-ch">27% · 29% · 44%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:29"></i><i class="a" style="flex:44"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-ch">59% · 27% · 14%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:27"></i><i class="a" style="flex:14"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-ch">77% · 16% · 7%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:77"></i><i class="d" style="flex:16"></i><i class="a" style="flex:7"></i></div></td></tr></tbody></table><h3>3ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-ch">89% · 8% · 3%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:89"></i><i class="d" style="flex:8"></i><i class="a" style="flex:3"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-ch">25% · 29% · 46%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:25"></i><i class="d" style="flex:29"></i><i class="a" style="flex:46"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-ch">63% · 22% · 15%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:63"></i><i class="d" style="flex:22"></i><i class="a" style="flex:15"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-ch">31% · 33% · 36%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:33"></i><i class="a" style="flex:36"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-ch">37% · 33% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:37"></i><i class="d" style="flex:33"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-score">x</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-ch">64% · 23% · 13%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:64"></i><i class="d" style="flex:23"></i><i class="a" style="flex:13"></i></div></td></tr></tbody></table><h3>4ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-ch">31% · 32% · 37%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:32"></i><i class="a" style="flex:37"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-ch">31% · 27% · 42%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:27"></i><i class="a" style="flex:42"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-ch">42% · 29% · 29%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:29"></i><i class="a" style="flex:29"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-ch">36% · 33% · 31%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:36"></i><i class="d" style="flex:33"></i><i class="a" style="flex:31"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-ch">41% · 33% · 26%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:33"></i><i class="a" style="flex:26"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-score">x</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-ch">27% · 27% · 46%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:27"></i><i class="a" style="flex:46"></i></div></td></tr></tbody></table><h3>5ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-ch">68% · 21% · 11%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:68"></i><i class="d" style="flex:21"></i><i class="a" style="flex:11"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-ch">27% · 32% · 41%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:32"></i><i class="a" style="flex:41"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-score">x</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-ch">14% · 22% · 64%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:22"></i><i class="a" style="flex:64"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-ch">39% · 31% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:39"></i><i class="d" style="flex:31"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-ch">26% · 29% · 45%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:26"></i><i class="d" style="flex:29"></i><i class="a" style="flex:45"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-ch">39% · 33% · 28%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:39"></i><i class="d" style="flex:33"></i><i class="a" style="flex:28"></i></div></td></tr></tbody></table><h3>6ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="g-ch">42% · 30% · 28%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:30"></i><i class="a" style="flex:28"></i></div></td></tr><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="g-ch">61% · 25% · 14%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:61"></i><i class="d" style="flex:25"></i><i class="a" style="flex:14"></i></div></td></tr><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="g-ch">63% · 24% · 13%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:63"></i><i class="d" style="flex:24"></i><i class="a" style="flex:13"></i></div></td></tr><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="g-ch">43% · 29% · 28%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></td></tr><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="g-score">x</td><td class="l">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="g-ch">40% · 30% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">31 jan 2027</td><td class="l"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="g-ch">59% · 26% · 15%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:26"></i><i class="a" style="flex:15"></i></div></td></tr></tbody></table></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante. Os 4 primeiros de cada grupo vão às quartas; os dois últimos, ao quadrangular.</p></section>
+  <section class="panel hub-comp"><h2>Chances</h2><p class="note tour-hint" hidden>Escolha resultados nos jogos desta página: as chances são simuladas de novo na hora, e o link guarda as suas escolhas.</p><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp c-next">Quartas</th><th class="cp">Semi</th><th class="cp">Final</th><th class="cp">Título</th><th class="cp c-next">Quadr.</th><th class="cp">Queda</th></tr></thead><tbody><tr><td class="l club"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td class="c-rating">1719</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="9769">93%</td><td class="cp cp-hi" data-chance="semi" data-club="9769">76%</td><td class="cp cp-hi" data-chance="final" data-club="9769">52%</td><td class="cp" data-chance="champion" data-club="9769">32%</td><td class="cp c-next" data-chance="grupo_x" data-club="9769">7%</td><td class="cp" data-chance="relegated" data-club="9769"><1%</td></tr><tr><td class="l club"><a href="/clubes/internacional-8702.html">Internacional</a></td><td class="c-rating">1686</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="8702">97%</td><td class="cp cp-hi" data-chance="semi" data-club="8702">72%</td><td class="cp cp-hi" data-chance="final" data-club="8702">52%</td><td class="cp" data-chance="champion" data-club="8702">29%</td><td class="cp c-next" data-chance="grupo_x" data-club="8702">3%</td><td class="cp" data-chance="relegated" data-club="8702"><1%</td></tr><tr><td class="l club"><a href="/clubes/juventude-10274.html">Juventude</a></td><td class="c-rating">1722</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="10274">85%</td><td class="cp cp-hi" data-chance="semi" data-club="10274">59%</td><td class="cp" data-chance="final" data-club="10274">41%</td><td class="cp" data-chance="champion" data-club="10274">25%</td><td class="cp c-next" data-chance="grupo_x" data-club="10274">15%</td><td class="cp" data-chance="relegated" data-club="10274"><1%</td></tr><tr><td class="l club"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td class="c-rating">1464</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="197885">83%</td><td class="cp" data-chance="semi" data-club="197885">37%</td><td class="cp" data-chance="final" data-club="197885">17%</td><td class="cp" data-chance="champion" data-club="197885">5%</td><td class="cp c-next" data-chance="grupo_x" data-club="197885">17%</td><td class="cp" data-chance="relegated" data-club="197885">2%</td></tr><tr><td class="l club"><a href="/clubes/caxias-172206.html">Caxias</a></td><td class="c-rating">1419</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="172206">86%</td><td class="cp" data-chance="semi" data-club="172206">49%</td><td class="cp" data-chance="final" data-club="172206">16%</td><td class="cp" data-chance="champion" data-club="172206">5%</td><td class="cp c-next" data-chance="grupo_x" data-club="172206">14%</td><td class="cp" data-chance="relegated" data-club="172206">4%</td></tr><tr><td class="l club"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td class="c-rating">1401</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="197889">64%</td><td class="cp" data-chance="semi" data-club="197889">24%</td><td class="cp" data-chance="final" data-club="197889">5%</td><td class="cp" data-chance="champion" data-club="197889">1%</td><td class="cp c-next" data-chance="grupo_x" data-club="197889">36%</td><td class="cp" data-chance="relegated" data-club="197889">18%</td></tr><tr><td class="l club"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td class="c-rating">1368</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="1698776">66%</td><td class="cp" data-chance="semi" data-club="1698776">25%</td><td class="cp" data-chance="final" data-club="1698776">5%</td><td class="cp" data-chance="champion" data-club="1698776">1%</td><td class="cp c-next" data-chance="grupo_x" data-club="1698776">34%</td><td class="cp" data-chance="relegated" data-club="1698776">16%</td></tr><tr><td class="l club"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td class="c-rating">1358</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="197883">51%</td><td class="cp" data-chance="semi" data-club="197883">13%</td><td class="cp" data-chance="final" data-club="197883">4%</td><td class="cp" data-chance="champion" data-club="197883">1%</td><td class="cp c-next" data-chance="grupo_x" data-club="197883">49%</td><td class="cp" data-chance="relegated" data-club="197883">20%</td></tr><tr><td class="l club">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="c-rating">1250</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="408537">61%</td><td class="cp" data-chance="semi" data-club="408537">21%</td><td class="cp" data-chance="final" data-club="408537">3%</td><td class="cp" data-chance="champion" data-club="408537"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="408537">39%</td><td class="cp" data-chance="relegated" data-club="408537">20%</td></tr><tr><td class="l club"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td class="c-rating">1342</td><td class="cp c-next" data-chance="quarter" data-club="197890">47%</td><td class="cp" data-chance="semi" data-club="197890">11%</td><td class="cp" data-chance="final" data-club="197890">3%</td><td class="cp" data-chance="champion" data-club="197890"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="197890">53%</td><td class="cp" data-chance="relegated" data-club="197890">25%</td></tr><tr><td class="l club"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td class="c-rating">1317</td><td class="cp c-next" data-chance="quarter" data-club="162165">36%</td><td class="cp" data-chance="semi" data-club="162165">7%</td><td class="cp" data-chance="final" data-club="162165">1%</td><td class="cp" data-chance="champion" data-club="162165"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="162165">64%</td><td class="cp" data-chance="relegated" data-club="162165">36%</td></tr><tr><td class="l club"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td class="c-rating">1257</td><td class="cp c-next" data-chance="quarter" data-club="1320332">30%</td><td class="cp" data-chance="semi" data-club="1320332">6%</td><td class="cp" data-chance="final" data-club="1320332">1%</td><td class="cp" data-chance="champion" data-club="1320332"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="1320332">70%</td><td class="cp cp-hi" data-chance="relegated" data-club="1320332">58%</td></tr></tbody></table></div><p class="note">Chance de chegar a cada fase, de ganhar o título, de ir ao quadrangular do rebaixamento e de cair.</p></section><section class="panel hub-comp"><h2>Primeira fase</h2><div class="cup-groups"><div class="cup-group"><h3>Grupo A</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/caxias-172206.html">Caxias</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="172206">8</td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/gremio-9769.html">Grêmio</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="9769">10</td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/guarany-de-bage-1320332.html">Guarany de Bagé</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="1320332">4</td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/monsoon-1698776.html">Monsoon</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="1698776">7</td></tr><tr><td class="grp-pos">5</td><td class="l club">Passo Fundo<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="408537">6</td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/sao-jose-rs-197889.html">São José-RS</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="197889">6</td></tr></tbody></table></div><div class="cup-group"><h3>Grupo B</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/brasil-de-pelotas-162165.html">Brasil de Pelotas</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="162165">7</td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/internacional-8702.html">Internacional</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="8702">13</td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/juventude-10274.html">Juventude</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="10274">11</td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/novo-hamburgo-197883.html">Novo Hamburgo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="197883">8</td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/sao-luiz-197890.html">São Luiz</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="197890">8</td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/ypiranga-rs-197885.html">Ypiranga RS</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="197885">10</td></tr></tbody></table></div></div><h3>Jogos</h3><details class="tour-round" open><summary>1ª rodada <small>9 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025162"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="São José-RS × Internacional"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">15%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">25%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">60%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:15"></i><i class="d" style="flex:25"></i><i class="a" style="flex:60"></i></div></article><article class="fx" data-match="1000025163"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Grêmio × Ypiranga RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">48%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">25%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:27"></i><i class="a" style="flex:25"></i></div></article><article class="fx" data-match="1000025164"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Passo Fundo × Novo Hamburgo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">40%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000025165"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Monsoon × Brasil de Pelotas"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">48%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">24%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:28"></i><i class="a" style="flex:24"></i></div></article><article class="fx" data-match="1000025166"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Guarany de Bagé × Juventude"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">14%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">60%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:26"></i><i class="a" style="flex:60"></i></div></article><article class="fx" data-match="1000025167"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Caxias × São Luiz"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">53%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">17%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:53"></i><i class="d" style="flex:30"></i><i class="a" style="flex:17"></i></div></article></div></details><details class="tour-round" open><summary>2ª rodada <small>13 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025168"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Brasil de Pelotas × Caxias"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">26%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">32%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">42%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:26"></i><i class="d" style="flex:32"></i><i class="a" style="flex:42"></i></div></article><article class="fx" data-match="1000025169"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="São Luiz × Passo Fundo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:30"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000025170"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Internacional × Monsoon"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">79%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">14%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">7%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:79"></i><i class="d" style="flex:14"></i><i class="a" style="flex:7"></i></div></article><article class="fx" data-match="1000025171"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Novo Hamburgo × Grêmio"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">27%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">44%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:29"></i><i class="a" style="flex:44"></i></div></article><article class="fx" data-match="1000025172"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Juventude × São José-RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">59%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">14%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:27"></i><i class="a" style="flex:14"></i></div></article><article class="fx" data-match="1000025173"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Ypiranga RS × Guarany de Bagé"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">77%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">16%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">7%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:77"></i><i class="d" style="flex:16"></i><i class="a" style="flex:7"></i></div></article></div></details><details class="tour-round"><summary>3ª rodada <small>16 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025174"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Internacional × Guarany de Bagé"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">89%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">8%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">3%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:89"></i><i class="d" style="flex:8"></i><i class="a" style="flex:3"></i></div></article><article class="fx" data-match="1000025175"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="São Luiz × Grêmio"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">25%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">46%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:25"></i><i class="d" style="flex:29"></i><i class="a" style="flex:46"></i></div></article><article class="fx" data-match="1000025176"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Ypiranga RS × Monsoon"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">63%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">15%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:63"></i><i class="d" style="flex:22"></i><i class="a" style="flex:15"></i></div></article><article class="fx" data-match="1000025177"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Novo Hamburgo × Caxias"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">31%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">33%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">36%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:33"></i><i class="a" style="flex:36"></i></div></article><article class="fx" data-match="1000025178"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Brasil de Pelotas × São José-RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">37%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">33%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:37"></i><i class="d" style="flex:33"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000025179"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Juventude × Passo Fundo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">64%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">13%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:64"></i><i class="d" style="flex:23"></i><i class="a" style="flex:13"></i></div></article></div></details><details class="tour-round"><summary>4ª rodada <small>20 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025180"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Guarany de Bagé × Brasil de Pelotas"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">31%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">32%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">37%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:32"></i><i class="a" style="flex:37"></i></div></article><article class="fx" data-match="1000025181"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Grêmio × Internacional"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">31%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">42%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:27"></i><i class="a" style="flex:42"></i></div></article><article class="fx" data-match="1000025182"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Monsoon × Novo Hamburgo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">42%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">29%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:29"></i><i class="a" style="flex:29"></i></div></article><article class="fx" data-match="1000025183"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Caxias × Juventude"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">36%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">33%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">31%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:36"></i><i class="d" style="flex:33"></i><i class="a" style="flex:31"></i></div></article><article class="fx" data-match="1000025184"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="São José-RS × São Luiz"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">41%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">33%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:33"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000025185"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Passo Fundo × Ypiranga RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">27%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">46%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:27"></i><i class="a" style="flex:46"></i></div></article></div></details><details class="tour-round"><summary>5ª rodada <small>23 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025186"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Grêmio × Brasil de Pelotas"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">68%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">11%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:68"></i><i class="d" style="flex:21"></i><i class="a" style="flex:11"></i></div></article><article class="fx" data-match="1000025187"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Guarany de Bagé × São Luiz"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">27%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">32%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">41%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:32"></i><i class="a" style="flex:41"></i></div></article><article class="fx" data-match="1000025188"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Passo Fundo × Internacional"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">14%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">64%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:22"></i><i class="a" style="flex:64"></i></div></article><article class="fx" data-match="1000025189"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Caxias × Ypiranga RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">39%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:39"></i><i class="d" style="flex:31"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000025190"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Monsoon × Juventude"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">26%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">45%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:26"></i><i class="d" style="flex:29"></i><i class="a" style="flex:45"></i></div></article><article class="fx" data-match="1000025191"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="São José-RS × Novo Hamburgo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">39%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">33%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:39"></i><i class="d" style="flex:33"></i><i class="a" style="flex:28"></i></div></article></div></details><details class="tour-round"><summary>6ª rodada <small>31 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000025192"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="São Luiz × Monsoon"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: São Luiz" disabled><span class="t">São Luiz</span><span class="p">42%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Monsoon" disabled><span class="t">Monsoon</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:30"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000025193"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="Novo Hamburgo × Guarany de Bagé"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Novo Hamburgo" disabled><span class="t">Novo Hamburgo</span><span class="p">61%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">25%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Guarany de Bagé" disabled><span class="t">Guarany de Bagé</span><span class="p">14%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:61"></i><i class="d" style="flex:25"></i><i class="a" style="flex:14"></i></div></article><article class="fx" data-match="1000025194"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="Internacional × Caxias"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Internacional" disabled><span class="t">Internacional</span><span class="p">63%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Caxias" disabled><span class="t">Caxias</span><span class="p">13%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:63"></i><i class="d" style="flex:24"></i><i class="a" style="flex:13"></i></div></article><article class="fx" data-match="1000025195"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="Juventude × Grêmio"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juventude" disabled><span class="t">Juventude</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Grêmio" disabled><span class="t">Grêmio</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000025196"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="Brasil de Pelotas × Passo Fundo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Brasil de Pelotas" disabled><span class="t">Brasil de Pelotas</span><span class="p">40%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Passo Fundo" disabled><span class="t">Passo Fundo</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000025197"><div class="fx-date">31 jan 2027</div><div class="picks" role="group" aria-label="Ypiranga RS × São José-RS"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Ypiranga RS" disabled><span class="t">Ypiranga RS</span><span class="p">59%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: São José-RS" disabled><span class="t">São José-RS</span><span class="p">15%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:26"></i><i class="a" style="flex:15"></i></div></article></div></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante. Proj.: a média dos pontos ao fim da fase nas simulações. Os 4 primeiros de cada grupo vão às quartas; os dois últimos, ao quadrangular.</p></section><div class="panel tour-bar" id="tour-bar" role="region" aria-label="Seu cenário" hidden><div class="tour-row"><strong id="tour-count" aria-live="polite"></strong><span class="tour-actions"><button type="button" class="btn-clear" id="tour-undo">Desfazer</button><button type="button" class="btn-clear" id="tour-clear">Limpar</button><button type="button" class="btn-clear" id="tour-link">Copiar link</button></span></div><div class="tour-lead" id="tour-lead" aria-live="polite"></div><div class="chips" id="tour-chips"></div></div>
   <footer>
     <h2>Como funciona</h2>
     <p>Cada clube tem uma força de ataque e uma de defesa, ajustadas com os jogos dos últimos cinco anos nas competições acompanhadas, os mais recentes pesando mais e os de estaduais valendo um quarto dos outros, e a vantagem de quem joga em casa conta. O campeonato é jogado 10.000 vezes a partir dos resultados até aqui: os jogos que faltam são sorteados, e o empate no mata-mata vai aos pênaltis, tratados como cara ou coroa. Em janeiro, os clubes da Série A do ano estão em pré-temporada, muitas vezes com reservas: no Paulista e no Carioca de 2021 a 2026, o modelo lhes dava chances altas demais em janeiro. Por isso, nos jogos de janeiro, as forças desses clubes são reduzidas, com o ajuste medido lá. Nos 699 jogos do Mineiro e do Gaúcho no mesmo período, o modelo acertou bem mais do que a média histórica dos resultados; já o ajuste de janeiro quase não mudou o acerto: contra clubes menores, os da Série A venceram 56% dos jogos de janeiro, entre os 66% previstos sem ele e os 49% com ele. O rating mostrado é o do <a href="/#ranking">ranking</a>.</p>
     <p>As regras são as do regulamento da FGF para 2027: os 12 clubes são divididos em dois grupos de seis, e cada um enfrenta os seis do outro grupo; o desempate é por vitórias, saldo e gols marcados (depois vêm cartões, que a página não tem, e sorteio). Os quatro primeiros de cada grupo vão às quartas (1º x 4º e 2º x 3º do mesmo grupo), em jogo único na casa do mais bem colocado. Nas semifinais, o 1º em campanha enfrenta o 4º e o 2º, o 3º; semifinais e final são em ida e volta, com o de melhor campanha decidindo em casa e pênaltis se os gols se igualarem. Os dois últimos de cada grupo disputam o quadrangular, em ida e volta, sem levar pontos da primeira fase; os dois últimos caem. O Troféu Farroupilha, dos eliminados nas quartas, não vale o título e não está na página. Clubes marcados com * têm menos de 5 jogos: o rating ainda diz pouco sobre eles.</p>
   </footer>
 </div>
+<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"1320332","att":-0.7171405266138295,"def":-0.44467301079293087},{"id":"1698776","att":-0.31826592960157246,"def":-0.25819447716651145},{"id":"172206","att":-0.26544920685211487,"def":0.1398777056457584},{"id":"197889","att":-0.5124766725542245,"def":-0.08045540183320063},{"id":"408537","att":-0.35855676070120185,"def":-0.26878450221073324},{"id":"9769","att":0.3185615941312715,"def":0.37168314749037257},{"id":"10274","att":0.27327471830578537,"def":0.40380279549585596},{"id":"162165","att":-0.42282344851446513,"def":-0.3160416387253835},{"id":"197883","att":-0.29155668451444594,"def":-0.21216207736161075},{"id":"197885","att":0.05479218392653494,"def":-0.06946538929787718},{"id":"197890","att":-0.37487256836898175,"def":-0.2183039989113392},{"id":"8702","att":0.36275336722751084,"def":0.20364146175455727}],"model":{"mu":0.0304633390608445,"home":0.29210263631464756,"rho":-0.02751965759463654},"n_sims":10000,"seed":0,"matches":{"1000025162":{"h":"197889","a":"8702","s":null},"1000025163":{"h":"9769","a":"197885","s":null,"adj":[-0.3,0.3]},"1000025164":{"h":"408537","a":"197883","s":null},"1000025165":{"h":"1698776","a":"162165","s":null},"1000025166":{"h":"1320332","a":"10274","s":null,"adj":[0.3,-0.3]},"1000025167":{"h":"172206","a":"197890","s":null},"1000025168":{"h":"162165","a":"172206","s":null},"1000025169":{"h":"197890","a":"408537","s":null},"1000025170":{"h":"8702","a":"1698776","s":null},"1000025171":{"h":"197883","a":"9769","s":null,"adj":[0.3,-0.3]},"1000025172":{"h":"10274","a":"197889","s":null,"adj":[-0.3,0.3]},"1000025173":{"h":"197885","a":"1320332","s":null},"1000025174":{"h":"8702","a":"1320332","s":null},"1000025175":{"h":"197890","a":"9769","s":null,"adj":[0.3,-0.3]},"1000025176":{"h":"197885","a":"1698776","s":null},"1000025177":{"h":"197883","a":"172206","s":null},"1000025178":{"h":"162165","a":"197889","s":null},"1000025179":{"h":"10274","a":"408537","s":null,"adj":[-0.3,0.3]},"1000025180":{"h":"1320332","a":"162165","s":null},"1000025181":{"h":"9769","a":"8702","s":null,"adj":[-0.3,0.3]},"1000025182":{"h":"1698776","a":"197883","s":null},"1000025183":{"h":"172206","a":"10274","s":null,"adj":[0.3,-0.3]},"1000025184":{"h":"197889","a":"197890","s":null},"1000025185":{"h":"408537","a":"197885","s":null},"1000025186":{"h":"9769","a":"162165","s":null,"adj":[-0.3,0.3]},"1000025187":{"h":"1320332","a":"197890","s":null},"1000025188":{"h":"408537","a":"8702","s":null},"1000025189":{"h":"172206","a":"197885","s":null},"1000025190":{"h":"1698776","a":"10274","s":null,"adj":[0.3,-0.3]},"1000025191":{"h":"197889","a":"197883","s":null},"1000025192":{"h":"197890","a":"1698776","s":null},"1000025193":{"h":"197883","a":"1320332","s":null},"1000025194":{"h":"8702","a":"172206","s":null},"1000025195":{"h":"10274","a":"9769","s":null},"1000025196":{"h":"162165","a":"408537","s":null},"1000025197":{"h":"197885","a":"197889","s":null}},"steps":[{"do":"play","id":"L","matches":["1000025162","1000025163","1000025164","1000025165","1000025166","1000025167","1000025168","1000025169","1000025170","1000025171","1000025172","1000025173","1000025174","1000025175","1000025176","1000025177","1000025178","1000025179","1000025180","1000025181","1000025182","1000025183","1000025184","1000025185","1000025186","1000025187","1000025188","1000025189","1000025190","1000025191","1000025192","1000025193","1000025194","1000025195","1000025196","1000025197"]},{"do":"rank","id":"A","of":["#1320332","#1698776","#172206","#197889","#408537","#9769"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"rank","id":"B","of":["#10274","#162165","#197883","#197885","#197890","#8702"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"tie","id":"Q1","a":"A:1","b":"A:4","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q2","a":"A:2","b":"A:3","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q3","a":"B:1","b":"B:4","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q4","a":"B:2","b":"B:3","legs":1,"matches":[],"add":["K"]},{"do":"rank","id":"S","of":["Q1:w","Q2:w","Q3:w","Q4:w"],"by":["L","K"],"criteria":["points","wins","gd","gf"]},{"do":"tie","id":"S1","a":"S:1","b":"S:4","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"S2","a":"S:2","b":"S:3","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"F","of":["S1:w","S2:w"],"by":["L","K"],"criteria":["points","wins","gd","gf"]},{"do":"tie","id":"final","a":"F:1","b":"F:2","legs":2,"matches":[],"neutral":false},{"do":"robin","id":"X","of":["A:5-6","B:5-6"],"legs":2,"matches":[]},{"do":"rank","id":"XT","of":["A:5-6","B:5-6"],"by":["X"],"criteria":["points","wins","gd","gf"]}],"columns":[{"key":"quarter","of":["A:1-4","B:1-4"]},{"key":"semi","of":["Q1:w","Q2:w","Q3:w","Q4:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"champion","of":["final:w"]},{"key":"grupo_x","of":["A:5-6","B:5-6"]},{"key":"relegated","of":["XT:-1","XT:-2"]}],"tables":[{"key":"Grupo A","rank":"A"},{"key":"Grupo B","rank":"B"}]},"names":{"10274":"Juventude","1320332":"Guarany de Bagé","162165":"Brasil de Pelotas","1698776":"Monsoon","172206":"Caxias","197883":"Novo Hamburgo","197885":"Ypiranga RS","197889":"São José-RS","197890":"São Luiz","408537":"Passo Fundo","8702":"Internacional","9769":"Grêmio"},"down":["grupo_x","relegated"],"lead":"champion","lead_label":"Título"}</script><script>/*
+ * The tournament engine: plays a competition described as data (a "spec"), many times.
+ *
+ * One copy for every page but Série A's: Node runs it in the daily build and in the replays
+ * (src/tournament/spec.py), the browser when the reader picks results. The spec's format and
+ * its steps are documented in docs/tournament_contract.md.
+ *
+ * Every match draws its own random numbers, from its name and the simulation's number: a
+ * picked or played result changes nothing but what follows from it, so the difference
+ * between two scenarios is not blurred by the draw.
+ */
+(function (root) {
+  "use strict";
 
+  var SIDE = 9;  // 0 to 8 goals a side, as the Python simulators
+  var CELLS = SIDE * SIDE;
+  var EXTRA_TIME = 1 / 3;  // thirty minutes over ninety
+  var OUTCOMES = "HDA";
+  var NOBODY = -1;
+
+  function fail(message) { throw new Error(message); }
+
+  // ---------- random numbers: a pure function of (stream, simulation) ----------
+  function hashText(text, seed) {
+    var h = (0x811c9dc5 ^ seed) >>> 0;
+    for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function uniform(stream, i) {
+    var a = (stream + Math.imul(i + 1, 0x6d2b79f5)) >>> 0, t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // ---------- scores ----------
+  /** Dixon-Coles chances of every score (row: home goals), as score_matrices() in Python. */
+  function scoreMatrix(lh, la, rho) {
+    var ph = [Math.exp(-lh)], pa = [Math.exp(-la)], m = new Float64Array(CELLS), total = 0, i, j;
+    for (i = 1; i < SIDE; i++) { ph.push(ph[i - 1] * lh / i); pa.push(pa[i - 1] * la / i); }
+    for (i = 0; i < SIDE; i++) for (j = 0; j < SIDE; j++) m[i * SIDE + j] = ph[i] * pa[j];
+    m[0] *= 1 - lh * la * rho;
+    m[1] *= 1 + lh * rho;
+    m[SIDE] *= 1 + la * rho;
+    m[SIDE + 1] *= 1 - rho;
+    for (i = 0; i < CELLS; i++) { if (m[i] < 0) m[i] = 0; total += m[i]; }
+    if (!(total > 0)) {  // every score is out of the grid: the nearest one
+      m[Math.min(SIDE - 1, Math.round(lh)) * SIDE + Math.min(SIDE - 1, Math.round(la))] = total = 1;
+    }
+    for (i = 0; i < CELLS; i++) m[i] /= total;
+    return m;
+  }
+  function outcomeOf(cell) {
+    var h = Math.floor(cell / SIDE), a = cell % SIDE;
+    return h > a ? "H" : h === a ? "D" : "A";
+  }
+  /** Cumulative chances, of every score or of those with one outcome. */
+  function cumulative(m, outcome) {
+    var out = new Float64Array(CELLS), acc = 0, last = 0, i;
+    for (i = 0; i < CELLS; i++) {
+      if (!outcome || outcomeOf(i) === outcome) { acc += m[i]; if (m[i] > 0) last = i; }
+      out[i] = acc;
+    }
+    if (!(acc > 0)) fail("no score has the outcome " + outcome);
+    for (i = 0; i < CELLS; i++) out[i] = i >= last ? 1 : out[i] / acc;
+    return out;
+  }
+  function draw(cdf, u) {
+    var lo = 0, hi = CELLS - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (cdf[mid] > u) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  // ---------- one run ----------
+  function Run(spec, picks) {
+    var self = this;
+    this.spec = spec;
+    this.n = spec.n_sims;
+    this.seed = spec.seed || 0;
+    this.picks = picks || {};
+    this.clubs = spec.clubs;
+    this.C = spec.clubs.length;
+    if (!(this.n > 0)) fail("n_sims must be positive");
+    this.index = {};
+    this.att = new Float64Array(this.C); this.def = new Float64Array(this.C);
+    spec.clubs.forEach(function (c, i) {
+      if (typeof c.att !== "number" || typeof c.def !== "number") fail("club without a side: " + c.id);
+      if (self.index[c.id] !== undefined) fail("club twice: " + c.id);
+      self.index[c.id] = i; self.att[i] = c.att; self.def[i] = c.def;
+    });
+    this.model = spec.model;
+    this.cdfs = {};   // by neutral ground / extra time: one table per pair of clubs, made when needed
+    this.slots = {};  // "T:1" -> club index of each simulation
+    this.sizes = {};  // "T" -> how many columns it has
+    this.pools = {};
+    this.keepScores = /"[^"]*h2h2?_/.test(JSON.stringify(spec.steps));
+  }
+
+  Run.prototype.club = function (id) {
+    var i = this.index[id];
+    if (i === undefined) fail("unknown club: " + id);
+    return i;
+  };
+  Run.prototype.matrix = function (h, a, neutral, adj, extra) {
+    var m = this.model, home = neutral ? 0 : m.home, edge = neutral ? 0 : m.edge || 0;
+    var lh = Math.exp(m.mu + home + edge + this.att[h] - this.def[a] + (adj ? adj[0] : 0));
+    var la = Math.exp(m.mu - edge + this.att[a] - this.def[h] + (adj ? adj[1] : 0));
+    return extra ? scoreMatrix(lh * EXTRA_TIME, la * EXTRA_TIME, 0) : scoreMatrix(lh, la, m.rho);
+  };
+  /** Cumulative score chances of two clubs, kept for the next time. */
+  Run.prototype.cdf = function (h, a, neutral, extra) {
+    var kind = (neutral ? 1 : 0) + (extra ? 2 : 0);
+    var table = this.cdfs[kind] || (this.cdfs[kind] = new Array(this.C * this.C));
+    var k = h * this.C + a;
+    return table[k] || (table[k] = cumulative(this.matrix(h, a, neutral, null, extra)));
+  };
+  /** A listed match as the simulation needs it. */
+  Run.prototype.listed = function (id) {
+    var m = this.spec.matches[id];
+    if (!m) fail("unknown match: " + id);
+    var out = { id: id, h: this.club(m.h), a: this.club(m.a), s: m.s || null, voided: !!m.void, out: null };
+    if (m.out != null) out.out = this.club(m.out);
+    if (!out.s && !out.voided) {
+      var pick = this.picks[id];
+      if (pick && OUTCOMES.indexOf(pick) < 0) fail("unknown pick: " + pick);
+      out.cdf = cumulative(this.matrix(out.h, out.a, m.neutral, m.adj), pick);
+    }
+    out.stream = hashText("m" + id, this.seed);
+    return out;
+  };
+
+  /** The club indices "T:1" (or "#id", or null: nobody) stands for, one per simulation. */
+  Run.prototype.ref = function (ref) {
+    if (ref === null) ref = "";
+    var known = this.slots[ref];
+    if (known) return known;
+    var out = new Int16Array(this.n);
+    if (ref === "") out.fill(NOBODY);
+    else if (ref[0] === "#") out.fill(this.club(ref.slice(1)));
+    else {
+      var at = ref.lastIndexOf(":"), step = at < 0 ? ref : ref.slice(0, at), place = at < 0 ? "1" : ref.slice(at + 1);
+      var size = this.sizes[step];
+      if (size === undefined) fail("reference to a step not run yet: " + ref);
+      var k = place === "w" ? 1 : place === "l" ? 2 : +place;
+      if (k < 0) k = size + 1 + k;
+      if (!(k >= 1 && k <= size)) fail("reference out of range: " + ref);
+      out = this.slots[step + ":" + k];
+    }
+    this.slots[ref] = out;
+    return out;
+  };
+  /** A list of references, "T:1-8" being eight of them. */
+  Run.prototype.refs = function (list) {
+    var self = this, out = [];
+    (list || []).forEach(function (r) {
+      var range = r && /^(.*):(\d+)-(\d+)$/.exec(r);
+      if (!range || r[0] === "#") { out.push(self.ref(r)); return; }
+      for (var k = +range[2]; k <= +range[3]; k++) out.push(self.ref(range[1] + ":" + k));
+    });
+    return out;
+  };
+  Run.prototype.give = function (id, columns) {
+    var self = this;
+    if (this.sizes[id] !== undefined) fail("two steps named " + id);
+    this.sizes[id] = columns.length;
+    columns.forEach(function (c, k) { self.slots[id + ":" + (k + 1)] = c; });
+  };
+
+  // ---------- pools: what matches add up to ----------
+  Run.prototype.pool = function (id, create) {
+    var p = this.pools[id], size = this.n * this.C;
+    if (!p) {
+      if (!create) fail("unknown pool: " + id);
+      p = this.pools[id] = { results: [] };
+      ["points", "wins", "gd", "gf", "away_gf", "away_wins", "played"].forEach(function (k) { p[k] = new Int16Array(size); });
+    }
+    return p;
+  };
+  function addResult(p, base, h, a, hg, ag) {
+    var i = base + h, j = base + a;
+    if (hg > ag) { p.points[i] += 3; p.wins[i]++; } else if (hg === ag) { p.points[i]++; p.points[j]++; }
+    else { p.points[j] += 3; p.wins[j]++; p.away_wins[j]++; }
+    p.gd[i] += hg - ag; p.gd[j] += ag - hg;
+    p.gf[i] += hg; p.gf[j] += ag; p.away_gf[j] += ag;
+    p.played[i]++; p.played[j]++;
+  }
+  /** Keep a match's scores for the head-to-head: clubs and goals of each simulation. */
+  Run.prototype.keep = function (p, h, a, goals) {
+    if (this.keepScores) p.results.push({ h: h, a: a, goals: goals });
+  };
+
+  // ---------- steps ----------
+  var STEPS = {};
+
+  STEPS.play = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C;
+    Object.keys(step.start || {}).forEach(function (id) {
+      var i = run.club(id), extra = step.start[id];
+      for (var s = 0; s < n; s++) p.points[s * C + i] += extra;
+    });
+    step.matches.forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var goals = run.keepScores ? new Uint8Array(n) : null;
+      for (var s = 0; s < n; s++) {
+        var cell = m.s ? 0 : draw(m.cdf, uniform(m.stream, s));
+        var hg = m.s ? m.s[0] : (cell / SIDE) | 0, ag = m.s ? m.s[1] : cell % SIDE;
+        addResult(p, s * C, m.h, m.a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, m.h, m.a, goals);
+    });
+  };
+
+  STEPS.bonus = function (run, step) {
+    var p = run.pool(step.id, true);
+    run.refs(step.of).forEach(function (club, k) {
+      for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) p.points[s * run.C + club[s]] += step.points[k];
+    });
+  };
+
+  STEPS.robin = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C, clubs = run.refs(step.of);
+    var fixtures = step.fixtures, i, j;
+    if (!fixtures) {
+      fixtures = [];
+      for (i = 0; i < clubs.length; i++) for (j = 0; j < clubs.length; j++) {
+        if (i !== j && (step.legs !== 1 || i < j)) fixtures.push([i, j]);
+      }
+    }
+    var known = {}, any = false;
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      known[m.h * C + m.a] = m; any = true;
+    });
+    fixtures.forEach(function (fx) {
+      var H = clubs[fx[0]], A = clubs[fx[1]], stream = hashText("r" + step.id + "/" + fx[0] + "/" + fx[1], run.seed);
+      var goals = run.keepScores ? new Uint8Array(n) : null, hs = new Int16Array(n), as = new Int16Array(n);
+      for (var s = 0; s < n; s++) {
+        var h = H[s], a = A[s];
+        hs[s] = h; as[s] = a;
+        if (h === NOBODY || a === NOBODY) { hs[s] = NOBODY; continue; }
+        var m = any ? known[h * C + a] : undefined, hg, ag;
+        if (m === undefined && any && step.legs === 1 && known[a * C + h]) {  // listed the other way round
+          m = known[a * C + h]; hs[s] = h = m.h; as[s] = a = m.a;
+        }
+        if (m && m.voided) { hs[s] = NOBODY; continue; }
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; }
+        else {
+          var cell = m ? draw(m.cdf, uniform(m.stream, s)) : draw(run.cdf(h, a, step.neutral), uniform(stream, s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        addResult(p, s * C, h, a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, hs, as, goals);
+    });
+  };
+
+  var PLAIN = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1, away_wins: 1 };
+  var HEAD = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1 };
+
+  /** A criterion as a function (simulation, club) -> number, higher is better. */
+  function criterion(run, text, by) {
+    var parts = /^([\w]+)(?::([^@]*))?(?:@(.+))?$/.exec(text) || fail("unknown criterion: " + text);
+    var name = parts[1], arg = parts[2], C = run.C;
+    var pools = (parts[3] ? parts[3].split(",") : by).map(function (id) { return run.pool(id); });
+    if (PLAIN[name]) {
+      var cols = pools.map(function (p) { return p[name]; });
+      if (cols.length === 1) { var only = cols[0]; return function (s, c) { return only[s * C + c]; }; }
+      return function (s, c) { var v = 0; for (var k = 0; k < cols.length; k++) v += cols[k][s * C + c]; return v; };
+    }
+    if (name === "place") {  // the better placed in an earlier table
+      var place = new Int16Array(run.n * C).fill(-999);
+      arg.split(",").forEach(function (id) {
+        if (run.sizes[id] === undefined) fail("unknown table: " + id);
+        for (var k = 1; k <= run.sizes[id]; k++) {
+          var club = run.slots[id + ":" + k];
+          for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) place[s * C + club[s]] = -k;
+        }
+      });
+      return function (s, c) { return place[s * C + c]; };
+    }
+    if (name === "const") {
+      var values = run.clubs.map(function (c) { return (c.k && c.k[arg]) || 0; });
+      return function (s, c) { return values[c]; };
+    }
+    if (name === "ratio") {  // points per match, with earlier seasons' [points, matches]
+      var before = run.clubs.map(function (c) { return (c.k && c.k[arg]) || [0, 0]; });
+      return function (s, c) {
+        var pts = before[c][0], games = before[c][1];
+        for (var k = 0; k < pools.length; k++) { pts += pools[k].points[s * C + c]; games += pools[k].played[s * C + c]; }
+        return games ? pts / games : 0;
+      };
+    }
+    return fail("unknown criterion: " + text);
+  }
+
+  STEPS.rank = function (run, step) {
+    var n = run.n, C = run.C, clubs = run.refs(step.of), size = clubs.length, by = step.by || [];
+    by.forEach(function (id) { run.pool(id); });
+    var pinned = new Uint8Array(C);
+    (step.first || []).forEach(function (id) { pinned[run.club(id)] = 1; });
+    var before = [], head = [], after = [];
+    step.criteria.forEach(function (text) {
+      var h = /^h2h(2?)_(\w+)$/.exec(text);
+      if (h) {
+        if (!HEAD[h[2]]) fail("unknown criterion: " + text);
+        if (after.length) fail("head-to-head criteria must follow one another: " + text);
+        head.push({ name: h[2], two: h[1] === "2" });
+      } else (head.length ? after : before).push(criterion(run, text, by));
+    });
+    var lots = hashText("lots" + step.id, run.seed);
+    var out = clubs.map(function () { return new Int16Array(n); });
+    var results = head.length ? [].concat.apply([], by.map(function (id) { return run.pools[id].results; })) : [];
+    var order = new Int16Array(size), tally = null, inBlock = new Uint8Array(C);
+    var plain = before.length, all = plain + after.length;
+    var keys = new Float64Array(C * (all + 1));
+    for (var s = 0; s < n; s++) {
+      var i, j, k, c, count = 0;
+      for (i = 0; i < size; i++) {
+        c = clubs[i][s];
+        if (c === NOBODY) continue;
+        for (k = 0; k < all; k++) keys[c * (all + 1) + k] = k < plain ? before[k](s, c) : after[k - plain](s, c);
+        keys[c * (all + 1) + all] = uniform(lots, s * C + c);
+        order[count++] = c;
+      }
+      tally = null;
+      var from = 0;
+      var better = function (x, y) {  // positive: x goes before y
+        if (pinned[x] !== pinned[y]) return pinned[x] - pinned[y];
+        var bx = x * (all + 1), b2 = y * (all + 1), q, d;
+        for (q = 0; q < plain; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        if (tally) for (q = 0; q < head.length; q++) {
+          if (head[q].two && tally.size !== 2) continue;
+          d = tally[head[q].name][x] - tally[head[q].name][y]; if (d) return d;
+        } else if (head.length) return 0;  // settled below, block by block
+        for (q = plain; q <= all; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        return 0;
+      };
+      sort(order, 0, count, better);
+      if (head.length) {
+        for (from = 0; from < count; from = j) {
+          for (j = from + 1; j < count && better(order[from], order[j]) === 0; j++);
+          if (j - from < 2) continue;
+          for (i = from; i < j; i++) inBlock[order[i]] = 1;
+          var t = { size: j - from };
+          for (k = 0; k < head.length; k++) if (!t[head[k].name]) t[head[k].name] = new Float64Array(C);
+          for (k = 0; k < results.length; k++) {
+            var r = results[k], h = typeof r.h === "number" ? r.h : r.h[s];
+            if (h === NOBODY || !inBlock[h]) continue;
+            var a = typeof r.a === "number" ? r.a : r.a[s];
+            if (!inBlock[a]) continue;
+            var hg = r.goals[s] >> 4, ag = r.goals[s] & 15;
+            if (t.points) { t.points[h] += hg > ag ? 3 : hg === ag ? 1 : 0; t.points[a] += ag > hg ? 3 : hg === ag ? 1 : 0; }
+            if (t.wins) { t.wins[h] += hg > ag ? 1 : 0; t.wins[a] += ag > hg ? 1 : 0; }
+            if (t.gd) { t.gd[h] += hg - ag; t.gd[a] += ag - hg; }
+            if (t.gf) { t.gf[h] += hg; t.gf[a] += ag; }
+            if (t.away_gf) t.away_gf[a] += ag;
+          }
+          tally = t;
+          sort(order, from, j, better);
+          tally = null;
+          for (i = from; i < j; i++) inBlock[order[i]] = 0;
+        }
+      }
+      for (i = 0; i < size; i++) out[i][s] = i < count ? order[i] : NOBODY;
+    }
+    run.give(step.id, out);
+  };
+  function sort(list, from, to, better) {
+    for (var i = from + 1; i < to; i++) {
+      var x = list[i], j = i;
+      while (j > from && better(x, list[j - 1]) > 0) { list[j] = list[j - 1]; j--; }
+      list[j] = x;
+    }
+  }
+
+  STEPS.tie = function (run, step) {
+    var n = run.n, C = run.C, legs = step.legs || 1, A = run.ref(step.a), B = run.ref(step.b);
+    var winner = new Int16Array(n), loser = new Int16Array(n);
+    var pools = (step.add || []).map(function (id) { return run.pool(id, true); });
+    var listed = {};
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var key = Math.min(m.h, m.a) * C + Math.max(m.h, m.a);
+      (listed[key] = listed[key] || []).push(m);
+    });
+    if (["goals", "points"].indexOf(step.by || "goals") < 0) fail("unknown way to win a tie: " + step.by);
+    if (["pens", "a"].indexOf(step.level || "pens") < 0) fail("unknown end of a level tie: " + step.level);
+    var streams = [0, 1, "x", "p"].map(function (k) { return hashText("t" + step.id + "/" + k, run.seed); });
+    var kept = pools.length && run.keepScores
+      ? Array.from({ length: legs }, function () { return { h: new Int16Array(n), a: new Int16Array(n), g: new Uint8Array(n) }; }) : null;
+    for (var s = 0; s < n; s++) {
+      var a = A[s], b = B[s];
+      if (kept) kept.forEach(function (k) { k.h[s] = NOBODY; });
+      if (a === NOBODY || b === NOBODY || a === b) {
+        winner[s] = a === NOBODY ? b : a;
+        loser[s] = NOBODY;
+        continue;
+      }
+      var ms = listed[Math.min(a, b) * C + Math.max(a, b)] || [];
+      var goals = 0, points = 0, out = NOBODY, host = a;  // margins of a over b
+      for (var leg = 0; leg < legs; leg++) {
+        var m = ms[leg], guest, hg, ag;
+        // The better placed hosts the last leg, unless the listing says otherwise
+        if (m) host = m.h;
+        else if (leg > 0 && ms.length) host = ms[0].h === a ? b : a;
+        else host = leg === legs - 1 ? a : b;
+        guest = host === a ? b : a;
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; if (m.out !== null) out = m.out; }
+        else {
+          var cell = m ? draw(m.cdf, uniform(m.stream, s))
+            : draw(run.cdf(host, guest, step.neutral), uniform(streams[leg], s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        for (var k = 0; k < pools.length; k++) addResult(pools[k], s * C, host, guest, hg, ag);
+        if (kept) { kept[leg].h[s] = host; kept[leg].a[s] = guest; kept[leg].g[s] = Math.min(15, hg) * 16 + Math.min(15, ag); }
+        var d = host === a ? hg - ag : ag - hg;
+        goals += d;
+        points += d > 0 ? 1 : d < 0 ? -1 : 0;
+      }
+      var margin = step.by === "points" ? points : goals;
+      var over = ms.length >= legs && ms[legs - 1].s;  // played out: nothing more to add
+      if (margin === 0 && out === NOBODY && step.extra && !over) {
+        var extra = draw(run.cdf(host, host === a ? b : a, step.neutral, true), uniform(streams[2], s));
+        margin = ((extra / SIDE) | 0) - extra % SIDE;
+        if (host !== a) margin = -margin;
+      }
+      var first = margin > 0;
+      if (margin === 0) first = out !== NOBODY ? out === b : step.level === "a" ? true : uniform(streams[3], s) < 0.5;
+      winner[s] = first ? a : b;
+      loser[s] = first ? b : a;
+    }
+    if (kept) kept.forEach(function (k) { pools.forEach(function (p) { run.keep(p, k.h, k.a, k.g); }); });
+    run.give(step.id, [winner, loser]);
+  };
+
+  STEPS.draw = function (run, step) {
+    var clubs = run.refs(step.of), size = clubs.length;
+    var out = clubs.map(function () { return new Int16Array(run.n); });
+    var streams = clubs.map(function (_, k) { return hashText("d" + step.id + "/" + k, run.seed); });
+    for (var s = 0; s < run.n; s++) {
+      for (var i = 0; i < size; i++) {  // Fisher-Yates, from the front
+        var j = Math.floor(uniform(streams[i], s) * (i + 1));
+        out[i][s] = out[j][s];
+        out[j][s] = clubs[i][s];
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.sample = function (run, step) {
+    var from = step.from.map(function (id) { return run.club(id); }), size = from.length, k, s;
+    if (!size && step.n) fail("nothing to sample from in " + step.id);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n); });
+    var streams = out.map(function (_, i) { return hashText("s" + step.id + "/" + i, run.seed); });
+    var bag = new Int16Array(size);
+    for (s = 0; s < run.n; s++) {
+      for (k = 0; k < size; k++) bag[k] = from[k];
+      for (k = 0; k < step.n; k++) {
+        if (step.n > size) { out[k][s] = from[Math.floor(uniform(streams[k], s) * size)]; continue; }  // repeats
+        var j = k + Math.floor(uniform(streams[k], s) * (size - k)), x = bag[j];
+        bag[j] = bag[k]; bag[k] = x;
+        out[k][s] = x;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.pick = function (run, step) {
+    var of = run.refs(step.of), not = run.refs(step.not), stamp = new Int32Array(run.C);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n).fill(NOBODY); });
+    for (var s = 0; s < run.n; s++) {
+      var i, got = 0;
+      for (i = 0; i < not.length; i++) if (not[i][s] !== NOBODY) stamp[not[i][s]] = s + 1;
+      for (i = 0; i < of.length && got < step.n; i++) {
+        var c = of[i][s];
+        if (c === NOBODY || stamp[c] === s + 1) continue;
+        stamp[c] = s + 1;
+        out[got++][s] = c;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.choose = function (run, step) {
+    var same = run.refs(step.same), yes = run.ref(step.then), no = run.ref(step.else), out = new Int16Array(run.n);
+    for (var s = 0; s < run.n; s++) {
+      var hit = false;
+      for (var k = 1; k < same.length; k++) if (same[0][s] !== NOBODY && same[k][s] === same[0][s]) hit = true;
+      out[s] = hit ? yes[s] : no[s];
+    }
+    run.give(step.id, [out]);
+  };
+
+  // ---------- results ----------
+  function byClub(run, counts, divide) {
+    var out = {}, others = 0, hidden = false;
+    run.clubs.forEach(function (c, i) {
+      if (c.hidden) { hidden = true; others += counts[i]; } else out[c.id] = counts[i] / divide;
+    });
+    if (hidden) out["?"] = others / divide;
+    return out;
+  }
+
+  /**
+   * Play the rest of a tournament many times.
+   *
+   * @param {object} spec  the tournament (docs/tournament_contract.md)
+   * @param {object} [picks]  match id -> "H", "D" or "A": outcomes taken as given; those of
+   *   matches played or not in the spec are ignored
+   * @returns {{columns: object, tables: object}} per column, each club's share of the
+   *   simulations; per table, each club's chance of every place and its mean points
+   */
+  function simulate(spec, picks) {
+    var run = new Run(spec, picks);
+    spec.steps.forEach(function (step) {
+      if (!STEPS[step.do]) fail("unknown step: " + step.do);
+      STEPS[step.do](run, step);
+    });
+    var out = { columns: {}, tables: {} };
+    spec.columns.forEach(function (column) {
+      var refs = run.refs(column.of), counts = new Float64Array(run.C), stamp = new Int32Array(run.C);
+      for (var s = 0; s < run.n; s++) for (var k = 0; k < refs.length; k++) {
+        var c = refs[k][s];
+        if (c === NOBODY) continue;
+        if (!run.clubs[c].hidden && stamp[c] === s + 1) continue;  // a club counts once
+        stamp[c] = s + 1;
+        counts[c]++;
+      }
+      out.columns[column.key] = byClub(run, counts, run.n);
+    });
+    (spec.tables || []).forEach(function (table) {
+      var size = run.sizes[table.rank], places = {}, points = {};
+      if (size === undefined) fail("unknown table: " + table.rank);
+      var pools = (table.by || spec.steps.filter(function (s) { return s.id === table.rank; })[0].by || []).map(function (id) { return run.pool(id); });
+      var sum = new Float64Array(run.C), seen = new Float64Array(run.C);
+      for (var k = 1; k <= size; k++) {
+        var club = run.slots[table.rank + ":" + k], counts = new Float64Array(run.C);
+        for (var s = 0; s < run.n; s++) {
+          var c = club[s];
+          if (c === NOBODY) continue;
+          counts[c]++; seen[c]++;
+          for (var q = 0; q < pools.length; q++) sum[c] += pools[q].points[s * run.C + c];
+        }
+        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / run.n); });
+      }
+      run.clubs.forEach(function (x, i) {
+        if (!seen[i]) delete places[x.id]; else if (!x.hidden) points[x.id] = sum[i] / seen[i];
+      });
+      out.tables[table.key] = { positions: places, points: points };
+    });
+    return out;
+  }
+
+  /** Home win, draw and away win chances of every open listed match. */
+  function outcomes(spec) {
+    var run = new Run(spec), out = {};
+    Object.keys(spec.matches).forEach(function (id) {
+      var m = spec.matches[id];
+      if (m.s || m.void) return;
+      var p = [0, 0, 0], cells = run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj);
+      for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += cells[i];
+      out[id] = p;
+    });
+    return out;
+  }
+
+  // ---------- the link that keeps the picks ----------
+  /** Picks as text: match ids in order, each as its distance to the one before (base 36,
+      lower case) and the outcome's letter. */
+  function encodePicks(picks) {
+    var last = 0;
+    return Object.keys(picks).map(Number).sort(function (a, b) { return a - b; }).map(function (id) {
+      var step = (id - last).toString(36);
+      last = id;
+      return step + picks[id];
+    }).join("");
+  }
+  /** The picks of a link; {} if the text is not one. */
+  function decodePicks(text) {
+    if (!/^([0-9a-z]+[HDA])+$/.test(text)) return {};
+    var out = {}, last = 0;
+    (text.match(/[0-9a-z]+[HDA]/g) || []).forEach(function (part) {
+      last += parseInt(part.slice(0, -1), 36);
+      if (Number.isSafeInteger(last)) out[last] = part.slice(-1);
+    });
+    return out;
+  }
+
+  /** A chance as every page shows it: –, <1%, whole percents, >99%. */
+  function chanceText(p) {
+    if (p <= 0) return "–";
+    if (p < 0.005) return "<1%";
+    if (p > 0.995 && p < 1) return ">99%";
+    return Math.round(p * 100) + "%";
+  }
+
+  var api = {
+    simulate: simulate, outcomes: outcomes, encodePicks: encodePicks, decodePicks: decodePicks, chanceText: chanceText,
+  };
+  root.TournamentEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/*
+ * The tournament pages' scenario: the reader picks results of open matches and every chance
+ * on the page is simulated again (src/tournament/engine.js). The page itself is static HTML
+ * (src/hub/interactive.py); the markup this needs is in docs/tournament_contract.md.
+ */
+(function (root) {
+  "use strict";
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  /** The change of a chance in whole points, as the simulator of the Série A shows it; "" if
+      it rounds to none. */
+  function deltaHtml(d, down) {
+    var v = d * 100;
+    if (Math.abs(v) < 0.5) return "";
+    var good = down ? v < 0 : v > 0;
+    return '<span class="delta ' + (good ? "up" : "down") + '">' + (v > 0 ? "▲ +" : "▼ −") + Math.round(Math.abs(v)) + "</span>";
+  }
+
+  /** A scenario's picks that still are open matches of the page, and how many were dropped. */
+  function usable(picks, matches) {
+    var out = {}, dropped = 0;
+    Object.keys(picks).forEach(function (id) {
+      var m = matches[id];
+      if (m && !m.s && !m["void"]) out[id] = picks[id]; else dropped++;
+    });
+    return { picks: out, dropped: dropped };
+  }
+
+  /** The clubs most affected or likeliest in one column, likeliest first. */
+  function leaders(now, base, size) {
+    return Object.keys(now).filter(function (id) { return id !== "?" && (now[id] >= 0.005 || base[id] >= 0.005); })
+      .sort(function (a, b) { return now[b] - now[a] || base[b] - base[a]; }).slice(0, size);
+  }
+
+  function countText(n) { return n === 1 ? "1 resultado escolhido" : n + " resultados escolhidos"; }
+
+  var api = { deltaHtml: deltaHtml, usable: usable, leaders: leaders, countText: countText, esc: esc };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  var source = document.getElementById("tour-data");
+  if (!source) return;
+  var D = JSON.parse(source.textContent), E = root.TournamentEngine;
+  var picks = {}, past = [], base = null, dropped = 0, timer = null;
+  var bar = document.getElementById("tour-bar");
+  var $ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function fromLink() {
+    var hash = location.hash;
+    if (hash.indexOf("#j=") !== 0) return {};
+    var read = usable(E.decodePicks(hash.slice(3)), D.spec.matches);
+    dropped = read.dropped;
+    return read.picks;
+  }
+  function toLink() {
+    var text = E.encodePicks(picks), url = location.pathname + location.search + (text ? "#j=" + text : "");
+    try { history.replaceState(null, "", url); } catch (e) { /* not allowed here */ }
+  }
+  function set(next, remember) {
+    if (remember) past.push(picks);
+    picks = next;
+    toLink();
+    marks();
+    clearTimeout(timer);
+    timer = setTimeout(run, 10);  // the buttons change first
+  }
+
+  function marks() {
+    $("[data-match]").forEach(function (card) {
+      var pick = picks[card.getAttribute("data-match")];
+      card.classList.toggle("is-fixed", !!pick);
+      Array.prototype.forEach.call(card.querySelectorAll("button[data-pick]"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === pick));
+      });
+    });
+  }
+  function run() {
+    var n = Object.keys(picks).length;
+    if (!base) {
+      if (!n) { show(null); return; }
+      base = E.simulate(D.spec);
+    }
+    show(n ? E.simulate(D.spec, picks) : base);
+  }
+  function show(now) {
+    var n = Object.keys(picks).length;
+    if (now) {
+      $("[data-chance]").forEach(function (cell) {
+        var key = cell.getAttribute("data-chance"), id = cell.getAttribute("data-club");
+        var p = now.columns[key][id], p0 = base.columns[key][id];
+        cell.innerHTML = E.chanceText(p) + (n ? deltaHtml(p - p0, D.down.indexOf(key) >= 0) : "");
+        cell.classList.toggle("cp-hi", p >= 0.5);
+        cell.classList.toggle("cp-zero", p <= 0);
+      });
+      $("[data-points]").forEach(function (cell) {
+        var t = now.tables[cell.getAttribute("data-points")], id = cell.getAttribute("data-club");
+        if (t && t.points[id] !== undefined) cell.textContent = Math.round(t.points[id]);
+      });
+    }
+    bar.hidden = !n && !past.length && !dropped;
+    if (bar.hidden) return;
+    document.getElementById("tour-count").textContent = n ? countText(n) : dropped ? "Os jogos deste link já foram disputados" : "Nenhum resultado escolhido";
+    document.getElementById("tour-undo").disabled = !past.length;
+    document.getElementById("tour-clear").disabled = !n;
+    document.getElementById("tour-link").disabled = !n;
+    var lead = document.getElementById("tour-lead");
+    lead.innerHTML = !n || !now ? "" : '<span class="lbl">' + esc(D.lead_label) + ":</span> " +
+      leaders(now.columns[D.lead], base.columns[D.lead], 5).map(function (id) {
+        var p = now.columns[D.lead][id];
+        return '<span class="tour-club"><b>' + esc(D.names[id]) + "</b> " + E.chanceText(p) + deltaHtml(p - base.columns[D.lead][id], D.down.indexOf(D.lead) >= 0) + "</span>";
+      }).join("");
+    document.getElementById("tour-chips").innerHTML = Object.keys(picks).map(function (id) {
+      var m = D.spec.matches[id], h = esc(D.names[m.h]), a = esc(D.names[m.a]), o = picks[id];
+      return '<span class="chip">' + (o === "H" ? "<b>" + h + "</b>" : h) + " × " + (o === "A" ? "<b>" + a + "</b>" : a) +
+        (o === "D" ? ' <span class="draw-tag">· empate</span>' : "") +
+        '<button type="button" data-unpick="' + esc(id) + '" aria-label="Remover ' + h + " × " + a + '">✕</button></span>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var next = Object.assign({}, picks), id;
+    if (b.hasAttribute("data-pick")) {
+      id = b.closest("[data-match]").getAttribute("data-match");
+      if (next[id] === b.getAttribute("data-pick")) delete next[id]; else next[id] = b.getAttribute("data-pick");
+    } else if (b.hasAttribute("data-unpick")) delete next[b.getAttribute("data-unpick")];
+    else if (b.id === "tour-clear") next = {};
+    else if (b.id === "tour-undo") { if (past.length) set(past.pop(), false); return; }
+    else if (b.id === "tour-link") { copy(b); return; }
+    else return;
+    dropped = 0;
+    set(next, true);
+  });
+  function copy(b) {
+    var url = location.href, say = function (text) { b.textContent = text; setTimeout(function () { b.textContent = "Copiar link"; }, 2000); };
+    var byHand = function () { root.prompt("Copie o link do cenário:", url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say("Copiado"); }, byHand);
+    else byHand();
+  }
+  root.addEventListener("hashchange", function () { past.push(picks); picks = fromLink(); marks(); run(); });
+
+  $("button[data-pick]").forEach(function (b) { b.disabled = false; });
+  $(".tour-hint").forEach(function (h) { h.hidden = false; });
+  picks = fromLink();
+  if (Object.keys(picks).length || dropped) { marks(); setTimeout(run, 10); toLink(); }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
   (function () {
     var source = document.getElementById("cup-hist-data");

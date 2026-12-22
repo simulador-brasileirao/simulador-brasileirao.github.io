@@ -761,7 +761,28 @@
   .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
   #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
   #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
   @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
     .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
     .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
     .cup-table th { font-size: 10px; letter-spacing: 0; }

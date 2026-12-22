@@ -761,7 +761,28 @@
   .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
   #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
   #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
   @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
     .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
     .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
     .cup-table th { font-size: 10px; letter-spacing: 0; }
@@ -780,14 +801,771 @@
       <p class="meta">Outras edições: <a href="/carioca/2026/">2026</a>.</p>
     </div>
   </header>
-  <section class="panel hub-comp"><h2>Chances</h2><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp c-next">Quartas</th><th class="cp">Semi</th><th class="cp">Final</th><th class="cp">Título</th><th class="cp c-first">Grupo X</th><th class="cp">Queda</th></tr></thead><tbody><tr><td class="l club"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="c-rating">2040</td><td class="cp cp-hi c-next">99%</td><td class="cp cp-hi">90%</td><td class="cp cp-hi">70%</td><td class="cp ">48%</td><td class="cp  c-first">1%</td><td class="cp cp-zero">–</td></tr><tr><td class="l club"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="c-rating">1823</td><td class="cp cp-hi c-next">94%</td><td class="cp cp-hi">80%</td><td class="cp cp-hi">63%</td><td class="cp ">27%</td><td class="cp  c-first">6%</td><td class="cp cp-zero">–</td></tr><tr><td class="l club"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="c-rating">1801</td><td class="cp cp-hi c-next">96%</td><td class="cp cp-hi">77%</td><td class="cp ">28%</td><td class="cp ">15%</td><td class="cp  c-first">4%</td><td class="cp cp-zero">–</td></tr><tr><td class="l club"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="c-rating">1674</td><td class="cp cp-hi c-next">96%</td><td class="cp cp-hi">71%</td><td class="cp ">30%</td><td class="cp ">8%</td><td class="cp  c-first">4%</td><td class="cp "><1%</td></tr><tr><td class="l club"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="c-rating">1445</td><td class="cp cp-hi c-next">62%</td><td class="cp ">18%</td><td class="cp ">3%</td><td class="cp "><1%</td><td class="cp  c-first">38%</td><td class="cp ">6%</td></tr><tr><td class="l club"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="c-rating">1417</td><td class="cp cp-hi c-next">64%</td><td class="cp ">12%</td><td class="cp ">1%</td><td class="cp "><1%</td><td class="cp  c-first">36%</td><td class="cp ">5%</td></tr><tr><td class="l club">Americano RJ</td><td class="c-rating">1405</td><td class="cp cp-hi c-next">52%</td><td class="cp ">12%</td><td class="cp ">2%</td><td class="cp "><1%</td><td class="cp  c-first">48%</td><td class="cp ">13%</td></tr><tr><td class="l club"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="c-rating">1428</td><td class="cp  c-next">46%</td><td class="cp ">7%</td><td class="cp "><1%</td><td class="cp "><1%</td><td class="cp cp-hi c-first">54%</td><td class="cp ">13%</td></tr><tr><td class="l club"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="c-rating">1311</td><td class="cp  c-next">45%</td><td class="cp ">8%</td><td class="cp ">1%</td><td class="cp "><1%</td><td class="cp cp-hi c-first">55%</td><td class="cp ">20%</td></tr><tr><td class="l club"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="c-rating">1340</td><td class="cp cp-hi c-next">55%</td><td class="cp ">9%</td><td class="cp ">1%</td><td class="cp "><1%</td><td class="cp  c-first">45%</td><td class="cp ">9%</td></tr><tr><td class="l club"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="c-rating">1358</td><td class="cp cp-hi c-next">50%</td><td class="cp ">10%</td><td class="cp ">1%</td><td class="cp "><1%</td><td class="cp  c-first">50%</td><td class="cp ">15%</td></tr><tr><td class="l club"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="c-rating">1423</td><td class="cp  c-next">40%</td><td class="cp ">5%</td><td class="cp "><1%</td><td class="cp "><1%</td><td class="cp cp-hi c-first">60%</td><td class="cp ">19%</td></tr></tbody></table></div><p class="note">Chance de chegar a cada fase, de ganhar o título, de ir ao Grupo X e de cair.</p></section><section class="panel hub-comp"><h2>Taça Guanabara</h2><div class="cup-groups"><div class="cup-group"><h3>Grupo A</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/bangu-198133.html">Bangu</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div><div class="cup-group"><h3>Grupo B</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club">Americano RJ</td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/madureira-111117.html">Madureira</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div></div><details open><summary>Jogos</summary><h3>1ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-ch">87% · 10% · 3%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:87"></i><i class="d" style="flex:10"></i><i class="a" style="flex:3"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-ch">76% · 16% · 8%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:76"></i><i class="d" style="flex:16"></i><i class="a" style="flex:8"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-ch">40% · 30% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-ch">75% · 17% · 8%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:75"></i><i class="d" style="flex:17"></i><i class="a" style="flex:8"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-ch">62% · 25% · 13%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:62"></i><i class="d" style="flex:25"></i><i class="a" style="flex:13"></i></div></td></tr><tr><td class="g-date">13 jan 2027</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-score">x</td><td class="l">Americano RJ</td><td class="g-ch">43% · 31% · 26%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:31"></i><i class="a" style="flex:26"></i></div></td></tr></tbody></table><h3>2ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-ch">17% · 23% · 60%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:17"></i><i class="d" style="flex:23"></i><i class="a" style="flex:60"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-ch">73% · 18% · 9%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:73"></i><i class="d" style="flex:18"></i><i class="a" style="flex:9"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l">Americano RJ</td><td class="g-score">x</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-ch">44% · 30% · 26%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:30"></i><i class="a" style="flex:26"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-ch">34% · 30% · 36%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:34"></i><i class="d" style="flex:30"></i><i class="a" style="flex:36"></i></div></td></tr><tr><td class="g-date">16 jan 2027</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-ch">20% · 28% · 52%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:28"></i><i class="a" style="flex:52"></i></div></td></tr><tr><td class="g-date">17 jan 2027</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-ch">14% · 23% · 63%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:23"></i><i class="a" style="flex:63"></i></div></td></tr></tbody></table><h3>3ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">20 jan 2027</td><td class="l">Americano RJ</td><td class="g-score">x</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-ch">11% · 20% · 69%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:11"></i><i class="d" style="flex:20"></i><i class="a" style="flex:69"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-ch">50% · 27% · 23%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:27"></i><i class="a" style="flex:23"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-ch">18% · 27% · 55%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:18"></i><i class="d" style="flex:27"></i><i class="a" style="flex:55"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-ch">48% · 30% · 22%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:30"></i><i class="a" style="flex:22"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-ch">43% · 27% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:27"></i><i class="a" style="flex:30"></i></div></td></tr><tr><td class="g-date">20 jan 2027</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-ch">54% · 28% · 18%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:54"></i><i class="d" style="flex:28"></i><i class="a" style="flex:18"></i></div></td></tr></tbody></table><h3>4ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-ch">44% · 28% · 28%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:28"></i><i class="a" style="flex:28"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-ch">86% · 10% · 4%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:86"></i><i class="d" style="flex:10"></i><i class="a" style="flex:4"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-ch">35% · 31% · 34%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:35"></i><i class="d" style="flex:31"></i><i class="a" style="flex:34"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-score">x</td><td class="l">Americano RJ</td><td class="g-ch">50% · 29% · 21%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:29"></i><i class="a" style="flex:21"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-ch">18% · 26% · 56%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:18"></i><i class="d" style="flex:26"></i><i class="a" style="flex:56"></i></div></td></tr><tr><td class="g-date">23 jan 2027</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-ch">37% · 29% · 34%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:37"></i><i class="d" style="flex:29"></i><i class="a" style="flex:34"></i></div></td></tr></tbody></table><h3>5ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">30 jan 2027</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-ch">33% · 27% · 40%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:33"></i><i class="d" style="flex:27"></i><i class="a" style="flex:40"></i></div></td></tr><tr><td class="g-date">30 jan 2027</td><td class="l">Americano RJ</td><td class="g-score">x</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-ch">20% · 25% · 55%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:25"></i><i class="a" style="flex:55"></i></div></td></tr><tr><td class="g-date">30 jan 2027</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-ch">68% · 21% · 11%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:68"></i><i class="d" style="flex:21"></i><i class="a" style="flex:11"></i></div></td></tr><tr><td class="g-date">30 jan 2027</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-ch">43% · 30% · 27%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:30"></i><i class="a" style="flex:27"></i></div></td></tr><tr><td class="g-date">30 jan 2027</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-ch">41% · 31% · 28%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:31"></i><i class="a" style="flex:28"></i></div></td></tr><tr><td class="g-date">30 jan 2027</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-ch">38% · 31% · 31%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:38"></i><i class="d" style="flex:31"></i><i class="a" style="flex:31"></i></div></td></tr></tbody></table><h3>6ª rodada</h3><table class="cup-games"><tbody><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="g-ch">59% · 25% · 16%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:25"></i><i class="a" style="flex:16"></i></div></td></tr><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="g-ch">82% · 13% · 5%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:82"></i><i class="d" style="flex:13"></i><i class="a" style="flex:5"></i></div></td></tr><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="g-score">x</td><td class="l">Americano RJ</td><td class="g-ch">47% · 28% · 25%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:47"></i><i class="d" style="flex:28"></i><i class="a" style="flex:25"></i></div></td></tr><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="g-ch">45% · 30% · 25%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:45"></i><i class="d" style="flex:30"></i><i class="a" style="flex:25"></i></div></td></tr><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="g-ch">23% · 28% · 49%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:23"></i><i class="d" style="flex:28"></i><i class="a" style="flex:49"></i></div></td></tr><tr><td class="g-date">6 fev 2027</td><td class="l"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="g-score">x</td><td class="l"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="g-ch">40% · 30% · 30%<div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></td></tr></tbody></table></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante. Os 4 primeiros de cada grupo vão às quartas; os dois últimos, ao Grupo X.</p></section>
+  <section class="panel hub-comp"><h2>Chances</h2><p class="note tour-hint" hidden>Escolha resultados nos jogos desta página: as chances são simuladas de novo na hora, e o link guarda as suas escolhas.</p><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp c-next">Quartas</th><th class="cp">Semi</th><th class="cp">Final</th><th class="cp">Título</th><th class="cp c-next">Grupo X</th><th class="cp">Queda</th></tr></thead><tbody><tr><td class="l club"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td class="c-rating">2040</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="9770">99%</td><td class="cp cp-hi" data-chance="semi" data-club="9770">89%</td><td class="cp cp-hi" data-chance="final" data-club="9770">69%</td><td class="cp" data-chance="champion" data-club="9770">48%</td><td class="cp c-next" data-chance="grupo_x" data-club="9770">1%</td><td class="cp cp-zero" data-chance="relegated" data-club="9770">–</td></tr><tr><td class="l club"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td class="c-rating">1823</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="9863">95%</td><td class="cp cp-hi" data-chance="semi" data-club="9863">81%</td><td class="cp cp-hi" data-chance="final" data-club="9863">64%</td><td class="cp" data-chance="champion" data-club="9863">27%</td><td class="cp c-next" data-chance="grupo_x" data-club="9863">5%</td><td class="cp" data-chance="relegated" data-club="9863"><1%</td></tr><tr><td class="l club"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td class="c-rating">1801</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="10276">95%</td><td class="cp cp-hi" data-chance="semi" data-club="10276">77%</td><td class="cp" data-chance="final" data-club="10276">29%</td><td class="cp" data-chance="champion" data-club="10276">16%</td><td class="cp c-next" data-chance="grupo_x" data-club="10276">5%</td><td class="cp cp-zero" data-chance="relegated" data-club="10276">–</td></tr><tr><td class="l club"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td class="c-rating">1674</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="8517">96%</td><td class="cp cp-hi" data-chance="semi" data-club="8517">70%</td><td class="cp" data-chance="final" data-club="8517">29%</td><td class="cp" data-chance="champion" data-club="8517">8%</td><td class="cp c-next" data-chance="grupo_x" data-club="8517">5%</td><td class="cp" data-chance="relegated" data-club="8517"><1%</td></tr><tr><td class="l club"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td class="c-rating">1445</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="581912">62%</td><td class="cp" data-chance="semi" data-club="581912">18%</td><td class="cp" data-chance="final" data-club="581912">3%</td><td class="cp" data-chance="champion" data-club="581912"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="581912">38%</td><td class="cp" data-chance="relegated" data-club="581912">6%</td></tr><tr><td class="l club"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td class="c-rating">1417</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="198135">63%</td><td class="cp" data-chance="semi" data-club="198135">13%</td><td class="cp" data-chance="final" data-club="198135">1%</td><td class="cp" data-chance="champion" data-club="198135"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="198135">37%</td><td class="cp" data-chance="relegated" data-club="198135">5%</td></tr><tr><td class="l club">Americano RJ</td><td class="c-rating">1405</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="169363">52%</td><td class="cp" data-chance="semi" data-club="169363">12%</td><td class="cp" data-chance="final" data-club="169363">2%</td><td class="cp" data-chance="champion" data-club="169363"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="169363">48%</td><td class="cp" data-chance="relegated" data-club="169363">13%</td></tr><tr><td class="l club"><a href="/clubes/bangu-198133.html">Bangu</a></td><td class="c-rating">1340</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="198133">56%</td><td class="cp" data-chance="semi" data-club="198133">9%</td><td class="cp" data-chance="final" data-club="198133">1%</td><td class="cp" data-chance="champion" data-club="198133"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="198133">44%</td><td class="cp" data-chance="relegated" data-club="198133">9%</td></tr><tr><td class="l club"><a href="/clubes/madureira-111117.html">Madureira</a></td><td class="c-rating">1358</td><td class="cp cp-hi c-next" data-chance="quarter" data-club="111117">50%</td><td class="cp" data-chance="semi" data-club="111117">10%</td><td class="cp" data-chance="final" data-club="111117">1%</td><td class="cp" data-chance="champion" data-club="111117"><1%</td><td class="cp c-next" data-chance="grupo_x" data-club="111117">50%</td><td class="cp" data-chance="relegated" data-club="111117">15%</td></tr><tr><td class="l club"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td class="c-rating">1428</td><td class="cp c-next" data-chance="quarter" data-club="238505">47%</td><td class="cp" data-chance="semi" data-club="238505">7%</td><td class="cp" data-chance="final" data-club="238505"><1%</td><td class="cp" data-chance="champion" data-club="238505"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="238505">53%</td><td class="cp" data-chance="relegated" data-club="238505">13%</td></tr><tr><td class="l club"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td class="c-rating">1311</td><td class="cp c-next" data-chance="quarter" data-club="198132">45%</td><td class="cp" data-chance="semi" data-club="198132">9%</td><td class="cp" data-chance="final" data-club="198132">1%</td><td class="cp" data-chance="champion" data-club="198132"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="198132">55%</td><td class="cp" data-chance="relegated" data-club="198132">19%</td></tr><tr><td class="l club"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td class="c-rating">1423</td><td class="cp c-next" data-chance="quarter" data-club="581903">40%</td><td class="cp" data-chance="semi" data-club="581903">5%</td><td class="cp" data-chance="final" data-club="581903"><1%</td><td class="cp" data-chance="champion" data-club="581903"><1%</td><td class="cp cp-hi c-next" data-chance="grupo_x" data-club="581903">60%</td><td class="cp" data-chance="relegated" data-club="581903">18%</td></tr></tbody></table></div><p class="note">Chance de chegar a cada fase, de ganhar o título, de ir ao Grupo X e de cair.</p></section><section class="panel hub-comp"><h2>Taça Guanabara</h2><div class="cup-groups"><div class="cup-group"><h3>Grupo A</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/bangu-198133.html">Bangu</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="198133">7</td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/flamengo-9770.html">Flamengo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="9770">13</td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/nova-iguacu-238505.html">Nova Iguaçu</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="238505">7</td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/sampaio-correa-rj-581903.html">Sampaio Corrêa-RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="581903">6</td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/vasco-da-gama-10276.html">Vasco da Gama</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="10276">12</td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/volta-redonda-198135.html">Volta Redonda</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo A" data-club="198135">8</td></tr></tbody></table></div><div class="cup-group"><h3>Grupo B</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club">Americano RJ</td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="169363">6</td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/boavista-rj-198132.html">Boavista RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="198132">6</td></tr><tr><td class="grp-pos">3</td><td class="l club"><a href="/clubes/botafogo-8517.html">Botafogo</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="8517">11</td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/fluminense-9863.html">Fluminense</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="9863">10</td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/madureira-111117.html">Madureira</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="111117">6</td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/portuguesa-rj-581912.html">Portuguesa RJ</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="Grupo B" data-club="581912">7</td></tr></tbody></table></div></div><h3>Jogos</h3><details class="tour-round" open><summary>1ª rodada <small>13 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024918"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Flamengo × Boavista RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">87%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">10%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">3%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:87"></i><i class="d" style="flex:10"></i><i class="a" style="flex:3"></i></div></article><article class="fx" data-match="1000024919"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Vasco da Gama × Madureira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">76%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">16%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">8%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:76"></i><i class="d" style="flex:16"></i><i class="a" style="flex:8"></i></div></article><article class="fx" data-match="1000024920"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Bangu × Portuguesa RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">40%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000024921"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Botafogo × Sampaio Corrêa-RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">75%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">17%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">8%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:75"></i><i class="d" style="flex:17"></i><i class="a" style="flex:8"></i></div></article><article class="fx" data-match="1000024922"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Fluminense × Volta Redonda"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">62%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">25%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">13%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:62"></i><i class="d" style="flex:25"></i><i class="a" style="flex:13"></i></div></article><article class="fx" data-match="1000024923"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Nova Iguaçu × Americano RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:31"></i><i class="a" style="flex:26"></i></div></article></div></details><details class="tour-round" open><summary>2ª rodada <small>16 jan 2027 – 17 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024925"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Boavista RJ × Vasco da Gama"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">17%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">60%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:17"></i><i class="d" style="flex:23"></i><i class="a" style="flex:60"></i></div></article><article class="fx" data-match="1000024926"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Botafogo × Bangu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">73%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">18%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">9%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:73"></i><i class="d" style="flex:18"></i><i class="a" style="flex:9"></i></div></article><article class="fx" data-match="1000024927"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Americano RJ × Sampaio Corrêa-RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:30"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000024928"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Madureira × Volta Redonda"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">34%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">36%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:34"></i><i class="d" style="flex:30"></i><i class="a" style="flex:36"></i></div></article><article class="fx" data-match="1000024929"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Nova Iguaçu × Fluminense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">20%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">52%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:28"></i><i class="a" style="flex:52"></i></div></article><article class="fx" data-match="1000024924"><div class="fx-date">17 jan 2027</div><div class="picks" role="group" aria-label="Portuguesa RJ × Flamengo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">14%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">63%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:14"></i><i class="d" style="flex:23"></i><i class="a" style="flex:63"></i></div></article></div></details><details class="tour-round"><summary>3ª rodada <small>20 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024930"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Americano RJ × Flamengo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">11%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">69%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:11"></i><i class="d" style="flex:20"></i><i class="a" style="flex:69"></i></div></article><article class="fx" data-match="1000024931"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Bangu × Madureira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">50%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">23%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:27"></i><i class="a" style="flex:23"></i></div></article><article class="fx" data-match="1000024932"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Sampaio Corrêa-RJ × Fluminense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">18%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">55%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:18"></i><i class="d" style="flex:27"></i><i class="a" style="flex:55"></i></div></article><article class="fx" data-match="1000024933"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Portuguesa RJ × Nova Iguaçu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">48%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">22%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:30"></i><i class="a" style="flex:22"></i></div></article><article class="fx" data-match="1000024934"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Vasco da Gama × Botafogo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:27"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="1000024935"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Volta Redonda × Boavista RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">54%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">18%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:54"></i><i class="d" style="flex:28"></i><i class="a" style="flex:18"></i></div></article></div></details><details class="tour-round"><summary>4ª rodada <small>23 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024936"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Fluminense × Vasco da Gama"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:28"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000024937"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Flamengo × Madureira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">86%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">10%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">4%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:86"></i><i class="d" style="flex:10"></i><i class="a" style="flex:4"></i></div></article><article class="fx" data-match="1000024938"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Sampaio Corrêa-RJ × Portuguesa RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">35%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">34%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:35"></i><i class="d" style="flex:31"></i><i class="a" style="flex:34"></i></div></article><article class="fx" data-match="1000024939"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Volta Redonda × Americano RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">50%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">21%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:29"></i><i class="a" style="flex:21"></i></div></article><article class="fx" data-match="1000024940"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Nova Iguaçu × Botafogo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">18%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">56%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:18"></i><i class="d" style="flex:26"></i><i class="a" style="flex:56"></i></div></article><article class="fx" data-match="1000024941"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Boavista RJ × Bangu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">37%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">34%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:37"></i><i class="d" style="flex:29"></i><i class="a" style="flex:34"></i></div></article></div></details><details class="tour-round"><summary>5ª rodada <small>30 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024942"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Botafogo × Flamengo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">33%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">40%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:33"></i><i class="d" style="flex:27"></i><i class="a" style="flex:40"></i></div></article><article class="fx" data-match="1000024943"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Americano RJ × Vasco da Gama"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">20%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">25%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">55%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:25"></i><i class="a" style="flex:55"></i></div></article><article class="fx" data-match="1000024944"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Fluminense × Bangu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">68%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">11%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:68"></i><i class="d" style="flex:21"></i><i class="a" style="flex:11"></i></div></article><article class="fx" data-match="1000024945"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Madureira × Sampaio Corrêa-RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">27%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:30"></i><i class="a" style="flex:27"></i></div></article><article class="fx" data-match="1000024946"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Portuguesa RJ × Volta Redonda"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">41%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:31"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000024947"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Boavista RJ × Nova Iguaçu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">38%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">31%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:38"></i><i class="d" style="flex:31"></i><i class="a" style="flex:31"></i></div></article></div></details><details class="tour-round"><summary>6ª rodada <small>6 fev 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000024948"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Flamengo × Fluminense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Flamengo" disabled><span class="t">Flamengo</span><span class="p">59%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">25%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense" disabled><span class="t">Fluminense</span><span class="p">16%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:25"></i><i class="a" style="flex:16"></i></div></article><article class="fx" data-match="1000024949"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Vasco da Gama × Portuguesa RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vasco da Gama" disabled><span class="t">Vasco da Gama</span><span class="p">82%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">13%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Portuguesa RJ" disabled><span class="t">Portuguesa RJ</span><span class="p">5%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:82"></i><i class="d" style="flex:13"></i><i class="a" style="flex:5"></i></div></article><article class="fx" data-match="1000024950"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Bangu × Americano RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bangu" disabled><span class="t">Bangu</span><span class="p">47%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Americano RJ" disabled><span class="t">Americano RJ</span><span class="p">25%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:47"></i><i class="d" style="flex:28"></i><i class="a" style="flex:25"></i></div></article><article class="fx" data-match="1000024951"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Sampaio Corrêa-RJ × Boavista RJ"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Sampaio Corrêa-RJ" disabled><span class="t">Sampaio Corrêa-RJ</span><span class="p">45%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Boavista RJ" disabled><span class="t">Boavista RJ</span><span class="p">25%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:45"></i><i class="d" style="flex:30"></i><i class="a" style="flex:25"></i></div></article><article class="fx" data-match="1000024952"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Volta Redonda × Botafogo"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Volta Redonda" disabled><span class="t">Volta Redonda</span><span class="p">23%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">28%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Botafogo" disabled><span class="t">Botafogo</span><span class="p">49%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:23"></i><i class="d" style="flex:28"></i><i class="a" style="flex:49"></i></div></article><article class="fx" data-match="1000024953"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Madureira × Nova Iguaçu"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Madureira" disabled><span class="t">Madureira</span><span class="p">40%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Nova Iguaçu" disabled><span class="t">Nova Iguaçu</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:30"></i><i class="a" style="flex:30"></i></div></article></div></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante. Proj.: a média dos pontos ao fim da fase nas simulações. Os 4 primeiros de cada grupo vão às quartas; os dois últimos, ao Grupo X.</p></section><div class="panel tour-bar" id="tour-bar" role="region" aria-label="Seu cenário" hidden><div class="tour-row"><strong id="tour-count" aria-live="polite"></strong><span class="tour-actions"><button type="button" class="btn-clear" id="tour-undo">Desfazer</button><button type="button" class="btn-clear" id="tour-clear">Limpar</button><button type="button" class="btn-clear" id="tour-link">Copiar link</button></span></div><div class="tour-lead" id="tour-lead" aria-live="polite"></div><div class="chips" id="tour-chips"></div></div>
   <footer>
     <h2>Como funciona</h2>
     <p>Cada clube tem uma força de ataque e uma de defesa, ajustadas com os jogos dos últimos cinco anos nas competições acompanhadas, os mais recentes pesando mais e os de estaduais valendo um quarto dos outros, e a vantagem de quem joga em casa conta. O campeonato é jogado 10.000 vezes a partir dos resultados até aqui: os jogos que faltam são sorteados, e o empate no mata-mata vai aos pênaltis, tratados como cara ou coroa. Em janeiro, os clubes da Série A do ano estão em pré-temporada, muitas vezes com reservas: nos 1.023 jogos do Paulista e do Carioca de 2021 a 2026, contra clubes menores, o modelo lhes dava 67% de chance de vitória em janeiro, e eles venceram 51%. Por isso, nos jogos de janeiro, as forças desses clubes são reduzidas, o que acertou melhor aquelas temporadas; de fevereiro em diante, o modelo acertava sem ajuste. O rating mostrado é o do <a href="/#ranking">ranking</a>.</p>
     <p>As regras são as do regulamento da FERJ para 2027: na Taça Guanabara, os 12 clubes são divididos em dois grupos de seis, e cada um enfrenta os seis do outro grupo; o desempate é por vitórias, saldo e gols marcados (depois vêm cartões, que a página não tem, e sorteio). Os quatro primeiros de cada grupo vão às quartas (1º x 4º e 2º x 3º do mesmo grupo), em jogo único na casa do mais bem colocado; as semifinais juntam os vencedores do mesmo grupo, em ida e volta, e a final é um jogo só, no Maracanã, tratado como campo neutro. Os dois últimos de cada grupo disputam o Grupo X, em ida e volta; o último cai. A Taça Rio, dos eliminados nas quartas, não vale o título e não está na página. Clubes marcados com * têm menos de 5 jogos: o rating ainda diz pouco sobre eles.</p>
   </footer>
 </div>
+<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"10276","att":0.4828760540503366,"def":0.4175889365995411},{"id":"198133","att":-0.2858804947721171,"def":-0.2326316124469713},{"id":"198135","att":-0.317448618146366,"def":-0.05523027270308367},{"id":"238505","att":-0.42529122582631274,"def":-0.17464420178478451},{"id":"581903","att":-0.4644878308561304,"def":-0.2323939647377891},{"id":"9770","att":0.6936263811547327,"def":0.7110084484608572},{"id":"111117","att":-0.3436853180873993,"def":-0.35797263285178804},{"id":"169363","att":-0.35855676070120185,"def":-0.26878450221073324},{"id":"198132","att":-0.40622549112832174,"def":-0.3620740158537454},{"id":"581912","att":-0.25180992749771114,"def":-0.15648112385611837},{"id":"8517","att":0.26028302809932397,"def":0.11964055527249082},{"id":"9863","att":0.41415328027471165,"def":0.48830477128799626}],"model":{"mu":0.0304633390608445,"home":0.29210263631464756,"rho":-0.02751965759463654},"n_sims":10000,"seed":0,"matches":{"1000024918":{"h":"9770","a":"198132","s":null,"adj":[-0.3,0.3]},"1000024919":{"h":"10276","a":"111117","s":null,"adj":[-0.3,0.3]},"1000024920":{"h":"198133","a":"581912","s":null},"1000024921":{"h":"8517","a":"581903","s":null},"1000024922":{"h":"9863","a":"198135","s":null,"adj":[-0.3,0.3]},"1000024923":{"h":"238505","a":"169363","s":null},"1000024925":{"h":"198132","a":"10276","s":null,"adj":[0.3,-0.3]},"1000024926":{"h":"8517","a":"198133","s":null},"1000024927":{"h":"169363","a":"581903","s":null},"1000024928":{"h":"111117","a":"198135","s":null},"1000024929":{"h":"238505","a":"9863","s":null,"adj":[0.3,-0.3]},"1000024924":{"h":"581912","a":"9770","s":null,"adj":[0.3,-0.3]},"1000024930":{"h":"169363","a":"9770","s":null,"adj":[0.3,-0.3]},"1000024931":{"h":"198133","a":"111117","s":null},"1000024932":{"h":"581903","a":"9863","s":null,"adj":[0.3,-0.3]},"1000024933":{"h":"581912","a":"238505","s":null},"1000024934":{"h":"10276","a":"8517","s":null,"adj":[-0.3,0.3]},"1000024935":{"h":"198135","a":"198132","s":null},"1000024936":{"h":"9863","a":"10276","s":null},"1000024937":{"h":"9770","a":"111117","s":null,"adj":[-0.3,0.3]},"1000024938":{"h":"581903","a":"581912","s":null},"1000024939":{"h":"198135","a":"169363","s":null},"1000024940":{"h":"238505","a":"8517","s":null},"1000024941":{"h":"198132","a":"198133","s":null},"1000024942":{"h":"8517","a":"9770","s":null,"adj":[0.3,-0.3]},"1000024943":{"h":"169363","a":"10276","s":null,"adj":[0.3,-0.3]},"1000024944":{"h":"9863","a":"198133","s":null,"adj":[-0.3,0.3]},"1000024945":{"h":"111117","a":"581903","s":null},"1000024946":{"h":"581912","a":"198135","s":null},"1000024947":{"h":"198132","a":"238505","s":null},"1000024948":{"h":"9770","a":"9863","s":null},"1000024949":{"h":"10276","a":"581912","s":null},"1000024950":{"h":"198133","a":"169363","s":null},"1000024951":{"h":"581903","a":"198132","s":null},"1000024952":{"h":"198135","a":"8517","s":null},"1000024953":{"h":"111117","a":"238505","s":null}},"steps":[{"do":"play","id":"L","matches":["1000024918","1000024919","1000024920","1000024921","1000024922","1000024923","1000024925","1000024926","1000024927","1000024928","1000024929","1000024924","1000024930","1000024931","1000024932","1000024933","1000024934","1000024935","1000024936","1000024937","1000024938","1000024939","1000024940","1000024941","1000024942","1000024943","1000024944","1000024945","1000024946","1000024947","1000024948","1000024949","1000024950","1000024951","1000024952","1000024953"]},{"do":"rank","id":"A","of":["#10276","#198133","#198135","#238505","#581903","#9770"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"rank","id":"B","of":["#111117","#169363","#198132","#581912","#8517","#9863"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"tie","id":"Q1","a":"A:1","b":"A:4","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q2","a":"A:2","b":"A:3","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q3","a":"B:1","b":"B:4","legs":1,"matches":[],"add":["K"]},{"do":"tie","id":"Q4","a":"B:2","b":"B:3","legs":1,"matches":[],"add":["K"]},{"do":"rank","id":"SA","of":["Q1:w","Q2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"rank","id":"SB","of":["Q3:w","Q4:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"S1","a":"SA:1","b":"SA:2","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"S2","a":"SB:1","b":"SB:2","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"F","of":["S1:w","S2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"final","a":"F:1","b":"F:2","legs":1,"matches":[],"neutral":true},{"do":"robin","id":"X","of":["A:5-6","B:5-6"],"legs":2,"matches":[]},{"do":"rank","id":"XT","of":["A:5-6","B:5-6"],"by":["X"],"criteria":["points","wins","gd","gf"]}],"columns":[{"key":"quarter","of":["A:1-4","B:1-4"]},{"key":"semi","of":["Q1:w","Q2:w","Q3:w","Q4:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"champion","of":["final:w"]},{"key":"grupo_x","of":["A:5-6","B:5-6"]},{"key":"relegated","of":["XT:-1"]}],"tables":[{"key":"Grupo A","rank":"A"},{"key":"Grupo B","rank":"B"}]},"names":{"10276":"Vasco da Gama","111117":"Madureira","169363":"Americano RJ","198132":"Boavista RJ","198133":"Bangu","198135":"Volta Redonda","238505":"Nova Iguaçu","581903":"Sampaio Corrêa-RJ","581912":"Portuguesa RJ","8517":"Botafogo","9770":"Flamengo","9863":"Fluminense"},"down":["grupo_x","relegated"],"lead":"champion","lead_label":"Título"}</script><script>/*
+ * The tournament engine: plays a competition described as data (a "spec"), many times.
+ *
+ * One copy for every page but Série A's: Node runs it in the daily build and in the replays
+ * (src/tournament/spec.py), the browser when the reader picks results. The spec's format and
+ * its steps are documented in docs/tournament_contract.md.
+ *
+ * Every match draws its own random numbers, from its name and the simulation's number: a
+ * picked or played result changes nothing but what follows from it, so the difference
+ * between two scenarios is not blurred by the draw.
+ */
+(function (root) {
+  "use strict";
 
+  var SIDE = 9;  // 0 to 8 goals a side, as the Python simulators
+  var CELLS = SIDE * SIDE;
+  var EXTRA_TIME = 1 / 3;  // thirty minutes over ninety
+  var OUTCOMES = "HDA";
+  var NOBODY = -1;
+
+  function fail(message) { throw new Error(message); }
+
+  // ---------- random numbers: a pure function of (stream, simulation) ----------
+  function hashText(text, seed) {
+    var h = (0x811c9dc5 ^ seed) >>> 0;
+    for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function uniform(stream, i) {
+    var a = (stream + Math.imul(i + 1, 0x6d2b79f5)) >>> 0, t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // ---------- scores ----------
+  /** Dixon-Coles chances of every score (row: home goals), as score_matrices() in Python. */
+  function scoreMatrix(lh, la, rho) {
+    var ph = [Math.exp(-lh)], pa = [Math.exp(-la)], m = new Float64Array(CELLS), total = 0, i, j;
+    for (i = 1; i < SIDE; i++) { ph.push(ph[i - 1] * lh / i); pa.push(pa[i - 1] * la / i); }
+    for (i = 0; i < SIDE; i++) for (j = 0; j < SIDE; j++) m[i * SIDE + j] = ph[i] * pa[j];
+    m[0] *= 1 - lh * la * rho;
+    m[1] *= 1 + lh * rho;
+    m[SIDE] *= 1 + la * rho;
+    m[SIDE + 1] *= 1 - rho;
+    for (i = 0; i < CELLS; i++) { if (m[i] < 0) m[i] = 0; total += m[i]; }
+    if (!(total > 0)) {  // every score is out of the grid: the nearest one
+      m[Math.min(SIDE - 1, Math.round(lh)) * SIDE + Math.min(SIDE - 1, Math.round(la))] = total = 1;
+    }
+    for (i = 0; i < CELLS; i++) m[i] /= total;
+    return m;
+  }
+  function outcomeOf(cell) {
+    var h = Math.floor(cell / SIDE), a = cell % SIDE;
+    return h > a ? "H" : h === a ? "D" : "A";
+  }
+  /** Cumulative chances, of every score or of those with one outcome. */
+  function cumulative(m, outcome) {
+    var out = new Float64Array(CELLS), acc = 0, last = 0, i;
+    for (i = 0; i < CELLS; i++) {
+      if (!outcome || outcomeOf(i) === outcome) { acc += m[i]; if (m[i] > 0) last = i; }
+      out[i] = acc;
+    }
+    if (!(acc > 0)) fail("no score has the outcome " + outcome);
+    for (i = 0; i < CELLS; i++) out[i] = i >= last ? 1 : out[i] / acc;
+    return out;
+  }
+  function draw(cdf, u) {
+    var lo = 0, hi = CELLS - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (cdf[mid] > u) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  // ---------- one run ----------
+  function Run(spec, picks) {
+    var self = this;
+    this.spec = spec;
+    this.n = spec.n_sims;
+    this.seed = spec.seed || 0;
+    this.picks = picks || {};
+    this.clubs = spec.clubs;
+    this.C = spec.clubs.length;
+    if (!(this.n > 0)) fail("n_sims must be positive");
+    this.index = {};
+    this.att = new Float64Array(this.C); this.def = new Float64Array(this.C);
+    spec.clubs.forEach(function (c, i) {
+      if (typeof c.att !== "number" || typeof c.def !== "number") fail("club without a side: " + c.id);
+      if (self.index[c.id] !== undefined) fail("club twice: " + c.id);
+      self.index[c.id] = i; self.att[i] = c.att; self.def[i] = c.def;
+    });
+    this.model = spec.model;
+    this.cdfs = {};   // by neutral ground / extra time: one table per pair of clubs, made when needed
+    this.slots = {};  // "T:1" -> club index of each simulation
+    this.sizes = {};  // "T" -> how many columns it has
+    this.pools = {};
+    this.keepScores = /"[^"]*h2h2?_/.test(JSON.stringify(spec.steps));
+  }
+
+  Run.prototype.club = function (id) {
+    var i = this.index[id];
+    if (i === undefined) fail("unknown club: " + id);
+    return i;
+  };
+  Run.prototype.matrix = function (h, a, neutral, adj, extra) {
+    var m = this.model, home = neutral ? 0 : m.home, edge = neutral ? 0 : m.edge || 0;
+    var lh = Math.exp(m.mu + home + edge + this.att[h] - this.def[a] + (adj ? adj[0] : 0));
+    var la = Math.exp(m.mu - edge + this.att[a] - this.def[h] + (adj ? adj[1] : 0));
+    return extra ? scoreMatrix(lh * EXTRA_TIME, la * EXTRA_TIME, 0) : scoreMatrix(lh, la, m.rho);
+  };
+  /** Cumulative score chances of two clubs, kept for the next time. */
+  Run.prototype.cdf = function (h, a, neutral, extra) {
+    var kind = (neutral ? 1 : 0) + (extra ? 2 : 0);
+    var table = this.cdfs[kind] || (this.cdfs[kind] = new Array(this.C * this.C));
+    var k = h * this.C + a;
+    return table[k] || (table[k] = cumulative(this.matrix(h, a, neutral, null, extra)));
+  };
+  /** A listed match as the simulation needs it. */
+  Run.prototype.listed = function (id) {
+    var m = this.spec.matches[id];
+    if (!m) fail("unknown match: " + id);
+    var out = { id: id, h: this.club(m.h), a: this.club(m.a), s: m.s || null, voided: !!m.void, out: null };
+    if (m.out != null) out.out = this.club(m.out);
+    if (!out.s && !out.voided) {
+      var pick = this.picks[id];
+      if (pick && OUTCOMES.indexOf(pick) < 0) fail("unknown pick: " + pick);
+      out.cdf = cumulative(this.matrix(out.h, out.a, m.neutral, m.adj), pick);
+    }
+    out.stream = hashText("m" + id, this.seed);
+    return out;
+  };
+
+  /** The club indices "T:1" (or "#id", or null: nobody) stands for, one per simulation. */
+  Run.prototype.ref = function (ref) {
+    if (ref === null) ref = "";
+    var known = this.slots[ref];
+    if (known) return known;
+    var out = new Int16Array(this.n);
+    if (ref === "") out.fill(NOBODY);
+    else if (ref[0] === "#") out.fill(this.club(ref.slice(1)));
+    else {
+      var at = ref.lastIndexOf(":"), step = at < 0 ? ref : ref.slice(0, at), place = at < 0 ? "1" : ref.slice(at + 1);
+      var size = this.sizes[step];
+      if (size === undefined) fail("reference to a step not run yet: " + ref);
+      var k = place === "w" ? 1 : place === "l" ? 2 : +place;
+      if (k < 0) k = size + 1 + k;
+      if (!(k >= 1 && k <= size)) fail("reference out of range: " + ref);
+      out = this.slots[step + ":" + k];
+    }
+    this.slots[ref] = out;
+    return out;
+  };
+  /** A list of references, "T:1-8" being eight of them. */
+  Run.prototype.refs = function (list) {
+    var self = this, out = [];
+    (list || []).forEach(function (r) {
+      var range = r && /^(.*):(\d+)-(\d+)$/.exec(r);
+      if (!range || r[0] === "#") { out.push(self.ref(r)); return; }
+      for (var k = +range[2]; k <= +range[3]; k++) out.push(self.ref(range[1] + ":" + k));
+    });
+    return out;
+  };
+  Run.prototype.give = function (id, columns) {
+    var self = this;
+    if (this.sizes[id] !== undefined) fail("two steps named " + id);
+    this.sizes[id] = columns.length;
+    columns.forEach(function (c, k) { self.slots[id + ":" + (k + 1)] = c; });
+  };
+
+  // ---------- pools: what matches add up to ----------
+  Run.prototype.pool = function (id, create) {
+    var p = this.pools[id], size = this.n * this.C;
+    if (!p) {
+      if (!create) fail("unknown pool: " + id);
+      p = this.pools[id] = { results: [] };
+      ["points", "wins", "gd", "gf", "away_gf", "away_wins", "played"].forEach(function (k) { p[k] = new Int16Array(size); });
+    }
+    return p;
+  };
+  function addResult(p, base, h, a, hg, ag) {
+    var i = base + h, j = base + a;
+    if (hg > ag) { p.points[i] += 3; p.wins[i]++; } else if (hg === ag) { p.points[i]++; p.points[j]++; }
+    else { p.points[j] += 3; p.wins[j]++; p.away_wins[j]++; }
+    p.gd[i] += hg - ag; p.gd[j] += ag - hg;
+    p.gf[i] += hg; p.gf[j] += ag; p.away_gf[j] += ag;
+    p.played[i]++; p.played[j]++;
+  }
+  /** Keep a match's scores for the head-to-head: clubs and goals of each simulation. */
+  Run.prototype.keep = function (p, h, a, goals) {
+    if (this.keepScores) p.results.push({ h: h, a: a, goals: goals });
+  };
+
+  // ---------- steps ----------
+  var STEPS = {};
+
+  STEPS.play = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C;
+    Object.keys(step.start || {}).forEach(function (id) {
+      var i = run.club(id), extra = step.start[id];
+      for (var s = 0; s < n; s++) p.points[s * C + i] += extra;
+    });
+    step.matches.forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var goals = run.keepScores ? new Uint8Array(n) : null;
+      for (var s = 0; s < n; s++) {
+        var cell = m.s ? 0 : draw(m.cdf, uniform(m.stream, s));
+        var hg = m.s ? m.s[0] : (cell / SIDE) | 0, ag = m.s ? m.s[1] : cell % SIDE;
+        addResult(p, s * C, m.h, m.a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, m.h, m.a, goals);
+    });
+  };
+
+  STEPS.bonus = function (run, step) {
+    var p = run.pool(step.id, true);
+    run.refs(step.of).forEach(function (club, k) {
+      for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) p.points[s * run.C + club[s]] += step.points[k];
+    });
+  };
+
+  STEPS.robin = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C, clubs = run.refs(step.of);
+    var fixtures = step.fixtures, i, j;
+    if (!fixtures) {
+      fixtures = [];
+      for (i = 0; i < clubs.length; i++) for (j = 0; j < clubs.length; j++) {
+        if (i !== j && (step.legs !== 1 || i < j)) fixtures.push([i, j]);
+      }
+    }
+    var known = {}, any = false;
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      known[m.h * C + m.a] = m; any = true;
+    });
+    fixtures.forEach(function (fx) {
+      var H = clubs[fx[0]], A = clubs[fx[1]], stream = hashText("r" + step.id + "/" + fx[0] + "/" + fx[1], run.seed);
+      var goals = run.keepScores ? new Uint8Array(n) : null, hs = new Int16Array(n), as = new Int16Array(n);
+      for (var s = 0; s < n; s++) {
+        var h = H[s], a = A[s];
+        hs[s] = h; as[s] = a;
+        if (h === NOBODY || a === NOBODY) { hs[s] = NOBODY; continue; }
+        var m = any ? known[h * C + a] : undefined, hg, ag;
+        if (m === undefined && any && step.legs === 1 && known[a * C + h]) {  // listed the other way round
+          m = known[a * C + h]; hs[s] = h = m.h; as[s] = a = m.a;
+        }
+        if (m && m.voided) { hs[s] = NOBODY; continue; }
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; }
+        else {
+          var cell = m ? draw(m.cdf, uniform(m.stream, s)) : draw(run.cdf(h, a, step.neutral), uniform(stream, s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        addResult(p, s * C, h, a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, hs, as, goals);
+    });
+  };
+
+  var PLAIN = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1, away_wins: 1 };
+  var HEAD = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1 };
+
+  /** A criterion as a function (simulation, club) -> number, higher is better. */
+  function criterion(run, text, by) {
+    var parts = /^([\w]+)(?::([^@]*))?(?:@(.+))?$/.exec(text) || fail("unknown criterion: " + text);
+    var name = parts[1], arg = parts[2], C = run.C;
+    var pools = (parts[3] ? parts[3].split(",") : by).map(function (id) { return run.pool(id); });
+    if (PLAIN[name]) {
+      var cols = pools.map(function (p) { return p[name]; });
+      if (cols.length === 1) { var only = cols[0]; return function (s, c) { return only[s * C + c]; }; }
+      return function (s, c) { var v = 0; for (var k = 0; k < cols.length; k++) v += cols[k][s * C + c]; return v; };
+    }
+    if (name === "place") {  // the better placed in an earlier table
+      var place = new Int16Array(run.n * C).fill(-999);
+      arg.split(",").forEach(function (id) {
+        if (run.sizes[id] === undefined) fail("unknown table: " + id);
+        for (var k = 1; k <= run.sizes[id]; k++) {
+          var club = run.slots[id + ":" + k];
+          for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) place[s * C + club[s]] = -k;
+        }
+      });
+      return function (s, c) { return place[s * C + c]; };
+    }
+    if (name === "const") {
+      var values = run.clubs.map(function (c) { return (c.k && c.k[arg]) || 0; });
+      return function (s, c) { return values[c]; };
+    }
+    if (name === "ratio") {  // points per match, with earlier seasons' [points, matches]
+      var before = run.clubs.map(function (c) { return (c.k && c.k[arg]) || [0, 0]; });
+      return function (s, c) {
+        var pts = before[c][0], games = before[c][1];
+        for (var k = 0; k < pools.length; k++) { pts += pools[k].points[s * C + c]; games += pools[k].played[s * C + c]; }
+        return games ? pts / games : 0;
+      };
+    }
+    return fail("unknown criterion: " + text);
+  }
+
+  STEPS.rank = function (run, step) {
+    var n = run.n, C = run.C, clubs = run.refs(step.of), size = clubs.length, by = step.by || [];
+    by.forEach(function (id) { run.pool(id); });
+    var pinned = new Uint8Array(C);
+    (step.first || []).forEach(function (id) { pinned[run.club(id)] = 1; });
+    var before = [], head = [], after = [];
+    step.criteria.forEach(function (text) {
+      var h = /^h2h(2?)_(\w+)$/.exec(text);
+      if (h) {
+        if (!HEAD[h[2]]) fail("unknown criterion: " + text);
+        if (after.length) fail("head-to-head criteria must follow one another: " + text);
+        head.push({ name: h[2], two: h[1] === "2" });
+      } else (head.length ? after : before).push(criterion(run, text, by));
+    });
+    var lots = hashText("lots" + step.id, run.seed);
+    var out = clubs.map(function () { return new Int16Array(n); });
+    var results = head.length ? [].concat.apply([], by.map(function (id) { return run.pools[id].results; })) : [];
+    var order = new Int16Array(size), tally = null, inBlock = new Uint8Array(C);
+    var plain = before.length, all = plain + after.length;
+    var keys = new Float64Array(C * (all + 1));
+    for (var s = 0; s < n; s++) {
+      var i, j, k, c, count = 0;
+      for (i = 0; i < size; i++) {
+        c = clubs[i][s];
+        if (c === NOBODY) continue;
+        for (k = 0; k < all; k++) keys[c * (all + 1) + k] = k < plain ? before[k](s, c) : after[k - plain](s, c);
+        keys[c * (all + 1) + all] = uniform(lots, s * C + c);
+        order[count++] = c;
+      }
+      tally = null;
+      var from = 0;
+      var better = function (x, y) {  // positive: x goes before y
+        if (pinned[x] !== pinned[y]) return pinned[x] - pinned[y];
+        var bx = x * (all + 1), b2 = y * (all + 1), q, d;
+        for (q = 0; q < plain; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        if (tally) for (q = 0; q < head.length; q++) {
+          if (head[q].two && tally.size !== 2) continue;
+          d = tally[head[q].name][x] - tally[head[q].name][y]; if (d) return d;
+        } else if (head.length) return 0;  // settled below, block by block
+        for (q = plain; q <= all; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        return 0;
+      };
+      sort(order, 0, count, better);
+      if (head.length) {
+        for (from = 0; from < count; from = j) {
+          for (j = from + 1; j < count && better(order[from], order[j]) === 0; j++);
+          if (j - from < 2) continue;
+          for (i = from; i < j; i++) inBlock[order[i]] = 1;
+          var t = { size: j - from };
+          for (k = 0; k < head.length; k++) if (!t[head[k].name]) t[head[k].name] = new Float64Array(C);
+          for (k = 0; k < results.length; k++) {
+            var r = results[k], h = typeof r.h === "number" ? r.h : r.h[s];
+            if (h === NOBODY || !inBlock[h]) continue;
+            var a = typeof r.a === "number" ? r.a : r.a[s];
+            if (!inBlock[a]) continue;
+            var hg = r.goals[s] >> 4, ag = r.goals[s] & 15;
+            if (t.points) { t.points[h] += hg > ag ? 3 : hg === ag ? 1 : 0; t.points[a] += ag > hg ? 3 : hg === ag ? 1 : 0; }
+            if (t.wins) { t.wins[h] += hg > ag ? 1 : 0; t.wins[a] += ag > hg ? 1 : 0; }
+            if (t.gd) { t.gd[h] += hg - ag; t.gd[a] += ag - hg; }
+            if (t.gf) { t.gf[h] += hg; t.gf[a] += ag; }
+            if (t.away_gf) t.away_gf[a] += ag;
+          }
+          tally = t;
+          sort(order, from, j, better);
+          tally = null;
+          for (i = from; i < j; i++) inBlock[order[i]] = 0;
+        }
+      }
+      for (i = 0; i < size; i++) out[i][s] = i < count ? order[i] : NOBODY;
+    }
+    run.give(step.id, out);
+  };
+  function sort(list, from, to, better) {
+    for (var i = from + 1; i < to; i++) {
+      var x = list[i], j = i;
+      while (j > from && better(x, list[j - 1]) > 0) { list[j] = list[j - 1]; j--; }
+      list[j] = x;
+    }
+  }
+
+  STEPS.tie = function (run, step) {
+    var n = run.n, C = run.C, legs = step.legs || 1, A = run.ref(step.a), B = run.ref(step.b);
+    var winner = new Int16Array(n), loser = new Int16Array(n);
+    var pools = (step.add || []).map(function (id) { return run.pool(id, true); });
+    var listed = {};
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var key = Math.min(m.h, m.a) * C + Math.max(m.h, m.a);
+      (listed[key] = listed[key] || []).push(m);
+    });
+    if (["goals", "points"].indexOf(step.by || "goals") < 0) fail("unknown way to win a tie: " + step.by);
+    if (["pens", "a"].indexOf(step.level || "pens") < 0) fail("unknown end of a level tie: " + step.level);
+    var streams = [0, 1, "x", "p"].map(function (k) { return hashText("t" + step.id + "/" + k, run.seed); });
+    var kept = pools.length && run.keepScores
+      ? Array.from({ length: legs }, function () { return { h: new Int16Array(n), a: new Int16Array(n), g: new Uint8Array(n) }; }) : null;
+    for (var s = 0; s < n; s++) {
+      var a = A[s], b = B[s];
+      if (kept) kept.forEach(function (k) { k.h[s] = NOBODY; });
+      if (a === NOBODY || b === NOBODY || a === b) {
+        winner[s] = a === NOBODY ? b : a;
+        loser[s] = NOBODY;
+        continue;
+      }
+      var ms = listed[Math.min(a, b) * C + Math.max(a, b)] || [];
+      var goals = 0, points = 0, out = NOBODY, host = a;  // margins of a over b
+      for (var leg = 0; leg < legs; leg++) {
+        var m = ms[leg], guest, hg, ag;
+        // The better placed hosts the last leg, unless the listing says otherwise
+        if (m) host = m.h;
+        else if (leg > 0 && ms.length) host = ms[0].h === a ? b : a;
+        else host = leg === legs - 1 ? a : b;
+        guest = host === a ? b : a;
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; if (m.out !== null) out = m.out; }
+        else {
+          var cell = m ? draw(m.cdf, uniform(m.stream, s))
+            : draw(run.cdf(host, guest, step.neutral), uniform(streams[leg], s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        for (var k = 0; k < pools.length; k++) addResult(pools[k], s * C, host, guest, hg, ag);
+        if (kept) { kept[leg].h[s] = host; kept[leg].a[s] = guest; kept[leg].g[s] = Math.min(15, hg) * 16 + Math.min(15, ag); }
+        var d = host === a ? hg - ag : ag - hg;
+        goals += d;
+        points += d > 0 ? 1 : d < 0 ? -1 : 0;
+      }
+      var margin = step.by === "points" ? points : goals;
+      var over = ms.length >= legs && ms[legs - 1].s;  // played out: nothing more to add
+      if (margin === 0 && out === NOBODY && step.extra && !over) {
+        var extra = draw(run.cdf(host, host === a ? b : a, step.neutral, true), uniform(streams[2], s));
+        margin = ((extra / SIDE) | 0) - extra % SIDE;
+        if (host !== a) margin = -margin;
+      }
+      var first = margin > 0;
+      if (margin === 0) first = out !== NOBODY ? out === b : step.level === "a" ? true : uniform(streams[3], s) < 0.5;
+      winner[s] = first ? a : b;
+      loser[s] = first ? b : a;
+    }
+    if (kept) kept.forEach(function (k) { pools.forEach(function (p) { run.keep(p, k.h, k.a, k.g); }); });
+    run.give(step.id, [winner, loser]);
+  };
+
+  STEPS.draw = function (run, step) {
+    var clubs = run.refs(step.of), size = clubs.length;
+    var out = clubs.map(function () { return new Int16Array(run.n); });
+    var streams = clubs.map(function (_, k) { return hashText("d" + step.id + "/" + k, run.seed); });
+    for (var s = 0; s < run.n; s++) {
+      for (var i = 0; i < size; i++) {  // Fisher-Yates, from the front
+        var j = Math.floor(uniform(streams[i], s) * (i + 1));
+        out[i][s] = out[j][s];
+        out[j][s] = clubs[i][s];
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.sample = function (run, step) {
+    var from = step.from.map(function (id) { return run.club(id); }), size = from.length, k, s;
+    if (!size && step.n) fail("nothing to sample from in " + step.id);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n); });
+    var streams = out.map(function (_, i) { return hashText("s" + step.id + "/" + i, run.seed); });
+    var bag = new Int16Array(size);
+    for (s = 0; s < run.n; s++) {
+      for (k = 0; k < size; k++) bag[k] = from[k];
+      for (k = 0; k < step.n; k++) {
+        if (step.n > size) { out[k][s] = from[Math.floor(uniform(streams[k], s) * size)]; continue; }  // repeats
+        var j = k + Math.floor(uniform(streams[k], s) * (size - k)), x = bag[j];
+        bag[j] = bag[k]; bag[k] = x;
+        out[k][s] = x;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.pick = function (run, step) {
+    var of = run.refs(step.of), not = run.refs(step.not), stamp = new Int32Array(run.C);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n).fill(NOBODY); });
+    for (var s = 0; s < run.n; s++) {
+      var i, got = 0;
+      for (i = 0; i < not.length; i++) if (not[i][s] !== NOBODY) stamp[not[i][s]] = s + 1;
+      for (i = 0; i < of.length && got < step.n; i++) {
+        var c = of[i][s];
+        if (c === NOBODY || stamp[c] === s + 1) continue;
+        stamp[c] = s + 1;
+        out[got++][s] = c;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.choose = function (run, step) {
+    var same = run.refs(step.same), yes = run.ref(step.then), no = run.ref(step.else), out = new Int16Array(run.n);
+    for (var s = 0; s < run.n; s++) {
+      var hit = false;
+      for (var k = 1; k < same.length; k++) if (same[0][s] !== NOBODY && same[k][s] === same[0][s]) hit = true;
+      out[s] = hit ? yes[s] : no[s];
+    }
+    run.give(step.id, [out]);
+  };
+
+  // ---------- results ----------
+  function byClub(run, counts, divide) {
+    var out = {}, others = 0, hidden = false;
+    run.clubs.forEach(function (c, i) {
+      if (c.hidden) { hidden = true; others += counts[i]; } else out[c.id] = counts[i] / divide;
+    });
+    if (hidden) out["?"] = others / divide;
+    return out;
+  }
+
+  /**
+   * Play the rest of a tournament many times.
+   *
+   * @param {object} spec  the tournament (docs/tournament_contract.md)
+   * @param {object} [picks]  match id -> "H", "D" or "A": outcomes taken as given; those of
+   *   matches played or not in the spec are ignored
+   * @returns {{columns: object, tables: object}} per column, each club's share of the
+   *   simulations; per table, each club's chance of every place and its mean points
+   */
+  function simulate(spec, picks) {
+    var run = new Run(spec, picks);
+    spec.steps.forEach(function (step) {
+      if (!STEPS[step.do]) fail("unknown step: " + step.do);
+      STEPS[step.do](run, step);
+    });
+    var out = { columns: {}, tables: {} };
+    spec.columns.forEach(function (column) {
+      var refs = run.refs(column.of), counts = new Float64Array(run.C), stamp = new Int32Array(run.C);
+      for (var s = 0; s < run.n; s++) for (var k = 0; k < refs.length; k++) {
+        var c = refs[k][s];
+        if (c === NOBODY) continue;
+        if (!run.clubs[c].hidden && stamp[c] === s + 1) continue;  // a club counts once
+        stamp[c] = s + 1;
+        counts[c]++;
+      }
+      out.columns[column.key] = byClub(run, counts, run.n);
+    });
+    (spec.tables || []).forEach(function (table) {
+      var size = run.sizes[table.rank], places = {}, points = {};
+      if (size === undefined) fail("unknown table: " + table.rank);
+      var pools = (table.by || spec.steps.filter(function (s) { return s.id === table.rank; })[0].by || []).map(function (id) { return run.pool(id); });
+      var sum = new Float64Array(run.C), seen = new Float64Array(run.C);
+      for (var k = 1; k <= size; k++) {
+        var club = run.slots[table.rank + ":" + k], counts = new Float64Array(run.C);
+        for (var s = 0; s < run.n; s++) {
+          var c = club[s];
+          if (c === NOBODY) continue;
+          counts[c]++; seen[c]++;
+          for (var q = 0; q < pools.length; q++) sum[c] += pools[q].points[s * run.C + c];
+        }
+        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / run.n); });
+      }
+      run.clubs.forEach(function (x, i) {
+        if (!seen[i]) delete places[x.id]; else if (!x.hidden) points[x.id] = sum[i] / seen[i];
+      });
+      out.tables[table.key] = { positions: places, points: points };
+    });
+    return out;
+  }
+
+  /** Home win, draw and away win chances of every open listed match. */
+  function outcomes(spec) {
+    var run = new Run(spec), out = {};
+    Object.keys(spec.matches).forEach(function (id) {
+      var m = spec.matches[id];
+      if (m.s || m.void) return;
+      var p = [0, 0, 0], cells = run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj);
+      for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += cells[i];
+      out[id] = p;
+    });
+    return out;
+  }
+
+  // ---------- the link that keeps the picks ----------
+  /** Picks as text: match ids in order, each as its distance to the one before (base 36,
+      lower case) and the outcome's letter. */
+  function encodePicks(picks) {
+    var last = 0;
+    return Object.keys(picks).map(Number).sort(function (a, b) { return a - b; }).map(function (id) {
+      var step = (id - last).toString(36);
+      last = id;
+      return step + picks[id];
+    }).join("");
+  }
+  /** The picks of a link; {} if the text is not one. */
+  function decodePicks(text) {
+    if (!/^([0-9a-z]+[HDA])+$/.test(text)) return {};
+    var out = {}, last = 0;
+    (text.match(/[0-9a-z]+[HDA]/g) || []).forEach(function (part) {
+      last += parseInt(part.slice(0, -1), 36);
+      if (Number.isSafeInteger(last)) out[last] = part.slice(-1);
+    });
+    return out;
+  }
+
+  /** A chance as every page shows it: –, <1%, whole percents, >99%. */
+  function chanceText(p) {
+    if (p <= 0) return "–";
+    if (p < 0.005) return "<1%";
+    if (p > 0.995 && p < 1) return ">99%";
+    return Math.round(p * 100) + "%";
+  }
+
+  var api = {
+    simulate: simulate, outcomes: outcomes, encodePicks: encodePicks, decodePicks: decodePicks, chanceText: chanceText,
+  };
+  root.TournamentEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/*
+ * The tournament pages' scenario: the reader picks results of open matches and every chance
+ * on the page is simulated again (src/tournament/engine.js). The page itself is static HTML
+ * (src/hub/interactive.py); the markup this needs is in docs/tournament_contract.md.
+ */
+(function (root) {
+  "use strict";
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  /** The change of a chance in whole points, as the simulator of the Série A shows it; "" if
+      it rounds to none. */
+  function deltaHtml(d, down) {
+    var v = d * 100;
+    if (Math.abs(v) < 0.5) return "";
+    var good = down ? v < 0 : v > 0;
+    return '<span class="delta ' + (good ? "up" : "down") + '">' + (v > 0 ? "▲ +" : "▼ −") + Math.round(Math.abs(v)) + "</span>";
+  }
+
+  /** A scenario's picks that still are open matches of the page, and how many were dropped. */
+  function usable(picks, matches) {
+    var out = {}, dropped = 0;
+    Object.keys(picks).forEach(function (id) {
+      var m = matches[id];
+      if (m && !m.s && !m["void"]) out[id] = picks[id]; else dropped++;
+    });
+    return { picks: out, dropped: dropped };
+  }
+
+  /** The clubs most affected or likeliest in one column, likeliest first. */
+  function leaders(now, base, size) {
+    return Object.keys(now).filter(function (id) { return id !== "?" && (now[id] >= 0.005 || base[id] >= 0.005); })
+      .sort(function (a, b) { return now[b] - now[a] || base[b] - base[a]; }).slice(0, size);
+  }
+
+  function countText(n) { return n === 1 ? "1 resultado escolhido" : n + " resultados escolhidos"; }
+
+  var api = { deltaHtml: deltaHtml, usable: usable, leaders: leaders, countText: countText, esc: esc };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  var source = document.getElementById("tour-data");
+  if (!source) return;
+  var D = JSON.parse(source.textContent), E = root.TournamentEngine;
+  var picks = {}, past = [], base = null, dropped = 0, timer = null;
+  var bar = document.getElementById("tour-bar");
+  var $ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function fromLink() {
+    var hash = location.hash;
+    if (hash.indexOf("#j=") !== 0) return {};
+    var read = usable(E.decodePicks(hash.slice(3)), D.spec.matches);
+    dropped = read.dropped;
+    return read.picks;
+  }
+  function toLink() {
+    var text = E.encodePicks(picks), url = location.pathname + location.search + (text ? "#j=" + text : "");
+    try { history.replaceState(null, "", url); } catch (e) { /* not allowed here */ }
+  }
+  function set(next, remember) {
+    if (remember) past.push(picks);
+    picks = next;
+    toLink();
+    marks();
+    clearTimeout(timer);
+    timer = setTimeout(run, 10);  // the buttons change first
+  }
+
+  function marks() {
+    $("[data-match]").forEach(function (card) {
+      var pick = picks[card.getAttribute("data-match")];
+      card.classList.toggle("is-fixed", !!pick);
+      Array.prototype.forEach.call(card.querySelectorAll("button[data-pick]"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === pick));
+      });
+    });
+  }
+  function run() {
+    var n = Object.keys(picks).length;
+    if (!base) {
+      if (!n) { show(null); return; }
+      base = E.simulate(D.spec);
+    }
+    show(n ? E.simulate(D.spec, picks) : base);
+  }
+  function show(now) {
+    var n = Object.keys(picks).length;
+    if (now) {
+      $("[data-chance]").forEach(function (cell) {
+        var key = cell.getAttribute("data-chance"), id = cell.getAttribute("data-club");
+        var p = now.columns[key][id], p0 = base.columns[key][id];
+        cell.innerHTML = E.chanceText(p) + (n ? deltaHtml(p - p0, D.down.indexOf(key) >= 0) : "");
+        cell.classList.toggle("cp-hi", p >= 0.5);
+        cell.classList.toggle("cp-zero", p <= 0);
+      });
+      $("[data-points]").forEach(function (cell) {
+        var t = now.tables[cell.getAttribute("data-points")], id = cell.getAttribute("data-club");
+        if (t && t.points[id] !== undefined) cell.textContent = Math.round(t.points[id]);
+      });
+    }
+    bar.hidden = !n && !past.length && !dropped;
+    if (bar.hidden) return;
+    document.getElementById("tour-count").textContent = n ? countText(n) : dropped ? "Os jogos deste link já foram disputados" : "Nenhum resultado escolhido";
+    document.getElementById("tour-undo").disabled = !past.length;
+    document.getElementById("tour-clear").disabled = !n;
+    document.getElementById("tour-link").disabled = !n;
+    var lead = document.getElementById("tour-lead");
+    lead.innerHTML = !n || !now ? "" : '<span class="lbl">' + esc(D.lead_label) + ":</span> " +
+      leaders(now.columns[D.lead], base.columns[D.lead], 5).map(function (id) {
+        var p = now.columns[D.lead][id];
+        return '<span class="tour-club"><b>' + esc(D.names[id]) + "</b> " + E.chanceText(p) + deltaHtml(p - base.columns[D.lead][id], D.down.indexOf(D.lead) >= 0) + "</span>";
+      }).join("");
+    document.getElementById("tour-chips").innerHTML = Object.keys(picks).map(function (id) {
+      var m = D.spec.matches[id], h = esc(D.names[m.h]), a = esc(D.names[m.a]), o = picks[id];
+      return '<span class="chip">' + (o === "H" ? "<b>" + h + "</b>" : h) + " × " + (o === "A" ? "<b>" + a + "</b>" : a) +
+        (o === "D" ? ' <span class="draw-tag">· empate</span>' : "") +
+        '<button type="button" data-unpick="' + esc(id) + '" aria-label="Remover ' + h + " × " + a + '">✕</button></span>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var next = Object.assign({}, picks), id;
+    if (b.hasAttribute("data-pick")) {
+      id = b.closest("[data-match]").getAttribute("data-match");
+      if (next[id] === b.getAttribute("data-pick")) delete next[id]; else next[id] = b.getAttribute("data-pick");
+    } else if (b.hasAttribute("data-unpick")) delete next[b.getAttribute("data-unpick")];
+    else if (b.id === "tour-clear") next = {};
+    else if (b.id === "tour-undo") { if (past.length) set(past.pop(), false); return; }
+    else if (b.id === "tour-link") { copy(b); return; }
+    else return;
+    dropped = 0;
+    set(next, true);
+  });
+  function copy(b) {
+    var url = location.href, say = function (text) { b.textContent = text; setTimeout(function () { b.textContent = "Copiar link"; }, 2000); };
+    var byHand = function () { root.prompt("Copie o link do cenário:", url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say("Copiado"); }, byHand);
+    else byHand();
+  }
+  root.addEventListener("hashchange", function () { past.push(picks); picks = fromLink(); marks(); run(); });
+
+  $("button[data-pick]").forEach(function (b) { b.disabled = false; });
+  $(".tour-hint").forEach(function (h) { h.hidden = false; });
+  picks = fromLink();
+  if (Object.keys(picks).length || dropped) { marks(); setTimeout(run, 10); toLink(); }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
   (function () {
     var source = document.getElementById("cup-hist-data");
