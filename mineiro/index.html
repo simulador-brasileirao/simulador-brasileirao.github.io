@@ -768,6 +768,9 @@
   .hub .tour-games button.pick:enabled { cursor: pointer; }
   .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
   .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
   .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .tie-picks .fx { padding: 6px; gap: 4px; }
   .tie-picks .pick { padding: 3px 6px; }
@@ -815,7 +818,7 @@
     <p>As regras são as do regulamento da FMF para 2027: os 12 clubes são divididos em dois grupos de seis, e cada um enfrenta os seis do outro grupo; o desempate é por vitórias, saldo e gols marcados (depois vêm confronto direto entre clubes de grupos diferentes e cartões, que a página não usa, e sorteio). Os quatro primeiros de cada grupo vão às quartas (1º x 4º e 2º x 3º do mesmo grupo), e as semifinais juntam os vencedores do mesmo grupo. Quartas, semifinais e final são em ida e volta, com pênaltis se os gols se igualarem; o mais bem colocado na primeira fase decide em casa, a não ser que prefira começar em casa. O último de cada grupo cai. O Troféu Inconfidência, dos eliminados nas quartas, não vale o título e não está na página. Clubes marcados com * têm menos de 5 jogos: o rating ainda diz pouco sobre eles.</p>
   </footer>
 </div>
-<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"10272","att":0.2798186420415092,"def":0.3909743323926688},{"id":"104815","att":-0.3568776063675177,"def":-0.16801400234467093},{"id":"1221708","att":-0.534004865387054,"def":-0.33657453529978393},{"id":"1860734","att":-0.22794956223968807,"def":-0.22526158316273276},{"id":"197809","att":-0.30366836700739447,"def":-0.2603624931270629},{"id":"414725","att":-0.4296853864659516,"def":-0.07131304073308901},{"id":"1418924","att":-0.2949196201088127,"def":-0.24763307100075507},{"id":"1593280","att":-0.36294367676875106,"def":-0.38836320249078804},{"id":"1757","att":-0.2280405741377473,"def":0.02063046031934728},{"id":"197808","att":-0.088148924498021,"def":0.056711831303888606},{"id":"510793","att":-0.2958119796589393,"def":-0.20557028845539121},{"id":"9781","att":0.5856624370568161,"def":0.4252743599288436}],"model":{"mu":0.0304633390608445,"home":0.29210263631464756,"rho":-0.02751965759463654},"n_sims":10000,"seed":0,"matches":{"1000024538":{"h":"1860734","a":"510793","s":null},"1000024539":{"h":"1221708","a":"1757","s":null},"1000024540":{"h":"414725","a":"1418924","s":null},"1000024541":{"h":"104815","a":"197808","s":null},"1000024542":{"h":"197809","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024543":{"h":"10272","a":"1593280","s":null,"adj":[-0.3,0.3]},"1000024544":{"h":"1757","a":"1860734","s":null},"1000024547":{"h":"197808","a":"10272","s":null,"adj":[0.3,-0.3]},"1000024548":{"h":"510793","a":"414725","s":null},"1000024545":{"h":"1418924","a":"197809","s":null},"1000024546":{"h":"1593280","a":"1221708","s":null},"1000024549":{"h":"9781","a":"104815","s":null,"adj":[-0.3,0.3]},"1000024550":{"h":"1221708","a":"1418924","s":null},"1000024551":{"h":"414725","a":"197808","s":null},"1000024552":{"h":"104815","a":"1757","s":null},"1000024553":{"h":"197809","a":"1593280","s":null},"1000024554":{"h":"10272","a":"510793","s":null,"adj":[-0.3,0.3]},"1000024555":{"h":"1860734","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024556":{"h":"1757","a":"414725","s":null},"1000024558":{"h":"1593280","a":"104815","s":null},"1000024559":{"h":"197808","a":"197809","s":null},"1000024560":{"h":"510793","a":"1221708","s":null},"1000024557":{"h":"1418924","a":"1860734","s":null},"1000024561":{"h":"9781","a":"10272","s":null},"1000024562":{"h":"1221708","a":"197808","s":null},"1000024563":{"h":"414725","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024564":{"h":"104815","a":"1418924","s":null},"1000024565":{"h":"197809","a":"510793","s":null},"1000024566":{"h":"10272","a":"1757","s":null,"adj":[-0.3,0.3]},"1000024567":{"h":"1860734","a":"1593280","s":null},"1000024568":{"h":"1757","a":"197809","s":null},"1000024569":{"h":"9781","a":"1221708","s":null,"adj":[-0.3,0.3]},"1000024570":{"h":"1418924","a":"10272","s":null,"adj":[0.3,-0.3]},"1000024571":{"h":"1593280","a":"414725","s":null},"1000024572":{"h":"510793","a":"104815","s":null},"1000024573":{"h":"197808","a":"1860734","s":null}},"steps":[{"do":"play","id":"L","matches":["1000024538","1000024539","1000024540","1000024541","1000024542","1000024543","1000024544","1000024547","1000024548","1000024545","1000024546","1000024549","1000024550","1000024551","1000024552","1000024553","1000024554","1000024555","1000024556","1000024558","1000024559","1000024560","1000024557","1000024561","1000024562","1000024563","1000024564","1000024565","1000024566","1000024567","1000024568","1000024569","1000024570","1000024571","1000024572","1000024573"]},{"do":"rank","id":"A","of":["#10272","#104815","#1221708","#1860734","#197809","#414725"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"rank","id":"B","of":["#1418924","#1593280","#1757","#197808","#510793","#9781"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"tie","id":"Q1","a":"A:1","b":"A:4","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q2","a":"A:2","b":"A:3","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q3","a":"B:1","b":"B:4","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q4","a":"B:2","b":"B:3","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"SA","of":["Q1:w","Q2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"rank","id":"SB","of":["Q3:w","Q4:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"S1","a":"SA:1","b":"SA:2","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"S2","a":"SB:1","b":"SB:2","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"F","of":["S1:w","S2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"final","a":"F:1","b":"F:2","legs":2,"matches":[],"neutral":false}],"columns":[{"key":"quarter","of":["A:1-4","B:1-4"]},{"key":"semi","of":["Q1:w","Q2:w","Q3:w","Q4:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"champion","of":["final:w"]},{"key":"relegated","of":["A:-1","B:-1"]}],"tables":[{"key":"Grupo A","rank":"A"},{"key":"Grupo B","rank":"B"}]},"names":{"10272":"Atlético-MG","104815":"Betim","1221708":"Pouso Alegre","1418924":"Democrata SL","1593280":"Itabirito","1757":"América-MG","1860734":"North","197808":"Uberlândia","197809":"Villa Nova AC","414725":"Tombense","510793":"URT","9781":"Cruzeiro"},"down":["relegated"],"lead":"champion","lead_label":"Título"}</script><script>/*
+<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"10272","att":0.2797831749301797,"def":0.39093731217737493},{"id":"104815","att":-0.3569347677413935,"def":-0.16807320828081654},{"id":"1221708","att":-0.5340631908485707,"def":-0.3366326286952376},{"id":"1860734","att":-0.22799823066909242,"def":-0.22532211038769884},{"id":"197809","att":-0.3037163236776027,"def":-0.2604249428541276},{"id":"414725","att":-0.4297441202068645,"def":-0.07136826578168187},{"id":"1418924","att":-0.29496805965224754,"def":-0.24769653241091297},{"id":"1593280","att":-0.36300216574619343,"def":-0.38841969555246963},{"id":"1757","att":-0.2280817242841738,"def":0.020588215358932266},{"id":"197808","att":-0.08820834100533917,"def":0.05665604401198602},{"id":"510793","att":-0.2958618576327581,"def":-0.2056318801330453},{"id":"9781","att":0.5856260466415234,"def":0.42523699871633175}],"model":{"mu":0.030462400628865495,"home":0.29210262577438006,"rho":-0.02751969644924252},"n_sims":10000,"seed":0,"matches":{"1000024538":{"h":"1860734","a":"510793","s":null},"1000024539":{"h":"1221708","a":"1757","s":null},"1000024540":{"h":"414725","a":"1418924","s":null},"1000024541":{"h":"104815","a":"197808","s":null},"1000024542":{"h":"197809","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024543":{"h":"10272","a":"1593280","s":null,"adj":[-0.3,0.3]},"1000024544":{"h":"1757","a":"1860734","s":null},"1000024547":{"h":"197808","a":"10272","s":null,"adj":[0.3,-0.3]},"1000024548":{"h":"510793","a":"414725","s":null},"1000024545":{"h":"1418924","a":"197809","s":null},"1000024546":{"h":"1593280","a":"1221708","s":null},"1000024549":{"h":"9781","a":"104815","s":null,"adj":[-0.3,0.3]},"1000024550":{"h":"1221708","a":"1418924","s":null},"1000024551":{"h":"414725","a":"197808","s":null},"1000024552":{"h":"104815","a":"1757","s":null},"1000024553":{"h":"197809","a":"1593280","s":null},"1000024554":{"h":"10272","a":"510793","s":null,"adj":[-0.3,0.3]},"1000024555":{"h":"1860734","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024556":{"h":"1757","a":"414725","s":null},"1000024558":{"h":"1593280","a":"104815","s":null},"1000024559":{"h":"197808","a":"197809","s":null},"1000024560":{"h":"510793","a":"1221708","s":null},"1000024557":{"h":"1418924","a":"1860734","s":null},"1000024561":{"h":"9781","a":"10272","s":null},"1000024562":{"h":"1221708","a":"197808","s":null},"1000024563":{"h":"414725","a":"9781","s":null,"adj":[0.3,-0.3]},"1000024564":{"h":"104815","a":"1418924","s":null},"1000024565":{"h":"197809","a":"510793","s":null},"1000024566":{"h":"10272","a":"1757","s":null,"adj":[-0.3,0.3]},"1000024567":{"h":"1860734","a":"1593280","s":null},"1000024568":{"h":"1757","a":"197809","s":null},"1000024569":{"h":"9781","a":"1221708","s":null,"adj":[-0.3,0.3]},"1000024570":{"h":"1418924","a":"10272","s":null,"adj":[0.3,-0.3]},"1000024571":{"h":"1593280","a":"414725","s":null},"1000024572":{"h":"510793","a":"104815","s":null},"1000024573":{"h":"197808","a":"1860734","s":null}},"steps":[{"do":"play","id":"L","matches":["1000024538","1000024539","1000024540","1000024541","1000024542","1000024543","1000024544","1000024547","1000024548","1000024545","1000024546","1000024549","1000024550","1000024551","1000024552","1000024553","1000024554","1000024555","1000024556","1000024558","1000024559","1000024560","1000024557","1000024561","1000024562","1000024563","1000024564","1000024565","1000024566","1000024567","1000024568","1000024569","1000024570","1000024571","1000024572","1000024573"]},{"do":"rank","id":"A","of":["#10272","#104815","#1221708","#1860734","#197809","#414725"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"rank","id":"B","of":["#1418924","#1593280","#1757","#197808","#510793","#9781"],"by":["L"],"criteria":["points","wins","gd","gf"],"first":[]},{"do":"tie","id":"Q1","a":"A:1","b":"A:4","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q2","a":"A:2","b":"A:3","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q3","a":"B:1","b":"B:4","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"Q4","a":"B:2","b":"B:3","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"SA","of":["Q1:w","Q2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"rank","id":"SB","of":["Q3:w","Q4:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"S1","a":"SA:1","b":"SA:2","legs":2,"matches":[],"add":["K"]},{"do":"tie","id":"S2","a":"SB:1","b":"SB:2","legs":2,"matches":[],"add":["K"]},{"do":"rank","id":"F","of":["S1:w","S2:w"],"by":["L"],"criteria":["place:A,B","points","wins","gd","gf"]},{"do":"tie","id":"final","a":"F:1","b":"F:2","legs":2,"matches":[],"neutral":false}],"columns":[{"key":"quarter","of":["A:1-4","B:1-4"]},{"key":"semi","of":["Q1:w","Q2:w","Q3:w","Q4:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"champion","of":["final:w"]},{"key":"relegated","of":["A:-1","B:-1"]}],"tables":[{"key":"Grupo A","rank":"A"},{"key":"Grupo B","rank":"B"}]},"names":{"10272":"Atlético-MG","104815":"Betim","1221708":"Pouso Alegre","1418924":"Democrata SL","1593280":"Itabirito","1757":"América-MG","1860734":"North","197808":"Uberlândia","197809":"Villa Nova AC","414725":"Tombense","510793":"URT","9781":"Cruzeiro"},"down":["relegated"],"lead":"champion","lead_label":"Título"}</script><script>/*
  * The tournament engine: plays a competition described as data (a "spec"), many times.
  *
  * One copy for every page but Série A's: Node runs it in the daily build and in the replays
@@ -834,6 +837,7 @@
   var EXTRA_TIME = 1 / 3;  // thirty minutes over ninety
   var OUTCOMES = "HDA";
   var NOBODY = -1;
+  var REACH = 12;  // a club's shift stops at four standard deviations (in thirds)
 
   function fail(message) { throw new Error(message); }
 
@@ -849,6 +853,21 @@
     t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  /** The standard normal value below which a share u of the draws falls (Acklam). */
+  function normal(u) {
+    u = Math.min(Math.max(u, 1e-12), 1 - 1e-12);
+    if (u > 0.5) return -normal(1 - u);
+    var q, r;
+    if (u < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(u));
+      return (((((-7.784894002430293e-3 * q - 3.223964580411365e-1) * q - 2.400758277161838) * q - 2.549732539343734) * q + 4.374664141464968) * q + 2.938163982698783) /
+        ((((7.784695709041462e-3 * q + 3.224671290700398e-1) * q + 2.445134137142996) * q + 3.754408661907416) * q + 1);
+    }
+    q = u - 0.5; r = q * q;
+    return (((((-3.969683028665376e1 * r + 2.209460984245205e2) * r - 2.759285104469687e2) * r + 1.383577518672690e2) * r - 3.066479806614716e1) * r + 2.506628277459239) * q /
+      (((((-5.447609879822406e1 * r + 1.615858368580409e2) * r - 1.556989798598866e2) * r + 6.680131188771972e1) * r - 1.328068155288572e1) * r + 1);
   }
 
   // ---------- scores ----------
@@ -871,6 +890,12 @@
   function outcomeOf(cell) {
     var h = Math.floor(cell / SIDE), a = cell % SIDE;
     return h > a ? "H" : h === a ? "D" : "A";
+  }
+  /** Home win, draw and away win chances. */
+  function split(m) {
+    var p = [0, 0, 0];
+    for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += m[i];
+    return p;
   }
   /** Cumulative chances, of every score or of those with one outcome. */
   function cumulative(m, outcome) {
@@ -908,6 +933,9 @@
     });
     this.model = spec.model;
     this.cdfs = {};   // by neutral ground / extra time: one table per pair of clubs, made when needed
+    this.known = {};  // listed matches by id
+    this.weight = null;  // of each simulation, once a pick says something about the clubs
+    this.shift(spec.model.sd || 0);
     this.slots = {};  // "T:1" -> club index of each simulation
     this.sizes = {};  // "T" -> how many columns it has
     this.pools = {};
@@ -919,32 +947,75 @@
     if (i === undefined) fail("unknown club: " + id);
     return i;
   };
-  Run.prototype.matrix = function (h, a, neutral, adj, extra) {
+  /**
+   * How far each club's strength is from its estimate in each simulation, for the whole of
+   * what is left to play: normal with standard deviation sd (log expected goals), in steps of
+   * a third of it. A match depends only on the difference between its two clubs.
+   */
+  Run.prototype.shift = function (sd) {
+    if (!(sd >= 0)) fail("model.sd must not be negative");
+    this.unit = sd / 3;
+    this.z = null;
+    if (!sd) return;
+    this.z = new Int8Array(this.n * this.C);
+    for (var c = 0; c < this.C; c++) {
+      var stream = hashText("z" + this.clubs[c].id, this.seed);
+      for (var s = 0; s < this.n; s++) {
+        this.z[s * this.C + c] = Math.max(-REACH, Math.min(REACH, Math.round(3 * normal(uniform(stream, s)))));
+      }
+    }
+  };
+  /** The difference between two clubs' shifts in a simulation, in units. */
+  Run.prototype.gap = function (h, a, s) {
+    return this.z ? this.z[s * this.C + h] - this.z[s * this.C + a] : 0;
+  };
+  Run.prototype.matrix = function (h, a, neutral, adj, extra, gap) {
     var m = this.model, home = neutral ? 0 : m.home, edge = neutral ? 0 : m.edge || 0;
+    if (gap) adj = [(adj ? adj[0] : 0) + gap * this.unit, (adj ? adj[1] : 0) - gap * this.unit];
     var lh = Math.exp(m.mu + home + edge + this.att[h] - this.def[a] + (adj ? adj[0] : 0));
     var la = Math.exp(m.mu - edge + this.att[a] - this.def[h] + (adj ? adj[1] : 0));
     return extra ? scoreMatrix(lh * EXTRA_TIME, la * EXTRA_TIME, 0) : scoreMatrix(lh, la, m.rho);
   };
-  /** Cumulative score chances of two clubs, kept for the next time. */
-  Run.prototype.cdf = function (h, a, neutral, extra) {
+  /** Cumulative score chances of two clubs in a simulation, kept for the next time. */
+  Run.prototype.cdf = function (h, a, s, neutral, extra) {
     var kind = (neutral ? 1 : 0) + (extra ? 2 : 0);
     var table = this.cdfs[kind] || (this.cdfs[kind] = new Array(this.C * this.C));
-    var k = h * this.C + a;
-    return table[k] || (table[k] = cumulative(this.matrix(h, a, neutral, null, extra)));
+    var k = h * this.C + a, gap = this.gap(h, a, s), mine = table[k] || (table[k] = {});
+    return mine[gap] || (mine[gap] = cumulative(this.matrix(h, a, neutral, null, extra, gap)));
   };
   /** A listed match as the simulation needs it. */
   Run.prototype.listed = function (id) {
-    var m = this.spec.matches[id];
+    return this.known[id] || (this.known[id] = this.list(id));
+  };
+  Run.prototype.list = function (id) {
+    var self = this, m = this.spec.matches[id];
     if (!m) fail("unknown match: " + id);
     var out = { id: id, h: this.club(m.h), a: this.club(m.a), s: m.s || null, voided: !!m.void, out: null };
     if (m.out != null) out.out = this.club(m.out);
     if (!out.s && !out.voided) {
       var pick = this.picks[id];
       if (pick && OUTCOMES.indexOf(pick) < 0) fail("unknown pick: " + pick);
-      out.cdf = cumulative(this.matrix(out.h, out.a, m.neutral, m.adj), pick);
+      var made = {};
+      out.cdf = function (s) {
+        var gap = self.gap(out.h, out.a, s);
+        return made[gap] || (made[gap] = cumulative(self.matrix(out.h, out.a, m.neutral, m.adj, false, gap), pick));
+      };
+      if (pick && this.z) this.weigh(out.h, out.a, m, pick);
     }
     out.stream = hashText("m" + id, this.seed);
     return out;
+  };
+
+  /** A pick says something about its clubs: each simulation counts as much as the pick was
+      likely in it, so its other matches agree with the pick. */
+  Run.prototype.weigh = function (h, a, m, pick) {
+    if (!this.weight) this.weight = new Float64Array(this.n).fill(1);
+    var likely = {};
+    for (var s = 0; s < this.n; s++) {
+      var gap = this.gap(h, a, s);
+      if (likely[gap] === undefined) likely[gap] = split(this.matrix(h, a, m.neutral, m.adj, false, gap))[OUTCOMES.indexOf(pick)];
+      this.weight[s] *= likely[gap];
+    }
   };
 
   /** The club indices "T:1" (or "#id", or null: nobody) stands for, one per simulation. */
@@ -1021,7 +1092,7 @@
       if (m.voided) return;
       var goals = run.keepScores ? new Uint8Array(n) : null;
       for (var s = 0; s < n; s++) {
-        var cell = m.s ? 0 : draw(m.cdf, uniform(m.stream, s));
+        var cell = m.s ? 0 : draw(m.cdf(s), uniform(m.stream, s));
         var hg = m.s ? m.s[0] : (cell / SIDE) | 0, ag = m.s ? m.s[1] : cell % SIDE;
         addResult(p, s * C, m.h, m.a, hg, ag);
         if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
@@ -1065,7 +1136,7 @@
         if (m && m.voided) { hs[s] = NOBODY; continue; }
         if (m && m.s) { hg = m.s[0]; ag = m.s[1]; }
         else {
-          var cell = m ? draw(m.cdf, uniform(m.stream, s)) : draw(run.cdf(h, a, step.neutral), uniform(stream, s));
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s)) : draw(run.cdf(h, a, s, step.neutral), uniform(stream, s));
           hg = (cell / SIDE) | 0; ag = cell % SIDE;
         }
         addResult(p, s * C, h, a, hg, ag);
@@ -1229,8 +1300,8 @@
         guest = host === a ? b : a;
         if (m && m.s) { hg = m.s[0]; ag = m.s[1]; if (m.out !== null) out = m.out; }
         else {
-          var cell = m ? draw(m.cdf, uniform(m.stream, s))
-            : draw(run.cdf(host, guest, step.neutral), uniform(streams[leg], s));
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s))
+            : draw(run.cdf(host, guest, s, step.neutral), uniform(streams[leg], s));
           hg = (cell / SIDE) | 0; ag = cell % SIDE;
         }
         for (var k = 0; k < pools.length; k++) addResult(pools[k], s * C, host, guest, hg, ag);
@@ -1242,7 +1313,7 @@
       var margin = step.by === "points" ? points : goals;
       var over = ms.length >= legs && ms[legs - 1].s;  // played out: nothing more to add
       if (margin === 0 && out === NOBODY && step.extra && !over) {
-        var extra = draw(run.cdf(host, host === a ? b : a, step.neutral, true), uniform(streams[2], s));
+        var extra = draw(run.cdf(host, host === a ? b : a, s, step.neutral, true), uniform(streams[2], s));
         margin = ((extra / SIDE) | 0) - extra % SIDE;
         if (host !== a) margin = -margin;
       }
@@ -1338,7 +1409,11 @@
       if (!STEPS[step.do]) fail("unknown step: " + step.do);
       STEPS[step.do](run, step);
     });
-    var out = { columns: {}, tables: {} };
+    var out = { columns: {}, tables: {} }, w = run.weight, total = run.n;
+    if (w) {
+      total = w.reduce(function (sum, x) { return sum + x; }, 0);
+      if (!(total > 0)) fail("no simulation agrees with the picks");
+    }
     spec.columns.forEach(function (column) {
       var refs = run.refs(column.of), counts = new Float64Array(run.C), stamp = new Int32Array(run.C);
       for (var s = 0; s < run.n; s++) for (var k = 0; k < refs.length; k++) {
@@ -1346,9 +1421,9 @@
         if (c === NOBODY) continue;
         if (!run.clubs[c].hidden && stamp[c] === s + 1) continue;  // a club counts once
         stamp[c] = s + 1;
-        counts[c]++;
+        counts[c] += w ? w[s] : 1;
       }
-      out.columns[column.key] = byClub(run, counts, run.n);
+      out.columns[column.key] = byClub(run, counts, total);
     });
     (spec.tables || []).forEach(function (table) {
       var size = run.sizes[table.rank], places = {}, points = {};
@@ -1360,10 +1435,11 @@
         for (var s = 0; s < run.n; s++) {
           var c = club[s];
           if (c === NOBODY) continue;
-          counts[c]++; seen[c]++;
-          for (var q = 0; q < pools.length; q++) sum[c] += pools[q].points[s * run.C + c];
+          var weight = w ? w[s] : 1;
+          counts[c] += weight; seen[c] += weight;
+          for (var q = 0; q < pools.length; q++) sum[c] += weight * pools[q].points[s * run.C + c];
         }
-        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / run.n); });
+        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / total); });
       }
       run.clubs.forEach(function (x, i) {
         if (!seen[i]) delete places[x.id]; else if (!x.hidden) points[x.id] = sum[i] / seen[i];
@@ -1375,13 +1451,18 @@
 
   /** Home win, draw and away win chances of every open listed match. */
   function outcomes(spec) {
-    var run = new Run(spec), out = {};
+    var run = new Run(Object.assign({}, spec, { n_sims: 1 })), out = {};
     Object.keys(spec.matches).forEach(function (id) {
       var m = spec.matches[id];
       if (m.s || m.void) return;
-      var p = [0, 0, 0], cells = run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj);
-      for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += cells[i];
-      out[id] = p;
+      var p = [0, 0, 0], sum = 0, reach = run.z ? 2 * REACH : 0;
+      for (var gap = -reach; gap <= reach; gap++) {  // over how far the two clubs may be off
+        var weight = Math.exp(-gap * gap / 36);  // variance 2 sd^2, in thirds of sd: 18
+        var mine = split(run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj, false, gap));
+        for (var k = 0; k < 3; k++) p[k] += weight * mine[k];
+        sum += weight;
+      }
+      out[id] = p.map(function (x) { return x / sum; });
     });
     return out;
   }

@@ -768,6 +768,9 @@
   .hub .tour-games button.pick:enabled { cursor: pointer; }
   .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
   .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
   .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .tie-picks .fx { padding: 6px; gap: 4px; }
   .tie-picks .pick { padding: 3px 6px; }
