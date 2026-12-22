@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Baiano 2027 (Brasil): chances de cada clube, tabelas e jogos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Baiano 2027 · Futebol sul-americano">
+<meta property="og:description" content="Baiano 2027 (Brasil): chances de cada clube, tabelas e jogos.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/baiano/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Baiano 2027 · Futebol sul-americano">
+<meta name="twitter:description" content="Baiano 2027 (Brasil): chances de cada clube, tabelas e jogos.">
+<title>Baiano 2027 · Futebol sul-americano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .hub-nav { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
+  .hub-group { display: flex; flex-direction: column; gap: 6px; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-pick[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) !important; }
+  .hub-pick[aria-current="true"] small { color: var(--accent-ink); }
+  .hub-pick .dot { font-size: 9px; vertical-align: 2px; color: var(--accent); }
+  .hub-pick[aria-current="true"] .dot { color: var(--accent-ink); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Cup page: on top of the simulator's and the hub's styles. */
+  .cup .top { align-items: flex-start; }
+  .cup .back { font-weight: 600; text-decoration: none; }
+  .cup-table { max-width: 900px; }
+  .cup-table td.club { font-weight: 600; white-space: normal; }
+  .cup-table td.cp { font-variant-numeric: tabular-nums; }
+  .cup-table td.cp.cp-hi { font-weight: 600; }
+  .cup-table td.cp.cp-zero { color: var(--ink-3); }
+  .cup-table .few { color: var(--ink-3); font-weight: 400; }
+  .cup-champion strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .cup-round { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .cup-tie { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+  .cup-tie .tie-when { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .cup-tie table { width: 100%; border-collapse: collapse; }
+  .cup-tie td { padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .cup-tie td.tie-club { font-weight: 600; text-align: left; white-space: normal; padding-right: 8px; }
+  .cup-tie td.tie-g { width: 2em; text-align: center; }
+  .cup-tie td.tie-ch { width: 3.5em; text-align: right; color: var(--ink-2); }
+  .cup-tie tr.tie-won td { color: var(--up); }
+  .cup-tie tr.tie-lost td.tie-club { color: var(--ink-3); font-weight: 500; }
+  .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
+  .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
+  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup-games td.l { white-space: normal; }
+  .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .cup-group h3 { margin-top: 0; }
+  .cup-group table { width: 100%; }
+  .cup-group td.club { font-weight: 600; white-space: normal; }
+  .cup-group tr.grp-in td.grp-pos { color: var(--up); font-weight: 600; }
+  .cup-group details { margin-top: 6px; }
+  .cup-group summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .cup-games { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .cup-games td { padding: 4px 2px; border-top: 1px solid var(--line); vertical-align: top; }
+  .cup-games td.g-date { color: var(--ink-3); white-space: nowrap; }
+  .cup-games td.g-score { text-align: center; white-space: nowrap; font-weight: 600; }
+  .cup-games td.g-ch { white-space: nowrap; color: var(--ink-2); text-align: right; }
+  .cup-games .g-before { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cup-games .g-before strong { color: var(--ink-2); }
+  #cup-hist-wrap { max-width: 900px; }
+  #cup-hist-stage .evo-chip { cursor: pointer; }
+  .cup-hist-more { margin-top: 8px; }
+  .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
+  #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .cup-table .where { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
+  @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
+    .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
+    .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
+    .cup-table th { font-size: 10px; letter-spacing: 0; }
+    .cup-group .wdl { display: none; }
+    .cup-games td.g-ch .fx-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub cup">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/#baiano">← Futebol sul-americano</a>
+      <h1>Baiano 2027</h1>
+      <p class="meta"><a href="/paises/brasil.html">Brasil</a>. Começa em 9 jan 2027. Atualizado em 22 dez 2026.</p>
+      <p class="meta">Outras edições: <a href="/baiano/2026/">2026</a>.</p>
+    </div>
+  </header>
+  <section class="panel hub-comp"><h2>Chances</h2><p class="note tour-hint" hidden>Escolha resultados nos jogos desta página: as chances são simuladas de novo na hora, e o link guarda as suas escolhas.</p><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp">Título</th><th class="cp">Final</th><th class="cp">Semi</th><th class="cp">Queda</th></tr></thead><tbody><tr><td class="l club"><a href="/clubes/bahia-7877.html">Bahia</a></td><td class="c-rating">1782</td><td class="cp cp-hi" data-chance="champion" data-club="7877">51%</td><td class="cp cp-hi" data-chance="final" data-club="7877">75%</td><td class="cp cp-hi" data-chance="semi" data-club="7877">93%</td><td class="cp" data-chance="relegated" data-club="7877"><1%</td></tr><tr><td class="l club"><a href="/clubes/vitoria-7733.html">Vitória</a></td><td class="c-rating">1640</td><td class="cp" data-chance="champion" data-club="7733">33%</td><td class="cp cp-hi" data-chance="final" data-club="7733">63%</td><td class="cp cp-hi" data-chance="semi" data-club="7733">86%</td><td class="cp" data-chance="relegated" data-club="7733">1%</td></tr><tr><td class="l club"><a href="/clubes/jequie-584242.html">Jequié</a></td><td class="c-rating">1393</td><td class="cp" data-chance="champion" data-club="584242">3%</td><td class="cp" data-chance="final" data-club="584242">11%</td><td class="cp" data-chance="semi" data-club="584242">39%</td><td class="cp" data-chance="relegated" data-club="584242">16%</td></tr><tr><td class="l club"><a href="/clubes/jacuipense-410824.html">Jacuipense</a></td><td class="c-rating">1458</td><td class="cp" data-chance="champion" data-club="410824">3%</td><td class="cp" data-chance="final" data-club="410824">10%</td><td class="cp" data-chance="semi" data-club="410824">35%</td><td class="cp" data-chance="relegated" data-club="410824">17%</td></tr><tr><td class="l club"><a href="/clubes/juazeirense-298336.html">Juazeirense</a></td><td class="c-rating">1402</td><td class="cp" data-chance="champion" data-club="298336">2%</td><td class="cp" data-chance="final" data-club="298336">10%</td><td class="cp" data-chance="semi" data-club="298336">35%</td><td class="cp" data-chance="relegated" data-club="298336">16%</td></tr><tr><td class="l club">Fluminense de Feira<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="c-rating">1398</td><td class="cp" data-chance="champion" data-club="197711">2%</td><td class="cp" data-chance="final" data-club="197711">8%</td><td class="cp" data-chance="semi" data-club="197711">28%</td><td class="cp" data-chance="relegated" data-club="197711">23%</td></tr><tr><td class="l club">SSA FC<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td class="c-rating">1250</td><td class="cp" data-chance="champion" data-club="2421595">2%</td><td class="cp" data-chance="final" data-club="2421595">9%</td><td class="cp" data-chance="semi" data-club="2421595">30%</td><td class="cp" data-chance="relegated" data-club="2421595">19%</td></tr><tr><td class="l club"><a href="/clubes/galicia-ec-512258.html">Galícia EC</a></td><td class="c-rating">1364</td><td class="cp" data-chance="champion" data-club="512258">2%</td><td class="cp" data-chance="final" data-club="512258">8%</td><td class="cp" data-chance="semi" data-club="512258">28%</td><td class="cp" data-chance="relegated" data-club="512258">21%</td></tr><tr><td class="l club"><a href="/clubes/barcelona-ba-1322670.html">Barcelona-BA</a></td><td class="c-rating">1339</td><td class="cp" data-chance="champion" data-club="1322670">1%</td><td class="cp" data-chance="final" data-club="1322670">4%</td><td class="cp" data-chance="semi" data-club="1322670">18%</td><td class="cp" data-chance="relegated" data-club="1322670">33%</td></tr><tr><td class="l club"><a href="/clubes/porto-sc-1694586.html">Porto SC</a></td><td class="c-rating">1353</td><td class="cp" data-chance="champion" data-club="1694586"><1%</td><td class="cp" data-chance="final" data-club="1694586">2%</td><td class="cp" data-chance="semi" data-club="1694586">9%</td><td class="cp cp-hi" data-chance="relegated" data-club="1694586">54%</td></tr></tbody></table></div><p class="note">Chance de cada clube ao fim da competição.</p></section><section class="panel hub-comp"><h2>Tabela</h2><div class="cup-groups"><div class="cup-group"><h3>Classificação</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr><td class="grp-pos">1</td><td class="l club"><a href="/clubes/bahia-7877.html">Bahia</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="7877">20</td></tr><tr><td class="grp-pos">2</td><td class="l club"><a href="/clubes/barcelona-ba-1322670.html">Barcelona-BA</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="1322670">10</td></tr><tr><td class="grp-pos">3</td><td class="l club">Fluminense de Feira<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="197711">11</td></tr><tr><td class="grp-pos">4</td><td class="l club"><a href="/clubes/galicia-ec-512258.html">Galícia EC</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="512258">11</td></tr><tr><td class="grp-pos">5</td><td class="l club"><a href="/clubes/jacuipense-410824.html">Jacuipense</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="410824">12</td></tr><tr><td class="grp-pos">6</td><td class="l club"><a href="/clubes/jequie-584242.html">Jequié</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="584242">12</td></tr><tr><td class="grp-pos">7</td><td class="l club"><a href="/clubes/juazeirense-298336.html">Juazeirense</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="298336">12</td></tr><tr><td class="grp-pos">8</td><td class="l club"><a href="/clubes/porto-sc-1694586.html">Porto SC</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="1694586">8</td></tr><tr><td class="grp-pos">9</td><td class="l club">SSA FC<span class="few" title="Menos jogos que o mínimo do rating">*</span></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="2421595">11</td></tr><tr><td class="grp-pos">10</td><td class="l club"><a href="/clubes/vitoria-7733.html">Vitória</a></td><td>0</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">0</td><td>0</td><td><strong>0</strong></td><td data-points="T" data-club="7733">18</td></tr></tbody></table></div></div><p class="note">Proj.: a média dos pontos ao fim da fase nas simulações.</p></section><section class="panel hub-comp"><h2>Primeira fase</h2><details class="tour-round" open><summary>1ª rodada <small>9 jan 2027 – 10 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022755"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Fluminense de Feira × Juazeirense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:31"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000022727"><div class="fx-date">9 jan 2027</div><div class="picks" role="group" aria-label="Jequié × Galícia EC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022756"><div class="fx-date">10 jan 2027</div><div class="picks" role="group" aria-label="Bahia × SSA FC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">68%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">12%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:68"></i><i class="d" style="flex:20"></i><i class="a" style="flex:12"></i></div></article><article class="fx" data-match="1000022728"><div class="fx-date">10 jan 2027</div><div class="picks" role="group" aria-label="Porto SC × Jacuipense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">31%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">42%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:27"></i><i class="a" style="flex:42"></i></div></article></div></details><details class="tour-round" open><summary>2ª rodada <small>13 jan 2027 – 14 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022731"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="Jacuipense × Bahia"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">23%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">51%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:23"></i><i class="d" style="flex:26"></i><i class="a" style="flex:51"></i></div></article><article class="fx" data-match="1000022757"><div class="fx-date">13 jan 2027</div><div class="picks" role="group" aria-label="SSA FC × Fluminense de Feira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">27%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:29"></i><i class="a" style="flex:27"></i></div></article><article class="fx" data-match="1000022733"><div class="fx-date">14 jan 2027</div><div class="picks" role="group" aria-label="Galícia EC × Porto SC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">63%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">16%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:63"></i><i class="d" style="flex:21"></i><i class="a" style="flex:16"></i></div></article><article class="fx" data-match="1000022732"><div class="fx-date">14 jan 2027</div><div class="picks" role="group" aria-label="Juazeirense × Vitória"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">30%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">41%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:30"></i><i class="d" style="flex:29"></i><i class="a" style="flex:41"></i></div></article></div></details><details class="tour-round"><summary>3ª rodada <small>16 jan 2027 – 17 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022734"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Jequié × Bahia"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">24%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">50%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:24"></i><i class="d" style="flex:26"></i><i class="a" style="flex:50"></i></div></article><article class="fx" data-match="1000022759"><div class="fx-date">16 jan 2027</div><div class="picks" role="group" aria-label="Jacuipense × SSA FC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022758"><div class="fx-date">17 jan 2027</div><div class="picks" role="group" aria-label="Fluminense de Feira × Galícia EC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022736"><div class="fx-date">17 jan 2027</div><div class="picks" role="group" aria-label="Vitória × Porto SC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">78%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">14%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">8%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:78"></i><i class="d" style="flex:14"></i><i class="a" style="flex:8"></i></div></article></div></details><details class="tour-round"><summary>4ª rodada <small>19 jan 2027 – 21 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022760"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Jequié × SSA FC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">27%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:29"></i><i class="a" style="flex:27"></i></div></article><article class="fx" data-match="1000022761"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Porto SC × Fluminense de Feira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">30%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">27%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">43%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:30"></i><i class="d" style="flex:27"></i><i class="a" style="flex:43"></i></div></article><article class="fx" data-match="1000022739"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Vitória × Jacuipense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">61%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">16%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:61"></i><i class="d" style="flex:23"></i><i class="a" style="flex:16"></i></div></article><article class="fx" data-match="1000022737"><div class="fx-date">21 jan 2027</div><div class="picks" role="group" aria-label="Bahia × Juazeirense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">66%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">12%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:66"></i><i class="d" style="flex:22"></i><i class="a" style="flex:12"></i></div></article></div></details><details class="tour-round"><summary>5ª rodada <small>23 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022740"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Bahia × Vitória"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">55%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">21%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:55"></i><i class="d" style="flex:24"></i><i class="a" style="flex:21"></i></div></article><article class="fx" data-match="1000022742"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Jacuipense × Juazeirense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">42%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">27%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:31"></i><i class="a" style="flex:27"></i></div></article><article class="fx" data-match="1000022762"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="Fluminense de Feira × Jequié"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022763"><div class="fx-date">23 jan 2027</div><div class="picks" role="group" aria-label="SSA FC × Galícia EC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article></div></details><details class="tour-round"><summary>6ª rodada <small>30 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022743"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Porto SC × Bahia"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">13%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">18%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">69%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:13"></i><i class="d" style="flex:18"></i><i class="a" style="flex:69"></i></div></article><article class="fx" data-match="1000022744"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Galícia EC × Jacuipense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">45%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:45"></i><i class="d" style="flex:29"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000022745"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Vitória × Jequié"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">60%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">17%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:60"></i><i class="d" style="flex:23"></i><i class="a" style="flex:17"></i></div></article><article class="fx" data-match="1000022765"><div class="fx-date">30 jan 2027</div><div class="picks" role="group" aria-label="Juazeirense × SSA FC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">42%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">27%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:31"></i><i class="a" style="flex:27"></i></div></article></div></details><details class="tour-round"><summary>7ª rodada <small>6 fev 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022746"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Bahia × Galícia EC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">83%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">12%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">5%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:83"></i><i class="d" style="flex:12"></i><i class="a" style="flex:5"></i></div></article><article class="fx" data-match="1000022748"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Jequié × Juazeirense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">30%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:30"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000022766"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="Fluminense de Feira × Vitória"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">16%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">61%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:16"></i><i class="d" style="flex:23"></i><i class="a" style="flex:61"></i></div></article><article class="fx" data-match="1000022767"><div class="fx-date">6 fev 2027</div><div class="picks" role="group" aria-label="SSA FC × Porto SC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">62%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">16%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:62"></i><i class="d" style="flex:22"></i><i class="a" style="flex:16"></i></div></article></div></details><details class="tour-round"><summary>8ª rodada <small>13 fev 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022750"><div class="fx-date">13 fev 2027</div><div class="picks" role="group" aria-label="Porto SC × Jequié"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">30%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">44%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:30"></i><i class="d" style="flex:26"></i><i class="a" style="flex:44"></i></div></article><article class="fx" data-match="1000022751"><div class="fx-date">13 fev 2027</div><div class="picks" role="group" aria-label="Juazeirense × Galícia EC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">41%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">31%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:31"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022768"><div class="fx-date">13 fev 2027</div><div class="picks" role="group" aria-label="Jacuipense × Fluminense de Feira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">43%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">28%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:29"></i><i class="a" style="flex:28"></i></div></article><article class="fx" data-match="1000022769"><div class="fx-date">13 fev 2027</div><div class="picks" role="group" aria-label="Vitória × SSA FC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">77%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">16%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: SSA FC" disabled><span class="t">SSA FC</span><span class="p">7%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:77"></i><i class="d" style="flex:16"></i><i class="a" style="flex:7"></i></div></article></div></details><details class="tour-round"><summary>9ª rodada <small>21 fev 2027</small></summary><div class="tour-games"><article class="fx" data-match="1000022752"><div class="fx-date">21 fev 2027</div><div class="picks" role="group" aria-label="Jequié × Jacuipense"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Jequié" disabled><span class="t">Jequié</span><span class="p">45%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">29%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Jacuipense" disabled><span class="t">Jacuipense</span><span class="p">26%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:45"></i><i class="d" style="flex:29"></i><i class="a" style="flex:26"></i></div></article><article class="fx" data-match="1000022753"><div class="fx-date">21 fev 2027</div><div class="picks" role="group" aria-label="Juazeirense × Porto SC"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Juazeirense" disabled><span class="t">Juazeirense</span><span class="p">59%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Porto SC" disabled><span class="t">Porto SC</span><span class="p">17%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:24"></i><i class="a" style="flex:17"></i></div></article><article class="fx" data-match="1000022754"><div class="fx-date">21 fev 2027</div><div class="picks" role="group" aria-label="Galícia EC × Vitória"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Galícia EC" disabled><span class="t">Galícia EC</span><span class="p">17%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Vitória" disabled><span class="t">Vitória</span><span class="p">60%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:17"></i><i class="d" style="flex:23"></i><i class="a" style="flex:60"></i></div></article><article class="fx" data-match="1000022770"><div class="fx-date">21 fev 2027</div><div class="picks" role="group" aria-label="Bahia × Fluminense de Feira"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bahia" disabled><span class="t">Bahia</span><span class="p">83%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">12%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fluminense de Feira" disabled><span class="t">Fluminense de Feira</span><span class="p">5%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:83"></i><i class="d" style="flex:12"></i><i class="a" style="flex:5"></i></div></article></div></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante.</p></section><div class="panel tour-bar" id="tour-bar" role="region" aria-label="Seu cenário" hidden><div class="tour-row"><strong id="tour-count" aria-live="polite"></strong><span class="tour-actions"><button type="button" class="btn-clear" id="tour-undo">Desfazer</button><button type="button" class="btn-clear" id="tour-clear">Limpar</button><button type="button" class="btn-clear" id="tour-link">Copiar link</button></span></div><div class="tour-lead" id="tour-lead" aria-live="polite"></div><div class="chips" id="tour-chips"></div></div>
+  <footer>
+    <h2>Como funciona</h2>
+    <p>Cada clube tem uma força de ataque e uma de defesa, ajustadas com os jogos dos últimos cinco anos nas competições acompanhadas, os mais recentes pesando mais, e a vantagem de quem joga em casa conta. A competição é jogada 10.000 vezes a partir dos resultados até aqui: os jogos que faltam são sorteados, e a chance de cada clube é a parte das simulações em que aquilo acontece. Como a força de um clube não se conhece ao certo e muda durante o ano, cada simulação também desloca um pouco a de cada um, num tamanho medido em temporadas passadas. O rating mostrado é o do <a href="/#ranking">ranking</a>.</p>
+    <p>As regras são as do regulamento da federação baiana para 2027: os 10 clubes se enfrentam uma vez, os quatro primeiros vão às semifinais (1º contra 4º e 2º contra 3º) e os dois últimos caem. Semifinais e final são em jogo único, na casa de quem tem a melhor campanha (para a final, contando também a semifinal). Se houver empate, a decisão é nos pênaltis. O desempate na tabela é por vitórias, saldo, gols marcados e confronto direto (depois vêm cartões, que a página não tem, e sorteio). Faltam na lista de jogos que usamos partidas da Feira Forte (o antigo Barcelona de Ilhéus, ou Barcelona-BA). Elas entram nas simulações, com o mando da tabela da federação, mas não aparecem na página: não dá para escolher o resultado delas e, até entrarem na lista, mesmo as já disputadas continuam a ser simuladas e não contam na classificação. Clubes marcados com * têm menos de 5 jogos: o rating ainda diz pouco sobre eles.</p>
+  </footer>
+</div>
+<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"1322670","att":-0.45238080899367183,"def":-0.33274046773492066},{"id":"1694586","att":-0.4198979078448439,"def":-0.7009342532343631},{"id":"197711","att":-0.35855676070120185,"def":-0.26878450221073324},{"id":"2421595","att":-0.35855676070120185,"def":-0.26878450221073324},{"id":"298336","att":-0.4557253337429729,"def":-0.19167524566250982},{"id":"410824","att":-0.36630284611800884,"def":-0.28214669886204635},{"id":"512258","att":-0.333804218259472,"def":-0.2688681548389441},{"id":"584242","att":-0.3322964931348913,"def":-0.2766910792552726},{"id":"7733","att":0.2918813831415669,"def":0.1597938975491219},{"id":"7877","att":0.4209943608676817,"def":0.29427042316285895}],"model":{"mu":0.0304633390608445,"home":0.29210263631464756,"rho":-0.02751965759463654,"edge":0.0,"sd":0.15},"n_sims":10000,"seed":0,"matches":{"1000022755":{"h":"197711","a":"298336","s":null},"1000022727":{"h":"584242","a":"512258","s":null},"1000022756":{"h":"7877","a":"2421595","s":null,"adj":[-0.3,0.3]},"1000022728":{"h":"1694586","a":"410824","s":null},"1000022731":{"h":"410824","a":"7877","s":null,"adj":[0.3,-0.3]},"1000022757":{"h":"2421595","a":"197711","s":null},"1000022733":{"h":"512258","a":"1694586","s":null},"1000022732":{"h":"298336","a":"7733","s":null,"adj":[0.3,-0.3]},"1000022734":{"h":"584242","a":"7877","s":null,"adj":[0.3,-0.3]},"1000022759":{"h":"410824","a":"2421595","s":null},"1000022758":{"h":"197711","a":"512258","s":null},"1000022736":{"h":"7733","a":"1694586","s":null,"adj":[-0.3,0.3]},"1000022760":{"h":"584242","a":"2421595","s":null},"1000022761":{"h":"1694586","a":"197711","s":null},"1000022739":{"h":"7733","a":"410824","s":null,"adj":[-0.3,0.3]},"1000022737":{"h":"7877","a":"298336","s":null,"adj":[-0.3,0.3]},"1000022740":{"h":"7877","a":"7733","s":null,"adj":[0.0,0.0]},"1000022742":{"h":"410824","a":"298336","s":null},"1000022762":{"h":"197711","a":"584242","s":null},"1000022763":{"h":"2421595","a":"512258","s":null},"1000022743":{"h":"1694586","a":"7877","s":null,"adj":[0.3,-0.3]},"1000022744":{"h":"512258","a":"410824","s":null},"1000022745":{"h":"7733","a":"584242","s":null,"adj":[-0.3,0.3]},"1000022765":{"h":"298336","a":"2421595","s":null},"1000022746":{"h":"7877","a":"512258","s":null},"1000022748":{"h":"584242","a":"298336","s":null},"1000022766":{"h":"197711","a":"7733","s":null},"1000022767":{"h":"2421595","a":"1694586","s":null},"1000022750":{"h":"1694586","a":"584242","s":null},"1000022751":{"h":"298336","a":"512258","s":null},"1000022768":{"h":"410824","a":"197711","s":null},"1000022769":{"h":"7733","a":"2421595","s":null},"1000022752":{"h":"584242","a":"410824","s":null},"1000022753":{"h":"298336","a":"1694586","s":null},"1000022754":{"h":"512258","a":"7733","s":null},"1000022770":{"h":"7877","a":"197711","s":null}},"steps":[{"do":"robin","id":"L","of":["#1322670","#1694586","#197711","#2421595","#298336","#410824","#512258","#584242","#7733","#7877"],"legs":1,"fixtures":[[2,4],[7,6],[9,3],[1,5],[5,9],[3,2],[6,1],[4,8],[7,9],[5,3],[2,6],[8,1],[7,3],[1,2],[8,5],[9,4],[9,8],[5,4],[2,7],[3,6],[1,9],[6,5],[8,7],[4,3],[9,6],[7,4],[2,8],[3,1],[1,7],[4,6],[5,2],[8,3],[7,5],[4,1],[6,8],[9,2],[8,0],[0,7],[4,0],[6,0],[0,1],[0,2],[5,0],[0,9],[3,0]],"matches":["1000022755","1000022727","1000022756","1000022728","1000022731","1000022757","1000022733","1000022732","1000022734","1000022759","1000022758","1000022736","1000022760","1000022761","1000022739","1000022737","1000022740","1000022742","1000022762","1000022763","1000022743","1000022744","1000022745","1000022765","1000022746","1000022748","1000022766","1000022767","1000022750","1000022751","1000022768","1000022769","1000022752","1000022753","1000022754","1000022770"]},{"do":"rank","id":"T","of":["#1322670","#1694586","#197711","#2421595","#298336","#410824","#512258","#584242","#7733","#7877"],"by":["L"],"criteria":["points","wins","gd","gf","h2h_points","h2h_gd"]},{"do":"tie","legs":1,"matches":[],"add":["K"],"id":"S1","a":"T:1","b":"T:4"},{"do":"tie","legs":1,"matches":[],"add":["K"],"id":"S2","a":"T:2","b":"T:3"},{"do":"rank","id":"F","of":["S1:w","S2:w"],"by":["L","K"],"criteria":["points","wins","gd","gf","h2h_points","h2h_gd"]},{"do":"tie","id":"final","a":"F:1","b":"F:2","legs":1,"matches":[]}],"columns":[{"key":"champion","of":["final:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"semi","of":["T:1-4"]},{"key":"relegated","of":["T:9-10"]}],"tables":[{"key":"T","rank":"T"}]},"names":{"1322670":"Barcelona-BA","1694586":"Porto SC","197711":"Fluminense de Feira","2421595":"SSA FC","298336":"Juazeirense","410824":"Jacuipense","512258":"Galícia EC","584242":"Jequié","7733":"Vitória","7877":"Bahia"},"down":["relegated"],"lead":"champion","lead_label":"Título"}</script><script>/*
+ * The tournament engine: plays a competition described as data (a "spec"), many times.
+ *
+ * One copy for every page but Série A's: Node runs it in the daily build and in the replays
+ * (src/tournament/spec.py), the browser when the reader picks results. The spec's format and
+ * its steps are documented in docs/tournament_contract.md.
+ *
+ * Every match draws its own random numbers, from its name and the simulation's number: a
+ * picked or played result changes nothing but what follows from it, so the difference
+ * between two scenarios is not blurred by the draw.
+ */
+(function (root) {
+  "use strict";
+
+  var SIDE = 9;  // 0 to 8 goals a side, as the Python simulators
+  var CELLS = SIDE * SIDE;
+  var EXTRA_TIME = 1 / 3;  // thirty minutes over ninety
+  var OUTCOMES = "HDA";
+  var NOBODY = -1;
+  var REACH = 12;  // a club's shift stops at four standard deviations (in thirds)
+
+  function fail(message) { throw new Error(message); }
+
+  // ---------- random numbers: a pure function of (stream, simulation) ----------
+  function hashText(text, seed) {
+    var h = (0x811c9dc5 ^ seed) >>> 0;
+    for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function uniform(stream, i) {
+    var a = (stream + Math.imul(i + 1, 0x6d2b79f5)) >>> 0, t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  /** The standard normal value below which a share u of the draws falls (Acklam). */
+  function normal(u) {
+    u = Math.min(Math.max(u, 1e-12), 1 - 1e-12);
+    if (u > 0.5) return -normal(1 - u);
+    var q, r;
+    if (u < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(u));
+      return (((((-7.784894002430293e-3 * q - 3.223964580411365e-1) * q - 2.400758277161838) * q - 2.549732539343734) * q + 4.374664141464968) * q + 2.938163982698783) /
+        ((((7.784695709041462e-3 * q + 3.224671290700398e-1) * q + 2.445134137142996) * q + 3.754408661907416) * q + 1);
+    }
+    q = u - 0.5; r = q * q;
+    return (((((-3.969683028665376e1 * r + 2.209460984245205e2) * r - 2.759285104469687e2) * r + 1.383577518672690e2) * r - 3.066479806614716e1) * r + 2.506628277459239) * q /
+      (((((-5.447609879822406e1 * r + 1.615858368580409e2) * r - 1.556989798598866e2) * r + 6.680131188771972e1) * r - 1.328068155288572e1) * r + 1);
+  }
+
+  // ---------- scores ----------
+  /** Dixon-Coles chances of every score (row: home goals), as score_matrices() in Python. */
+  function scoreMatrix(lh, la, rho) {
+    var ph = [Math.exp(-lh)], pa = [Math.exp(-la)], m = new Float64Array(CELLS), total = 0, i, j;
+    for (i = 1; i < SIDE; i++) { ph.push(ph[i - 1] * lh / i); pa.push(pa[i - 1] * la / i); }
+    for (i = 0; i < SIDE; i++) for (j = 0; j < SIDE; j++) m[i * SIDE + j] = ph[i] * pa[j];
+    m[0] *= 1 - lh * la * rho;
+    m[1] *= 1 + lh * rho;
+    m[SIDE] *= 1 + la * rho;
+    m[SIDE + 1] *= 1 - rho;
+    for (i = 0; i < CELLS; i++) { if (m[i] < 0) m[i] = 0; total += m[i]; }
+    if (!(total > 0)) {  // every score is out of the grid: the nearest one
+      m[Math.min(SIDE - 1, Math.round(lh)) * SIDE + Math.min(SIDE - 1, Math.round(la))] = total = 1;
+    }
+    for (i = 0; i < CELLS; i++) m[i] /= total;
+    return m;
+  }
+  function outcomeOf(cell) {
+    var h = Math.floor(cell / SIDE), a = cell % SIDE;
+    return h > a ? "H" : h === a ? "D" : "A";
+  }
+  /** Home win, draw and away win chances. */
+  function split(m) {
+    var p = [0, 0, 0];
+    for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += m[i];
+    return p;
+  }
+  /** Cumulative chances, of every score or of those with one outcome. */
+  function cumulative(m, outcome) {
+    var out = new Float64Array(CELLS), acc = 0, last = 0, i;
+    for (i = 0; i < CELLS; i++) {
+      if (!outcome || outcomeOf(i) === outcome) { acc += m[i]; if (m[i] > 0) last = i; }
+      out[i] = acc;
+    }
+    if (!(acc > 0)) fail("no score has the outcome " + outcome);
+    for (i = 0; i < CELLS; i++) out[i] = i >= last ? 1 : out[i] / acc;
+    return out;
+  }
+  function draw(cdf, u) {
+    var lo = 0, hi = CELLS - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (cdf[mid] > u) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  // ---------- one run ----------
+  function Run(spec, picks) {
+    var self = this;
+    this.spec = spec;
+    this.n = spec.n_sims;
+    this.seed = spec.seed || 0;
+    this.picks = picks || {};
+    this.clubs = spec.clubs;
+    this.C = spec.clubs.length;
+    if (!(this.n > 0)) fail("n_sims must be positive");
+    this.index = {};
+    this.att = new Float64Array(this.C); this.def = new Float64Array(this.C);
+    spec.clubs.forEach(function (c, i) {
+      if (typeof c.att !== "number" || typeof c.def !== "number") fail("club without a side: " + c.id);
+      if (self.index[c.id] !== undefined) fail("club twice: " + c.id);
+      self.index[c.id] = i; self.att[i] = c.att; self.def[i] = c.def;
+    });
+    this.model = spec.model;
+    this.cdfs = {};   // by neutral ground / extra time: one table per pair of clubs, made when needed
+    this.known = {};  // listed matches by id
+    this.weight = null;  // of each simulation, once a pick says something about the clubs
+    this.shift(spec.model.sd || 0);
+    this.slots = {};  // "T:1" -> club index of each simulation
+    this.sizes = {};  // "T" -> how many columns it has
+    this.pools = {};
+    this.keepScores = /"[^"]*h2h2?_/.test(JSON.stringify(spec.steps));
+  }
+
+  Run.prototype.club = function (id) {
+    var i = this.index[id];
+    if (i === undefined) fail("unknown club: " + id);
+    return i;
+  };
+  /**
+   * How far each club's strength is from its estimate in each simulation, for the whole of
+   * what is left to play: normal with standard deviation sd (log expected goals), in steps of
+   * a third of it. A match depends only on the difference between its two clubs.
+   */
+  Run.prototype.shift = function (sd) {
+    if (!(sd >= 0)) fail("model.sd must not be negative");
+    this.unit = sd / 3;
+    this.z = null;
+    if (!sd) return;
+    this.z = new Int8Array(this.n * this.C);
+    for (var c = 0; c < this.C; c++) {
+      var stream = hashText("z" + this.clubs[c].id, this.seed);
+      for (var s = 0; s < this.n; s++) {
+        this.z[s * this.C + c] = Math.max(-REACH, Math.min(REACH, Math.round(3 * normal(uniform(stream, s)))));
+      }
+    }
+  };
+  /** The difference between two clubs' shifts in a simulation, in units. */
+  Run.prototype.gap = function (h, a, s) {
+    return this.z ? this.z[s * this.C + h] - this.z[s * this.C + a] : 0;
+  };
+  Run.prototype.matrix = function (h, a, neutral, adj, extra, gap) {
+    var m = this.model, home = neutral ? 0 : m.home, edge = neutral ? 0 : m.edge || 0;
+    if (gap) adj = [(adj ? adj[0] : 0) + gap * this.unit, (adj ? adj[1] : 0) - gap * this.unit];
+    var lh = Math.exp(m.mu + home + edge + this.att[h] - this.def[a] + (adj ? adj[0] : 0));
+    var la = Math.exp(m.mu - edge + this.att[a] - this.def[h] + (adj ? adj[1] : 0));
+    return extra ? scoreMatrix(lh * EXTRA_TIME, la * EXTRA_TIME, 0) : scoreMatrix(lh, la, m.rho);
+  };
+  /** Cumulative score chances of two clubs in a simulation, kept for the next time. */
+  Run.prototype.cdf = function (h, a, s, neutral, extra) {
+    var kind = (neutral ? 1 : 0) + (extra ? 2 : 0);
+    var table = this.cdfs[kind] || (this.cdfs[kind] = new Array(this.C * this.C));
+    var k = h * this.C + a, gap = this.gap(h, a, s), mine = table[k] || (table[k] = {});
+    return mine[gap] || (mine[gap] = cumulative(this.matrix(h, a, neutral, null, extra, gap)));
+  };
+  /** A listed match as the simulation needs it. */
+  Run.prototype.listed = function (id) {
+    return this.known[id] || (this.known[id] = this.list(id));
+  };
+  Run.prototype.list = function (id) {
+    var self = this, m = this.spec.matches[id];
+    if (!m) fail("unknown match: " + id);
+    var out = { id: id, h: this.club(m.h), a: this.club(m.a), s: m.s || null, voided: !!m.void, out: null };
+    if (m.out != null) out.out = this.club(m.out);
+    if (!out.s && !out.voided) {
+      var pick = this.picks[id];
+      if (pick && OUTCOMES.indexOf(pick) < 0) fail("unknown pick: " + pick);
+      var made = {};
+      out.cdf = function (s) {
+        var gap = self.gap(out.h, out.a, s);
+        return made[gap] || (made[gap] = cumulative(self.matrix(out.h, out.a, m.neutral, m.adj, false, gap), pick));
+      };
+      if (pick && this.z) this.weigh(out.h, out.a, m, pick);
+    }
+    out.stream = hashText("m" + id, this.seed);
+    return out;
+  };
+
+  /** A pick says something about its clubs: each simulation counts as much as the pick was
+      likely in it, so its other matches agree with the pick. */
+  Run.prototype.weigh = function (h, a, m, pick) {
+    if (!this.weight) this.weight = new Float64Array(this.n).fill(1);
+    var likely = {};
+    for (var s = 0; s < this.n; s++) {
+      var gap = this.gap(h, a, s);
+      if (likely[gap] === undefined) likely[gap] = split(this.matrix(h, a, m.neutral, m.adj, false, gap))[OUTCOMES.indexOf(pick)];
+      this.weight[s] *= likely[gap];
+    }
+  };
+
+  /** The club indices "T:1" (or "#id", or null: nobody) stands for, one per simulation. */
+  Run.prototype.ref = function (ref) {
+    if (ref === null) ref = "";
+    var known = this.slots[ref];
+    if (known) return known;
+    var out = new Int16Array(this.n);
+    if (ref === "") out.fill(NOBODY);
+    else if (ref[0] === "#") out.fill(this.club(ref.slice(1)));
+    else {
+      var at = ref.lastIndexOf(":"), step = at < 0 ? ref : ref.slice(0, at), place = at < 0 ? "1" : ref.slice(at + 1);
+      var size = this.sizes[step];
+      if (size === undefined) fail("reference to a step not run yet: " + ref);
+      var k = place === "w" ? 1 : place === "l" ? 2 : +place;
+      if (k < 0) k = size + 1 + k;
+      if (!(k >= 1 && k <= size)) fail("reference out of range: " + ref);
+      out = this.slots[step + ":" + k];
+    }
+    this.slots[ref] = out;
+    return out;
+  };
+  /** A list of references, "T:1-8" being eight of them. */
+  Run.prototype.refs = function (list) {
+    var self = this, out = [];
+    (list || []).forEach(function (r) {
+      var range = r && /^(.*):(\d+)-(\d+)$/.exec(r);
+      if (!range || r[0] === "#") { out.push(self.ref(r)); return; }
+      for (var k = +range[2]; k <= +range[3]; k++) out.push(self.ref(range[1] + ":" + k));
+    });
+    return out;
+  };
+  Run.prototype.give = function (id, columns) {
+    var self = this;
+    if (this.sizes[id] !== undefined) fail("two steps named " + id);
+    this.sizes[id] = columns.length;
+    columns.forEach(function (c, k) { self.slots[id + ":" + (k + 1)] = c; });
+  };
+
+  // ---------- pools: what matches add up to ----------
+  Run.prototype.pool = function (id, create) {
+    var p = this.pools[id], size = this.n * this.C;
+    if (!p) {
+      if (!create) fail("unknown pool: " + id);
+      p = this.pools[id] = { results: [] };
+      ["points", "wins", "gd", "gf", "away_gf", "away_wins", "played"].forEach(function (k) { p[k] = new Int16Array(size); });
+    }
+    return p;
+  };
+  function addResult(p, base, h, a, hg, ag) {
+    var i = base + h, j = base + a;
+    if (hg > ag) { p.points[i] += 3; p.wins[i]++; } else if (hg === ag) { p.points[i]++; p.points[j]++; }
+    else { p.points[j] += 3; p.wins[j]++; p.away_wins[j]++; }
+    p.gd[i] += hg - ag; p.gd[j] += ag - hg;
+    p.gf[i] += hg; p.gf[j] += ag; p.away_gf[j] += ag;
+    p.played[i]++; p.played[j]++;
+  }
+  /** Keep a match's scores for the head-to-head: clubs and goals of each simulation. */
+  Run.prototype.keep = function (p, h, a, goals) {
+    if (this.keepScores) p.results.push({ h: h, a: a, goals: goals });
+  };
+
+  // ---------- steps ----------
+  var STEPS = {};
+
+  STEPS.play = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C;
+    Object.keys(step.start || {}).forEach(function (id) {
+      var i = run.club(id), extra = step.start[id];
+      for (var s = 0; s < n; s++) p.points[s * C + i] += extra;
+    });
+    step.matches.forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var goals = run.keepScores ? new Uint8Array(n) : null;
+      for (var s = 0; s < n; s++) {
+        var cell = m.s ? 0 : draw(m.cdf(s), uniform(m.stream, s));
+        var hg = m.s ? m.s[0] : (cell / SIDE) | 0, ag = m.s ? m.s[1] : cell % SIDE;
+        addResult(p, s * C, m.h, m.a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, m.h, m.a, goals);
+    });
+  };
+
+  STEPS.bonus = function (run, step) {
+    var p = run.pool(step.id, true);
+    run.refs(step.of).forEach(function (club, k) {
+      for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) p.points[s * run.C + club[s]] += step.points[k];
+    });
+  };
+
+  STEPS.robin = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C, clubs = run.refs(step.of);
+    var fixtures = step.fixtures, i, j;
+    if (!fixtures) {
+      fixtures = [];
+      for (i = 0; i < clubs.length; i++) for (j = 0; j < clubs.length; j++) {
+        if (i !== j && (step.legs !== 1 || i < j)) fixtures.push([i, j]);
+      }
+    }
+    var known = {}, any = false;
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      known[m.h * C + m.a] = m; any = true;
+    });
+    fixtures.forEach(function (fx) {
+      var H = clubs[fx[0]], A = clubs[fx[1]], stream = hashText("r" + step.id + "/" + fx[0] + "/" + fx[1], run.seed);
+      var goals = run.keepScores ? new Uint8Array(n) : null, hs = new Int16Array(n), as = new Int16Array(n);
+      for (var s = 0; s < n; s++) {
+        var h = H[s], a = A[s];
+        hs[s] = h; as[s] = a;
+        if (h === NOBODY || a === NOBODY) { hs[s] = NOBODY; continue; }
+        var m = any ? known[h * C + a] : undefined, hg, ag;
+        if (m === undefined && any && step.legs === 1 && known[a * C + h]) {  // listed the other way round
+          m = known[a * C + h]; hs[s] = h = m.h; as[s] = a = m.a;
+        }
+        if (m && m.voided) { hs[s] = NOBODY; continue; }
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; }
+        else {
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s)) : draw(run.cdf(h, a, s, step.neutral), uniform(stream, s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        addResult(p, s * C, h, a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, hs, as, goals);
+    });
+  };
+
+  var PLAIN = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1, away_wins: 1 };
+  var HEAD = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1 };
+
+  /** A criterion as a function (simulation, club) -> number, higher is better. */
+  function criterion(run, text, by) {
+    var parts = /^([\w]+)(?::([^@]*))?(?:@(.+))?$/.exec(text) || fail("unknown criterion: " + text);
+    var name = parts[1], arg = parts[2], C = run.C;
+    var pools = (parts[3] ? parts[3].split(",") : by).map(function (id) { return run.pool(id); });
+    if (PLAIN[name]) {
+      var cols = pools.map(function (p) { return p[name]; });
+      if (cols.length === 1) { var only = cols[0]; return function (s, c) { return only[s * C + c]; }; }
+      return function (s, c) { var v = 0; for (var k = 0; k < cols.length; k++) v += cols[k][s * C + c]; return v; };
+    }
+    if (name === "place") {  // the better placed in an earlier table
+      var place = new Int16Array(run.n * C).fill(-999);
+      arg.split(",").forEach(function (id) {
+        if (run.sizes[id] === undefined) fail("unknown table: " + id);
+        for (var k = 1; k <= run.sizes[id]; k++) {
+          var club = run.slots[id + ":" + k];
+          for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) place[s * C + club[s]] = -k;
+        }
+      });
+      return function (s, c) { return place[s * C + c]; };
+    }
+    if (name === "const") {
+      var values = run.clubs.map(function (c) { return (c.k && c.k[arg]) || 0; });
+      return function (s, c) { return values[c]; };
+    }
+    if (name === "ratio") {  // points per match, with earlier seasons' [points, matches]
+      var before = run.clubs.map(function (c) { return (c.k && c.k[arg]) || [0, 0]; });
+      return function (s, c) {
+        var pts = before[c][0], games = before[c][1];
+        for (var k = 0; k < pools.length; k++) { pts += pools[k].points[s * C + c]; games += pools[k].played[s * C + c]; }
+        return games ? pts / games : 0;
+      };
+    }
+    return fail("unknown criterion: " + text);
+  }
+
+  STEPS.rank = function (run, step) {
+    var n = run.n, C = run.C, clubs = run.refs(step.of), size = clubs.length, by = step.by || [];
+    by.forEach(function (id) { run.pool(id); });
+    var pinned = new Uint8Array(C);
+    (step.first || []).forEach(function (id) { pinned[run.club(id)] = 1; });
+    var before = [], head = [], after = [];
+    step.criteria.forEach(function (text) {
+      var h = /^h2h(2?)_(\w+)$/.exec(text);
+      if (h) {
+        if (!HEAD[h[2]]) fail("unknown criterion: " + text);
+        if (after.length) fail("head-to-head criteria must follow one another: " + text);
+        head.push({ name: h[2], two: h[1] === "2" });
+      } else (head.length ? after : before).push(criterion(run, text, by));
+    });
+    var lots = hashText("lots" + step.id, run.seed);
+    var out = clubs.map(function () { return new Int16Array(n); });
+    var results = head.length ? [].concat.apply([], by.map(function (id) { return run.pools[id].results; })) : [];
+    var order = new Int16Array(size), tally = null, inBlock = new Uint8Array(C);
+    var plain = before.length, all = plain + after.length;
+    var keys = new Float64Array(C * (all + 1));
+    for (var s = 0; s < n; s++) {
+      var i, j, k, c, count = 0;
+      for (i = 0; i < size; i++) {
+        c = clubs[i][s];
+        if (c === NOBODY) continue;
+        for (k = 0; k < all; k++) keys[c * (all + 1) + k] = k < plain ? before[k](s, c) : after[k - plain](s, c);
+        keys[c * (all + 1) + all] = uniform(lots, s * C + c);
+        order[count++] = c;
+      }
+      tally = null;
+      var from = 0;
+      var better = function (x, y) {  // positive: x goes before y
+        if (pinned[x] !== pinned[y]) return pinned[x] - pinned[y];
+        var bx = x * (all + 1), b2 = y * (all + 1), q, d;
+        for (q = 0; q < plain; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        if (tally) for (q = 0; q < head.length; q++) {
+          if (head[q].two && tally.size !== 2) continue;
+          d = tally[head[q].name][x] - tally[head[q].name][y]; if (d) return d;
+        } else if (head.length) return 0;  // settled below, block by block
+        for (q = plain; q <= all; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        return 0;
+      };
+      sort(order, 0, count, better);
+      if (head.length) {
+        for (from = 0; from < count; from = j) {
+          for (j = from + 1; j < count && better(order[from], order[j]) === 0; j++);
+          if (j - from < 2) continue;
+          for (i = from; i < j; i++) inBlock[order[i]] = 1;
+          var t = { size: j - from };
+          for (k = 0; k < head.length; k++) if (!t[head[k].name]) t[head[k].name] = new Float64Array(C);
+          for (k = 0; k < results.length; k++) {
+            var r = results[k], h = typeof r.h === "number" ? r.h : r.h[s];
+            if (h === NOBODY || !inBlock[h]) continue;
+            var a = typeof r.a === "number" ? r.a : r.a[s];
+            if (!inBlock[a]) continue;
+            var hg = r.goals[s] >> 4, ag = r.goals[s] & 15;
+            if (t.points) { t.points[h] += hg > ag ? 3 : hg === ag ? 1 : 0; t.points[a] += ag > hg ? 3 : hg === ag ? 1 : 0; }
+            if (t.wins) { t.wins[h] += hg > ag ? 1 : 0; t.wins[a] += ag > hg ? 1 : 0; }
+            if (t.gd) { t.gd[h] += hg - ag; t.gd[a] += ag - hg; }
+            if (t.gf) { t.gf[h] += hg; t.gf[a] += ag; }
+            if (t.away_gf) t.away_gf[a] += ag;
+          }
+          tally = t;
+          sort(order, from, j, better);
+          tally = null;
+          for (i = from; i < j; i++) inBlock[order[i]] = 0;
+        }
+      }
+      for (i = 0; i < size; i++) out[i][s] = i < count ? order[i] : NOBODY;
+    }
+    run.give(step.id, out);
+  };
+  function sort(list, from, to, better) {
+    for (var i = from + 1; i < to; i++) {
+      var x = list[i], j = i;
+      while (j > from && better(x, list[j - 1]) > 0) { list[j] = list[j - 1]; j--; }
+      list[j] = x;
+    }
+  }
+
+  STEPS.tie = function (run, step) {
+    var n = run.n, C = run.C, legs = step.legs || 1, A = run.ref(step.a), B = run.ref(step.b);
+    var winner = new Int16Array(n), loser = new Int16Array(n);
+    var pools = (step.add || []).map(function (id) { return run.pool(id, true); });
+    var listed = {};
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var key = Math.min(m.h, m.a) * C + Math.max(m.h, m.a);
+      (listed[key] = listed[key] || []).push(m);
+    });
+    if (["goals", "points"].indexOf(step.by || "goals") < 0) fail("unknown way to win a tie: " + step.by);
+    if (["pens", "a"].indexOf(step.level || "pens") < 0) fail("unknown end of a level tie: " + step.level);
+    var streams = [0, 1, "x", "p"].map(function (k) { return hashText("t" + step.id + "/" + k, run.seed); });
+    var kept = pools.length && run.keepScores
+      ? Array.from({ length: legs }, function () { return { h: new Int16Array(n), a: new Int16Array(n), g: new Uint8Array(n) }; }) : null;
+    for (var s = 0; s < n; s++) {
+      var a = A[s], b = B[s];
+      if (kept) kept.forEach(function (k) { k.h[s] = NOBODY; });
+      if (a === NOBODY || b === NOBODY || a === b) {
+        winner[s] = a === NOBODY ? b : a;
+        loser[s] = NOBODY;
+        continue;
+      }
+      var ms = listed[Math.min(a, b) * C + Math.max(a, b)] || [];
+      var goals = 0, points = 0, out = NOBODY, host = a;  // margins of a over b
+      for (var leg = 0; leg < legs; leg++) {
+        var m = ms[leg], guest, hg, ag;
+        // The better placed hosts the last leg, unless the listing says otherwise
+        if (m) host = m.h;
+        else if (leg > 0 && ms.length) host = ms[0].h === a ? b : a;
+        else host = leg === legs - 1 ? a : b;
+        guest = host === a ? b : a;
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; if (m.out !== null) out = m.out; }
+        else {
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s))
+            : draw(run.cdf(host, guest, s, step.neutral), uniform(streams[leg], s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        for (var k = 0; k < pools.length; k++) addResult(pools[k], s * C, host, guest, hg, ag);
+        if (kept) { kept[leg].h[s] = host; kept[leg].a[s] = guest; kept[leg].g[s] = Math.min(15, hg) * 16 + Math.min(15, ag); }
+        var d = host === a ? hg - ag : ag - hg;
+        goals += d;
+        points += d > 0 ? 1 : d < 0 ? -1 : 0;
+      }
+      var margin = step.by === "points" ? points : goals;
+      var over = ms.length >= legs && ms[legs - 1].s;  // played out: nothing more to add
+      if (margin === 0 && out === NOBODY && step.extra && !over) {
+        var extra = draw(run.cdf(host, host === a ? b : a, s, step.neutral, true), uniform(streams[2], s));
+        margin = ((extra / SIDE) | 0) - extra % SIDE;
+        if (host !== a) margin = -margin;
+      }
+      var first = margin > 0;
+      if (margin === 0) first = out !== NOBODY ? out === b : step.level === "a" ? true : uniform(streams[3], s) < 0.5;
+      winner[s] = first ? a : b;
+      loser[s] = first ? b : a;
+    }
+    if (kept) kept.forEach(function (k) { pools.forEach(function (p) { run.keep(p, k.h, k.a, k.g); }); });
+    run.give(step.id, [winner, loser]);
+  };
+
+  STEPS.draw = function (run, step) {
+    var clubs = run.refs(step.of), size = clubs.length;
+    var out = clubs.map(function () { return new Int16Array(run.n); });
+    var streams = clubs.map(function (_, k) { return hashText("d" + step.id + "/" + k, run.seed); });
+    for (var s = 0; s < run.n; s++) {
+      for (var i = 0; i < size; i++) {  // Fisher-Yates, from the front
+        var j = Math.floor(uniform(streams[i], s) * (i + 1));
+        out[i][s] = out[j][s];
+        out[j][s] = clubs[i][s];
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.sample = function (run, step) {
+    var from = step.from.map(function (id) { return run.club(id); }), size = from.length, k, s;
+    if (!size && step.n) fail("nothing to sample from in " + step.id);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n); });
+    var streams = out.map(function (_, i) { return hashText("s" + step.id + "/" + i, run.seed); });
+    var bag = new Int16Array(size);
+    for (s = 0; s < run.n; s++) {
+      for (k = 0; k < size; k++) bag[k] = from[k];
+      for (k = 0; k < step.n; k++) {
+        if (step.n > size) { out[k][s] = from[Math.floor(uniform(streams[k], s) * size)]; continue; }  // repeats
+        var j = k + Math.floor(uniform(streams[k], s) * (size - k)), x = bag[j];
+        bag[j] = bag[k]; bag[k] = x;
+        out[k][s] = x;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.pick = function (run, step) {
+    var of = run.refs(step.of), not = run.refs(step.not), stamp = new Int32Array(run.C);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n).fill(NOBODY); });
+    for (var s = 0; s < run.n; s++) {
+      var i, got = 0;
+      for (i = 0; i < not.length; i++) if (not[i][s] !== NOBODY) stamp[not[i][s]] = s + 1;
+      for (i = 0; i < of.length && got < step.n; i++) {
+        var c = of[i][s];
+        if (c === NOBODY || stamp[c] === s + 1) continue;
+        stamp[c] = s + 1;
+        out[got++][s] = c;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.choose = function (run, step) {
+    var same = run.refs(step.same), yes = run.ref(step.then), no = run.ref(step.else), out = new Int16Array(run.n);
+    for (var s = 0; s < run.n; s++) {
+      var hit = false;
+      for (var k = 1; k < same.length; k++) if (same[0][s] !== NOBODY && same[k][s] === same[0][s]) hit = true;
+      out[s] = hit ? yes[s] : no[s];
+    }
+    run.give(step.id, [out]);
+  };
+
+  // ---------- results ----------
+  function byClub(run, counts, divide) {
+    var out = {}, others = 0, hidden = false;
+    run.clubs.forEach(function (c, i) {
+      if (c.hidden) { hidden = true; others += counts[i]; } else out[c.id] = counts[i] / divide;
+    });
+    if (hidden) out["?"] = others / divide;
+    return out;
+  }
+
+  /**
+   * Play the rest of a tournament many times.
+   *
+   * @param {object} spec  the tournament (docs/tournament_contract.md)
+   * @param {object} [picks]  match id -> "H", "D" or "A": outcomes taken as given; those of
+   *   matches played or not in the spec are ignored
+   * @returns {{columns: object, tables: object}} per column, each club's share of the
+   *   simulations; per table, each club's chance of every place and its mean points
+   */
+  function simulate(spec, picks) {
+    var run = new Run(spec, picks);
+    spec.steps.forEach(function (step) {
+      if (!STEPS[step.do]) fail("unknown step: " + step.do);
+      STEPS[step.do](run, step);
+    });
+    var out = { columns: {}, tables: {} }, w = run.weight, total = run.n;
+    if (w) {
+      total = w.reduce(function (sum, x) { return sum + x; }, 0);
+      if (!(total > 0)) fail("no simulation agrees with the picks");
+    }
+    spec.columns.forEach(function (column) {
+      var refs = run.refs(column.of), counts = new Float64Array(run.C), stamp = new Int32Array(run.C);
+      for (var s = 0; s < run.n; s++) for (var k = 0; k < refs.length; k++) {
+        var c = refs[k][s];
+        if (c === NOBODY) continue;
+        if (!run.clubs[c].hidden && stamp[c] === s + 1) continue;  // a club counts once
+        stamp[c] = s + 1;
+        counts[c] += w ? w[s] : 1;
+      }
+      out.columns[column.key] = byClub(run, counts, total);
+    });
+    (spec.tables || []).forEach(function (table) {
+      var size = run.sizes[table.rank], places = {}, points = {};
+      if (size === undefined) fail("unknown table: " + table.rank);
+      var pools = (table.by || spec.steps.filter(function (s) { return s.id === table.rank; })[0].by || []).map(function (id) { return run.pool(id); });
+      var sum = new Float64Array(run.C), seen = new Float64Array(run.C);
+      for (var k = 1; k <= size; k++) {
+        var club = run.slots[table.rank + ":" + k], counts = new Float64Array(run.C);
+        for (var s = 0; s < run.n; s++) {
+          var c = club[s];
+          if (c === NOBODY) continue;
+          var weight = w ? w[s] : 1;
+          counts[c] += weight; seen[c] += weight;
+          for (var q = 0; q < pools.length; q++) sum[c] += weight * pools[q].points[s * run.C + c];
+        }
+        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / total); });
+      }
+      run.clubs.forEach(function (x, i) {
+        if (!seen[i]) delete places[x.id]; else if (!x.hidden) points[x.id] = sum[i] / seen[i];
+      });
+      out.tables[table.key] = { positions: places, points: points };
+    });
+    return out;
+  }
+
+  /** Home win, draw and away win chances of every open listed match. */
+  function outcomes(spec) {
+    var run = new Run(Object.assign({}, spec, { n_sims: 1 })), out = {};
+    Object.keys(spec.matches).forEach(function (id) {
+      var m = spec.matches[id];
+      if (m.s || m.void) return;
+      var p = [0, 0, 0], sum = 0, reach = run.z ? 2 * REACH : 0;
+      for (var gap = -reach; gap <= reach; gap++) {  // over how far the two clubs may be off
+        var weight = Math.exp(-gap * gap / 36);  // variance 2 sd^2, in thirds of sd: 18
+        var mine = split(run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj, false, gap));
+        for (var k = 0; k < 3; k++) p[k] += weight * mine[k];
+        sum += weight;
+      }
+      out[id] = p.map(function (x) { return x / sum; });
+    });
+    return out;
+  }
+
+  // ---------- the link that keeps the picks ----------
+  /** Picks as text: match ids in order, each as its distance to the one before (base 36,
+      lower case) and the outcome's letter. */
+  function encodePicks(picks) {
+    var last = 0;
+    return Object.keys(picks).map(Number).sort(function (a, b) { return a - b; }).map(function (id) {
+      var step = (id - last).toString(36);
+      last = id;
+      return step + picks[id];
+    }).join("");
+  }
+  /** The picks of a link; {} if the text is not one. */
+  function decodePicks(text) {
+    if (!/^([0-9a-z]+[HDA])+$/.test(text)) return {};
+    var out = {}, last = 0;
+    (text.match(/[0-9a-z]+[HDA]/g) || []).forEach(function (part) {
+      last += parseInt(part.slice(0, -1), 36);
+      if (Number.isSafeInteger(last)) out[last] = part.slice(-1);
+    });
+    return out;
+  }
+
+  /** A chance as every page shows it: –, <1%, whole percents, >99%. */
+  function chanceText(p) {
+    if (p <= 0) return "–";
+    if (p < 0.005) return "<1%";
+    if (p > 0.995 && p < 1) return ">99%";
+    return Math.round(p * 100) + "%";
+  }
+
+  var api = {
+    simulate: simulate, outcomes: outcomes, encodePicks: encodePicks, decodePicks: decodePicks, chanceText: chanceText,
+  };
+  root.TournamentEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/*
+ * The tournament pages' scenario: the reader picks results of open matches and every chance
+ * on the page is simulated again (src/tournament/engine.js). The page itself is static HTML
+ * (src/hub/interactive.py); the markup this needs is in docs/tournament_contract.md.
+ */
+(function (root) {
+  "use strict";
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  /** The change of a chance in whole points, as the simulator of the Série A shows it; "" if
+      it rounds to none. */
+  function deltaHtml(d, down) {
+    var v = d * 100;
+    if (Math.abs(v) < 0.5) return "";
+    var good = down ? v < 0 : v > 0;
+    return '<span class="delta ' + (good ? "up" : "down") + '">' + (v > 0 ? "▲ +" : "▼ −") + Math.round(Math.abs(v)) + "</span>";
+  }
+
+  /** A scenario's picks that still are open matches of the page, and how many were dropped. */
+  function usable(picks, matches) {
+    var out = {}, dropped = 0;
+    Object.keys(picks).forEach(function (id) {
+      var m = matches[id];
+      if (m && !m.s && !m["void"]) out[id] = picks[id]; else dropped++;
+    });
+    return { picks: out, dropped: dropped };
+  }
+
+  /** The clubs most affected or likeliest in one column, likeliest first. */
+  function leaders(now, base, size) {
+    return Object.keys(now).filter(function (id) { return id !== "?" && (now[id] >= 0.005 || base[id] >= 0.005); })
+      .sort(function (a, b) { return now[b] - now[a] || base[b] - base[a]; }).slice(0, size);
+  }
+
+  /** Several clubs' chances together (a side still to be decided). */
+  function total(column, ids) {
+    return Math.min(1, ids.reduce(function (sum, id) { return sum + (column[id] || 0); }, 0));
+  }
+
+  function countText(n) { return n === 1 ? "1 resultado escolhido" : n + " resultados escolhidos"; }
+
+  var api = { deltaHtml: deltaHtml, usable: usable, leaders: leaders, total: total, countText: countText, esc: esc };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  var source = document.getElementById("tour-data");
+  if (!source) return;
+  var D = JSON.parse(source.textContent), E = root.TournamentEngine;
+  var picks = {}, past = [], base = null, dropped = 0, timer = null;
+  var bar = document.getElementById("tour-bar");
+  var $ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function fromLink() {
+    var hash = location.hash;
+    if (hash.indexOf("#j=") !== 0) return {};
+    var read = usable(E.decodePicks(hash.slice(3)), D.spec.matches);
+    dropped = read.dropped;
+    return read.picks;
+  }
+  function toLink() {
+    var text = E.encodePicks(picks), url = location.pathname + location.search + (text ? "#j=" + text : "");
+    try { history.replaceState(null, "", url); } catch (e) { /* not allowed here */ }
+  }
+  function set(next, remember) {
+    if (remember) past.push(picks);
+    picks = next;
+    toLink();
+    marks();
+    clearTimeout(timer);
+    timer = setTimeout(run, 10);  // the buttons change first
+  }
+
+  function marks() {
+    $("[data-match]").forEach(function (card) {
+      var pick = picks[card.getAttribute("data-match")];
+      card.classList.toggle("is-fixed", !!pick);
+      Array.prototype.forEach.call(card.querySelectorAll("button[data-pick]"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === pick));
+      });
+    });
+  }
+  function run() {
+    var n = Object.keys(picks).length;
+    if (!base) {
+      if (!n) { show(null); return; }
+      base = E.simulate(D.spec);
+    }
+    show(n ? E.simulate(D.spec, picks) : base);
+  }
+  function show(now) {
+    var n = Object.keys(picks).length;
+    if (now) {
+      $("[data-chance]").forEach(function (cell) {
+        var key = cell.getAttribute("data-chance"), ids = cell.getAttribute("data-club").split(",");
+        var p = total(now.columns[key], ids), p0 = total(base.columns[key], ids);
+        cell.innerHTML = E.chanceText(p) + (n ? deltaHtml(p - p0, D.down.indexOf(key) >= 0) : "");
+        cell.classList.toggle("cp-hi", p >= 0.5);
+        cell.classList.toggle("cp-zero", p <= 0);
+      });
+      $("[data-points]").forEach(function (cell) {
+        var t = now.tables[cell.getAttribute("data-points")], id = cell.getAttribute("data-club");
+        if (t && t.points[id] !== undefined) cell.textContent = Math.round(t.points[id]);
+      });
+    }
+    bar.hidden = !n && !past.length && !dropped;
+    if (bar.hidden) return;
+    document.getElementById("tour-count").textContent = n ? countText(n) : dropped ? "Os jogos deste link já foram disputados" : "Nenhum resultado escolhido";
+    document.getElementById("tour-undo").disabled = !past.length;
+    document.getElementById("tour-clear").disabled = !n;
+    document.getElementById("tour-link").disabled = !n;
+    var lead = document.getElementById("tour-lead");
+    lead.innerHTML = !n || !now || !D.lead ? "" : '<span class="lbl">' + esc(D.lead_label) + ":</span> " +
+      leaders(now.columns[D.lead], base.columns[D.lead], 5).map(function (id) {
+        var p = now.columns[D.lead][id];
+        return '<span class="tour-club"><b>' + esc(D.names[id]) + "</b> " + E.chanceText(p) + deltaHtml(p - base.columns[D.lead][id], D.down.indexOf(D.lead) >= 0) + "</span>";
+      }).join("");
+    document.getElementById("tour-chips").innerHTML = Object.keys(picks).map(function (id) {
+      var m = D.spec.matches[id], h = esc(D.names[m.h]), a = esc(D.names[m.a]), o = picks[id];
+      return '<span class="chip">' + (o === "H" ? "<b>" + h + "</b>" : h) + " × " + (o === "A" ? "<b>" + a + "</b>" : a) +
+        (o === "D" ? ' <span class="draw-tag">· empate</span>' : "") +
+        '<button type="button" data-unpick="' + esc(id) + '" aria-label="Remover ' + h + " × " + a + '">✕</button></span>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var next = Object.assign({}, picks), id;
+    if (b.hasAttribute("data-pick")) {
+      id = b.closest("[data-match]").getAttribute("data-match");
+      if (next[id] === b.getAttribute("data-pick")) delete next[id]; else next[id] = b.getAttribute("data-pick");
+    } else if (b.hasAttribute("data-unpick")) delete next[b.getAttribute("data-unpick")];
+    else if (b.id === "tour-clear") next = {};
+    else if (b.id === "tour-undo") { if (past.length) set(past.pop(), false); return; }
+    else if (b.id === "tour-link") { copy(b); return; }
+    else return;
+    dropped = 0;
+    set(next, true);
+  });
+  function copy(b) {
+    var url = location.href, say = function (text) { b.textContent = text; setTimeout(function () { b.textContent = "Copiar link"; }, 2000); };
+    var byHand = function () { root.prompt("Copie o link do cenário:", url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say("Copiado"); }, byHand);
+    else byHand();
+  }
+  root.addEventListener("hashchange", function () { past.push(picks); picks = fromLink(); marks(); run(); });
+
+  $("button[data-pick]").forEach(function (b) { b.disabled = false; });
+  $(".tour-hint").forEach(function (h) { h.hidden = false; });
+  picks = fromLink();
+  if (Object.keys(picks).length || dropped) { marks(); setTimeout(run, 10); toLink(); }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+  (function () {
+    var source = document.getElementById("cup-hist-data");
+    if (!source || !window.HubCharts) return;
+    var H = JSON.parse(source.textContent);
+    var days = H.dates.map(HubCharts.day), stage = "champion", lit = H.lit.slice();
+    var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    var geom = null, drawnWidth = 0;
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function fmt(v) {  // as the simulator shows chances
+      if (v === null) return "–";
+      if (v <= 0) return "0%";
+      if (v < 0.5) return "<1%";
+      if (v > 99.5 && v < 100) return ">99%";
+      return Math.round(v) + "%";
+    }
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + MONTHS[parseInt(p[1], 10) - 1];
+    }
+    function slot(id) { return lit.indexOf(id) >= 0 ? H.chips.indexOf(id) + 1 : null; }
+    function controls() {
+      document.getElementById("cup-hist-stage").innerHTML = '<span class="lbl">Chance de:</span>' +
+        H.stages.map(function (s) {
+          var on = s.key === stage;
+          return '<button type="button" class="evo-chip' + (on ? " on" : "") + '" data-stage="' + s.key +
+            '" aria-pressed="' + on + '">' + esc(s.label) + "</button>";
+        }).join("");
+      document.getElementById("cup-hist-clubs").innerHTML = '<span class="lbl">Destacar:</span>' +
+        H.chips.map(function (id) {
+          var s = slot(id);
+          return '<button type="button" class="evo-chip' + (s ? " on s" + s : "") + '" data-club="' + esc(id) +
+            '" aria-pressed="' + Boolean(s) + '">' + esc(H.names[id]) + "</button>";
+        }).join("");
+    }
+    function table() {
+      var ids = Object.keys(H.clubs).filter(function (id) { return H.names[id]; });
+      var last = H.moments[H.moments.length - 1].i;
+      ids.sort(function (a, b) {
+        return (H.clubs[b][stage][last] || 0) - (H.clubs[a][stage][last] || 0) ||
+          (H.clubs[b][stage][0] || 0) - (H.clubs[a][stage][0] || 0);
+      });
+      document.getElementById("cup-hist-table").innerHTML = '<thead><tr><th class="l">Clube</th>' +
+        H.moments.map(function (m) { return "<th>" + esc(m.label) + "<br>" + when(H.dates[m.i]) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + ids.map(function (id) {
+          return '<tr><td class="l">' + esc(H.names[id]) + "</td>" +
+            H.moments.map(function (m) {
+              var v = H.clubs[id][stage][m.i];
+              return "<td>" + (v !== null && v <= 0 ? "–" : fmt(v)) + "</td>";  // as in the chances table
+            }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+    }
+    function draw(force) {
+      var box = document.getElementById("cup-hist-chart");
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (!force && Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      var series = Object.keys(H.clubs).filter(function (id) { return H.names[id]; }).map(function (id) {
+        return {
+          name: H.names[id], slot: slot(id),
+          points: H.clubs[id][stage].map(function (v, k) { return [days[k], v]; }),
+        };
+      });
+      series.sort(function (a, b) { return (a.slot ? 1 : 0) - (b.slot ? 1 : 0); });  // highlighted on top
+      var chart = HubCharts.lineChart({
+        series: series, width: width, height: width < 600 ? 280 : 360, labels: width >= 600, steps: true,
+        yRange: [0, 100, 25], months: true, format: fmt,
+        aria: "Chance de cada clube ao longo da Copa",
+      });
+      box.innerHTML = chart.svg;
+      geom = chart.geom;
+      var svg = box.querySelector("svg");
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        document.getElementById("cup-hist-tip").hidden = true;
+        svg.querySelector(".cross").setAttribute("visibility", "hidden");
+      });
+    }
+    function hover(e) {
+      var svg = e.currentTarget, rect = svg.getBoundingClientRect(), tip = document.getElementById("cup-hist-tip");
+      var cross = svg.querySelector(".cross");
+      if (!lit.length) { tip.hidden = true; cross.setAttribute("visibility", "hidden"); return; }
+      // Step lines: the value in force at the pointer is the last recorded day's.
+      var k = HubCharts.atOrBefore(days, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
+      var x = geom.x(days[k]);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      var shown = lit.slice().sort(function (a, b) { return (H.clubs[b][stage][k] || 0) - (H.clubs[a][stage][k] || 0); });
+      tip.innerHTML = "<strong>" + when(H.dates[k]) + "</strong>" + shown.map(function (id) {
+        return '<div class="row"><span class="sw" style="background:var(--s' + slot(id) + ')"></span>' +
+          esc(H.names[id]) + ": " + fmt(H.clubs[id][stage][k]) + "</div>";
+      }).join("");
+      tip.hidden = false;
+      var wrap = document.getElementById("cup-hist-wrap").getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    function redraw() { controls(); table(); draw(true); }
+    document.getElementById("cup-hist-stage").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-stage]");
+      if (b) { stage = b.getAttribute("data-stage"); redraw(); }
+    });
+    document.getElementById("cup-hist-clubs").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-club]");
+      if (!b) return;
+      var id = b.getAttribute("data-club"), at = lit.indexOf(id);
+      if (at >= 0) lit.splice(at, 1); else lit.push(id);
+      redraw();
+    });
+    window.addEventListener("resize", function () { draw(false); });
+    redraw();
+  })();
+</script>
+
+</body>
+</html>
