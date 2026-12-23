@@ -683,6 +683,14 @@
   .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
   .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
   .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
   .hub-more { font-weight: 600; }
   .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .hub-pick {
@@ -775,7 +783,7 @@
     <div>
       <a class="eyebrow back" href="/">← Futebol sul-americano</a>
       <h1>Inter de Santa Maria</h1>
-      <p class="meta">Brasil. Atualizado em 22 dez 2026.</p>
+      <p class="meta">Brasil. Atualizado em 23 dez 2026.</p>
     </div>
   </header>
   <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1325</strong><span class="sub">rating nacional −442 · nível do país 1767</span></div><div class="tile"><span class="k">Ranking</span><strong>275º</strong><span class="sub">na América do Sul · 149º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>+4</strong><span class="sub">variação do rating</span></div></div>
@@ -988,7 +996,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
-<script id="club-data" type="application/json">{"points":[{"date":"2026-01-11","rating":1412,"change":4,"match":["Gaúcho · Rodada 1","Fora · São José-RS · 0–0"]},{"date":"2026-01-14","rating":1406,"change":-6,"match":["Gaúcho · Rodada 2","Casa · São Luiz · 0–0"]},{"date":"2026-01-17","rating":1387,"change":-19,"match":["Gaúcho · Rodada 3","Casa · Juventude · 0–1"]},{"date":"2026-01-21","rating":1378,"change":-9,"match":["Gaúcho · Rodada 4","Fora · Internacional · 0–2"]},{"date":"2026-01-24","rating":1358,"change":-20,"match":["Gaúcho · Rodada 5","Fora · Guarany de Bagé · 0–1"]},{"date":"2026-01-31","rating":1376,"change":18,"match":["Gaúcho · Rodada 6","Casa · Avenida · 1–0"]},{"date":"2026-02-05","rating":1371,"change":-5,"match":["Gaúcho · Rodada 1","Casa · Avenida · 1–1"]},{"date":"2026-02-09","rating":1374,"change":3,"match":["Gaúcho · Rodada 2","Fora · Monsoon · 1–1"]},{"date":"2026-02-16","rating":1353,"change":-21,"match":["Gaúcho · Rodada 3","Fora · Guarany de Bagé · 2–3"]},{"date":"2026-02-21","rating":1307,"change":-28,"match":["Gaúcho · Rodada 4","Casa · Guarany de Bagé · 0–1"]},{"date":"2026-02-28","rating":1311,"change":-1,"match":["Gaúcho · Rodada 5","Casa · Monsoon · 1–1"]},{"date":"2026-03-07","rating":1313,"change":2,"match":["Gaúcho · Rodada 6","Fora · Avenida · 0–0"]},{"date":"2026-12-22","rating":1325,"change":null}]}</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2026-01-11","rating":1412,"change":4,"match":["Gaúcho · Rodada 1","Fora · São José-RS · 0–0"]},{"date":"2026-01-14","rating":1406,"change":-6,"match":["Gaúcho · Rodada 2","Casa · São Luiz · 0–0"]},{"date":"2026-01-17","rating":1387,"change":-19,"match":["Gaúcho · Rodada 3","Casa · Juventude · 0–1"]},{"date":"2026-01-21","rating":1378,"change":-9,"match":["Gaúcho · Rodada 4","Fora · Internacional · 0–2"]},{"date":"2026-01-24","rating":1358,"change":-20,"match":["Gaúcho · Rodada 5","Fora · Guarany de Bagé · 0–1"]},{"date":"2026-01-31","rating":1376,"change":18,"match":["Gaúcho · Rodada 6","Casa · Avenida · 1–0"]},{"date":"2026-02-05","rating":1371,"change":-5,"match":["Gaúcho · Rodada 1","Casa · Avenida · 1–1"]},{"date":"2026-02-09","rating":1374,"change":3,"match":["Gaúcho · Rodada 2","Fora · Monsoon · 1–1"]},{"date":"2026-02-16","rating":1353,"change":-21,"match":["Gaúcho · Rodada 3","Fora · Guarany de Bagé · 2–3"]},{"date":"2026-02-21","rating":1307,"change":-28,"match":["Gaúcho · Rodada 4","Casa · Guarany de Bagé · 0–1"]},{"date":"2026-02-28","rating":1311,"change":-1,"match":["Gaúcho · Rodada 5","Casa · Monsoon · 1–1"]},{"date":"2026-03-07","rating":1313,"change":2,"match":["Gaúcho · Rodada 6","Fora · Avenida · 0–0"]},{"date":"2026-12-23","rating":1325,"change":null}]}</script>
 <script>
   (function () {
     var data = JSON.parse(document.getElementById("club-data").textContent);

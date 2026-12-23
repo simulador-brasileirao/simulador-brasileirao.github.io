@@ -683,6 +683,14 @@
   .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
   .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
   .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
   .hub-more { font-weight: 600; }
   .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .hub-pick {
@@ -823,7 +831,7 @@
     <div>
       <a class="eyebrow back" href="/">← Futebol sul-americano</a>
       <h1>Paulista 2026</h1>
-      <p class="meta">Campeão: Palmeiras. Atualizado em 22 dez 2026.</p>
+      <p class="meta">Campeão: Palmeiras. Atualizado em 23 dez 2026.</p>
       <p class="meta">Outras edições: <a href="/paulista/">2027</a>.</p>
     </div>
   </header>

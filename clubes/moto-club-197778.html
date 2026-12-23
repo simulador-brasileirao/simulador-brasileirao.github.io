@@ -683,6 +683,14 @@
   .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
   .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
   .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
   .hub-more { font-weight: 600; }
   .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .hub-pick {
@@ -775,7 +783,7 @@
     <div>
       <a class="eyebrow back" href="/">← Futebol sul-americano</a>
       <h1>Moto Club</h1>
-      <p class="meta">Série D · Brasil. Atualizado em 22 dez 2026.</p>
+      <p class="meta">Série D · Brasil. Atualizado em 23 dez 2026.</p>
     </div>
   </header>
   <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1288</strong><span class="sub">rating nacional −479 · nível do país 1767</span></div><div class="tile"><span class="k">Ranking</span><strong>291º</strong><span class="sub">na América do Sul · 160º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>+4</strong><span class="sub">variação do rating</span></div></div>
@@ -988,7 +996,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
-<script id="club-data" type="application/json">{"points":[{"date":"2019-02-13","rating":1427,"change":15,"match":["Copa do Brasil · Rodada 1","Casa · Vitória · 2–0"]},{"date":"2019-03-07","rating":1431,"change":1,"match":["Copa do Brasil · Rodada 2","Fora · ABC · 2–2"]},{"date":"2020-02-26","rating":1415,"change":-10,"match":["Copa do Brasil · Rodada 1","Casa · Fluminense · 2–4"]},{"date":"2021-03-10","rating":1398,"change":-19,"match":["Copa do Brasil · Rodada 1","Casa · Botafogo · 0–5"]},{"date":"2022-03-01","rating":1493,"change":11,"match":["Copa do Brasil · Rodada 1","Casa · Chapecoense · 3–2"]},{"date":"2022-03-16","rating":1493,"change":0,"match":["Copa do Brasil · Rodada 2","Casa · Tombense · 1–1"]},{"date":"2024-02-21","rating":1414,"change":-11,"match":["Copa do Brasil · Rodada 1","Casa · Bahia · 0–4"]},{"date":"2026-04-05","rating":1298,"change":-2,"match":["Série D · Rodada 1","Casa · Parnahyba · 1–1"]},{"date":"2026-04-11","rating":1277,"change":-12,"match":["Série D · Rodada 2","Fora · Maracanã · 0–2"]},{"date":"2026-04-25","rating":1291,"change":18,"match":["Série D · Rodada 4","Fora · Iape · 2–0"]},{"date":"2026-05-02","rating":1294,"change":-1,"match":["Série D · Rodada 5","Casa · Iguatu · 0–0"]},{"date":"2026-05-06","rating":1320,"change":10,"match":["Série D · Rodada 3","Casa · Sampaio Corrêa · 1–0"]},{"date":"2026-05-10","rating":1328,"change":-10,"match":["Série D · Rodada 6","Fora · Iguatu · 1–3"]},{"date":"2026-05-16","rating":1326,"change":-2,"match":["Série D · Rodada 7","Casa · Iape · 2–2"]},{"date":"2026-05-24","rating":1317,"change":-12,"match":["Série D · Rodada 8","Fora · Sampaio Corrêa · 0–4"]},{"date":"2026-05-30","rating":1317,"change":-13,"match":["Série D · Rodada 9","Casa · Maracanã · 1–2"]},{"date":"2026-06-07","rating":1308,"change":-9,"match":["Série D · Rodada 10","Fora · Parnahyba · 0–1"]},{"date":"2026-12-22","rating":1288,"change":null}]}</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2019-02-13","rating":1427,"change":15,"match":["Copa do Brasil · Rodada 1","Casa · Vitória · 2–0"]},{"date":"2019-03-07","rating":1431,"change":1,"match":["Copa do Brasil · Rodada 2","Fora · ABC · 2–2"]},{"date":"2020-02-26","rating":1415,"change":-10,"match":["Copa do Brasil · Rodada 1","Casa · Fluminense · 2–4"]},{"date":"2021-03-10","rating":1398,"change":-19,"match":["Copa do Brasil · Rodada 1","Casa · Botafogo · 0–5"]},{"date":"2022-03-01","rating":1493,"change":11,"match":["Copa do Brasil · Rodada 1","Casa · Chapecoense · 3–2"]},{"date":"2022-03-16","rating":1493,"change":0,"match":["Copa do Brasil · Rodada 2","Casa · Tombense · 1–1"]},{"date":"2024-02-21","rating":1414,"change":-11,"match":["Copa do Brasil · Rodada 1","Casa · Bahia · 0–4"]},{"date":"2026-04-05","rating":1298,"change":-2,"match":["Série D · Rodada 1","Casa · Parnahyba · 1–1"]},{"date":"2026-04-11","rating":1277,"change":-12,"match":["Série D · Rodada 2","Fora · Maracanã · 0–2"]},{"date":"2026-04-25","rating":1291,"change":18,"match":["Série D · Rodada 4","Fora · Iape · 2–0"]},{"date":"2026-05-02","rating":1294,"change":-1,"match":["Série D · Rodada 5","Casa · Iguatu · 0–0"]},{"date":"2026-05-06","rating":1320,"change":10,"match":["Série D · Rodada 3","Casa · Sampaio Corrêa · 1–0"]},{"date":"2026-05-10","rating":1328,"change":-10,"match":["Série D · Rodada 6","Fora · Iguatu · 1–3"]},{"date":"2026-05-16","rating":1326,"change":-2,"match":["Série D · Rodada 7","Casa · Iape · 2–2"]},{"date":"2026-05-24","rating":1317,"change":-12,"match":["Série D · Rodada 8","Fora · Sampaio Corrêa · 0–4"]},{"date":"2026-05-30","rating":1317,"change":-13,"match":["Série D · Rodada 9","Casa · Maracanã · 1–2"]},{"date":"2026-06-07","rating":1308,"change":-9,"match":["Série D · Rodada 10","Fora · Parnahyba · 0–1"]},{"date":"2026-12-23","rating":1288,"change":null}]}</script>
 <script>
   (function () {
     var data = JSON.parse(document.getElementById("club-data").textContent);

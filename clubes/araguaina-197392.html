@@ -683,6 +683,14 @@
   .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
   .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
   .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
   .hub-more { font-weight: 600; }
   .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .hub-pick {
@@ -775,7 +783,7 @@
     <div>
       <a class="eyebrow back" href="/">← Futebol sul-americano</a>
       <h1>Araguaína</h1>
-      <p class="meta">Série D · Brasil. Atualizado em 22 dez 2026.</p>
+      <p class="meta">Série D · Brasil. Atualizado em 23 dez 2026.</p>
     </div>
   </header>
   <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1407</strong><span class="sub">rating nacional −360 · nível do país 1767</span></div><div class="tile"><span class="k">Ranking</span><strong>193º</strong><span class="sub">na América do Sul · 89º no Brasil</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>+4</strong><span class="sub">variação do rating</span></div></div>
@@ -988,7 +996,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
-<script id="club-data" type="application/json">{"points":[{"date":"2026-02-18","rating":1361,"change":-38,"match":["Copa do Brasil · Rodada 1","Casa · Primavera SP · 0–3"]},{"date":"2026-04-04","rating":1373,"change":25,"match":["Série D · Rodada 1","Fora · Galvez EC · 2–1"]},{"date":"2026-04-12","rating":1361,"change":-3,"match":["Série D · Rodada 2","Casa · Guaporé · 1–1"]},{"date":"2026-04-19","rating":1379,"change":22,"match":["Série D · Rodada 3","Fora · Porto Velho EC · 2–1"]},{"date":"2026-04-26","rating":1374,"change":-5,"match":["Série D · Rodada 4","Casa · Independência · 1–1"]},{"date":"2026-05-03","rating":1393,"change":16,"match":["Série D · Rodada 5","Casa · Humaitá · 6–0"]},{"date":"2026-05-10","rating":1454,"change":28,"match":["Série D · Rodada 6","Fora · Humaitá · 7–0"]},{"date":"2026-05-17","rating":1430,"change":-24,"match":["Série D · Rodada 7","Fora · Independência · 0–1"]},{"date":"2026-05-24","rating":1426,"change":-7,"match":["Série D · Rodada 8","Casa · Porto Velho EC · 1–1"]},{"date":"2026-05-30","rating":1424,"change":-16,"match":["Série D · Rodada 9","Fora · Guaporé · 2–3"]},{"date":"2026-06-14","rating":1438,"change":14,"match":["Série D · Rodada 10","Casa · Galvez EC · 9–0"]},{"date":"2026-06-21","rating":1424,"change":-14,"match":["Série D · Rodada 32","Casa · Nacional AM · 0–1"]},{"date":"2026-06-28","rating":1426,"change":2,"match":["Série D · Rodada 32","Fora · Nacional AM · 0–0"]},{"date":"2026-12-22","rating":1407,"change":null}]}</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2026-02-18","rating":1361,"change":-38,"match":["Copa do Brasil · Rodada 1","Casa · Primavera SP · 0–3"]},{"date":"2026-04-04","rating":1373,"change":25,"match":["Série D · Rodada 1","Fora · Galvez EC · 2–1"]},{"date":"2026-04-12","rating":1361,"change":-3,"match":["Série D · Rodada 2","Casa · Guaporé · 1–1"]},{"date":"2026-04-19","rating":1379,"change":22,"match":["Série D · Rodada 3","Fora · Porto Velho EC · 2–1"]},{"date":"2026-04-26","rating":1374,"change":-5,"match":["Série D · Rodada 4","Casa · Independência · 1–1"]},{"date":"2026-05-03","rating":1393,"change":16,"match":["Série D · Rodada 5","Casa · Humaitá · 6–0"]},{"date":"2026-05-10","rating":1454,"change":28,"match":["Série D · Rodada 6","Fora · Humaitá · 7–0"]},{"date":"2026-05-17","rating":1430,"change":-24,"match":["Série D · Rodada 7","Fora · Independência · 0–1"]},{"date":"2026-05-24","rating":1426,"change":-7,"match":["Série D · Rodada 8","Casa · Porto Velho EC · 1–1"]},{"date":"2026-05-30","rating":1424,"change":-16,"match":["Série D · Rodada 9","Fora · Guaporé · 2–3"]},{"date":"2026-06-14","rating":1438,"change":14,"match":["Série D · Rodada 10","Casa · Galvez EC · 9–0"]},{"date":"2026-06-21","rating":1424,"change":-14,"match":["Série D · Rodada 32","Casa · Nacional AM · 0–1"]},{"date":"2026-06-28","rating":1426,"change":2,"match":["Série D · Rodada 32","Fora · Nacional AM · 0–0"]},{"date":"2026-12-23","rating":1407,"change":null}]}</script>
 <script>
   (function () {
     var data = JSON.parse(document.getElementById("club-data").textContent);

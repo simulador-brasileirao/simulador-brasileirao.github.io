@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Dois jogadores lado a lado: gols, xG, passes, desarmes e outros números.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Comparar jogadores · Futebol sul-americano">
+<meta property="og:description" content="Dois jogadores lado a lado: gols, xG, passes, desarmes e outros números.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/jogadores/comparar.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Comparar jogadores · Futebol sul-americano">
+<meta name="twitter:description" content="Dois jogadores lado a lado: gols, xG, passes, desarmes e outros números.">
+<title>Comparar jogadores · Futebol sul-americano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/jogadores/estilo.css">
+</head>
+<body>
+<div class="app hub players"><header class="top"><div><a class="eyebrow back" href="/jogadores/">← Jogadores</a><h1>Comparar jogadores</h1><p class="meta">Escolha dois jogadores. O endereço da página guarda a escolha.</p></div></header><section class="panel hub-comp"><div class="cmp-picks"><div class="cmp-pick a"><label for="cmp-a">Primeiro jogador</label><input id="cmp-a" type="search" placeholder="Nome do jogador" autocomplete="off"><div class="pl-found" id="cmp-list-a" hidden></div><p class="note" id="cmp-who-a"></p></div><div class="cmp-pick b"><label for="cmp-b">Segundo jogador</label><input id="cmp-b" type="search" placeholder="Nome do jogador" autocomplete="off"><div class="pl-found" id="cmp-list-b" hidden></div><p class="note" id="cmp-who-b"></p></div></div><div id="cmp-table"></div><p class="note" id="cmp-empty">Nenhum jogador escolhido.</p><p class="note">Números a cada 90 minutos, na última temporada em que cada um jogou 900 minutos ou mais. A barra diz de quantos jogadores da mesma posição e do mesmo campeonato ele está acima; o traço marca o meio. Campeonatos têm níveis diferentes: a barra de um não vale a do outro. “–” é um número que não se compara na posição dele, ou que o FotMob não dá, por ele ter estado em menos da metade dos jogos.</p><noscript><p>A comparação precisa de JavaScript.</p></noscript></section><footer><h2>Como funciona</h2><p>Números do FotMob, atualizados nos dias seguintes aos jogos. “/ 90” é a média a cada 90 minutos em campo, que só existe para quem esteve em metade dos jogos do clube. xG é a soma das chances de gol das finalizações do jogador; xA, a das finalizações que saíram dos seus passes; os dois só existem no Brasil, a partir de 2023, na Argentina e na Colômbia. “–” é um número que o FotMob não tem. O clube é o último do jogador na temporada.</p></footer><script id="compare-data" type="application/json">{"dir":"jogadores","groups":{"GK":"Goleiro","DEF":"Defensor","MID":"Meio-campista","WNG":"Ponta","FWD":"Atacante"},"title":"Comparar jogadores · Futebol sul-americano","labels":{"saves_90":"Defesas","goals_prevented":"Gols evitados","clean_sheets":"Jogos sem sofrer gol","passes_90":"Passes certos","tackles_90":"Desarmes","interceptions_90":"Interceptações","recoveries_90":"Recuperações","xa":"xA","xg":"xG","chances":"Chances criadas","dribbles_90":"Dribles certos","shots_90":"Finalizações","box_touches_90":"Toques na área","goals":"Gols"}}</script><script>/* Search by name as one types: on the home page and on the comparison of two players. */
+(function (root) {
+  "use strict";
+  function plain(text) {
+    return text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+  /** The rows whose name (at index k) has every word typed; first those that start with the first,
+      then those with another word that does. */
+  function find(rows, typed, k, most) {
+    var words = plain(typed).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    var starts = [], word = [], rest = [];
+    rows.forEach(function (r) {
+      var name = plain(r[k]);
+      if (!words.every(function (w) { return name.indexOf(w) >= 0; })) return;
+      var at = (" " + name).indexOf(" " + words[0]);
+      (at === 0 ? starts : at > 0 ? word : rest).push(r);
+    });
+    return starts.concat(word, rest).slice(0, most);
+  }
+  if (typeof module !== "undefined" && module.exports) { module.exports = { find: find, plain: plain }; return; }
+
+  /** Offer in box, as buttons, the rows read() gives; pick(row) when one is chosen. */
+  root.playerSearch = function (input, box, read, k, detail, pick) {
+    var turn = 0;
+    function close() { box.innerHTML = ""; box.hidden = true; }
+    function choose(row) { close(); input.value = row[k]; pick(row); }
+    input.addEventListener("input", function () {
+      var mine = ++turn;
+      if (!input.value.trim()) { close(); return; }
+      read().then(function (rows) {
+        if (mine !== turn) return;
+        var found = find(rows, input.value, k, 8);
+        box.innerHTML = found.length ? "" : '<p class="note">Nenhum jogador com esse nome.</p>';
+        found.forEach(function (row) {
+          var b = document.createElement("button"), small = document.createElement("small");
+          b.type = "button"; b.textContent = row[k];
+          small.textContent = detail(row); b.appendChild(small);
+          b.addEventListener("click", function () { choose(row); });
+          box.appendChild(b);
+        });
+        box.hidden = false;
+      }).catch(function () {
+        box.innerHTML = '<p class="note">Não foi possível carregar os nomes. Tente de novo.</p>';
+        box.hidden = false;
+      });
+    });
+    input.addEventListener("keydown", function (e) {
+      var b = box.querySelector("button");
+      if (e.key === "Escape") close();
+      if (e.key === "Enter" && b && !box.hidden) { e.preventDefault(); b.click(); }
+    });
+  };
+  /** A JSON file, asked for once; again if it failed. */
+  root.readOnce = function (url) {
+    var got = null;
+    return function () {
+      if (!got) got = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { got = null; throw e; });
+      return got;
+    };
+  };
+})(typeof window !== "undefined" ? window : this);
+</script><script>/* Two players side by side (/jogadores/comparar.html#a=<id>&b=<id>). A player of comparar.json:
+   id, name, club, position group, season, [[number, value per 90, share of his position below]]. */
+(function (root) {
+  "use strict";
+  /** Every number of either player: [number, a's [value, share] or null, b's or null]. */
+  function side(a, b) {
+    var of = function (p, stat) {
+      var row = p && p[5].filter(function (r) { return r[0] === stat; })[0];
+      return row ? [row[1], row[2]] : null;
+    };
+    var stats = [];
+    [a, b].forEach(function (p) {
+      (p ? p[5] : []).forEach(function (r) { if (stats.indexOf(r[0]) < 0) stats.push(r[0]); });
+    });
+    return stats.map(function (s) { return [s, of(a, s), of(b, s)]; });
+  }
+  if (typeof module !== "undefined" && module.exports) { module.exports = { side: side }; return; }
+
+  var P = JSON.parse(document.getElementById("compare-data").textContent), chosen = { a: null, b: null };
+  var read = root.readOnce("/" + P.dir + "/dados/comparar.json");
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function bar(got, who) {
+    if (!got) return '<span class="none">–</span><span class="val"></span>';
+    return '<span class="track"><span class="fill ' + who + '" style="display:block;width:' + got[1] + '%"></span></span>' +
+      '<span class="val">' + got[0].toFixed(got[0] < 1 ? 2 : 1).replace(".", ",").replace("-", "−") + " · acima de " + got[1] + "%</span>";
+  }
+  function draw() {
+    ["a", "b"].forEach(function (k) {
+      var p = chosen[k];
+      $("cmp-who-" + k).textContent = p ? [p[2], P.groups[p[3]], p[4]].filter(Boolean).join(" · ") : "";
+      if (p) $("cmp-" + k).value = p[1];
+    });
+    var rows = side(chosen.a, chosen.b);
+    $("cmp-table").innerHTML = rows.map(function (r) {
+      return '<div class="cmp-row"><strong>' + esc(P.labels[r[0]] || r[0]) + "</strong>" + bar(r[1], "a") + bar(r[2], "b") + "</div>";
+    }).join("");
+    $("cmp-empty").hidden = rows.length > 0;
+    var both = chosen.a && chosen.b;
+    document.title = (both ? chosen.a[1] + " e " + chosen.b[1] + " · " : "") + P.title;
+  }
+  function address() {
+    var q = ["a", "b"].filter(function (k) { return chosen[k]; }).map(function (k) { return k + "=" + chosen[k][0]; });
+    history.replaceState(null, "", "#" + q.join("&"));
+  }
+  ["a", "b"].forEach(function (k) {
+    root.playerSearch($("cmp-" + k), $("cmp-list-" + k), read, 1, function (p) { return p[2]; }, function (p) {
+      chosen[k] = p; address(); draw();
+    });
+  });
+  function start() {
+    var q = new URLSearchParams(location.hash.slice(1));
+    if (!q.get("a") && !q.get("b")) { draw(); return; }
+    read().then(function (rows) {
+      ["a", "b"].forEach(function (k) {
+        chosen[k] = rows.filter(function (p) { return p[0] === q.get(k); })[0] || null;
+      });
+      draw();
+    }).catch(function () { $("cmp-empty").textContent = "Não foi possível carregar os números. Tente de novo."; });
+  }
+  root.addEventListener("hashchange", start);
+  start();
+})(typeof window !== "undefined" ? window : this);
+</script></div>
+</body>
+</html>
