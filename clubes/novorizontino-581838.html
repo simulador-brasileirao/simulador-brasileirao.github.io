@@ -663,8 +663,27 @@
   .hub-featured strong::after { content: "\00a0→"; }
   .hub-featured span { color: var(--ink-2); }
   .hub .hub-featured:hover { border-color: var(--ink); }
-  .hub-nav { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
-  .hub-group { display: flex; flex-direction: column; gap: 6px; }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .hub-more { font-weight: 600; }
   .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
   .hub-pick {
     border: 1px solid var(--line);
@@ -677,10 +696,6 @@
   }
   .hub-pick small { font-weight: 500; color: var(--ink-3); }
   .hub-pick:hover { border-color: var(--ink-3); }
-  .hub-pick[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) !important; }
-  .hub-pick[aria-current="true"] small { color: var(--accent-ink); }
-  .hub-pick .dot { font-size: 9px; vertical-align: 2px; color: var(--accent); }
-  .hub-pick[aria-current="true"] .dot { color: var(--accent-ink); }
   .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
   .hub-comp h2 { margin: 0; }
   .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
@@ -758,7 +773,7 @@
 <div class="app hub club">
   <header class="top">
     <div>
-      <a class="eyebrow back" href="/#ranking">← Futebol sul-americano</a>
+      <a class="eyebrow back" href="/">← Futebol sul-americano</a>
       <h1>Novorizontino</h1>
       <p class="meta">Série A · Brasil. Atualizado em 22 dez 2026.</p>
     </div>
@@ -771,7 +786,7 @@
   </section>
   <section class="panel hub-comp">
     <h2>Próximos jogos</h2>
-    <div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Quando</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th title="Vitória">V</th><th title="Empate">E</th><th title="Derrota">D</th></tr></thead><tbody><tr><td class="l">dom 10 jan</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td>28%</td><td>28%</td><td>44%</td></tr><tr><td class="l">qua 13 jan</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/capivariano-581830.html">Capivariano</a></td><td>68%</td><td>21%</td><td>11%</td></tr><tr><td class="l">dom 17 jan</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/rb-bragantino-109705.html">RB Bragantino</a></td><td>48%</td><td>27%</td><td>25%</td></tr><tr><td class="l">qua 20 jan</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/sao-bernardo-231931.html">São Bernardo</a></td><td>26%</td><td>27%</td><td>47%</td></tr><tr><td class="l">dom 24 jan</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/botafogo-sp-8355.html">Botafogo SP</a></td><td>28%</td><td>29%</td><td>43%</td></tr></tbody></table></div>
+    <div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Quando</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th title="Vitória">V</th><th title="Empate">E</th><th title="Derrota">D</th></tr></thead><tbody><tr><td class="l">sáb 9 jan<span class="sub">16h00</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/corinthians-9808.html">Corinthians</a></td><td>28%</td><td>28%</td><td>44%</td></tr><tr><td class="l">ter 12 jan<span class="sub">19h00</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/capivariano-581830.html">Capivariano</a></td><td>68%</td><td>21%</td><td>11%</td></tr><tr><td class="l">sáb 16 jan<span class="sub">17h00</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/clubes/rb-bragantino-109705.html">RB Bragantino</a></td><td>48%</td><td>27%</td><td>25%</td></tr><tr><td class="l">qua 20 jan<span class="sub">19h00</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/sao-bernardo-231931.html">São Bernardo</a></td><td>26%</td><td>27%</td><td>47%</td></tr><tr><td class="l">sáb 23 jan<span class="sub">18h30</span></td><td class="l"><a href="/paulista/">Paulista</a><span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/clubes/botafogo-sp-8355.html">Botafogo SP</a></td><td>28%</td><td>29%</td><td>43%</td></tr></tbody></table></div>
     <p class="note">Chances de vitória (V), empate (E) e derrota (D) pelas forças de ataque e defesa dos dois clubes, com a vantagem de jogar em casa; nas Séries C e D, no Baiano e no Goiano, pela diferença de rating. A Série A tem as suas no simulador, com xG e odds.</p>
   </section>
   <section class="panel hub-comp">
