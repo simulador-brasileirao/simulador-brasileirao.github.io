@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Bayer Leverkusen: rating, ranking, próximos jogos e resultados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bayer Leverkusen · Futebol europeu">
+<meta property="og:description" content="Bayer Leverkusen: rating, ranking, próximos jogos e resultados.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/clubes/bayer-leverkusen-8178.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bayer Leverkusen · Futebol europeu">
+<meta name="twitter:description" content="Bayer Leverkusen: rating, ranking, próximos jogos e resultados.">
+<title>Bayer Leverkusen · Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Club page: on top of the simulator's and the hub's styles. */
+  .club .top { align-items: flex-start; }
+  .club .back { font-weight: 600; text-decoration: none; }
+  .club-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .club-tiles .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .club-tiles .k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .club-tiles strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .club-tiles .sub, .club .sub { color: var(--ink-3); font-size: 12px; }
+  .club-table td .sub { display: block; }
+  .club-table td.l { white-space: normal; }
+  .club-table td.opp { font-weight: 600; }
+  .club-table td.na { color: var(--ink-3); text-align: center; }
+  .club-table td.score { font-weight: 600; white-space: nowrap; }
+  .club-table td.score .sub { font-weight: 400; white-space: normal; max-width: 8em; margin-left: auto; }
+  .club-table tbody td.l:first-child { white-space: nowrap; }
+  .club-table td.score.win { color: var(--up); }
+  .club-table td.score.loss { color: var(--down); }
+  .club-table td.chg.up { color: var(--up); }
+  .club-table td.chg.down { color: var(--down); }
+  .club .hub-table { max-width: 900px; }
+  .club details.season { border-top: 1px solid var(--line); padding: 8px 0; }
+  .club details.season summary { cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 600; }
+  .club-chart { position: relative; max-width: 900px; }
+  .club-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .club-chart text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .club-chart .evo-tip .up { color: var(--up); }
+  .club-chart .evo-tip .down { color: var(--down); }
+  @media (max-width: 640px) {
+    .club-table .venue, .club-table .after { display: none; }
+    .club-table { font-size: 13px; }
+    .club-table th, .club-table td { padding-left: 3px; padding-right: 3px; }
+    .club-tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .club-tiles .tile { padding: 8px 10px; }
+    .club-tiles .k { font-size: 10px; letter-spacing: 0.02em; }
+    .club-tiles strong { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub club">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/europa/">← Futebol europeu</a>
+      <h1>Bayer Leverkusen</h1>
+      <p class="meta">Bundesliga · Alemanha. Atualizado em 26 dez 2026.</p>
+    </div>
+  </header>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1883</strong><span class="sub">rating nacional +229 · nível do país 1654</span></div><div class="tile"><span class="k">Ranking</span><strong>16º</strong><span class="sub">na Europa · 3º na Alemanha</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>+37</strong><span class="sub">variação do rating</span></div></div>
+  <section class="panel hub-comp">
+    <h2>Rating desde 2019</h2>
+    <div class="club-chart" id="club-chart"></div>
+    <p class="note">Rating do time depois de cada jogo; o último ponto é o de hoje. Ele também muda sem jogos do clube, quando o nível do país sobe ou desce com os jogos de outros clubes na Libertadores e na Sul-Americana. Passe o mouse ou toque no gráfico para ver cada jogo.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Próximos jogos</h2>
+    <div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Quando</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th title="Vitória">V</th><th title="Empate">E</th><th title="Derrota">D</th></tr></thead><tbody><tr><td class="l">dom 10 jan<span class="sub">13h30</span></td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hamburger-sv-9790.html">Hamburger SV</a></td><td>60%</td><td>21%</td><td>19%</td></tr><tr><td class="l">qua 13 jan<span class="sub">16h30</span></td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td>22%</td><td>19%</td><td>59%</td></tr><tr><td class="l">dom 17 jan<span class="sub">13h30</span></td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td>70%</td><td>18%</td><td>12%</td></tr><tr><td class="l">dom 24 jan<span class="sub">13h30</span></td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/elversberg-8232.html">Elversberg</a></td><td>66%</td><td>17%</td><td>17%</td></tr><tr><td class="l">dom 31 jan<span class="sub">11h30</span></td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td>68%</td><td>18%</td><td>14%</td></tr></tbody></table></div>
+    <p class="note">Chances de vitória (V), empate (E) e derrota (D) pelas forças de ataque e defesa dos dois clubes, com a vantagem de jogar em casa; nas Séries C e D, no Baiano e no Goiano, pela diferença de rating. A Série A tem as suas no simulador, com xG e odds.</p>
+  </section>
+  
+  <section class="panel hub-comp">
+    <h2>Jogos</h2>
+    <details class="season" open><summary>2026 <span class="sub">39 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">19 dez</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">4–1</td><td class="after">1883</td><td class="chg up">+7</td></tr><tr><td class="l">13 dez</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">3–0</td><td class="after">1876</td><td class="chg up">+10</td></tr><tr><td class="l">5 dez</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–1</td><td class="after">1865</td><td class="chg up">+4</td></tr><tr><td class="l">29 nov</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">2–1</td><td class="after">1861</td><td class="chg up">+16</td></tr><tr><td class="l">21 nov</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/paderborn-8460.html">Paderborn</a></td><td class="score win">4–0</td><td class="after">1851</td><td class="chg up">+6</td></tr><tr><td class="l">8 nov</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">2–1</td><td class="after">1845</td><td class="chg up">+6</td></tr><tr><td class="l">31 out</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score loss">2–4</td><td class="after">1832</td><td class="chg down">−20</td></tr><tr><td class="l">25 out</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">0–3</td><td class="after">1852</td><td class="chg down">−20</td></tr><tr><td class="l">18 out</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">2–1</td><td class="after">1875</td><td class="chg up">+6</td></tr><tr><td class="l">10 out</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">4–3</td><td class="after">1869</td><td class="chg up">+9</td></tr><tr><td class="l">20 set</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">2–0</td><td class="after">1860</td><td class="chg up">+9</td></tr><tr><td class="l">12 set</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score draw">2–2</td><td class="after">1851</td><td class="chg down">−3</td></tr><tr><td class="l">5 set</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">4–0</td><td class="after">1858</td><td class="chg up">+6</td></tr><tr><td class="l">29 ago</td><td class="l"><a href="/europa/bundesliga/">Bundesliga</a><span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/elversberg-8232.html">Elversberg</a></td><td class="score loss">2–3</td><td class="after">1852</td><td class="chg down">−16</td></tr><tr><td class="l">16 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hamburger-sv-9790.html">Hamburger SV</a></td><td class="score draw">1–1</td><td class="after">1868</td><td class="chg down">−6</td></tr><tr><td class="l">9 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score loss">1–3</td><td class="after">1874</td><td class="chg down">−14</td></tr><tr><td class="l">2 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">4–1</td><td class="after">1889</td><td class="chg up">+11</td></tr><tr><td class="l">25 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">2–1</td><td class="after">1884</td><td class="chg up">+6</td></tr><tr><td class="l">18 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score loss">1–2</td><td class="after">1878</td><td class="chg down">−19</td></tr><tr><td class="l">11 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">1–0</td><td class="after">1893</td><td class="chg up">+14</td></tr><tr><td class="l">4 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">6–3</td><td class="after">1872</td><td class="chg up">+5</td></tr><tr><td class="l">21 mar</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score draw">3–3</td><td class="after">1867</td><td class="chg down">−5</td></tr><tr><td class="l">17 mar</td><td class="l">Champions League<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="score loss">0–2</td><td class="after">1870</td><td class="chg down">−6</td></tr><tr><td class="l">14 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score draw">1–1</td><td class="after">1876</td><td class="chg up">+2</td></tr><tr><td class="l">11 mar</td><td class="l">Champions League<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="score draw">1–1</td><td class="after">1874</td><td class="chg up">+7</td></tr><tr><td class="l">7 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score draw">3–3</td><td class="after">1861</td><td class="chg down">−1</td></tr><tr><td class="l">4 mar</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hamburger-sv-9790.html">Hamburger SV</a></td><td class="score win">1–0</td><td class="after">1862</td><td class="chg up">+6</td></tr><tr><td class="l">28 fev</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score draw">1–1</td><td class="after">1856</td><td class="chg down">−4</td></tr><tr><td class="l">24 fev</td><td class="l">Champions League<span class="sub">playoff</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/olympiacos-8638.html">Olympiacos</a></td><td class="score draw">0–0</td><td class="after">1870</td><td class="chg down">−6</td></tr><tr><td class="l">21 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score loss">0–1</td><td class="after">1876</td><td class="chg down">−16</td></tr><tr><td class="l">18 fev</td><td class="l">Champions League<span class="sub">playoff</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/olympiacos-8638.html">Olympiacos</a></td><td class="score win">2–0</td><td class="after">1892</td><td class="chg up">+6</td></tr><tr><td class="l">14 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/st-pauli-8152.html">St. Pauli</a></td><td class="score win">4–0</td><td class="after">1881</td><td class="chg up">+4</td></tr><tr><td class="l">7 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score draw">1–1</td><td class="after">1877</td><td class="chg down">−3</td></tr><tr><td class="l">31 jan</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">3–1</td><td class="after">1880</td><td class="chg up">+11</td></tr><tr><td class="l">28 jan</td><td class="l">Champions League<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="score win">3–0</td><td class="after">1876</td><td class="chg up">+16</td></tr><tr><td class="l">24 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">1–0</td><td class="after">1868</td><td class="chg up">+4</td></tr><tr><td class="l">20 jan</td><td class="l">Champions League<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/olympiacos-8638.html">Olympiacos</a></td><td class="score loss">0–2</td><td class="after">1864</td><td class="chg down">−22</td></tr><tr><td class="l">17 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">0–1</td><td class="after">1895</td><td class="chg down">−15</td></tr><tr><td class="l">10 jan</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score loss">1–4</td><td class="after">1910</td><td class="chg down">−24</td></tr></tbody></table></div></details><details class="season"><summary>2025 <span class="sub">44 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">20 dez</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">3–1</td><td class="after">1934</td><td class="chg up">+13</td></tr><tr><td class="l">13 dez</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">2–0</td><td class="after">1921</td><td class="chg up">+4</td></tr><tr><td class="l">10 dez</td><td class="l">Champions League<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/newcastle-united-10261.html">Newcastle United</a></td><td class="score draw">2–2</td><td class="after">1917</td><td class="chg down">−3</td></tr><tr><td class="l">6 dez</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score loss">0–2</td><td class="after">1919</td><td class="chg down">−21</td></tr><tr><td class="l">29 nov</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">1–2</td><td class="after">1940</td><td class="chg down">−14</td></tr><tr><td class="l">25 nov</td><td class="l">Champions League<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="score win">2–0</td><td class="after">1971</td><td class="chg up">+33</td></tr><tr><td class="l">22 nov</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">3–1</td><td class="after">1932</td><td class="chg up">+8</td></tr><tr><td class="l">8 nov</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score win">6–0</td><td class="after">1924</td><td class="chg up">+4</td></tr><tr><td class="l">5 nov</td><td class="l">Champions League<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/benfica-9772.html">Benfica</a></td><td class="score win">1–0</td><td class="after">1920</td><td class="chg up">+19</td></tr><tr><td class="l">1 nov</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">0–3</td><td class="after">1895</td><td class="chg down">−8</td></tr><tr><td class="l">26 out</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">2–0</td><td class="after">1903</td><td class="chg up">+6</td></tr><tr><td class="l">21 out</td><td class="l">Champions League<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="score loss">2–7</td><td class="after">1903</td><td class="chg down">−24</td></tr><tr><td class="l">18 out</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">4–3</td><td class="after">1927</td><td class="chg up">+7</td></tr><tr><td class="l">4 out</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">2–0</td><td class="after">1920</td><td class="chg up">+5</td></tr><tr><td class="l">1 out</td><td class="l">Champions League<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="score draw">1–1</td><td class="after">1915</td><td class="chg down">−6</td></tr><tr><td class="l">27 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/st-pauli-8152.html">St. Pauli</a></td><td class="score win">2–1</td><td class="after">1921</td><td class="chg up">+6</td></tr><tr><td class="l">21 set</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score draw">1–1</td><td class="after">1915</td><td class="chg down">−5</td></tr><tr><td class="l">18 set</td><td class="l">Champions League<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fc-kbenhavn-8391.html">FC København</a></td><td class="score draw">2–2</td><td class="after">1920</td><td class="chg down">−5</td></tr><tr><td class="l">12 set</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">3–1</td><td class="after">1919</td><td class="chg up">+7</td></tr><tr><td class="l">30 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">3–3</td><td class="after">1912</td><td class="chg down">−3</td></tr><tr><td class="l">23 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">1–2</td><td class="after">1915</td><td class="chg down">−19</td></tr><tr><td class="l">17 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score draw">2–2</td><td class="after">1934</td><td class="chg down">−3</td></tr><tr><td class="l">11 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">2–4</td><td class="after">1937</td><td class="chg down">−19</td></tr><tr><td class="l">4 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score draw">2–2</td><td class="after">1956</td><td class="chg down">−3</td></tr><tr><td class="l">26 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">2–0</td><td class="after">1959</td><td class="chg up">+5</td></tr><tr><td class="l">20 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/st-pauli-8152.html">St. Pauli</a></td><td class="score draw">1–1</td><td class="after">1954</td><td class="chg down">−5</td></tr><tr><td class="l">12 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score draw">0–0</td><td class="after">1947</td><td class="chg down">−6</td></tr><tr><td class="l">5 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score win">1–0</td><td class="after">1964</td><td class="chg up">+4</td></tr><tr><td class="l">28 mar</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score win">3–1</td><td class="after">1960</td><td class="chg up">+3</td></tr><tr><td class="l">16 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">4–3</td><td class="after">1957</td><td class="chg up">+8</td></tr><tr><td class="l">11 mar</td><td class="l">Champions League<span class="sub">Oitavas de final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">0–2</td><td class="after">1941</td><td class="chg down">−15</td></tr><tr><td class="l">8 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score loss">0–2</td><td class="after">1956</td><td class="chg down">−24</td></tr><tr><td class="l">5 mar</td><td class="l">Champions League<span class="sub">Oitavas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">0–3</td><td class="after">1980</td><td class="chg down">−12</td></tr><tr><td class="l">1 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">4–1</td><td class="after">1993</td><td class="chg up">+11</td></tr><tr><td class="l">22 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/holstein-kiel-8150.html">Holstein Kiel</a></td><td class="score win">2–0</td><td class="after">1982</td><td class="chg up">+5</td></tr><tr><td class="l">15 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score draw">0–0</td><td class="after">1978</td><td class="chg down">−1</td></tr><tr><td class="l">8 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score draw">0–0</td><td class="after">1966</td><td class="chg down">−4</td></tr><tr><td class="l">2 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">3–1</td><td class="after">1970</td><td class="chg up">+3</td></tr><tr><td class="l">29 jan</td><td class="l">Champions League<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp">Sparta Prague</td><td class="score win">2–0</td><td class="after">1973</td><td class="chg up">+3</td></tr><tr><td class="l">25 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score draw">2–2</td><td class="after">1970</td><td class="chg down">−2</td></tr><tr><td class="l">21 jan</td><td class="l">Champions League<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="score loss">1–2</td><td class="after">1965</td><td class="chg down">−15</td></tr><tr><td class="l">18 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–1</td><td class="after">1987</td><td class="chg up">+4</td></tr><tr><td class="l">14 jan</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">1–0</td><td class="after">1983</td><td class="chg up">+4</td></tr><tr><td class="l">10 jan</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">3–2</td><td class="after">1979</td><td class="chg up">+11</td></tr></tbody></table></div></details><details class="season"><summary>2024 <span class="sub">39 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">21 dez</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">5–1</td><td class="after">1968</td><td class="chg up">+6</td></tr><tr><td class="l">14 dez</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">2–0</td><td class="after">1962</td><td class="chg up">+5</td></tr><tr><td class="l">10 dez</td><td class="l">Champions League<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score win">1–0</td><td class="after">1969</td><td class="chg up">+18</td></tr><tr><td class="l">7 dez</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/st-pauli-8152.html">St. Pauli</a></td><td class="score win">2–1</td><td class="after">1951</td><td class="chg up">+2</td></tr><tr><td class="l">30 nov</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">2–1</td><td class="after">1949</td><td class="chg up">+7</td></tr><tr><td class="l">26 nov</td><td class="l">Champions League<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp">Salzburg</td><td class="score win">5–0</td><td class="after">1942</td><td class="chg up">+4</td></tr><tr><td class="l">23 nov</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score win">5–2</td><td class="after">1936</td><td class="chg up">+5</td></tr><tr><td class="l">9 nov</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score draw">1–1</td><td class="after">1931</td><td class="chg down">−6</td></tr><tr><td class="l">5 nov</td><td class="l">Champions League<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="score loss">0–4</td><td class="after">1942</td><td class="chg down">−15</td></tr><tr><td class="l">1 nov</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score draw">0–0</td><td class="after">1957</td><td class="chg down">−4</td></tr><tr><td class="l">26 out</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">2–2</td><td class="after">1961</td><td class="chg down">−4</td></tr><tr><td class="l">23 out</td><td class="l">Champions League<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/brest-8521.html">Brest</a></td><td class="score draw">1–1</td><td class="after">1977</td><td class="chg down">−5</td></tr><tr><td class="l">19 out</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">2–1</td><td class="after">1978</td><td class="chg up">+5</td></tr><tr><td class="l">5 out</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/holstein-kiel-8150.html">Holstein Kiel</a></td><td class="score draw">2–2</td><td class="after">1973</td><td class="chg down">−6</td></tr><tr><td class="l">1 out</td><td class="l">Champions League<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score win">1–0</td><td class="after">1995</td><td class="chg up">+9</td></tr><tr><td class="l">28 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score draw">1–1</td><td class="after">1986</td><td class="chg up">+3</td></tr><tr><td class="l">22 set</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">4–3</td><td class="after">1983</td><td class="chg up">+3</td></tr><tr><td class="l">19 set</td><td class="l">Champions League<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="score win">4–0</td><td class="after">1985</td><td class="chg up">+6</td></tr><tr><td class="l">14 set</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">4–1</td><td class="after">1981</td><td class="chg up">+8</td></tr><tr><td class="l">31 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score loss">2–3</td><td class="after">1973</td><td class="chg down">−15</td></tr><tr><td class="l">23 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–2</td><td class="after">1988</td><td class="chg up">+6</td></tr><tr><td class="l">18 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">2–1</td><td class="after">1987</td><td class="chg up">+2</td></tr><tr><td class="l">12 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score win">5–0</td><td class="after">1985</td><td class="chg up">+9</td></tr><tr><td class="l">5 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">5–1</td><td class="after">1972</td><td class="chg up">+13</td></tr><tr><td class="l">27 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score draw">2–2</td><td class="after">1953</td><td class="chg down">−5</td></tr><tr><td class="l">21 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score draw">1–1</td><td class="after">1958</td><td class="chg up">+2</td></tr><tr><td class="l">14 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">5–0</td><td class="after">1945</td><td class="chg up">+5</td></tr><tr><td class="l">6 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">1–0</td><td class="after">1944</td><td class="chg up">+7</td></tr><tr><td class="l">30 mar</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">2–1</td><td class="after">1937</td><td class="chg up">+4</td></tr><tr><td class="l">17 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">3–2</td><td class="after">1933</td><td class="chg up">+8</td></tr><tr><td class="l">10 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">2–0</td><td class="after">1925</td><td class="chg up">+4</td></tr><tr><td class="l">3 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">2–0</td><td class="after">1915</td><td class="chg up">+7</td></tr><tr><td class="l">23 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">2–1</td><td class="after">1908</td><td class="chg up">+3</td></tr><tr><td class="l">17 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score win">2–1</td><td class="after">1905</td><td class="chg up">+7</td></tr><tr><td class="l">10 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score win">3–0</td><td class="after">1911</td><td class="chg up">+20</td></tr><tr><td class="l">3 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/darmstadt-8262.html">Darmstadt</a></td><td class="score win">2–0</td><td class="after">1891</td><td class="chg up">+6</td></tr><tr><td class="l">27 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score draw">0–0</td><td class="after">1885</td><td class="chg down">−5</td></tr><tr><td class="l">20 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">3–2</td><td class="after">1890</td><td class="chg up">+14</td></tr><tr><td class="l">13 jan</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">1–0</td><td class="after">1876</td><td class="chg up">+6</td></tr></tbody></table></div></details><details class="season"><summary>2023 <span class="sub">35 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">20 dez</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score win">4–0</td><td class="after">1870</td><td class="chg up">+5</td></tr><tr><td class="l">17 dez</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">3–0</td><td class="after">1865</td><td class="chg up">+9</td></tr><tr><td class="l">10 dez</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score draw">1–1</td><td class="after">1855</td><td class="chg down">−1</td></tr><tr><td class="l">3 dez</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score draw">1–1</td><td class="after">1856</td><td class="chg ">0</td></tr><tr><td class="l">25 nov</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">3–0</td><td class="after">1849</td><td class="chg up">+10</td></tr><tr><td class="l">12 nov</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">4–0</td><td class="after">1839</td><td class="chg up">+8</td></tr><tr><td class="l">4 nov</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">3–2</td><td class="after">1822</td><td class="chg up">+9</td></tr><tr><td class="l">29 out</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">2–1</td><td class="after">1813</td><td class="chg up">+7</td></tr><tr><td class="l">21 out</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">2–1</td><td class="after">1802</td><td class="chg up">+11</td></tr><tr><td class="l">8 out</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">3–0</td><td class="after">1791</td><td class="chg up">+6</td></tr><tr><td class="l">30 set</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">3–0</td><td class="after">1798</td><td class="chg up">+12</td></tr><tr><td class="l">24 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a></td><td class="score win">4–1</td><td class="after">1786</td><td class="chg up">+7</td></tr><tr><td class="l">15 set</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score draw">2–2</td><td class="after">1785</td><td class="chg up">+5</td></tr><tr><td class="l">2 set</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/darmstadt-8262.html">Darmstadt</a></td><td class="score win">5–1</td><td class="after">1780</td><td class="chg up">+8</td></tr><tr><td class="l">26 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–0</td><td class="after">1772</td><td class="chg up">+15</td></tr><tr><td class="l">19 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">3–2</td><td class="after">1757</td><td class="chg up">+12</td></tr><tr><td class="l">27 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score loss">0–3</td><td class="after">1745</td><td class="chg down">−21</td></tr><tr><td class="l">21 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score draw">2–2</td><td class="after">1766</td><td class="chg down">−4</td></tr><tr><td class="l">14 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score draw">1–1</td><td class="after">1770</td><td class="chg down">−2</td></tr><tr><td class="l">5 mai</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score loss">1–2</td><td class="after">1772</td><td class="chg down">−18</td></tr><tr><td class="l">29 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score draw">0–0</td><td class="after">1790</td><td class="chg up">+2</td></tr><tr><td class="l">23 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">2–0</td><td class="after">1788</td><td class="chg up">+12</td></tr><tr><td class="l">16 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score draw">0–0</td><td class="after">1776</td><td class="chg ">0</td></tr><tr><td class="l">8 abr</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">3–1</td><td class="after">1782</td><td class="chg up">+9</td></tr><tr><td class="l">1 abr</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score win">3–0</td><td class="after">1773</td><td class="chg up">+11</td></tr><tr><td class="l">19 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score win">2–1</td><td class="after">1762</td><td class="chg up">+17</td></tr><tr><td class="l">12 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">3–2</td><td class="after">1753</td><td class="chg up">+10</td></tr><tr><td class="l">5 mar</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score win">4–1</td><td class="after">1746</td><td class="chg up">+7</td></tr><tr><td class="l">26 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score draw">1–1</td><td class="after">1739</td><td class="chg up">+1</td></tr><tr><td class="l">19 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score loss">2–3</td><td class="after">1742</td><td class="chg down">−17</td></tr><tr><td class="l">11 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">3–1</td><td class="after">1748</td><td class="chg up">+12</td></tr><tr><td class="l">3 fev</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score loss">0–1</td><td class="after">1736</td><td class="chg down">−14</td></tr><tr><td class="l">29 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">0–2</td><td class="after">1750</td><td class="chg down">−14</td></tr><tr><td class="l">25 jan</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score win">2–0</td><td class="after">1764</td><td class="chg up">+6</td></tr><tr><td class="l">22 jan</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–2</td><td class="after">1758</td><td class="chg up">+12</td></tr></tbody></table></div></details><details class="season"><summary>2022 <span class="sub">38 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">12 nov</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">2–0</td><td class="after">1746</td><td class="chg up">+6</td></tr><tr><td class="l">9 nov</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">2–1</td><td class="after">1740</td><td class="chg up">+11</td></tr><tr><td class="l">6 nov</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">5–0</td><td class="after">1729</td><td class="chg up">+18</td></tr><tr><td class="l">1 nov</td><td class="l">Champions League<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="score draw">0–0</td><td class="after">1699</td><td class="chg down">−4</td></tr><tr><td class="l">29 out</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score loss">0–2</td><td class="after">1703</td><td class="chg down">−9</td></tr><tr><td class="l">26 out</td><td class="l">Champions League<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="score draw">2–2</td><td class="after">1699</td><td class="chg up">+6</td></tr><tr><td class="l">22 out</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score draw">2–2</td><td class="after">1682</td><td class="chg down">−3</td></tr><tr><td class="l">15 out</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score loss">1–5</td><td class="after">1685</td><td class="chg down">−16</td></tr><tr><td class="l">12 out</td><td class="l">Champions League<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="score loss">0–3</td><td class="after">1704</td><td class="chg down">−20</td></tr><tr><td class="l">8 out</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score win">4–0</td><td class="after">1726</td><td class="chg up">+8</td></tr><tr><td class="l">4 out</td><td class="l">Champions League<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="score loss">0–2</td><td class="after">1707</td><td class="chg down">−11</td></tr><tr><td class="l">30 set</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">0–4</td><td class="after">1718</td><td class="chg down">−5</td></tr><tr><td class="l">17 set</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">1–1</td><td class="after">1723</td><td class="chg down">−4</td></tr><tr><td class="l">13 set</td><td class="l">Champions League<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="score win">2–0</td><td class="after">1718</td><td class="chg up">+28</td></tr><tr><td class="l">10 set</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score draw">2–2</td><td class="after">1690</td><td class="chg down">−3</td></tr><tr><td class="l">7 set</td><td class="l">Champions League<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="score loss">0–1</td><td class="after">1686</td><td class="chg down">−15</td></tr><tr><td class="l">3 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score loss">2–3</td><td class="after">1709</td><td class="chg down">−15</td></tr><tr><td class="l">27 ago</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">3–0</td><td class="after">1724</td><td class="chg up">+15</td></tr><tr><td class="l">20 ago</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">0–3</td><td class="after">1709</td><td class="chg down">−23</td></tr><tr><td class="l">13 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score loss">1–2</td><td class="after">1732</td><td class="chg down">−19</td></tr><tr><td class="l">6 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">0–1</td><td class="after">1751</td><td class="chg down">−8</td></tr><tr><td class="l">14 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">2–1</td><td class="after">1759</td><td class="chg up">+7</td></tr><tr><td class="l">7 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">4–2</td><td class="after">1752</td><td class="chg up">+12</td></tr><tr><td class="l">2 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">2–0</td><td class="after">1740</td><td class="chg up">+9</td></tr><tr><td class="l">23 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/greuther-furth-8357.html">Greuther Fürth</a></td><td class="score win">4–1</td><td class="after">1731</td><td class="chg up">+9</td></tr><tr><td class="l">17 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score loss">0–1</td><td class="after">1722</td><td class="chg down">−12</td></tr><tr><td class="l">10 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score draw">0–0</td><td class="after">1737</td><td class="chg down">−2</td></tr><tr><td class="l">2 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score win">2–1</td><td class="after">1749</td><td class="chg up">+5</td></tr><tr><td class="l">20 mar</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">2–0</td><td class="after">1744</td><td class="chg up">+12</td></tr><tr><td class="l">13 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score loss">0–1</td><td class="after">1732</td><td class="chg down">−17</td></tr><tr><td class="l">5 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score draw">1–1</td><td class="after">1749</td><td class="chg up">+5</td></tr><tr><td class="l">26 fev</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/arminia-bielefeld-9912.html">Arminia Bielefeld</a></td><td class="score win">3–0</td><td class="after">1744</td><td class="chg up">+8</td></tr><tr><td class="l">18 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score loss">2–3</td><td class="after">1736</td><td class="chg down">−14</td></tr><tr><td class="l">12 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">4–2</td><td class="after">1750</td><td class="chg up">+6</td></tr><tr><td class="l">6 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">5–2</td><td class="after">1744</td><td class="chg up">+22</td></tr><tr><td class="l">22 jan</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">5–1</td><td class="after">1722</td><td class="chg up">+7</td></tr><tr><td class="l">15 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">2–1</td><td class="after">1715</td><td class="chg up">+12</td></tr><tr><td class="l">8 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score draw">2–2</td><td class="after">1703</td><td class="chg down">−2</td></tr></tbody></table></div></details><details class="season"><summary>2021 <span class="sub">38 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">19 dez</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score loss">1–2</td><td class="after">1705</td><td class="chg down">−12</td></tr><tr><td class="l">15 dez</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score draw">2–2</td><td class="after">1717</td><td class="chg down">−2</td></tr><tr><td class="l">12 dez</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score loss">2–5</td><td class="after">1719</td><td class="chg down">−15</td></tr><tr><td class="l">4 dez</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/greuther-furth-8357.html">Greuther Fürth</a></td><td class="score win">7–1</td><td class="after">1729</td><td class="chg up">+6</td></tr><tr><td class="l">28 nov</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score win">3–1</td><td class="after">1723</td><td class="chg up">+18</td></tr><tr><td class="l">20 nov</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bochum-9911.html">Bochum</a></td><td class="score win">1–0</td><td class="after">1716</td><td class="chg up">+5</td></tr><tr><td class="l">7 nov</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score draw">1–1</td><td class="after">1711</td><td class="chg down">−1</td></tr><tr><td class="l">30 out</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score loss">0–2</td><td class="after">1708</td><td class="chg down">−19</td></tr><tr><td class="l">24 out</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score draw">2–2</td><td class="after">1727</td><td class="chg down">−2</td></tr><tr><td class="l">17 out</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">1–5</td><td class="after">1725</td><td class="chg down">−9</td></tr><tr><td class="l">3 out</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/arminia-bielefeld-9912.html">Arminia Bielefeld</a></td><td class="score win">4–0</td><td class="after">1734</td><td class="chg up">+13</td></tr><tr><td class="l">25 set</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">1–0</td><td class="after">1716</td><td class="chg up">+5</td></tr><tr><td class="l">19 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">3–1</td><td class="after">1711</td><td class="chg up">+12</td></tr><tr><td class="l">11 set</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">3–4</td><td class="after">1692</td><td class="chg down">−11</td></tr><tr><td class="l">28 ago</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">4–1</td><td class="after">1703</td><td class="chg up">+10</td></tr><tr><td class="l">21 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">4–0</td><td class="after">1693</td><td class="chg up">+14</td></tr><tr><td class="l">14 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score draw">1–1</td><td class="after">1679</td><td class="chg ">0</td></tr><tr><td class="l">22 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">1–3</td><td class="after">1679</td><td class="chg down">−8</td></tr><tr><td class="l">15 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score draw">1–1</td><td class="after">1687</td><td class="chg down">−3</td></tr><tr><td class="l">8 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">0–0</td><td class="after">1690</td><td class="chg down">−3</td></tr><tr><td class="l">24 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">3–1</td><td class="after">1693</td><td class="chg up">+12</td></tr><tr><td class="l">20 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">0–2</td><td class="after">1681</td><td class="chg down">−3</td></tr><tr><td class="l">17 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">3–0</td><td class="after">1684</td><td class="chg up">+6</td></tr><tr><td class="l">12 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score draw">0–0</td><td class="after">1676</td><td class="chg ">0</td></tr><tr><td class="l">3 abr</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score win">2–1</td><td class="after">1688</td><td class="chg up">+4</td></tr><tr><td class="l">21 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score loss">0–3</td><td class="after">1684</td><td class="chg down">−21</td></tr><tr><td class="l">14 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/arminia-bielefeld-9912.html">Arminia Bielefeld</a></td><td class="score loss">1–2</td><td class="after">1705</td><td class="chg down">−18</td></tr><tr><td class="l">6 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">1–0</td><td class="after">1729</td><td class="chg up">+13</td></tr><tr><td class="l">28 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score loss">1–2</td><td class="after">1716</td><td class="chg down">−17</td></tr><tr><td class="l">21 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score draw">1–1</td><td class="after">1731</td><td class="chg down">−3</td></tr><tr><td class="l">13 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score draw">2–2</td><td class="after">1734</td><td class="chg down">−5</td></tr><tr><td class="l">6 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">5–2</td><td class="after">1739</td><td class="chg up">+8</td></tr><tr><td class="l">30 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score loss">0–1</td><td class="after">1731</td><td class="chg down">−8</td></tr><tr><td class="l">23 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score loss">0–1</td><td class="after">1739</td><td class="chg down">−15</td></tr><tr><td class="l">19 jan</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">2–1</td><td class="after">1754</td><td class="chg up">+11</td></tr><tr><td class="l">15 jan</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score loss">0–1</td><td class="after">1743</td><td class="chg down">−13</td></tr><tr><td class="l">9 jan</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">1–1</td><td class="after">1756</td><td class="chg down">−5</td></tr><tr><td class="l">2 jan</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score loss">1–2</td><td class="after">1761</td><td class="chg down">−13</td></tr></tbody></table></div></details><details class="season"><summary>2020 <span class="sub">30 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">19 dez</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">1–2</td><td class="after">1774</td><td class="chg down">−7</td></tr><tr><td class="l">16 dez</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">4–0</td><td class="after">1781</td><td class="chg up">+12</td></tr><tr><td class="l">13 dez</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score win">4–1</td><td class="after">1769</td><td class="chg up">+9</td></tr><tr><td class="l">6 dez</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score win">3–0</td><td class="after">1759</td><td class="chg up">+9</td></tr><tr><td class="l">29 nov</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score draw">0–0</td><td class="after">1758</td><td class="chg down">−5</td></tr><tr><td class="l">21 nov</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/arminia-bielefeld-9912.html">Arminia Bielefeld</a></td><td class="score win">2–1</td><td class="after">1767</td><td class="chg up">+8</td></tr><tr><td class="l">8 nov</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">4–3</td><td class="after">1759</td><td class="chg up">+9</td></tr><tr><td class="l">1 nov</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">4–2</td><td class="after">1743</td><td class="chg up">+11</td></tr><tr><td class="l">26 out</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">3–1</td><td class="after">1741</td><td class="chg up">+5</td></tr><tr><td class="l">17 out</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">1–0</td><td class="after">1737</td><td class="chg up">+8</td></tr><tr><td class="l">3 out</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score draw">1–1</td><td class="after">1729</td><td class="chg down">−2</td></tr><tr><td class="l">26 set</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score draw">1–1</td><td class="after">1731</td><td class="chg up">+1</td></tr><tr><td class="l">20 set</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score draw">0–0</td><td class="after">1730</td><td class="chg down">−1</td></tr><tr><td class="l">27 jun</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">1–0</td><td class="after">1706</td><td class="chg up">+5</td></tr><tr><td class="l">20 jun</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score loss">0–2</td><td class="after">1701</td><td class="chg down">−17</td></tr><tr><td class="l">17 jun</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score win">3–1</td><td class="after">1718</td><td class="chg up">+6</td></tr><tr><td class="l">14 jun</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score draw">1–1</td><td class="after">1712</td><td class="chg down">−2</td></tr><tr><td class="l">6 jun</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score loss">2–4</td><td class="after">1714</td><td class="chg down">−8</td></tr><tr><td class="l">29 mai</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">1–0</td><td class="after">1722</td><td class="chg up">+8</td></tr><tr><td class="l">26 mai</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score loss">1–4</td><td class="after">1714</td><td class="chg down">−23</td></tr><tr><td class="l">23 mai</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score win">3–1</td><td class="after">1737</td><td class="chg up">+16</td></tr><tr><td class="l">18 mai</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score win">4–1</td><td class="after">1721</td><td class="chg up">+11</td></tr><tr><td class="l">7 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">4–0</td><td class="after">1709</td><td class="chg up">+10</td></tr><tr><td class="l">1 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score draw">1–1</td><td class="after">1699</td><td class="chg up">+3</td></tr><tr><td class="l">23 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">2–0</td><td class="after">1689</td><td class="chg up">+5</td></tr><tr><td class="l">15 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">3–2</td><td class="after">1669</td><td class="chg up">+10</td></tr><tr><td class="l">8 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score win">4–3</td><td class="after">1659</td><td class="chg up">+12</td></tr><tr><td class="l">1 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">1–2</td><td class="after">1647</td><td class="chg down">−10</td></tr><tr><td class="l">26 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fortuna-dusseldorf-8194.html">Fortuna Düsseldorf</a></td><td class="score win">3–0</td><td class="after">1657</td><td class="chg up">+6</td></tr><tr><td class="l">19 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/paderborn-8460.html">Paderborn</a></td><td class="score win">4–1</td><td class="after">1651</td><td class="chg up">+11</td></tr></tbody></table></div></details><details class="season"><summary>2019 <span class="sub">40 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">21 dez</td><td class="l">Bundesliga<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">1–0</td><td class="after">1640</td><td class="chg up">+10</td></tr><tr><td class="l">18 dez</td><td class="l">Bundesliga<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score loss">0–1</td><td class="after">1630</td><td class="chg down">−18</td></tr><tr><td class="l">14 dez</td><td class="l">Bundesliga<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a></td><td class="score loss">0–2</td><td class="after">1648</td><td class="chg down">−18</td></tr><tr><td class="l">11 dez</td><td class="l">Champions League<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score loss">0–2</td><td class="after">1666</td><td class="chg down">−13</td></tr><tr><td class="l">7 dez</td><td class="l">Bundesliga<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score win">2–1</td><td class="after">1674</td><td class="chg up">+7</td></tr><tr><td class="l">30 nov</td><td class="l">Bundesliga<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score win">2–1</td><td class="after">1667</td><td class="chg up">+19</td></tr><tr><td class="l">26 nov</td><td class="l">Champions League<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp">Lokomotiv Moscow</td><td class="score win">2–0</td><td class="after">1652</td><td class="chg up">+11</td></tr><tr><td class="l">23 nov</td><td class="l">Bundesliga<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score draw">1–1</td><td class="after">1641</td><td class="chg down">−4</td></tr><tr><td class="l">10 nov</td><td class="l">Bundesliga<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">2–0</td><td class="after">1645</td><td class="chg up">+15</td></tr><tr><td class="l">6 nov</td><td class="l">Champions League<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="score win">2–1</td><td class="after">1630</td><td class="chg up">+25</td></tr><tr><td class="l">2 nov</td><td class="l">Bundesliga<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score loss">1–2</td><td class="after">1599</td><td class="chg down">−14</td></tr><tr><td class="l">26 out</td><td class="l">Bundesliga<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score draw">2–2</td><td class="after">1613</td><td class="chg down">−2</td></tr><tr><td class="l">22 out</td><td class="l">Champions League<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="score loss">0–1</td><td class="after">1621</td><td class="chg down">−7</td></tr><tr><td class="l">18 out</td><td class="l">Bundesliga<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score loss">0–3</td><td class="after">1628</td><td class="chg down">−15</td></tr><tr><td class="l">5 out</td><td class="l">Bundesliga<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score draw">1–1</td><td class="after">1643</td><td class="chg down">−1</td></tr><tr><td class="l">1 out</td><td class="l">Champions League<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score loss">0–3</td><td class="after">1654</td><td class="chg down">−9</td></tr><tr><td class="l">28 set</td><td class="l">Bundesliga<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">3–0</td><td class="after">1653</td><td class="chg up">+11</td></tr><tr><td class="l">21 set</td><td class="l">Bundesliga<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a></td><td class="score win">2–0</td><td class="after">1642</td><td class="chg up">+8</td></tr><tr><td class="l">18 set</td><td class="l">Champions League<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp">Lokomotiv Moscow</td><td class="score loss">1–2</td><td class="after">1634</td><td class="chg down">−18</td></tr><tr><td class="l">14 set</td><td class="l">Bundesliga<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">0–4</td><td class="after">1642</td><td class="chg down">−11</td></tr><tr><td class="l">31 ago</td><td class="l">Bundesliga<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score draw">0–0</td><td class="after">1653</td><td class="chg down">−2</td></tr><tr><td class="l">24 ago</td><td class="l">Bundesliga<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fortuna-dusseldorf-8194.html">Fortuna Düsseldorf</a></td><td class="score win">3–1</td><td class="after">1655</td><td class="chg up">+12</td></tr><tr><td class="l">17 ago</td><td class="l">Bundesliga<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/paderborn-8460.html">Paderborn</a></td><td class="score win">3–2</td><td class="after">1643</td><td class="chg up">+4</td></tr><tr><td class="l">18 mai</td><td class="l">Bundesliga<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a></td><td class="score win">5–1</td><td class="after">1639</td><td class="chg up">+17</td></tr><tr><td class="l">11 mai</td><td class="l">Bundesliga<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a></td><td class="score draw">1–1</td><td class="after">1622</td><td class="chg down">−3</td></tr><tr><td class="l">5 mai</td><td class="l">Bundesliga<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a></td><td class="score win">6–1</td><td class="after">1625</td><td class="chg up">+14</td></tr><tr><td class="l">26 abr</td><td class="l">Bundesliga<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a></td><td class="score win">4–1</td><td class="after">1611</td><td class="chg up">+14</td></tr><tr><td class="l">20 abr</td><td class="l">Bundesliga<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/1-fc-nurnberg-8165.html">1. FC Nürnberg</a></td><td class="score win">2–0</td><td class="after">1597</td><td class="chg up">+6</td></tr><tr><td class="l">13 abr</td><td class="l">Bundesliga<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="score win">1–0</td><td class="after">1591</td><td class="chg up">+10</td></tr><tr><td class="l">6 abr</td><td class="l">Bundesliga<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="score loss">2–4</td><td class="after">1581</td><td class="chg down">−15</td></tr><tr><td class="l">29 mar</td><td class="l">Bundesliga<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a></td><td class="score loss">1–4</td><td class="after">1596</td><td class="chg down">−13</td></tr><tr><td class="l">17 mar</td><td class="l">Bundesliga<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a></td><td class="score loss">1–3</td><td class="after">1609</td><td class="chg down">−19</td></tr><tr><td class="l">10 mar</td><td class="l">Bundesliga<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hannover-96-9904.html">Hannover 96</a></td><td class="score win">3–2</td><td class="after">1640</td><td class="chg up">+7</td></tr><tr><td class="l">2 mar</td><td class="l">Bundesliga<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a></td><td class="score win">2–0</td><td class="after">1639</td><td class="chg up">+7</td></tr><tr><td class="l">24 fev</td><td class="l">Bundesliga<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="score loss">2–3</td><td class="after">1632</td><td class="chg down">−6</td></tr><tr><td class="l">17 fev</td><td class="l">Bundesliga<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fortuna-dusseldorf-8194.html">Fortuna Düsseldorf</a></td><td class="score win">2–0</td><td class="after">1641</td><td class="chg up">+7</td></tr><tr><td class="l">8 fev</td><td class="l">Bundesliga<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a></td><td class="score win">5–1</td><td class="after">1641</td><td class="chg up">+16</td></tr><tr><td class="l">2 fev</td><td class="l">Bundesliga<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="score win">3–1</td><td class="after">1625</td><td class="chg up">+21</td></tr><tr><td class="l">26 jan</td><td class="l">Bundesliga<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a></td><td class="score win">3–0</td><td class="after">1604</td><td class="chg up">+17</td></tr><tr><td class="l">19 jan</td><td class="l">Bundesliga<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a></td><td class="score loss">0–1</td><td class="after">1587</td><td class="chg down">−13</td></tr></tbody></table></div></details>
+  </section>
+</div>
+<script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  /** Index of the last day at or before d (the first when d is before them all). */
+  function atOrBefore(days, d) {
+    var k = 0;
+    for (var i = 0; i < days.length; i++) if (days[i] <= d) k = i;
+    return k;
+  }
+
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  /** A line and label at each new year (charts over several years). */
+  function yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H) {
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+  }
+
+  /** A line and label at each month start after the first day (charts within a season). */
+  function monthTicks(out, xMin, xMax, x, mt, ph, H) {
+    var d = new Date(xMin * DAY_MS);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;; m++) {
+      if (m === 12) { m = 0; y++; }
+      var start = Math.round(Date.UTC(y, m, 1) / DAY_MS);
+      if (start > xMax) break;
+      var xd = x(start);
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + MONTHS[m] + "</text>");
+    }
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
+   *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
+   *   value (default String); spec.months: label month starts instead of years;
+   *   spec.steps: each value holds until the next point, then the line jumps (for values
+   *   recorded on some days only)
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var fmt = spec.format || String;
+    var step, yLo, yHi;
+    if (spec.yRange) {
+      yLo = spec.yRange[0]; yHi = spec.yRange[1]; step = spec.yRange[2];
+    } else {
+      step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+      yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+      yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+      if (yHi === yLo) yHi = yLo + step;
+    }
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + esc(fmt(g)) + "</text>");
+    }
+    if (spec.months) monthTicks(out, xMin, xMax, x, mt, ph, H);
+    else yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H);
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else {
+          // Steps: the last value holds until this day, then the line jumps to the new one.
+          if (spec.steps && cur.length) cur.push(x(p[0]).toFixed(1) + "," + cur[cur.length - 1].split(",")[1]);
+          cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        }
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + fmt(end[1]) });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, atOrBefore: atOrBefore, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2019-01-19","rating":1587,"change":-13,"match":["Bundesliga · Rodada 18","Casa · Borussia Mönchengladbach · 0–1"]},{"date":"2019-01-26","rating":1604,"change":17,"match":["Bundesliga · Rodada 19","Fora · Wolfsburg · 3–0"]},{"date":"2019-02-02","rating":1625,"change":21,"match":["Bundesliga · Rodada 20","Casa · Bayern München · 3–1"]},{"date":"2019-02-08","rating":1641,"change":16,"match":["Bundesliga · Rodada 21","Fora · Mainz 05 · 5–1"]},{"date":"2019-02-17","rating":1641,"change":7,"match":["Bundesliga · Rodada 22","Casa · Fortuna Düsseldorf · 2–0"]},{"date":"2019-02-24","rating":1632,"change":-6,"match":["Bundesliga · Rodada 23","Fora · Borussia Dortmund · 2–3"]},{"date":"2019-03-02","rating":1639,"change":7,"match":["Bundesliga · Rodada 24","Casa · Freiburg · 2–0"]},{"date":"2019-03-10","rating":1640,"change":7,"match":["Bundesliga · Rodada 25","Fora · Hannover 96 · 3–2"]},{"date":"2019-03-17","rating":1609,"change":-19,"match":["Bundesliga · Rodada 26","Casa · Werder Bremen · 1–3"]},{"date":"2019-03-29","rating":1596,"change":-13,"match":["Bundesliga · Rodada 27","Fora · Hoffenheim · 1–4"]},{"date":"2019-04-06","rating":1581,"change":-15,"match":["Bundesliga · Rodada 28","Casa · RB Leipzig · 2–4"]},{"date":"2019-04-13","rating":1591,"change":10,"match":["Bundesliga · Rodada 29","Fora · VfB Stuttgart · 1–0"]},{"date":"2019-04-20","rating":1597,"change":6,"match":["Bundesliga · Rodada 30","Casa · 1. FC Nürnberg · 2–0"]},{"date":"2019-04-26","rating":1611,"change":14,"match":["Bundesliga · Rodada 31","Fora · Augsburg · 4–1"]},{"date":"2019-05-05","rating":1625,"change":14,"match":["Bundesliga · Rodada 32","Casa · Eintracht Frankfurt · 6–1"]},{"date":"2019-05-11","rating":1622,"change":-3,"match":["Bundesliga · Rodada 33","Casa · Schalke 04 · 1–1"]},{"date":"2019-05-18","rating":1639,"change":17,"match":["Bundesliga · Rodada 34","Fora · Hertha BSC · 5–1"]},{"date":"2019-08-17","rating":1643,"change":4,"match":["Bundesliga · Rodada 1","Casa · Paderborn · 3–2"]},{"date":"2019-08-24","rating":1655,"change":12,"match":["Bundesliga · Rodada 2","Fora · Fortuna Düsseldorf · 3–1"]},{"date":"2019-08-31","rating":1653,"change":-2,"match":["Bundesliga · Rodada 3","Casa · Hoffenheim · 0–0"]},{"date":"2019-09-14","rating":1642,"change":-11,"match":["Bundesliga · Rodada 4","Fora · Borussia Dortmund · 0–4"]},{"date":"2019-09-18","rating":1634,"change":-18,"match":["Champions League · Rodada 1","Casa · Lokomotiv Moscow · 1–2"]},{"date":"2019-09-21","rating":1642,"change":8,"match":["Bundesliga · Rodada 5","Casa · Union Berlin · 2–0"]},{"date":"2019-09-28","rating":1653,"change":11,"match":["Bundesliga · Rodada 6","Fora · Augsburg · 3–0"]},{"date":"2019-10-01","rating":1654,"change":-9,"match":["Champions League · Rodada 2","Fora · Juventus · 0–3"]},{"date":"2019-10-05","rating":1643,"change":-1,"match":["Bundesliga · Rodada 7","Casa · RB Leipzig · 1–1"]},{"date":"2019-10-18","rating":1628,"change":-15,"match":["Bundesliga · Rodada 8","Fora · Eintracht Frankfurt · 0–3"]},{"date":"2019-10-22","rating":1621,"change":-7,"match":["Champions League · Rodada 3","Fora · Atlético Madrid · 0–1"]},{"date":"2019-10-26","rating":1613,"change":-2,"match":["Bundesliga · Rodada 9","Casa · Werder Bremen · 2–2"]},{"date":"2019-11-02","rating":1599,"change":-14,"match":["Bundesliga · Rodada 10","Casa · Borussia Mönchengladbach · 1–2"]},{"date":"2019-11-06","rating":1630,"change":25,"match":["Champions League · Rodada 4","Casa · Atlético Madrid · 2–1"]},{"date":"2019-11-10","rating":1645,"change":15,"match":["Bundesliga · Rodada 11","Fora · Wolfsburg · 2–0"]},{"date":"2019-11-23","rating":1641,"change":-4,"match":["Bundesliga · Rodada 12","Casa · Freiburg · 1–1"]},{"date":"2019-11-26","rating":1652,"change":11,"match":["Champions League · Rodada 5","Fora · Lokomotiv Moscow · 2–0"]},{"date":"2019-11-30","rating":1667,"change":19,"match":["Bundesliga · Rodada 13","Fora · Bayern München · 2–1"]},{"date":"2019-12-07","rating":1674,"change":7,"match":["Bundesliga · Rodada 14","Casa · Schalke 04 · 2–1"]},{"date":"2019-12-11","rating":1666,"change":-13,"match":["Champions League · Rodada 6","Casa · Juventus · 0–2"]},{"date":"2019-12-14","rating":1648,"change":-18,"match":["Bundesliga · Rodada 15","Fora · 1. FC Köln · 0–2"]},{"date":"2019-12-18","rating":1630,"change":-18,"match":["Bundesliga · Rodada 16","Casa · Hertha BSC · 0–1"]},{"date":"2019-12-21","rating":1640,"change":10,"match":["Bundesliga · Rodada 17","Fora · Mainz 05 · 1–0"]},{"date":"2020-01-19","rating":1651,"change":11,"match":["Bundesliga · Rodada 18","Fora · Paderborn · 4–1"]},{"date":"2020-01-26","rating":1657,"change":6,"match":["Bundesliga · Rodada 19","Casa · Fortuna Düsseldorf · 3–0"]},{"date":"2020-02-01","rating":1647,"change":-10,"match":["Bundesliga · Rodada 20","Fora · Hoffenheim · 1–2"]},{"date":"2020-02-08","rating":1659,"change":12,"match":["Bundesliga · Rodada 21","Casa · Borussia Dortmund · 4–3"]},{"date":"2020-02-15","rating":1669,"change":10,"match":["Bundesliga · Rodada 22","Fora · Union Berlin · 3–2"]},{"date":"2020-02-23","rating":1689,"change":5,"match":["Bundesliga · Rodada 23","Casa · Augsburg · 2–0"]},{"date":"2020-03-01","rating":1699,"change":3,"match":["Bundesliga · Rodada 24","Fora · RB Leipzig · 1–1"]},{"date":"2020-03-07","rating":1709,"change":10,"match":["Bundesliga · Rodada 25","Casa · Eintracht Frankfurt · 4–0"]},{"date":"2020-05-18","rating":1721,"change":11,"match":["Bundesliga · Rodada 26","Fora · Werder Bremen · 4–1"]},{"date":"2020-05-23","rating":1737,"change":16,"match":["Bundesliga · Rodada 27","Fora · Borussia Mönchengladbach · 3–1"]},{"date":"2020-05-26","rating":1714,"change":-23,"match":["Bundesliga · Rodada 28","Casa · Wolfsburg · 1–4"]},{"date":"2020-05-29","rating":1722,"change":8,"match":["Bundesliga · Rodada 29","Fora · Freiburg · 1–0"]},{"date":"2020-06-06","rating":1714,"change":-8,"match":["Bundesliga · Rodada 30","Casa · Bayern München · 2–4"]},{"date":"2020-06-14","rating":1712,"change":-2,"match":["Bundesliga · Rodada 31","Fora · Schalke 04 · 1–1"]},{"date":"2020-06-17","rating":1718,"change":6,"match":["Bundesliga · Rodada 32","Casa · 1. FC Köln · 3–1"]},{"date":"2020-06-20","rating":1701,"change":-17,"match":["Bundesliga · Rodada 33","Fora · Hertha BSC · 0–2"]},{"date":"2020-06-27","rating":1706,"change":5,"match":["Bundesliga · Rodada 34","Casa · Mainz 05 · 1–0"]},{"date":"2020-09-20","rating":1730,"change":-1,"match":["Bundesliga · Rodada 1","Fora · Wolfsburg · 0–0"]},{"date":"2020-09-26","rating":1731,"change":1,"match":["Bundesliga · Rodada 2","Casa · RB Leipzig · 1–1"]},{"date":"2020-10-03","rating":1729,"change":-2,"match":["Bundesliga · Rodada 3","Fora · VfB Stuttgart · 1–1"]},{"date":"2020-10-17","rating":1737,"change":8,"match":["Bundesliga · Rodada 4","Fora · Mainz 05 · 1–0"]},{"date":"2020-10-26","rating":1741,"change":5,"match":["Bundesliga · Rodada 5","Casa · Augsburg · 3–1"]},{"date":"2020-11-01","rating":1743,"change":11,"match":["Bundesliga · Rodada 6","Fora · Freiburg · 4–2"]},{"date":"2020-11-08","rating":1759,"change":9,"match":["Bundesliga · Rodada 7","Casa · Borussia Mönchengladbach · 4–3"]},{"date":"2020-11-21","rating":1767,"change":8,"match":["Bundesliga · Rodada 8","Fora · Arminia Bielefeld · 2–1"]},{"date":"2020-11-29","rating":1758,"change":-5,"match":["Bundesliga · Rodada 9","Casa · Hertha BSC · 0–0"]},{"date":"2020-12-06","rating":1759,"change":9,"match":["Bundesliga · Rodada 10","Fora · Schalke 04 · 3–0"]},{"date":"2020-12-13","rating":1769,"change":9,"match":["Bundesliga · Rodada 11","Casa · Hoffenheim · 4–1"]},{"date":"2020-12-16","rating":1781,"change":12,"match":["Bundesliga · Rodada 12","Fora · 1. FC Köln · 4–0"]},{"date":"2020-12-19","rating":1774,"change":-7,"match":["Bundesliga · Rodada 13","Casa · Bayern München · 1–2"]},{"date":"2021-01-02","rating":1761,"change":-13,"match":["Bundesliga · Rodada 14","Fora · Eintracht Frankfurt · 1–2"]},{"date":"2021-01-09","rating":1756,"change":-5,"match":["Bundesliga · Rodada 15","Casa · Werder Bremen · 1–1"]},{"date":"2021-01-15","rating":1743,"change":-13,"match":["Bundesliga · Rodada 16","Fora · Union Berlin · 0–1"]},{"date":"2021-01-19","rating":1754,"change":11,"match":["Bundesliga · Rodada 17","Casa · Borussia Dortmund · 2–1"]},{"date":"2021-01-23","rating":1739,"change":-15,"match":["Bundesliga · Rodada 18","Casa · Wolfsburg · 0–1"]},{"date":"2021-01-30","rating":1731,"change":-8,"match":["Bundesliga · Rodada 19","Fora · RB Leipzig · 0–1"]},{"date":"2021-02-06","rating":1739,"change":8,"match":["Bundesliga · Rodada 20","Casa · VfB Stuttgart · 5–2"]},{"date":"2021-02-13","rating":1734,"change":-5,"match":["Bundesliga · Rodada 21","Casa · Mainz 05 · 2–2"]},{"date":"2021-02-21","rating":1731,"change":-3,"match":["Bundesliga · Rodada 22","Fora · Augsburg · 1–1"]},{"date":"2021-02-28","rating":1716,"change":-17,"match":["Bundesliga · Rodada 23","Casa · Freiburg · 1–2"]},{"date":"2021-03-06","rating":1729,"change":13,"match":["Bundesliga · Rodada 24","Fora · Borussia Mönchengladbach · 1–0"]},{"date":"2021-03-14","rating":1705,"change":-18,"match":["Bundesliga · Rodada 25","Casa · Arminia Bielefeld · 1–2"]},{"date":"2021-03-21","rating":1684,"change":-21,"match":["Bundesliga · Rodada 26","Fora · Hertha BSC · 0–3"]},{"date":"2021-04-03","rating":1688,"change":4,"match":["Bundesliga · Rodada 27","Casa · Schalke 04 · 2–1"]},{"date":"2021-04-12","rating":1676,"change":0,"match":["Bundesliga · Rodada 28","Fora · Hoffenheim · 0–0"]},{"date":"2021-04-17","rating":1684,"change":6,"match":["Bundesliga · Rodada 29","Casa · 1. FC Köln · 3–0"]},{"date":"2021-04-20","rating":1681,"change":-3,"match":["Bundesliga · Rodada 30","Fora · Bayern München · 0–2"]},{"date":"2021-04-24","rating":1693,"change":12,"match":["Bundesliga · Rodada 31","Casa · Eintracht Frankfurt · 3–1"]},{"date":"2021-05-08","rating":1690,"change":-3,"match":["Bundesliga · Rodada 32","Fora · Werder Bremen · 0–0"]},{"date":"2021-05-15","rating":1687,"change":-3,"match":["Bundesliga · Rodada 33","Casa · Union Berlin · 1–1"]},{"date":"2021-05-22","rating":1679,"change":-8,"match":["Bundesliga · Rodada 34","Fora · Borussia Dortmund · 1–3"]},{"date":"2021-08-14","rating":1679,"change":0,"match":["Bundesliga · Rodada 1","Fora · Union Berlin · 1–1"]},{"date":"2021-08-21","rating":1693,"change":14,"match":["Bundesliga · Rodada 2","Casa · Borussia Mönchengladbach · 4–0"]},{"date":"2021-08-28","rating":1703,"change":10,"match":["Bundesliga · Rodada 3","Fora · Augsburg · 4–1"]},{"date":"2021-09-11","rating":1692,"change":-11,"match":["Bundesliga · Rodada 4","Casa · Borussia Dortmund · 3–4"]},{"date":"2021-09-19","rating":1711,"change":12,"match":["Bundesliga · Rodada 5","Fora · VfB Stuttgart · 3–1"]},{"date":"2021-09-25","rating":1716,"change":5,"match":["Bundesliga · Rodada 6","Casa · Mainz 05 · 1–0"]},{"date":"2021-10-03","rating":1734,"change":13,"match":["Bundesliga · Rodada 7","Fora · Arminia Bielefeld · 4–0"]},{"date":"2021-10-17","rating":1725,"change":-9,"match":["Bundesliga · Rodada 8","Casa · Bayern München · 1–5"]},{"date":"2021-10-24","rating":1727,"change":-2,"match":["Bundesliga · Rodada 9","Fora · 1. FC Köln · 2–2"]},{"date":"2021-10-30","rating":1708,"change":-19,"match":["Bundesliga · Rodada 10","Casa · Wolfsburg · 0–2"]},{"date":"2021-11-07","rating":1711,"change":-1,"match":["Bundesliga · Rodada 11","Fora · Hertha BSC · 1–1"]},{"date":"2021-11-20","rating":1716,"change":5,"match":["Bundesliga · Rodada 12","Casa · Bochum · 1–0"]},{"date":"2021-11-28","rating":1723,"change":18,"match":["Bundesliga · Rodada 13","Fora · RB Leipzig · 3–1"]},{"date":"2021-12-04","rating":1729,"change":6,"match":["Bundesliga · Rodada 14","Casa · Greuther Fürth · 7–1"]},{"date":"2021-12-12","rating":1719,"change":-15,"match":["Bundesliga · Rodada 15","Fora · Eintracht Frankfurt · 2–5"]},{"date":"2021-12-15","rating":1717,"change":-2,"match":["Bundesliga · Rodada 16","Casa · Hoffenheim · 2–2"]},{"date":"2021-12-19","rating":1705,"change":-12,"match":["Bundesliga · Rodada 17","Fora · Freiburg · 1–2"]},{"date":"2022-01-08","rating":1703,"change":-2,"match":["Bundesliga · Rodada 18","Casa · Union Berlin · 2–2"]},{"date":"2022-01-15","rating":1715,"change":12,"match":["Bundesliga · Rodada 19","Fora · Borussia Mönchengladbach · 2–1"]},{"date":"2022-01-22","rating":1722,"change":7,"match":["Bundesliga · Rodada 20","Casa · Augsburg · 5–1"]},{"date":"2022-02-06","rating":1744,"change":22,"match":["Bundesliga · Rodada 21","Fora · Borussia Dortmund · 5–2"]},{"date":"2022-02-12","rating":1750,"change":6,"match":["Bundesliga · Rodada 22","Casa · VfB Stuttgart · 4–2"]},{"date":"2022-02-18","rating":1736,"change":-14,"match":["Bundesliga · Rodada 23","Fora · Mainz 05 · 2–3"]},{"date":"2022-02-26","rating":1744,"change":8,"match":["Bundesliga · Rodada 24","Casa · Arminia Bielefeld · 3–0"]},{"date":"2022-03-05","rating":1749,"change":5,"match":["Bundesliga · Rodada 25","Fora · Bayern München · 1–1"]},{"date":"2022-03-13","rating":1732,"change":-17,"match":["Bundesliga · Rodada 26","Casa · 1. FC Köln · 0–1"]},{"date":"2022-03-20","rating":1744,"change":12,"match":["Bundesliga · Rodada 27","Fora · Wolfsburg · 2–0"]},{"date":"2022-04-02","rating":1749,"change":5,"match":["Bundesliga · Rodada 28","Casa · Hertha BSC · 2–1"]},{"date":"2022-04-10","rating":1737,"change":-2,"match":["Bundesliga · Rodada 29","Fora · Bochum · 0–0"]},{"date":"2022-04-17","rating":1722,"change":-12,"match":["Bundesliga · Rodada 30","Casa · RB Leipzig · 0–1"]},{"date":"2022-04-23","rating":1731,"change":9,"match":["Bundesliga · Rodada 31","Fora · Greuther Fürth · 4–1"]},{"date":"2022-05-02","rating":1740,"change":9,"match":["Bundesliga · Rodada 32","Casa · Eintracht Frankfurt · 2–0"]},{"date":"2022-05-07","rating":1752,"change":12,"match":["Bundesliga · Rodada 33","Fora · Hoffenheim · 4–2"]},{"date":"2022-05-14","rating":1759,"change":7,"match":["Bundesliga · Rodada 34","Casa · Freiburg · 2–1"]},{"date":"2022-08-06","rating":1751,"change":-8,"match":["Bundesliga · Rodada 1","Fora · Borussia Dortmund · 0–1"]},{"date":"2022-08-13","rating":1732,"change":-19,"match":["Bundesliga · Rodada 2","Casa · Augsburg · 1–2"]},{"date":"2022-08-20","rating":1709,"change":-23,"match":["Bundesliga · Rodada 3","Casa · Hoffenheim · 0–3"]},{"date":"2022-08-27","rating":1724,"change":15,"match":["Bundesliga · Rodada 4","Fora · Mainz 05 · 3–0"]},{"date":"2022-09-03","rating":1709,"change":-15,"match":["Bundesliga · Rodada 5","Casa · Freiburg · 2–3"]},{"date":"2022-09-07","rating":1686,"change":-15,"match":["Champions League · Rodada 1","Fora · Club Brugge · 0–1"]},{"date":"2022-09-10","rating":1690,"change":-3,"match":["Bundesliga · Rodada 6","Fora · Hertha BSC · 2–2"]},{"date":"2022-09-13","rating":1718,"change":28,"match":["Champions League · Rodada 2","Casa · Atlético Madrid · 2–0"]},{"date":"2022-09-17","rating":1723,"change":-4,"match":["Bundesliga · Rodada 7","Casa · Werder Bremen · 1–1"]},{"date":"2022-09-30","rating":1718,"change":-5,"match":["Bundesliga · Rodada 8","Fora · Bayern München · 0–4"]},{"date":"2022-10-04","rating":1707,"change":-11,"match":["Champions League · Rodada 3","Fora · FC Porto · 0–2"]},{"date":"2022-10-08","rating":1726,"change":8,"match":["Bundesliga · Rodada 9","Casa · Schalke 04 · 4–0"]},{"date":"2022-10-12","rating":1704,"change":-20,"match":["Champions League · Rodada 4","Casa · FC Porto · 0–3"]},{"date":"2022-10-15","rating":1685,"change":-16,"match":["Bundesliga · Rodada 10","Fora · Eintracht Frankfurt · 1–5"]},{"date":"2022-10-22","rating":1682,"change":-3,"match":["Bundesliga · Rodada 11","Casa · Wolfsburg · 2–2"]},{"date":"2022-10-26","rating":1699,"change":6,"match":["Champions League · Rodada 5","Fora · Atlético Madrid · 2–2"]},{"date":"2022-10-29","rating":1703,"change":-9,"match":["Bundesliga · Rodada 12","Fora · RB Leipzig · 0–2"]},{"date":"2022-11-01","rating":1699,"change":-4,"match":["Champions League · Rodada 6","Casa · Club Brugge · 0–0"]},{"date":"2022-11-06","rating":1729,"change":18,"match":["Bundesliga · Rodada 13","Casa · Union Berlin · 5–0"]},{"date":"2022-11-09","rating":1740,"change":11,"match":["Bundesliga · Rodada 14","Fora · 1. FC Köln · 2–1"]},{"date":"2022-11-12","rating":1746,"change":6,"match":["Bundesliga · Rodada 15","Casa · VfB Stuttgart · 2–0"]},{"date":"2023-01-22","rating":1758,"change":12,"match":["Bundesliga · Rodada 16","Fora · Borussia Mönchengladbach · 3–2"]},{"date":"2023-01-25","rating":1764,"change":6,"match":["Bundesliga · Rodada 17","Casa · Bochum · 2–0"]},{"date":"2023-01-29","rating":1750,"change":-14,"match":["Bundesliga · Rodada 18","Casa · Borussia Dortmund · 0–2"]},{"date":"2023-02-03","rating":1736,"change":-14,"match":["Bundesliga · Rodada 19","Fora · Augsburg · 0–1"]},{"date":"2023-02-11","rating":1748,"change":12,"match":["Bundesliga · Rodada 20","Fora · Hoffenheim · 3–1"]},{"date":"2023-02-19","rating":1742,"change":-17,"match":["Bundesliga · Rodada 21","Casa · Mainz 05 · 2–3"]},{"date":"2023-02-26","rating":1739,"change":1,"match":["Bundesliga · Rodada 22","Fora · Freiburg · 1–1"]},{"date":"2023-03-05","rating":1746,"change":7,"match":["Bundesliga · Rodada 23","Casa · Hertha BSC · 4–1"]},{"date":"2023-03-12","rating":1753,"change":10,"match":["Bundesliga · Rodada 24","Fora · Werder Bremen · 3–2"]},{"date":"2023-03-19","rating":1762,"change":17,"match":["Bundesliga · Rodada 25","Casa · Bayern München · 2–1"]},{"date":"2023-04-01","rating":1773,"change":11,"match":["Bundesliga · Rodada 26","Fora · Schalke 04 · 3–0"]},{"date":"2023-04-08","rating":1782,"change":9,"match":["Bundesliga · Rodada 27","Casa · Eintracht Frankfurt · 3–1"]},{"date":"2023-04-16","rating":1776,"change":0,"match":["Bundesliga · Rodada 28","Fora · Wolfsburg · 0–0"]},{"date":"2023-04-23","rating":1788,"change":12,"match":["Bundesliga · Rodada 29","Casa · RB Leipzig · 2–0"]},{"date":"2023-04-29","rating":1790,"change":2,"match":["Bundesliga · Rodada 30","Fora · Union Berlin · 0–0"]},{"date":"2023-05-05","rating":1772,"change":-18,"match":["Bundesliga · Rodada 31","Casa · 1. FC Köln · 1–2"]},{"date":"2023-05-14","rating":1770,"change":-2,"match":["Bundesliga · Rodada 32","Fora · VfB Stuttgart · 1–1"]},{"date":"2023-05-21","rating":1766,"change":-4,"match":["Bundesliga · Rodada 33","Casa · Borussia Mönchengladbach · 2–2"]},{"date":"2023-05-27","rating":1745,"change":-21,"match":["Bundesliga · Rodada 34","Fora · Bochum · 0–3"]},{"date":"2023-08-19","rating":1757,"change":12,"match":["Bundesliga · Rodada 1","Casa · RB Leipzig · 3–2"]},{"date":"2023-08-26","rating":1772,"change":15,"match":["Bundesliga · Rodada 2","Fora · Borussia Mönchengladbach · 3–0"]},{"date":"2023-09-02","rating":1780,"change":8,"match":["Bundesliga · Rodada 3","Casa · Darmstadt · 5–1"]},{"date":"2023-09-15","rating":1785,"change":5,"match":["Bundesliga · Rodada 4","Fora · Bayern München · 2–2"]},{"date":"2023-09-24","rating":1786,"change":7,"match":["Bundesliga · Rodada 5","Casa · FC Heidenheim · 4–1"]},{"date":"2023-09-30","rating":1798,"change":12,"match":["Bundesliga · Rodada 6","Fora · Mainz 05 · 3–0"]},{"date":"2023-10-08","rating":1791,"change":6,"match":["Bundesliga · Rodada 7","Casa · 1. FC Köln · 3–0"]},{"date":"2023-10-21","rating":1802,"change":11,"match":["Bundesliga · Rodada 8","Fora · Wolfsburg · 2–1"]},{"date":"2023-10-29","rating":1813,"change":7,"match":["Bundesliga · Rodada 9","Casa · Freiburg · 2–1"]},{"date":"2023-11-04","rating":1822,"change":9,"match":["Bundesliga · Rodada 10","Fora · Hoffenheim · 3–2"]},{"date":"2023-11-12","rating":1839,"change":8,"match":["Bundesliga · Rodada 11","Casa · Union Berlin · 4–0"]},{"date":"2023-11-25","rating":1849,"change":10,"match":["Bundesliga · Rodada 12","Fora · Werder Bremen · 3–0"]},{"date":"2023-12-03","rating":1856,"change":0,"match":["Bundesliga · Rodada 13","Casa · Borussia Dortmund · 1–1"]},{"date":"2023-12-10","rating":1855,"change":-1,"match":["Bundesliga · Rodada 14","Fora · VfB Stuttgart · 1–1"]},{"date":"2023-12-17","rating":1865,"change":9,"match":["Bundesliga · Rodada 15","Casa · Eintracht Frankfurt · 3–0"]},{"date":"2023-12-20","rating":1870,"change":5,"match":["Bundesliga · Rodada 16","Casa · Bochum · 4–0"]},{"date":"2024-01-13","rating":1876,"change":6,"match":["Bundesliga · Rodada 17","Fora · Augsburg · 1–0"]},{"date":"2024-01-20","rating":1890,"change":14,"match":["Bundesliga · Rodada 18","Fora · RB Leipzig · 3–2"]},{"date":"2024-01-27","rating":1885,"change":-5,"match":["Bundesliga · Rodada 19","Casa · Borussia Mönchengladbach · 0–0"]},{"date":"2024-02-03","rating":1891,"change":6,"match":["Bundesliga · Rodada 20","Fora · Darmstadt · 2–0"]},{"date":"2024-02-10","rating":1911,"change":20,"match":["Bundesliga · Rodada 21","Casa · Bayern München · 3–0"]},{"date":"2024-02-17","rating":1905,"change":7,"match":["Bundesliga · Rodada 22","Fora · FC Heidenheim · 2–1"]},{"date":"2024-02-23","rating":1908,"change":3,"match":["Bundesliga · Rodada 23","Casa · Mainz 05 · 2–1"]},{"date":"2024-03-03","rating":1915,"change":7,"match":["Bundesliga · Rodada 24","Fora · 1. FC Köln · 2–0"]},{"date":"2024-03-10","rating":1925,"change":4,"match":["Bundesliga · Rodada 25","Casa · Wolfsburg · 2–0"]},{"date":"2024-03-17","rating":1933,"change":8,"match":["Bundesliga · Rodada 26","Fora · Freiburg · 3–2"]},{"date":"2024-03-30","rating":1937,"change":4,"match":["Bundesliga · Rodada 27","Casa · Hoffenheim · 2–1"]},{"date":"2024-04-06","rating":1944,"change":7,"match":["Bundesliga · Rodada 28","Fora · Union Berlin · 1–0"]},{"date":"2024-04-14","rating":1945,"change":5,"match":["Bundesliga · Rodada 29","Casa · Werder Bremen · 5–0"]},{"date":"2024-04-21","rating":1958,"change":2,"match":["Bundesliga · Rodada 30","Fora · Borussia Dortmund · 1–1"]},{"date":"2024-04-27","rating":1953,"change":-5,"match":["Bundesliga · Rodada 31","Casa · VfB Stuttgart · 2–2"]},{"date":"2024-05-05","rating":1972,"change":13,"match":["Bundesliga · Rodada 32","Fora · Eintracht Frankfurt · 5–1"]},{"date":"2024-05-12","rating":1985,"change":9,"match":["Bundesliga · Rodada 33","Fora · Bochum · 5–0"]},{"date":"2024-05-18","rating":1987,"change":2,"match":["Bundesliga · Rodada 34","Casa · Augsburg · 2–1"]},{"date":"2024-08-23","rating":1988,"change":6,"match":["Bundesliga · Rodada 1","Fora · Borussia Mönchengladbach · 3–2"]},{"date":"2024-08-31","rating":1973,"change":-15,"match":["Bundesliga · Rodada 2","Casa · RB Leipzig · 2–3"]},{"date":"2024-09-14","rating":1981,"change":8,"match":["Bundesliga · Rodada 3","Fora · Hoffenheim · 4–1"]},{"date":"2024-09-19","rating":1985,"change":6,"match":["Champions League · Rodada 1","Fora · Feyenoord · 4–0"]},{"date":"2024-09-22","rating":1983,"change":3,"match":["Bundesliga · Rodada 4","Casa · Wolfsburg · 4–3"]},{"date":"2024-09-28","rating":1986,"change":3,"match":["Bundesliga · Rodada 5","Fora · Bayern München · 1–1"]},{"date":"2024-10-01","rating":1995,"change":9,"match":["Champions League · Rodada 2","Casa · Milan · 1–0"]},{"date":"2024-10-05","rating":1973,"change":-6,"match":["Bundesliga · Rodada 6","Casa · Holstein Kiel · 2–2"]},{"date":"2024-10-19","rating":1978,"change":5,"match":["Bundesliga · Rodada 7","Casa · Eintracht Frankfurt · 2–1"]},{"date":"2024-10-23","rating":1977,"change":-5,"match":["Champions League · Rodada 3","Fora · Brest · 1–1"]},{"date":"2024-10-26","rating":1961,"change":-4,"match":["Bundesliga · Rodada 8","Fora · Werder Bremen · 2–2"]},{"date":"2024-11-01","rating":1957,"change":-4,"match":["Bundesliga · Rodada 9","Casa · VfB Stuttgart · 0–0"]},{"date":"2024-11-05","rating":1942,"change":-15,"match":["Champions League · Rodada 4","Fora · Liverpool · 0–4"]},{"date":"2024-11-09","rating":1931,"change":-6,"match":["Bundesliga · Rodada 10","Fora · Bochum · 1–1"]},{"date":"2024-11-23","rating":1936,"change":5,"match":["Bundesliga · Rodada 11","Casa · FC Heidenheim · 5–2"]},{"date":"2024-11-26","rating":1942,"change":4,"match":["Champions League · Rodada 5","Casa · Salzburg · 5–0"]},{"date":"2024-11-30","rating":1949,"change":7,"match":["Bundesliga · Rodada 12","Fora · Union Berlin · 2–1"]},{"date":"2024-12-07","rating":1951,"change":2,"match":["Bundesliga · Rodada 13","Casa · St. Pauli · 2–1"]},{"date":"2024-12-10","rating":1969,"change":18,"match":["Champions League · Rodada 6","Casa · Inter · 1–0"]},{"date":"2024-12-14","rating":1962,"change":5,"match":["Bundesliga · Rodada 14","Fora · Augsburg · 2–0"]},{"date":"2024-12-21","rating":1968,"change":6,"match":["Bundesliga · Rodada 15","Casa · Freiburg · 5–1"]},{"date":"2025-01-10","rating":1979,"change":11,"match":["Bundesliga · Rodada 16","Fora · Borussia Dortmund · 3–2"]},{"date":"2025-01-14","rating":1983,"change":4,"match":["Bundesliga · Rodada 17","Casa · Mainz 05 · 1–0"]},{"date":"2025-01-18","rating":1987,"change":4,"match":["Bundesliga · Rodada 18","Casa · Borussia Mönchengladbach · 3–1"]},{"date":"2025-01-21","rating":1965,"change":-15,"match":["Champions League · Rodada 7","Fora · Atlético Madrid · 1–2"]},{"date":"2025-01-25","rating":1970,"change":-2,"match":["Bundesliga · Rodada 19","Fora · RB Leipzig · 2–2"]},{"date":"2025-01-29","rating":1973,"change":3,"match":["Champions League · Rodada 8","Casa · Sparta Prague · 2–0"]},{"date":"2025-02-02","rating":1970,"change":3,"match":["Bundesliga · Rodada 20","Casa · Hoffenheim · 3–1"]},{"date":"2025-02-08","rating":1966,"change":-4,"match":["Bundesliga · Rodada 21","Fora · Wolfsburg · 0–0"]},{"date":"2025-02-15","rating":1978,"change":-1,"match":["Bundesliga · Rodada 22","Casa · Bayern München · 0–0"]},{"date":"2025-02-22","rating":1982,"change":5,"match":["Bundesliga · Rodada 23","Fora · Holstein Kiel · 2–0"]},{"date":"2025-03-01","rating":1993,"change":11,"match":["Bundesliga · Rodada 24","Fora · Eintracht Frankfurt · 4–1"]},{"date":"2025-03-05","rating":1980,"change":-12,"match":["Champions League · Oitavas de final","Fora · Bayern München · 0–3"]},{"date":"2025-03-08","rating":1956,"change":-24,"match":["Bundesliga · Rodada 25","Casa · Werder Bremen · 0–2"]},{"date":"2025-03-11","rating":1941,"change":-15,"match":["Champions League · Oitavas de final","Casa · Bayern München · 0–2"]},{"date":"2025-03-16","rating":1957,"change":8,"match":["Bundesliga · Rodada 26","Fora · VfB Stuttgart · 4–3"]},{"date":"2025-03-28","rating":1960,"change":3,"match":["Bundesliga · Rodada 27","Casa · Bochum · 3–1"]},{"date":"2025-04-05","rating":1964,"change":4,"match":["Bundesliga · Rodada 28","Fora · FC Heidenheim · 1–0"]},{"date":"2025-04-12","rating":1947,"change":-6,"match":["Bundesliga · Rodada 29","Casa · Union Berlin · 0–0"]},{"date":"2025-04-20","rating":1954,"change":-5,"match":["Bundesliga · Rodada 30","Fora · St. Pauli · 1–1"]},{"date":"2025-04-26","rating":1959,"change":5,"match":["Bundesliga · Rodada 31","Casa · Augsburg · 2–0"]},{"date":"2025-05-04","rating":1956,"change":-3,"match":["Bundesliga · Rodada 32","Fora · Freiburg · 2–2"]},{"date":"2025-05-11","rating":1937,"change":-19,"match":["Bundesliga · Rodada 33","Casa · Borussia Dortmund · 2–4"]},{"date":"2025-05-17","rating":1934,"change":-3,"match":["Bundesliga · Rodada 34","Fora · Mainz 05 · 2–2"]},{"date":"2025-08-23","rating":1915,"change":-19,"match":["Bundesliga · Rodada 1","Casa · Hoffenheim · 1–2"]},{"date":"2025-08-30","rating":1912,"change":-3,"match":["Bundesliga · Rodada 2","Fora · Werder Bremen · 3–3"]},{"date":"2025-09-12","rating":1919,"change":7,"match":["Bundesliga · Rodada 3","Casa · Eintracht Frankfurt · 3–1"]},{"date":"2025-09-18","rating":1920,"change":-5,"match":["Champions League · Rodada 1","Fora · FC København · 2–2"]},{"date":"2025-09-21","rating":1915,"change":-5,"match":["Bundesliga · Rodada 4","Casa · Borussia Mönchengladbach · 1–1"]},{"date":"2025-09-27","rating":1921,"change":6,"match":["Bundesliga · Rodada 5","Fora · St. Pauli · 2–1"]},{"date":"2025-10-01","rating":1915,"change":-6,"match":["Champions League · Rodada 2","Casa · PSV Eindhoven · 1–1"]},{"date":"2025-10-04","rating":1920,"change":5,"match":["Bundesliga · Rodada 6","Casa · Union Berlin · 2–0"]},{"date":"2025-10-18","rating":1927,"change":7,"match":["Bundesliga · Rodada 7","Fora · Mainz 05 · 4–3"]},{"date":"2025-10-21","rating":1903,"change":-24,"match":["Champions League · Rodada 3","Casa · Paris Saint-Germain · 2–7"]},{"date":"2025-10-26","rating":1903,"change":6,"match":["Bundesliga · Rodada 8","Casa · Freiburg · 2–0"]},{"date":"2025-11-01","rating":1895,"change":-8,"match":["Bundesliga · Rodada 9","Fora · Bayern München · 0–3"]},{"date":"2025-11-05","rating":1920,"change":19,"match":["Champions League · Rodada 4","Fora · Benfica · 1–0"]},{"date":"2025-11-08","rating":1924,"change":4,"match":["Bundesliga · Rodada 10","Casa · FC Heidenheim · 6–0"]},{"date":"2025-11-22","rating":1932,"change":8,"match":["Bundesliga · Rodada 11","Fora · Wolfsburg · 3–1"]},{"date":"2025-11-25","rating":1971,"change":33,"match":["Champions League · Rodada 5","Fora · Manchester City · 2–0"]},{"date":"2025-11-29","rating":1940,"change":-14,"match":["Bundesliga · Rodada 12","Casa · Borussia Dortmund · 1–2"]},{"date":"2025-12-06","rating":1919,"change":-21,"match":["Bundesliga · Rodada 13","Fora · Augsburg · 0–2"]},{"date":"2025-12-10","rating":1917,"change":-3,"match":["Champions League · Rodada 6","Casa · Newcastle United · 2–2"]},{"date":"2025-12-13","rating":1921,"change":4,"match":["Bundesliga · Rodada 14","Casa · 1. FC Köln · 2–0"]},{"date":"2025-12-20","rating":1934,"change":13,"match":["Bundesliga · Rodada 15","Fora · RB Leipzig · 3–1"]},{"date":"2026-01-10","rating":1910,"change":-24,"match":["Bundesliga · Rodada 16","Casa · VfB Stuttgart · 1–4"]},{"date":"2026-01-17","rating":1895,"change":-15,"match":["Bundesliga · Rodada 18","Fora · Hoffenheim · 0–1"]},{"date":"2026-01-20","rating":1864,"change":-22,"match":["Champions League · Rodada 7","Fora · Olympiacos · 0–2"]},{"date":"2026-01-24","rating":1868,"change":4,"match":["Bundesliga · Rodada 19","Casa · Werder Bremen · 1–0"]},{"date":"2026-01-28","rating":1876,"change":16,"match":["Champions League · Rodada 8","Casa · Villarreal · 3–0"]},{"date":"2026-01-31","rating":1880,"change":11,"match":["Bundesliga · Rodada 20","Fora · Eintracht Frankfurt · 3–1"]},{"date":"2026-02-07","rating":1877,"change":-3,"match":["Bundesliga · Rodada 21","Fora · Borussia Mönchengladbach · 1–1"]},{"date":"2026-02-14","rating":1881,"change":4,"match":["Bundesliga · Rodada 22","Casa · St. Pauli · 4–0"]},{"date":"2026-02-18","rating":1892,"change":6,"match":["Champions League · playoff","Fora · Olympiacos · 2–0"]},{"date":"2026-02-21","rating":1876,"change":-16,"match":["Bundesliga · Rodada 23","Fora · Union Berlin · 0–1"]},{"date":"2026-02-24","rating":1870,"change":-6,"match":["Champions League · playoff","Casa · Olympiacos · 0–0"]},{"date":"2026-02-28","rating":1856,"change":-4,"match":["Bundesliga · Rodada 24","Casa · Mainz 05 · 1–1"]},{"date":"2026-03-04","rating":1862,"change":6,"match":["Bundesliga · Rodada 17","Fora · Hamburger SV · 1–0"]},{"date":"2026-03-07","rating":1861,"change":-1,"match":["Bundesliga · Rodada 25","Fora · Freiburg · 3–3"]},{"date":"2026-03-11","rating":1874,"change":7,"match":["Champions League · Oitavas de final","Casa · Arsenal · 1–1"]},{"date":"2026-03-14","rating":1876,"change":2,"match":["Bundesliga · Rodada 26","Casa · Bayern München · 1–1"]},{"date":"2026-03-17","rating":1870,"change":-6,"match":["Champions League · Oitavas de final","Fora · Arsenal · 0–2"]},{"date":"2026-03-21","rating":1867,"change":-5,"match":["Bundesliga · Rodada 27","Fora · FC Heidenheim · 3–3"]},{"date":"2026-04-04","rating":1872,"change":5,"match":["Bundesliga · Rodada 28","Casa · Wolfsburg · 6–3"]},{"date":"2026-04-11","rating":1893,"change":14,"match":["Bundesliga · Rodada 29","Fora · Borussia Dortmund · 1–0"]},{"date":"2026-04-18","rating":1878,"change":-19,"match":["Bundesliga · Rodada 30","Casa · Augsburg · 1–2"]},{"date":"2026-04-25","rating":1884,"change":6,"match":["Bundesliga · Rodada 31","Fora · 1. FC Köln · 2–1"]},{"date":"2026-05-02","rating":1889,"change":11,"match":["Bundesliga · Rodada 32","Casa · RB Leipzig · 4–1"]},{"date":"2026-05-09","rating":1874,"change":-14,"match":["Bundesliga · Rodada 33","Fora · VfB Stuttgart · 1–3"]},{"date":"2026-05-16","rating":1868,"change":-6,"match":["Bundesliga · Rodada 34","Casa · Hamburger SV · 1–1"]},{"date":"2026-08-29","rating":1852,"change":-16,"match":["Bundesliga · Rodada 1","Fora · Elversberg · 2–3"]},{"date":"2026-09-05","rating":1858,"change":6,"match":["Bundesliga · Rodada 2","Casa · Union Berlin · 4–0"]},{"date":"2026-09-12","rating":1851,"change":-3,"match":["Bundesliga · Rodada 3","Fora · Augsburg · 2–2"]},{"date":"2026-09-20","rating":1860,"change":9,"match":["Bundesliga · Rodada 4","Casa · RB Leipzig · 2–0"]},{"date":"2026-10-10","rating":1869,"change":9,"match":["Bundesliga · Rodada 5","Fora · Mainz 05 · 4–3"]},{"date":"2026-10-18","rating":1875,"change":6,"match":["Bundesliga · Rodada 6","Casa · Freiburg · 2–1"]},{"date":"2026-10-25","rating":1852,"change":-20,"match":["Bundesliga · Rodada 7","Fora · Hoffenheim · 0–3"]},{"date":"2026-10-31","rating":1832,"change":-20,"match":["Bundesliga · Rodada 8","Casa · VfB Stuttgart · 2–4"]},{"date":"2026-11-08","rating":1845,"change":6,"match":["Bundesliga · Rodada 9","Fora · 1. FC Köln · 2–1"]},{"date":"2026-11-21","rating":1851,"change":6,"match":["Bundesliga · Rodada 10","Casa · Paderborn · 4–0"]},{"date":"2026-11-29","rating":1861,"change":16,"match":["Bundesliga · Rodada 11","Fora · Borussia Dortmund · 2–1"]},{"date":"2026-12-05","rating":1865,"change":4,"match":["Bundesliga · Rodada 12","Casa · Borussia Mönchengladbach · 3–1"]},{"date":"2026-12-13","rating":1876,"change":10,"match":["Bundesliga · Rodada 13","Fora · Werder Bremen · 3–0"]},{"date":"2026-12-19","rating":1883,"change":7,"match":["Bundesliga · Rodada 14","Casa · Eintracht Frankfurt · 4–1"]},{"date":"2026-12-26","rating":1883,"change":null}]}</script>
+<script>
+  (function () {
+    var data = JSON.parse(document.getElementById("club-data").textContent);
+    var box = document.getElementById("club-chart");
+    var pts = data.points, days = pts.map(function (p) { return HubCharts.day(p.date); });
+    var chart, svg, tip, cross, dot, g, drawnWidth = 0;
+    function draw() {
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      chart = HubCharts.lineChart({
+        series: [{ name: "", slot: 1, points: pts.map(function (p, i) { return [days[i], p.rating]; }) }],
+        labels: false,
+        width: width,
+        height: width < 600 ? 240 : 320,
+        aria: "Rating do time depois de cada jogo, desde 2019",
+      });
+      box.innerHTML = chart.svg + '<div class="evo-tip" hidden></div>';
+      svg = box.querySelector("svg"); tip = box.querySelector(".evo-tip");
+      cross = svg.querySelector(".cross"); dot = svg.querySelector(".dot"); g = chart.geom;
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        tip.hidden = true;
+        cross.setAttribute("visibility", "hidden");
+        dot.setAttribute("visibility", "hidden");
+      });
+    }
+    var months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+    function esc(t) {
+      return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function hover(e) {
+      var rect = svg.getBoundingClientRect();
+      var sx = (e.clientX - rect.left) * g.width / rect.width;
+      var i = HubCharts.nearest(days, g.dayAt(sx)), p = pts[i];
+      if (i < 0) return;
+      var x = g.x(days[i]), y = g.y(p.rating);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible");
+      var change = p.change === null ? "" : ' <span class="' + (p.change > 0 ? "up" : p.change < 0 ? "down" : "") + '">(' +
+        (p.change > 0 ? "+" : p.change < 0 ? "−" : "") + Math.abs(p.change) + ")</span>";
+      tip.innerHTML = "<strong>" + (p.match ? when(p.date) : "Hoje") + "</strong>" +
+        (p.match ? esc(p.match[0]) + "<br>" + esc(p.match[1]) + "<br>" : "") + "Rating " + p.rating + change;
+      tip.hidden = false;
+      var wrap = box.getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    draw();
+    window.addEventListener("resize", draw);
+  })();
+</script>
+
+</body>
+</html>

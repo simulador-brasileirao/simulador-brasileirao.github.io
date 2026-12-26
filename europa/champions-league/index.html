@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Champions League 2026-27: chances de cada clube, tabelas e jogos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Champions League 2026-27 · Futebol europeu">
+<meta property="og:description" content="Champions League 2026-27: chances de cada clube, tabelas e jogos.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/champions-league/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Champions League 2026-27 · Futebol europeu">
+<meta name="twitter:description" content="Champions League 2026-27: chances de cada clube, tabelas e jogos.">
+<title>Champions League 2026-27 · Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Cup page: on top of the simulator's and the hub's styles. */
+  .cup .top { align-items: flex-start; }
+  .cup .back { font-weight: 600; text-decoration: none; }
+  .cup-table { max-width: 900px; }
+  .cup-table td.club { font-weight: 600; white-space: normal; }
+  .cup-table td.cp { font-variant-numeric: tabular-nums; }
+  .cup-table td.cp.cp-hi { font-weight: 600; }
+  .cup-table td.cp.cp-zero { color: var(--ink-3); }
+  .cup-table .few { color: var(--ink-3); font-weight: 400; }
+  .cup-champion strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .cup-round { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .cup-tie { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+  .cup-tie .tie-when { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .cup-tie table { width: 100%; border-collapse: collapse; }
+  .cup-tie td { padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .cup-tie td.tie-club { font-weight: 600; text-align: left; white-space: normal; padding-right: 8px; }
+  .cup-tie td.tie-g { width: 2em; text-align: center; }
+  .cup-tie td.tie-ch { width: 3.5em; text-align: right; color: var(--ink-2); }
+  .cup-tie tr.tie-won td { color: var(--up); }
+  .cup-tie tr.tie-lost td.tie-club { color: var(--ink-3); font-weight: 500; }
+  .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
+  .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
+  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup-games td.l { white-space: normal; }
+  .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .cup-group h3 { margin-top: 0; }
+  .cup-group table { width: 100%; }
+  .cup-group td.club { font-weight: 600; white-space: normal; }
+  .cup-group tr.grp-in td.grp-pos { color: var(--up); font-weight: 600; }
+  .cup-group details { margin-top: 6px; }
+  .cup-group summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .cup-games { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .cup-games td { padding: 4px 2px; border-top: 1px solid var(--line); vertical-align: top; }
+  .cup-games td.g-date { color: var(--ink-3); white-space: nowrap; }
+  .cup-games td.g-score { text-align: center; white-space: nowrap; font-weight: 600; }
+  .cup-games td.g-ch { white-space: nowrap; color: var(--ink-2); text-align: right; }
+  .cup-games .g-before { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cup-games .g-before strong { color: var(--ink-2); }
+  #cup-hist-wrap { max-width: 900px; }
+  #cup-hist-stage .evo-chip { cursor: pointer; }
+  .cup-hist-more { margin-top: 8px; }
+  .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
+  #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .cup-table .where { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
+  @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
+    .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
+    .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
+    .cup-table th { font-size: 10px; letter-spacing: 0; }
+    .cup-group .wdl { display: none; }
+    .cup-games td.g-ch .fx-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub cup">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/europa/">← Futebol europeu</a>
+      <h1>Champions League 2026-27</h1>
+      <p class="meta">108 de 144 jogos disputados. Atualizado em 26 dez 2026.</p>
+      
+    </div>
+  </header>
+  <section class="panel hub-comp"><h2>Chances</h2><p class="note tour-hint" hidden>Escolha resultados nos jogos desta página: as chances são simuladas de novo na hora, e o link guarda as suas escolhas.</p><div class="scroll"><table class="hub-table cup-table"><thead><tr><th class="l">Clube</th><th class="c-rating">Rating</th><th class="cp">Título</th><th class="cp">Final</th><th class="cp">Semi</th><th class="cp c-next">Quartas</th><th class="cp">Oitavas</th><th class="cp c-next">8 primeiros</th><th class="cp c-next">24 primeiros</th></tr></thead><tbody><tr><td class="l club"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a><span class="where">Espanha</span></td><td class="c-rating">2176</td><td class="cp" data-chance="champion" data-club="8634">21%</td><td class="cp" data-chance="final" data-club="8634">35%</td><td class="cp cp-hi" data-chance="semi" data-club="8634">54%</td><td class="cp c-next cp-hi" data-chance="quarter" data-club="8634">78%</td><td class="cp cp-hi" data-chance="last16" data-club="8634">>99%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="8634">99%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8634">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a><span class="where">Espanha</span></td><td class="c-rating">2137</td><td class="cp" data-chance="champion" data-club="8633">15%</td><td class="cp" data-chance="final" data-club="8633">28%</td><td class="cp" data-chance="semi" data-club="8633">48%</td><td class="cp c-next cp-hi" data-chance="quarter" data-club="8633">73%</td><td class="cp cp-hi" data-chance="last16" data-club="8633">100%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="8633">100%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8633">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a><span class="where">França</span></td><td class="c-rating">2182</td><td class="cp" data-chance="champion" data-club="9847">14%</td><td class="cp" data-chance="final" data-club="9847">26%</td><td class="cp" data-chance="semi" data-club="9847">46%</td><td class="cp c-next cp-hi" data-chance="quarter" data-club="9847">73%</td><td class="cp cp-hi" data-chance="last16" data-club="9847">99%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="9847">96%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9847">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a><span class="where">Inglaterra</span></td><td class="c-rating">2167</td><td class="cp" data-chance="champion" data-club="9825">12%</td><td class="cp" data-chance="final" data-club="9825">22%</td><td class="cp" data-chance="semi" data-club="9825">39%</td><td class="cp c-next cp-hi" data-chance="quarter" data-club="9825">65%</td><td class="cp cp-hi" data-chance="last16" data-club="9825">93%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="9825">68%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9825">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a><span class="where">Inglaterra</span></td><td class="c-rating">2046</td><td class="cp" data-chance="champion" data-club="8456">6%</td><td class="cp" data-chance="final" data-club="8456">12%</td><td class="cp" data-chance="semi" data-club="8456">24%</td><td class="cp c-next" data-chance="quarter" data-club="8456">47%</td><td class="cp cp-hi" data-chance="last16" data-club="8456">81%</td><td class="cp c-next" data-chance="top8" data-club="8456">36%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8456">>99%</td></tr><tr><td class="l club"><a href="/europa/clubes/como-10171.html">Como</a><span class="where">Itália</span></td><td class="c-rating">1833</td><td class="cp" data-chance="champion" data-club="10171">5%</td><td class="cp" data-chance="final" data-club="10171">11%</td><td class="cp" data-chance="semi" data-club="10171">23%</td><td class="cp c-next" data-chance="quarter" data-club="10171">50%</td><td class="cp cp-hi" data-chance="last16" data-club="10171">88%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="10171">62%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="10171">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a><span class="where">Inglaterra</span></td><td class="c-rating">1957</td><td class="cp" data-chance="champion" data-club="8650">4%</td><td class="cp" data-chance="final" data-club="8650">10%</td><td class="cp" data-chance="semi" data-club="8650">23%</td><td class="cp c-next" data-chance="quarter" data-club="8650">49%</td><td class="cp cp-hi" data-chance="last16" data-club="8650">89%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="8650">69%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8650">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a><span class="where">Inglaterra</span></td><td class="c-rating">1917</td><td class="cp" data-chance="champion" data-club="10252">4%</td><td class="cp" data-chance="final" data-club="10252">9%</td><td class="cp" data-chance="semi" data-club="10252">20%</td><td class="cp c-next" data-chance="quarter" data-club="10252">42%</td><td class="cp cp-hi" data-chance="last16" data-club="10252">78%</td><td class="cp c-next" data-chance="top8" data-club="10252">36%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="10252">>99%</td></tr><tr><td class="l club"><a href="/europa/clubes/inter-8636.html">Inter</a><span class="where">Itália</span></td><td class="c-rating">1999</td><td class="cp" data-chance="champion" data-club="8636">3%</td><td class="cp" data-chance="final" data-club="8636">7%</td><td class="cp" data-chance="semi" data-club="8636">16%</td><td class="cp c-next" data-chance="quarter" data-club="8636">36%</td><td class="cp cp-hi" data-chance="last16" data-club="8636">75%</td><td class="cp c-next" data-chance="top8" data-club="8636">36%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8636">99%</td></tr><tr><td class="l club"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a><span class="where">Alemanha</span></td><td class="c-rating">2105</td><td class="cp" data-chance="champion" data-club="9823">3%</td><td class="cp" data-chance="final" data-club="9823">7%</td><td class="cp" data-chance="semi" data-club="9823">13%</td><td class="cp c-next" data-chance="quarter" data-club="9823">29%</td><td class="cp cp-hi" data-chance="last16" data-club="9823">62%</td><td class="cp c-next" data-chance="top8" data-club="9823">7%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9823">88%</td></tr><tr><td class="l club"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a><span class="where">Portugal</span></td><td class="c-rating">1925</td><td class="cp" data-chance="champion" data-club="9773">2%</td><td class="cp" data-chance="final" data-club="9773">6%</td><td class="cp" data-chance="semi" data-club="9773">13%</td><td class="cp c-next" data-chance="quarter" data-club="9773">32%</td><td class="cp cp-hi" data-chance="last16" data-club="9773">69%</td><td class="cp c-next" data-chance="top8" data-club="9773">25%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9773">96%</td></tr><tr><td class="l club"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a><span class="where">Portugal</span></td><td class="c-rating">1907</td><td class="cp" data-chance="champion" data-club="9768">2%</td><td class="cp" data-chance="final" data-club="9768">5%</td><td class="cp" data-chance="semi" data-club="9768">12%</td><td class="cp c-next" data-chance="quarter" data-club="9768">28%</td><td class="cp cp-hi" data-chance="last16" data-club="9768">64%</td><td class="cp c-next" data-chance="top8" data-club="9768">16%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9768">>99%</td></tr><tr><td class="l club"><a href="/europa/clubes/roma-8686.html">Roma</a><span class="where">Itália</span></td><td class="c-rating">1839</td><td class="cp" data-chance="champion" data-club="8686">2%</td><td class="cp" data-chance="final" data-club="8686">4%</td><td class="cp" data-chance="semi" data-club="8686">8%</td><td class="cp c-next" data-chance="quarter" data-club="8686">17%</td><td class="cp" data-chance="last16" data-club="8686">41%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8686">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8686">68%</td></tr><tr><td class="l club"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a><span class="where">Espanha</span></td><td class="c-rating">1921</td><td class="cp" data-chance="champion" data-club="9906">2%</td><td class="cp" data-chance="final" data-club="9906">4%</td><td class="cp" data-chance="semi" data-club="9906">10%</td><td class="cp c-next" data-chance="quarter" data-club="9906">23%</td><td class="cp cp-hi" data-chance="last16" data-club="9906">56%</td><td class="cp c-next" data-chance="top8" data-club="9906">3%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9906">90%</td></tr><tr><td class="l club"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a><span class="where">Alemanha</span></td><td class="c-rating">1930</td><td class="cp" data-chance="champion" data-club="9789">2%</td><td class="cp" data-chance="final" data-club="9789">5%</td><td class="cp" data-chance="semi" data-club="9789">15%</td><td class="cp c-next" data-chance="quarter" data-club="9789">41%</td><td class="cp cp-hi" data-chance="last16" data-club="9789">89%</td><td class="cp c-next cp-hi" data-chance="top8" data-club="9789">76%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9789">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a><span class="where">Espanha</span></td><td class="c-rating">1833</td><td class="cp" data-chance="champion" data-club="8603">1%</td><td class="cp" data-chance="final" data-club="8603">2%</td><td class="cp" data-chance="semi" data-club="8603">7%</td><td class="cp c-next" data-chance="quarter" data-club="8603">24%</td><td class="cp cp-hi" data-chance="last16" data-club="8603">68%</td><td class="cp c-next" data-chance="top8" data-club="8603">40%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8603">100%</td></tr><tr><td class="l club"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a><span class="where">Espanha</span></td><td class="c-rating">1807</td><td class="cp" data-chance="champion" data-club="10205">1%</td><td class="cp" data-chance="final" data-club="10205">2%</td><td class="cp" data-chance="semi" data-club="10205">4%</td><td class="cp c-next" data-chance="quarter" data-club="10205">14%</td><td class="cp" data-chance="last16" data-club="10205">44%</td><td class="cp c-next" data-chance="top8" data-club="10205">8%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="10205">85%</td></tr><tr><td class="l club"><a href="/europa/clubes/napoli-9875.html">Napoli</a><span class="where">Itália</span></td><td class="c-rating">1789</td><td class="cp" data-chance="champion" data-club="9875"><1%</td><td class="cp" data-chance="final" data-club="9875">1%</td><td class="cp" data-chance="semi" data-club="9875">3%</td><td class="cp c-next" data-chance="quarter" data-club="9875">9%</td><td class="cp" data-chance="last16" data-club="9875">32%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="9875">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="9875">75%</td></tr><tr><td class="l club"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a><span class="where">Inglaterra</span></td><td class="c-rating">1776</td><td class="cp" data-chance="champion" data-club="10260"><1%</td><td class="cp" data-chance="final" data-club="10260">1%</td><td class="cp" data-chance="semi" data-club="10260">3%</td><td class="cp c-next" data-chance="quarter" data-club="10260">9%</td><td class="cp" data-chance="last16" data-club="10260">29%</td><td class="cp c-next" data-chance="top8" data-club="10260">1%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="10260">62%</td></tr><tr><td class="l club"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a><span class="where"></span></td><td class="c-rating">1621</td><td class="cp" data-chance="champion" data-club="8342"><1%</td><td class="cp" data-chance="final" data-club="8342">1%</td><td class="cp" data-chance="semi" data-club="8342">3%</td><td class="cp c-next" data-chance="quarter" data-club="8342">12%</td><td class="cp" data-chance="last16" data-club="8342">43%</td><td class="cp c-next" data-chance="top8" data-club="8342">11%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8342">89%</td></tr><tr><td class="l club"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a><span class="where">Alemanha</span></td><td class="c-rating">1779</td><td class="cp" data-chance="champion" data-club="178475"><1%</td><td class="cp" data-chance="final" data-club="178475">1%</td><td class="cp" data-chance="semi" data-club="178475">3%</td><td class="cp c-next" data-chance="quarter" data-club="178475">9%</td><td class="cp" data-chance="last16" data-club="178475">30%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="178475">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="178475">70%</td></tr><tr><td class="l club"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a><span class="where"></span></td><td class="c-rating">1544</td><td class="cp" data-chance="champion" data-club="8637"><1%</td><td class="cp" data-chance="final" data-club="8637">1%</td><td class="cp" data-chance="semi" data-club="8637">4%</td><td class="cp c-next" data-chance="quarter" data-club="8637">12%</td><td class="cp" data-chance="last16" data-club="8637">46%</td><td class="cp c-next" data-chance="top8" data-club="8637">8%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8637">97%</td></tr><tr><td class="l club"><a href="/europa/clubes/lille-8639.html">Lille</a><span class="where">França</span></td><td class="c-rating">1789</td><td class="cp" data-chance="champion" data-club="8639"><1%</td><td class="cp" data-chance="final" data-club="8639">1%</td><td class="cp" data-chance="semi" data-club="8639">3%</td><td class="cp c-next" data-chance="quarter" data-club="8639">8%</td><td class="cp" data-chance="last16" data-club="8639">26%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8639">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8639">73%</td></tr><tr><td class="l club"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a><span class="where"></span></td><td class="c-rating">1534</td><td class="cp" data-chance="champion" data-club="9728"><1%</td><td class="cp" data-chance="final" data-club="9728"><1%</td><td class="cp" data-chance="semi" data-club="9728">1%</td><td class="cp c-next" data-chance="quarter" data-club="9728">4%</td><td class="cp" data-chance="last16" data-club="9728">14%</td><td class="cp c-next" data-chance="top8" data-club="9728"><1%</td><td class="cp c-next" data-chance="top24" data-club="9728">40%</td></tr><tr><td class="l club"><a href="/europa/clubes/viking-8478.html">Viking</a><span class="where"></span></td><td class="c-rating">1489</td><td class="cp" data-chance="champion" data-club="8478"><1%</td><td class="cp" data-chance="final" data-club="8478"><1%</td><td class="cp" data-chance="semi" data-club="8478">1%</td><td class="cp c-next" data-chance="quarter" data-club="8478">4%</td><td class="cp" data-chance="last16" data-club="8478">17%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8478">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8478">58%</td></tr><tr><td class="l club"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a><span class="where">Alemanha</span></td><td class="c-rating">1708</td><td class="cp" data-chance="champion" data-club="10269"><1%</td><td class="cp" data-chance="final" data-club="10269"><1%</td><td class="cp" data-chance="semi" data-club="10269">1%</td><td class="cp c-next" data-chance="quarter" data-club="10269">5%</td><td class="cp" data-chance="last16" data-club="10269">21%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="10269">–</td><td class="cp c-next cp-hi" data-chance="top24" data-club="10269">62%</td></tr><tr><td class="l club"><a href="/europa/clubes/lens-8588.html">Lens</a><span class="where">França</span></td><td class="c-rating">1736</td><td class="cp" data-chance="champion" data-club="8588"><1%</td><td class="cp" data-chance="final" data-club="8588"><1%</td><td class="cp" data-chance="semi" data-club="8588"><1%</td><td class="cp c-next" data-chance="quarter" data-club="8588">1%</td><td class="cp" data-chance="last16" data-club="8588">3%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8588">–</td><td class="cp c-next" data-chance="top24" data-club="8588">8%</td></tr><tr><td class="l club"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a><span class="where"></span></td><td class="c-rating">1514</td><td class="cp" data-chance="champion" data-club="8695"><1%</td><td class="cp" data-chance="final" data-club="8695"><1%</td><td class="cp" data-chance="semi" data-club="8695">1%</td><td class="cp c-next" data-chance="quarter" data-club="8695">4%</td><td class="cp" data-chance="last16" data-club="8695">19%</td><td class="cp c-next" data-chance="top8" data-club="8695">2%</td><td class="cp c-next cp-hi" data-chance="top24" data-club="8695">62%</td></tr><tr><td class="l club"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a><span class="where"></span></td><td class="c-rating">1600</td><td class="cp" data-chance="champion" data-club="8640"><1%</td><td class="cp" data-chance="final" data-club="8640"><1%</td><td class="cp" data-chance="semi" data-club="8640"><1%</td><td class="cp c-next" data-chance="quarter" data-club="8640">1%</td><td class="cp" data-chance="last16" data-club="8640">5%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8640">–</td><td class="cp c-next" data-chance="top24" data-club="8640">17%</td></tr><tr><td class="l club"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a><span class="where"></span></td><td class="c-rating">1421</td><td class="cp" data-chance="champion" data-club="7787"><1%</td><td class="cp" data-chance="final" data-club="7787"><1%</td><td class="cp" data-chance="semi" data-club="7787"><1%</td><td class="cp c-next" data-chance="quarter" data-club="7787"><1%</td><td class="cp" data-chance="last16" data-club="7787">1%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="7787">–</td><td class="cp c-next" data-chance="top24" data-club="7787">3%</td></tr><tr><td class="l club"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a><span class="where"></span></td><td class="c-rating">1364</td><td class="cp" data-chance="champion" data-club="8563"><1%</td><td class="cp" data-chance="final" data-club="8563"><1%</td><td class="cp" data-chance="semi" data-club="8563"><1%</td><td class="cp c-next" data-chance="quarter" data-club="8563"><1%</td><td class="cp" data-chance="last16" data-club="8563">1%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8563">–</td><td class="cp c-next" data-chance="top24" data-club="8563">3%</td></tr><tr><td class="l club"><a href="/europa/clubes/lask-9977.html">LASK</a><span class="where"></span></td><td class="c-rating">1466</td><td class="cp cp-zero" data-chance="champion" data-club="9977">–</td><td class="cp" data-chance="final" data-club="9977"><1%</td><td class="cp" data-chance="semi" data-club="9977"><1%</td><td class="cp c-next" data-chance="quarter" data-club="9977">1%</td><td class="cp" data-chance="last16" data-club="9977">7%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="9977">–</td><td class="cp c-next" data-chance="top24" data-club="9977">26%</td></tr><tr><td class="l club"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a><span class="where"></span></td><td class="c-rating">1620</td><td class="cp cp-zero" data-chance="champion" data-club="8402">–</td><td class="cp" data-chance="final" data-club="8402"><1%</td><td class="cp" data-chance="semi" data-club="8402"><1%</td><td class="cp c-next" data-chance="quarter" data-club="8402">1%</td><td class="cp" data-chance="last16" data-club="8402">7%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="8402">–</td><td class="cp c-next" data-chance="top24" data-club="8402">27%</td></tr><tr><td class="l club"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a><span class="where"></span></td><td class="c-rating">1502</td><td class="cp cp-zero" data-chance="champion" data-club="10235">–</td><td class="cp cp-zero" data-chance="final" data-club="10235">–</td><td class="cp" data-chance="semi" data-club="10235"><1%</td><td class="cp c-next" data-chance="quarter" data-club="10235"><1%</td><td class="cp" data-chance="last16" data-club="10235"><1%</td><td class="cp c-next cp-zero" data-chance="top8" data-club="10235">–</td><td class="cp c-next" data-chance="top24" data-club="10235">1%</td></tr><tr><td class="l club"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a><span class="where"></span></td><td class="c-rating">1414</td><td class="cp cp-zero" data-chance="champion" data-club="951893">–</td><td class="cp cp-zero" data-chance="final" data-club="951893">–</td><td class="cp cp-zero" data-chance="semi" data-club="951893">–</td><td class="cp c-next cp-zero" data-chance="quarter" data-club="951893">–</td><td class="cp cp-zero" data-chance="last16" data-club="951893">–</td><td class="cp c-next cp-zero" data-chance="top8" data-club="951893">–</td><td class="cp c-next cp-zero" data-chance="top24" data-club="951893">–</td></tr><tr><td class="l club"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a><span class="where"></span></td><td class="c-rating">1288</td><td class="cp cp-zero" data-chance="champion" data-club="6019">–</td><td class="cp cp-zero" data-chance="final" data-club="6019">–</td><td class="cp cp-zero" data-chance="semi" data-club="6019">–</td><td class="cp c-next cp-zero" data-chance="quarter" data-club="6019">–</td><td class="cp cp-zero" data-chance="last16" data-club="6019">–</td><td class="cp c-next cp-zero" data-chance="top8" data-club="6019">–</td><td class="cp c-next cp-zero" data-chance="top24" data-club="6019">–</td></tr></tbody></table></div><p class="note">Chance de cada clube ao fim da competição.</p></section><section class="panel hub-comp"><h2>Tabela</h2><div class="cup-groups"><div class="cup-group"><h3>Fase de liga</h3><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th>J</th><th class="wdl">V</th><th class="wdl">E</th><th class="wdl">D</th><th>SG</th><th>Pts</th><th title="Média dos pontos ao fim da fase nas simulações">Proj.</th></tr></thead><tbody><tr class="grp-in"><td class="grp-pos">1</td><td class="l club"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td>6</td><td class="wdl">6</td><td class="wdl">0</td><td class="wdl">0</td><td>+12</td><td><strong>18</strong></td><td data-points="T" data-club="8633">23</td></tr><tr class="grp-in"><td class="grp-pos">2</td><td class="l club"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td>6</td><td class="wdl">5</td><td class="wdl">0</td><td class="wdl">1</td><td>+12</td><td><strong>15</strong></td><td data-points="T" data-club="8634">19</td></tr><tr class="grp-in"><td class="grp-pos">3</td><td class="l club"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td>6</td><td class="wdl">4</td><td class="wdl">2</td><td class="wdl">0</td><td>+15</td><td><strong>14</strong></td><td data-points="T" data-club="9847">18</td></tr><tr class="grp-in"><td class="grp-pos">4</td><td class="l club"><a href="/europa/clubes/como-10171.html">Como</a></td><td>6</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">1</td><td>+14</td><td><strong>13</strong></td><td data-points="T" data-club="10171">15</td></tr><tr class="grp-in"><td class="grp-pos">5</td><td class="l club"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td>6</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">1</td><td>+4</td><td><strong>13</strong></td><td data-points="T" data-club="8603">15</td></tr><tr class="grp-in"><td class="grp-pos">6</td><td class="l club"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td>6</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">1</td><td>+3</td><td><strong>13</strong></td><td data-points="T" data-club="9789">16</td></tr><tr class="grp-in"><td class="grp-pos">7</td><td class="l club"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td>6</td><td class="wdl">4</td><td class="wdl">0</td><td class="wdl">2</td><td>+6</td><td><strong>12</strong></td><td data-points="T" data-club="8650">15</td></tr><tr class="grp-in"><td class="grp-pos">8</td><td class="l club"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td>6</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">1</td><td>+4</td><td><strong>11</strong></td><td data-points="T" data-club="9768">13</td></tr><tr><td class="grp-pos">9</td><td class="l club"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td>6</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">1</td><td>+3</td><td><strong>11</strong></td><td data-points="T" data-club="9825">16</td></tr><tr><td class="grp-pos">10</td><td class="l club"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td>6</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">2</td><td>+5</td><td><strong>10</strong></td><td data-points="T" data-club="10252">14</td></tr><tr><td class="grp-pos">11</td><td class="l club"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td>6</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">2</td><td>+4</td><td><strong>10</strong></td><td data-points="T" data-club="8456">14</td></tr><tr><td class="grp-pos">12</td><td class="l club"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td>6</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">2</td><td>0</td><td><strong>10</strong></td><td data-points="T" data-club="8637">13</td></tr><tr><td class="grp-pos">13</td><td class="l club"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td>6</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">3</td><td>+3</td><td><strong>9</strong></td><td data-points="T" data-club="8636">13</td></tr><tr><td class="grp-pos">14</td><td class="l club"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td>6</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">3</td><td>+1</td><td><strong>9</strong></td><td data-points="T" data-club="9773">13</td></tr><tr><td class="grp-pos">15</td><td class="l club"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td>6</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">3</td><td>0</td><td><strong>9</strong></td><td data-points="T" data-club="8342">12</td></tr><tr><td class="grp-pos">16</td><td class="l club"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td>6</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">3</td><td>−3</td><td><strong>9</strong></td><td data-points="T" data-club="10205">12</td></tr><tr><td class="grp-pos">17</td><td class="l club"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td>6</td><td class="wdl">2</td><td class="wdl">3</td><td class="wdl">1</td><td>−4</td><td><strong>9</strong></td><td data-points="T" data-club="8695">11</td></tr><tr><td class="grp-pos">18</td><td class="l club"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td>6</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">2</td><td>+4</td><td><strong>8</strong></td><td data-points="T" data-club="9823">12</td></tr><tr><td class="grp-pos">19</td><td class="l club"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td>6</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">2</td><td>+1</td><td><strong>8</strong></td><td data-points="T" data-club="9906">12</td></tr><tr><td class="grp-pos">20</td><td class="l club"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td>6</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">2</td><td>0</td><td><strong>8</strong></td><td data-points="T" data-club="10260">10</td></tr><tr><td class="grp-pos">21</td><td class="l club"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>+2</td><td><strong>7</strong></td><td data-points="T" data-club="9728">9</td></tr><tr><td class="grp-pos">22</td><td class="l club"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>0</td><td><strong>7</strong></td><td data-points="T" data-club="9977">8</td></tr><tr><td class="grp-pos">23</td><td class="l club"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>0</td><td><strong>7</strong></td><td data-points="T" data-club="10269">10</td></tr><tr><td class="grp-pos">24</td><td class="l club"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>−2</td><td><strong>7</strong></td><td data-points="T" data-club="8478">10</td></tr><tr><td class="grp-pos">25</td><td class="l club"><a href="/europa/clubes/napoli-9875.html">Napoli</a> ↓</td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>−4</td><td><strong>7</strong></td><td data-points="T" data-club="9875">11</td></tr><tr><td class="grp-pos">26</td><td class="l club"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a> ↓</td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>−4</td><td><strong>7</strong></td><td data-points="T" data-club="178475">11</td></tr><tr><td class="grp-pos">27</td><td class="l club"><a href="/europa/clubes/lille-8639.html">Lille</a> ↓</td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>−4</td><td><strong>7</strong></td><td data-points="T" data-club="8639">10</td></tr><tr><td class="grp-pos">28</td><td class="l club"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a> ↓</td><td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td><td>−8</td><td><strong>7</strong></td><td data-points="T" data-club="8402">9</td></tr><tr><td class="grp-pos">29</td><td class="l club"><a href="/europa/clubes/roma-8686.html">Roma</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">3</td><td class="wdl">2</td><td>+2</td><td><strong>6</strong></td><td data-points="T" data-club="8686">10</td></tr><tr><td class="grp-pos">30</td><td class="l club"><a href="/europa/clubes/lens-8588.html">Lens</a> ↓</td><td>6</td><td class="wdl">2</td><td class="wdl">0</td><td class="wdl">4</td><td>−10</td><td><strong>6</strong></td><td data-points="T" data-club="8588">8</td></tr><tr><td class="grp-pos">31</td><td class="l club"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">2</td><td class="wdl">3</td><td>−5</td><td><strong>5</strong></td><td data-points="T" data-club="8640">8</td></tr><tr><td class="grp-pos">32</td><td class="l club"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td><td>−3</td><td><strong>4</strong></td><td data-points="T" data-club="7787">5</td></tr><tr><td class="grp-pos">33</td><td class="l club"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td><td>−7</td><td><strong>4</strong></td><td data-points="T" data-club="8563">5</td></tr><tr><td class="grp-pos">34</td><td class="l club"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">5</td><td>−9</td><td><strong>3</strong></td><td data-points="T" data-club="10235">5</td></tr><tr><td class="grp-pos">35</td><td class="l club"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a> ↓</td><td>6</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">5</td><td>−11</td><td><strong>3</strong></td><td data-points="T" data-club="951893">4</td></tr><tr><td class="grp-pos">36</td><td class="l club"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a> ↓</td><td>6</td><td class="wdl">0</td><td class="wdl">0</td><td class="wdl">6</td><td>−21</td><td><strong>0</strong></td><td data-points="T" data-club="6019">1</td></tr></tbody></table><p class="note">Os oito primeiros vão às oitavas; do 9º ao 24º, playoffs; os 12 últimos (↓) saem.</p></div></div><p class="note">Proj.: a média dos pontos ao fim da fase nas simulações.</p></section><section class="panel hub-comp"><h2>Fase de liga</h2><details class="tour-round"><summary>1ª rodada <small>8 set 2026 – 10 set 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-score">0 – 2</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 set 2026</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-score">5 – 1</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-score">6 – 1</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 set 2026</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-score">5 – 0</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-score">4 – 0</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">10 set 2026</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-score">4 – 1</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round"><summary>2ª rodada <small>13 out 2026 – 14 out 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-score">0 – 2</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-score">2 – 0</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-score">3 – 4</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-score">3 – 0</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-score">2 – 0</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-score">1 – 4</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-ch"></td></tr><tr><td class="g-date">13 out 2026</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-score">3 – 3</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-score">3 – 6</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-score">2 – 4</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-score">3 – 4</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-score">6 – 0</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">14 out 2026</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-score">0 – 3</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round"><summary>3ª rodada <small>20 out 2026 – 21 out 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-score">1 – 2</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-score">4 – 2</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-score">4 – 3</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-score">5 – 1</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-score">4 – 0</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-score">4 – 3</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-ch"></td></tr><tr><td class="g-date">20 out 2026</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-score">2 – 4</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-score">4 – 1</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-score">4 – 1</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-score">3 – 0</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">21 out 2026</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round"><summary>4ª rodada <small>3 nov 2026 – 4 nov 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-score">2 – 0</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-score">3 – 0</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-score">0 – 2</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-score">0 – 3</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-score">0 – 0</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-score">0 – 6</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-ch"></td></tr><tr><td class="g-date">3 nov 2026</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-score">4 – 0</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-score">4 – 1</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-score">1 – 2</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-score">2 – 3</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-score">1 – 2</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-score">1 – 9</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-ch"></td></tr><tr><td class="g-date">4 nov 2026</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-score">4 – 1</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round"><summary>5ª rodada <small>24 nov 2026 – 25 nov 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-score">5 – 1</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-score">3 – 1</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-score">0 – 2</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-ch"></td></tr><tr><td class="g-date">24 nov 2026</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-score">1 – 0</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-score">1 – 4</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-score">2 – 0</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-score">2 – 0</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-score">0 – 3</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-ch"></td></tr><tr><td class="g-date">25 nov 2026</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round"><summary>6ª rodada <small>8 dez 2026 – 9 dez 2026</small></summary><table class="cup-games"><tbody><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="g-score">4 – 2</td><td class="l"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/viking-8478.html">Viking</a></td><td class="g-score">3 – 2</td><td class="l"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td><td class="g-score">3 – 5</td><td class="l"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="g-score">0 – 0</td><td class="l"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a></td><td class="g-ch"></td></tr><tr><td class="g-date">8 dez 2026</td><td class="l"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a></td><td class="g-score">3 – 3</td><td class="l"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="g-score">0 – 0</td><td class="l"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a></td><td class="g-score">0 – 3</td><td class="l"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a></td><td class="g-score">1 – 2</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td><td class="g-score">2 – 4</td><td class="l"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a></td><td class="g-score">2 – 1</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a></td><td class="g-score">1 – 1</td><td class="l"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a></td><td class="g-score">0 – 1</td><td class="l"><a href="/europa/clubes/lille-8639.html">Lille</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/lask-9977.html">LASK</a></td><td class="g-score">2 – 2</td><td class="l"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a></td><td class="g-ch"></td></tr><tr><td class="g-date">9 dez 2026</td><td class="l"><a href="/europa/clubes/lens-8588.html">Lens</a></td><td class="g-score">4 – 0</td><td class="l"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a></td><td class="g-ch"></td></tr></tbody></table></details><details class="tour-round" open><summary>7ª rodada <small>19 jan 2027 – 20 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="6106314"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Bodø/Glimt × Atlético Madrid"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bodø/Glimt" disabled><span class="t">Bodø/Glimt</span><span class="p">22%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Atlético Madrid" disabled><span class="t">Atlético Madrid</span><span class="p">55%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:22"></i><i class="d" style="flex:23"></i><i class="a" style="flex:55"></i></div></article><article class="fx" data-match="6106340"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Galatasaray × Feyenoord"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Galatasaray" disabled><span class="t">Galatasaray</span><span class="p">64%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">19%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Feyenoord" disabled><span class="t">Feyenoord</span><span class="p">17%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:64"></i><i class="d" style="flex:19"></i><i class="a" style="flex:17"></i></div></article><article class="fx" data-match="6106245"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Real Madrid × LASK"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Real Madrid" disabled><span class="t">Real Madrid</span><span class="p">85%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">9%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: LASK" disabled><span class="t">LASK</span><span class="p">6%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:85"></i><i class="d" style="flex:9"></i><i class="a" style="flex:6"></i></div></article><article class="fx" data-match="6106250"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Inter × Liverpool"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Inter" disabled><span class="t">Inter</span><span class="p">44%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Liverpool" disabled><span class="t">Liverpool</span><span class="p">34%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:44"></i><i class="d" style="flex:22"></i><i class="a" style="flex:34"></i></div></article><article class="fx" data-match="6106283"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Aston Villa × Borussia Dortmund"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Aston Villa" disabled><span class="t">Aston Villa</span><span class="p">53%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Borussia Dortmund" disabled><span class="t">Borussia Dortmund</span><span class="p">23%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:53"></i><i class="d" style="flex:24"></i><i class="a" style="flex:23"></i></div></article><article class="fx" data-match="6106289"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="FC Porto × Slavia Prague"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: FC Porto" disabled><span class="t">FC Porto</span><span class="p">70%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">17%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Slavia Prague" disabled><span class="t">Slavia Prague</span><span class="p">13%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:70"></i><i class="d" style="flex:17"></i><i class="a" style="flex:13"></i></div></article><article class="fx" data-match="6106313"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="Lille × Slovan Bratislava"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Lille" disabled><span class="t">Lille</span><span class="p">81%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">14%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Slovan Bratislava" disabled><span class="t">Slovan Bratislava</span><span class="p">5%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:81"></i><i class="d" style="flex:14"></i><i class="a" style="flex:5"></i></div></article><article class="fx" data-match="6106398"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="VfB Stuttgart × Club Brugge"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: VfB Stuttgart" disabled><span class="t">VfB Stuttgart</span><span class="p">42%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Club Brugge" disabled><span class="t">Club Brugge</span><span class="p">36%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:22"></i><i class="a" style="flex:36"></i></div></article><article class="fx" data-match="6106402"><div class="fx-date">19 jan 2027</div><div class="picks" role="group" aria-label="AEK Athens × Roma"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: AEK Athens" disabled><span class="t">AEK Athens</span><span class="p">19%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">19%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Roma" disabled><span class="t">Roma</span><span class="p">62%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:19"></i><i class="d" style="flex:19"></i><i class="a" style="flex:62"></i></div></article><article class="fx" data-match="6106332"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Fenerbahçe × Villarreal"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Fenerbahçe" disabled><span class="t">Fenerbahçe</span><span class="p">32%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Villarreal" disabled><span class="t">Villarreal</span><span class="p">46%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:32"></i><i class="d" style="flex:22"></i><i class="a" style="flex:46"></i></div></article><article class="fx" data-match="6106423"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Sabah FK × Napoli"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Sabah FK" disabled><span class="t">Sabah FK</span><span class="p">23%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Napoli" disabled><span class="t">Napoli</span><span class="p">54%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:23"></i><i class="d" style="flex:23"></i><i class="a" style="flex:54"></i></div></article><article class="fx" data-match="6106278"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Sporting CP × Barcelona"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Sporting CP" disabled><span class="t">Sporting CP</span><span class="p">25%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Barcelona" disabled><span class="t">Barcelona</span><span class="p">54%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:25"></i><i class="d" style="flex:21"></i><i class="a" style="flex:54"></i></div></article><article class="fx" data-match="6106290"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Manchester United × Bayern München"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Manchester United" disabled><span class="t">Manchester United</span><span class="p">31%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bayern München" disabled><span class="t">Bayern München</span><span class="p">49%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:20"></i><i class="a" style="flex:49"></i></div></article><article class="fx" data-match="6106298"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Real Betis × Arsenal"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Real Betis" disabled><span class="t">Real Betis</span><span class="p">21%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Arsenal" disabled><span class="t">Arsenal</span><span class="p">55%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:21"></i><i class="d" style="flex:24"></i><i class="a" style="flex:55"></i></div></article><article class="fx" data-match="6106324"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="RB Leipzig × Shakhtar Donetsk"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: RB Leipzig" disabled><span class="t">RB Leipzig</span><span class="p">52%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Shakhtar Donetsk" disabled><span class="t">Shakhtar Donetsk</span><span class="p">24%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:52"></i><i class="d" style="flex:24"></i><i class="a" style="flex:24"></i></div></article><article class="fx" data-match="6106409"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Como × Paris Saint-Germain"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Como" disabled><span class="t">Como</span><span class="p">34%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Paris Saint-Germain" disabled><span class="t">Paris Saint-Germain</span><span class="p">40%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:34"></i><i class="d" style="flex:26"></i><i class="a" style="flex:40"></i></div></article><article class="fx" data-match="6106413"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Lens × Manchester City"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Lens" disabled><span class="t">Lens</span><span class="p">22%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">19%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Manchester City" disabled><span class="t">Manchester City</span><span class="p">59%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:22"></i><i class="d" style="flex:19"></i><i class="a" style="flex:59"></i></div></article><article class="fx" data-match="6106418"><div class="fx-date">20 jan 2027</div><div class="picks" role="group" aria-label="Viking × PSV Eindhoven"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Viking" disabled><span class="t">Viking</span><span class="p">49%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: PSV Eindhoven" disabled><span class="t">PSV Eindhoven</span><span class="p">29%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:49"></i><i class="d" style="flex:22"></i><i class="a" style="flex:29"></i></div></article></div></details><details class="tour-round" open><summary>8ª rodada <small>27 jan 2027</small></summary><div class="tour-games"><article class="fx" data-match="6106236"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Paris Saint-Germain × Galatasaray"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Paris Saint-Germain" disabled><span class="t">Paris Saint-Germain</span><span class="p">76%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">14%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Galatasaray" disabled><span class="t">Galatasaray</span><span class="p">10%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:76"></i><i class="d" style="flex:14"></i><i class="a" style="flex:10"></i></div></article><article class="fx" data-match="6106239"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Bayern München × Real Betis"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Bayern München" disabled><span class="t">Bayern München</span><span class="p">64%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">18%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Real Betis" disabled><span class="t">Real Betis</span><span class="p">18%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:64"></i><i class="d" style="flex:18"></i><i class="a" style="flex:18"></i></div></article><article class="fx" data-match="6106249"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Liverpool × Lens"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Liverpool" disabled><span class="t">Liverpool</span><span class="p">69%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">17%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Lens" disabled><span class="t">Lens</span><span class="p">14%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:69"></i><i class="d" style="flex:17"></i><i class="a" style="flex:14"></i></div></article><article class="fx" data-match="6106255"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Manchester City × Sporting CP"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Manchester City" disabled><span class="t">Manchester City</span><span class="p">55%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Sporting CP" disabled><span class="t">Sporting CP</span><span class="p">23%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:55"></i><i class="d" style="flex:22"></i><i class="a" style="flex:23"></i></div></article><article class="fx" data-match="6106261"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Arsenal × Sabah FK"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Arsenal" disabled><span class="t">Arsenal</span><span class="p">89%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">8%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Sabah FK" disabled><span class="t">Sabah FK</span><span class="p">3%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:89"></i><i class="d" style="flex:8"></i><i class="a" style="flex:3"></i></div></article><article class="fx" data-match="6106265"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Barcelona × Como"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Barcelona" disabled><span class="t">Barcelona</span><span class="p">61%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Como" disabled><span class="t">Como</span><span class="p">19%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:61"></i><i class="d" style="flex:20"></i><i class="a" style="flex:19"></i></div></article><article class="fx" data-match="6106268"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Atlético Madrid × Fenerbahçe"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Atlético Madrid" disabled><span class="t">Atlético Madrid</span><span class="p">69%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">17%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Fenerbahçe" disabled><span class="t">Fenerbahçe</span><span class="p">14%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:69"></i><i class="d" style="flex:17"></i><i class="a" style="flex:14"></i></div></article><article class="fx" data-match="6106273"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Borussia Dortmund × AEK Athens"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Borussia Dortmund" disabled><span class="t">Borussia Dortmund</span><span class="p">67%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">19%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: AEK Athens" disabled><span class="t">AEK Athens</span><span class="p">14%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:67"></i><i class="d" style="flex:19"></i><i class="a" style="flex:14"></i></div></article><article class="fx" data-match="6106276"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Roma × Lille"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Roma" disabled><span class="t">Roma</span><span class="p">58%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">24%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Lille" disabled><span class="t">Lille</span><span class="p">18%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:58"></i><i class="d" style="flex:24"></i><i class="a" style="flex:18"></i></div></article><article class="fx" data-match="6106296"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Club Brugge × Bodø/Glimt"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Club Brugge" disabled><span class="t">Club Brugge</span><span class="p">59%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Bodø/Glimt" disabled><span class="t">Bodø/Glimt</span><span class="p">21%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:59"></i><i class="d" style="flex:20"></i><i class="a" style="flex:21"></i></div></article><article class="fx" data-match="6106305"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="PSV Eindhoven × VfB Stuttgart"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: PSV Eindhoven" disabled><span class="t">PSV Eindhoven</span><span class="p">40%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">26%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: VfB Stuttgart" disabled><span class="t">VfB Stuttgart</span><span class="p">34%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:26"></i><i class="a" style="flex:34"></i></div></article><article class="fx" data-match="6106308"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Feyenoord × RB Leipzig"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Feyenoord" disabled><span class="t">Feyenoord</span><span class="p">27%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: RB Leipzig" disabled><span class="t">RB Leipzig</span><span class="p">51%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:22"></i><i class="a" style="flex:51"></i></div></article><article class="fx" data-match="6106321"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Napoli × Viking"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Napoli" disabled><span class="t">Napoli</span><span class="p">55%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Viking" disabled><span class="t">Viking</span><span class="p">24%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:55"></i><i class="d" style="flex:21"></i><i class="a" style="flex:24"></i></div></article><article class="fx" data-match="6106327"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Villarreal × Manchester United"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Villarreal" disabled><span class="t">Villarreal</span><span class="p">48%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">22%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Manchester United" disabled><span class="t">Manchester United</span><span class="p">30%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:22"></i><i class="a" style="flex:30"></i></div></article><article class="fx" data-match="6106334"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Shakhtar Donetsk × Real Madrid"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Shakhtar Donetsk" disabled><span class="t">Shakhtar Donetsk</span><span class="p">16%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">23%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Real Madrid" disabled><span class="t">Real Madrid</span><span class="p">61%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:16"></i><i class="d" style="flex:23"></i><i class="a" style="flex:61"></i></div></article><article class="fx" data-match="6106390"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Slavia Prague × Aston Villa"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Slavia Prague" disabled><span class="t">Slavia Prague</span><span class="p">20%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">20%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Aston Villa" disabled><span class="t">Aston Villa</span><span class="p">60%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:20"></i><i class="a" style="flex:60"></i></div></article><article class="fx" data-match="6106393"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="Slovan Bratislava × Inter"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: Slovan Bratislava" disabled><span class="t">Slovan Bratislava</span><span class="p">3%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">6%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: Inter" disabled><span class="t">Inter</span><span class="p">91%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:3"></i><i class="d" style="flex:6"></i><i class="a" style="flex:91"></i></div></article><article class="fx" data-match="6106406"><div class="fx-date">27 jan 2027</div><div class="picks" role="group" aria-label="LASK × FC Porto"><button type="button" class="pick home" data-pick="H" aria-pressed="false" title="vitória: LASK" disabled><span class="t">LASK</span><span class="p">22%</span></button><button type="button" class="pick draw" data-pick="D" aria-pressed="false" title="empate" disabled><span class="t">Empate</span><span class="p">21%</span></button><button type="button" class="pick away" data-pick="A" aria-pressed="false" title="vitória: FC Porto" disabled><span class="t">FC Porto</span><span class="p">57%</span></button></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:22"></i><i class="d" style="flex:21"></i><i class="a" style="flex:57"></i></div></article></div></details><p class="note">Nos jogos que faltam, as chances de vitória do mandante, empate e vitória do visitante.</p></section><div class="panel tour-bar" id="tour-bar" role="region" aria-label="Seu cenário" hidden><div class="tour-row"><strong id="tour-count" aria-live="polite"></strong><span class="tour-actions"><button type="button" class="btn-clear" id="tour-undo">Desfazer</button><button type="button" class="btn-clear" id="tour-clear">Limpar</button><button type="button" class="btn-clear" id="tour-link">Copiar link</button></span></div><div class="tour-lead" id="tour-lead" aria-live="polite"></div><div class="chips" id="tour-chips"></div></div>
+  <footer>
+    <h2>Como funciona</h2>
+    <p>Cada clube tem uma força de ataque e uma de defesa, ajustadas com os jogos dos últimos cinco anos nas competições acompanhadas, os mais recentes pesando mais, e a vantagem de quem joga em casa conta. A competição é jogada 10.000 vezes a partir dos resultados até aqui: os jogos que faltam são sorteados, e a chance de cada clube é a parte das simulações em que aquilo acontece. Como a força de um clube não se conhece ao certo e muda durante o ano, cada simulação também desloca um pouco a de cada um, num tamanho medido em temporadas passadas. O rating mostrado é o do <a href="/europa/ranking/">ranking</a>.</p>
+    <p>36 clubes numa tabela única, com oito jogos cada um. Os oito primeiros vão às oitavas; do 9º ao 24º, playoffs em ida e volta; os outros saem. O chaveamento segue a tabela, com sorteio só entre lugares vizinhos (o 1º e o 2º, por exemplo, ficam em lados opostos), e a página sorteia o que a UEFA ainda não sorteou. O mata-mata é em ida e volta, com prorrogação e pênaltis; até a semifinal, a volta é na casa de quem tem o melhor lugar na chave. A final é em jogo único, em campo neutro. Desempate na tabela: saldo, gols, gols fora, vitórias e vitórias fora; depois a UEFA olha os resultados dos adversários de cada um, e aqui se sorteia. Clubes marcados com * têm menos de 5 jogos: o rating ainda diz pouco sobre eles.</p>
+  </footer>
+</div>
+<script type="application/json" id="tour-data">{"spec":{"clubs":[{"id":"10171","att":0.4366235157250545,"def":0.5836876737596999},{"id":"10205","att":0.43456966399311514,"def":0.15648478690168155},{"id":"10235","att":0.045115152542565186,"def":-0.019126216012534107},{"id":"10252","att":0.5711627521644426,"def":0.43625024910880833},{"id":"10260","att":0.43906484631455905,"def":0.12688452141770257},{"id":"10269","att":0.22404990603047517,"def":0.10514283600510371},{"id":"178475","att":0.504163401710691,"def":0.06686535232026955},{"id":"6019","att":-0.48304502422103884,"def":-0.4793538417203337},{"id":"7787","att":0.2359878237220636,"def":-0.03515246815124818},{"id":"8342","att":0.45543456272477983,"def":0.00838839113251125},{"id":"8402","att":0.08682404362749513,"def":0.033298805059028776},{"id":"8456","att":0.6812164381294131,"def":0.4369917419850272},{"id":"8478","att":0.37863420427400246,"def":-0.10572957163330471},{"id":"8563","att":0.2313652532510712,"def":-0.13482205376471815},{"id":"8588","att":0.37674839952384487,"def":0.005644765899803496},{"id":"8603","att":0.32118265316915967,"def":0.23413359782524543},{"id":"8633","att":0.7769858668978886,"def":0.5407641151458839},{"id":"8634","att":0.9875961996173889,"def":0.46124873773679176},{"id":"8636","att":0.7212003786069355,"def":0.20905782050212637},{"id":"8637","att":0.43136730921491995,"def":0.08715163996125302},{"id":"8639","att":0.03036556822865717,"def":0.39810994605918093},{"id":"8640","att":0.08182121068115697,"def":0.12430525097253671},{"id":"8650","att":0.558912100707276,"def":0.43589388031288545},{"id":"8686","att":0.5461017499775269,"def":0.37166728652218406},{"id":"8695","att":0.26063863680332555,"def":-0.06574779108642981},{"id":"951893","att":0.08843777622177512,"def":-0.24879172927080737},{"id":"9728","att":-0.05482827550264953,"def":0.3751505431594641},{"id":"9768","att":0.4638057076217082,"def":0.3805542897167369},{"id":"9773","att":0.47487954060875337,"def":0.4137765361908933},{"id":"9789","att":0.300839245009719,"def":0.4396606145186624},{"id":"9823","att":0.7342321917230604,"def":0.2830224626813357},{"id":"9825","att":0.5899661253430251,"def":0.7411294043008766},{"id":"9847","att":0.7588798978523271,"def":0.5734915401647644},{"id":"9875","att":0.2128654630819724,"def":0.30784723878190823},{"id":"9906","att":0.48001318926482633,"def":0.3739782912063244},{"id":"9977","att":0.280549339854381,"def":-0.10934200989634534}],"model":{"mu":0.19987596863132484,"home":0.21032309976966218,"rho":-0.02245049917455013,"edge":0.0,"sd":0.15},"n_sims":10000,"seed":0,"matches":{"6106295":{"h":"8342","a":"10252","s":[2,3]},"6106404":{"h":"8563","a":"9977","s":[1,0]},"6106242":{"h":"8633","a":"8636","s":[2,1]},"6106272":{"h":"9789","a":"10205","s":[3,2]},"6106286":{"h":"9773","a":"8456","s":[0,2]},"6106311":{"h":"8639","a":"8603","s":[2,3]},"6106264":{"h":"8634","a":"10235","s":[5,1]},"6106400":{"h":"10269","a":"8478","s":[3,1]},"6106237":{"h":"9847","a":"6019","s":[6,1]},"6106246":{"h":"8650","a":"9906","s":[2,1]},"6106280":{"h":"9768","a":"8637","s":[3,1]},"6106318":{"h":"9875","a":"9825","s":[0,1]},"6106304":{"h":"8640","a":"9728","s":[1,1]},"6106331":{"h":"8695","a":"8686","s":[1,1]},"6106240":{"h":"9823","a":"8402","s":[5,0]},"6106293":{"h":"10260","a":"951893","s":[4,0]},"6106392":{"h":"7787","a":"8588","s":[2,3]},"6106411":{"h":"10171","a":"178475","s":[4,1]},"6106414":{"h":"8588","a":"9768","s":[0,2]},"6106424":{"h":"951893","a":"7787","s":[2,0]},"6106251":{"h":"8636","a":"8342","s":[3,4]},"6106260":{"h":"9825","a":"8639","s":[3,0]},"6106267":{"h":"9906","a":"10260","s":[2,0]},"6106323":{"h":"178475","a":"8640","s":[1,0]},"6106328":{"h":"10205","a":"9875","s":[3,1]},"6106338":{"h":"8637","a":"8634","s":[1,4]},"6106417":{"h":"8478","a":"9823","s":[3,3]},"6106309":{"h":"10235","a":"10171","s":[3,2]},"6106405":{"h":"9977","a":"8650","s":[3,6]},"6106254":{"h":"8456","a":"9847","s":[2,4]},"6106274":{"h":"8686","a":"8633","s":[3,4]},"6106284":{"h":"10252","a":"8695","s":[6,0]},"6106299":{"h":"8603","a":"9773","s":[3,2]},"6106315":{"h":"8402","a":"9789","s":[1,0]},"6106337":{"h":"9728","a":"8563","s":[3,1]},"6106396":{"h":"6019","a":"10269","s":[0,3]},"6106333":{"h":"8695","a":"7787","s":[2,2]},"6106422":{"h":"951893","a":"9789","s":[1,2]},"6106234":{"h":"9847","a":"8634","s":[4,2]},"6106248":{"h":"8650","a":"10205","s":[4,3]},"6106257":{"h":"8456","a":"8563","s":[5,1]},"6106277":{"h":"8686","a":"6019","s":[4,0]},"6106287":{"h":"9773","a":"8640","s":[0,1]},"6106320":{"h":"9875","a":"8402","s":[4,3]},"6106397":{"h":"10269","a":"9906","s":[1,1]},"6106312":{"h":"8639","a":"8637","s":[2,4]},"6106410":{"h":"10171","a":"10260","s":[4,1]},"6106238":{"h":"9823","a":"9825","s":[2,2]},"6106244":{"h":"8633","a":"178475","s":[4,1]},"6106252":{"h":"8636","a":"9728","s":[1,0]},"6106281":{"h":"9768","a":"9977","s":[2,3]},"6106285":{"h":"10252","a":"8478","s":[3,1]},"6106297":{"h":"8342","a":"8588","s":[3,0]},"6106300":{"h":"8603","a":"10235","s":[1,0]},"6106335":{"h":"9728","a":"9768","s":[0,1]},"6106341":{"h":"8637","a":"10269","s":[2,0]},"6106263":{"h":"8634","a":"10252","s":[3,0]},"6106266":{"h":"9906","a":"9823","s":[0,2]},"6106291":{"h":"10260","a":"8686","s":[3,2]},"6106306":{"h":"10235","a":"8636","s":[0,3]},"6106316":{"h":"8402","a":"8639","s":[0,0]},"6106326":{"h":"10205","a":"9847","s":[0,6]},"6106408":{"h":"9977","a":"6019","s":[4,0]},"6106330":{"h":"8695","a":"8650","s":[3,2]},"6106401":{"h":"8563","a":"8633","s":[2,3]},"6106271":{"h":"9789","a":"8603","s":[2,1]},"6106288":{"h":"9773","a":"9875","s":[4,1]},"6106303":{"h":"8640","a":"8342","s":[1,2]},"6106322":{"h":"178475","a":"8456","s":[2,3]},"6106389":{"h":"7787","a":"9825","s":[1,2]},"6106416":{"h":"8588","a":"10171","s":[1,9]},"6106420":{"h":"8478","a":"951893","s":[4,1]},"6106317":{"h":"8402","a":"9977","s":[1,0]},"6106339":{"h":"8637","a":"10252","s":[1,0]},"6106243":{"h":"8633","a":"8640","s":[5,1]},"6106256":{"h":"8456","a":"9875","s":[2,2]},"6106259":{"h":"9825","a":"9789","s":[1,1]},"6106307":{"h":"10235","a":"9773","s":[0,1]},"6106325":{"h":"178475","a":"8588","s":[3,1]},"6106394":{"h":"6019","a":"8603","s":[0,2]},"6106412":{"h":"10171","a":"8563","s":[1,0]},"6106391":{"h":"7787","a":"10205","s":[0,1]},"6106421":{"h":"951893","a":"8634","s":[1,4]},"6106235":{"h":"9847","a":"8686","s":[2,2]},"6106253":{"h":"8636","a":"10269","s":[2,0]},"6106269":{"h":"9906","a":"8478","s":[2,0]},"6106279":{"h":"9768","a":"10260","s":[2,2]},"6106294":{"h":"8342","a":"8650","s":[0,3]},"6106310":{"h":"8639","a":"9823","s":[2,1]},"6106336":{"h":"9728","a":"8695","s":[0,1]},"6106329":{"h":"10205","a":"951893","s":[4,2]},"6106419":{"h":"8478","a":"10235","s":[3,2]},"6106241":{"h":"9823","a":"7787","s":[3,5]},"6106262":{"h":"8634","a":"8456","s":[2,1]},"6106275":{"h":"8686","a":"9768","s":[0,0]},"6106282":{"h":"10252","a":"9847","s":[1,1]},"6106292":{"h":"10260","a":"178475","s":[1,1]},"6106319":{"h":"9875","a":"8342","s":[2,1]},"6106403":{"h":"8563","a":"8637","s":[3,3]},"6106301":{"h":"8603","a":"10171","s":[0,0]},"6106395":{"h":"6019","a":"9728","s":[0,3]},"6106247":{"h":"8650","a":"9773","s":[1,2]},"6106258":{"h":"9825","a":"8633","s":[2,4]},"6106270":{"h":"9789","a":"8636","s":[2,1]},"6106302":{"h":"8640","a":"9906","s":[1,1]},"6106399":{"h":"10269","a":"8639","s":[0,1]},"6106407":{"h":"9977","a":"8695","s":[2,2]},"6106415":{"h":"8588","a":"8402","s":[4,0]},"6106314":{"h":"8402","a":"9906","s":null},"6106340":{"h":"8637","a":"10235","s":null},"6106245":{"h":"8633","a":"9977","s":null},"6106250":{"h":"8636","a":"8650","s":null},"6106283":{"h":"10252","a":"9789","s":null},"6106289":{"h":"9773","a":"7787","s":null},"6106313":{"h":"8639","a":"6019","s":null},"6106398":{"h":"10269","a":"8342","s":null},"6106402":{"h":"8563","a":"8686","s":null},"6106332":{"h":"8695","a":"10205","s":null},"6106423":{"h":"951893","a":"9875","s":null},"6106278":{"h":"9768","a":"8634","s":null},"6106290":{"h":"10260","a":"9823","s":null},"6106298":{"h":"8603","a":"9825","s":null},"6106324":{"h":"178475","a":"9728","s":null},"6106409":{"h":"10171","a":"9847","s":null},"6106413":{"h":"8588","a":"8456","s":null},"6106418":{"h":"8478","a":"8640","s":null},"6106236":{"h":"9847","a":"8637","s":null},"6106239":{"h":"9823","a":"8603","s":null},"6106249":{"h":"8650","a":"8588","s":null},"6106255":{"h":"8456","a":"9768","s":null},"6106261":{"h":"9825","a":"951893","s":null},"6106265":{"h":"8634","a":"10171","s":null},"6106268":{"h":"9906","a":"8695","s":null},"6106273":{"h":"9789","a":"8563","s":null},"6106276":{"h":"8686","a":"8639","s":null},"6106296":{"h":"8342","a":"8402","s":null},"6106305":{"h":"8640","a":"10269","s":null},"6106308":{"h":"10235","a":"178475","s":null},"6106321":{"h":"9875","a":"8478","s":null},"6106327":{"h":"10205","a":"10260","s":null},"6106334":{"h":"9728","a":"8633","s":null},"6106390":{"h":"7787","a":"10252","s":null},"6106393":{"h":"6019","a":"8636","s":null},"6106406":{"h":"9977","a":"9773","s":null}},"steps":[{"do":"play","id":"L","matches":["6106295","6106404","6106242","6106272","6106286","6106311","6106264","6106400","6106237","6106246","6106280","6106318","6106304","6106331","6106240","6106293","6106392","6106411","6106414","6106424","6106251","6106260","6106267","6106323","6106328","6106338","6106417","6106309","6106405","6106254","6106274","6106284","6106299","6106315","6106337","6106396","6106333","6106422","6106234","6106248","6106257","6106277","6106287","6106320","6106397","6106312","6106410","6106238","6106244","6106252","6106281","6106285","6106297","6106300","6106335","6106341","6106263","6106266","6106291","6106306","6106316","6106326","6106408","6106330","6106401","6106271","6106288","6106303","6106322","6106389","6106416","6106420","6106317","6106339","6106243","6106256","6106259","6106307","6106325","6106394","6106412","6106391","6106421","6106235","6106253","6106269","6106279","6106294","6106310","6106336","6106329","6106419","6106241","6106262","6106275","6106282","6106292","6106319","6106403","6106301","6106395","6106247","6106258","6106270","6106302","6106399","6106407","6106415","6106314","6106340","6106245","6106250","6106283","6106289","6106313","6106398","6106402","6106332","6106423","6106278","6106290","6106298","6106324","6106409","6106413","6106418","6106236","6106239","6106249","6106255","6106261","6106265","6106268","6106273","6106276","6106296","6106305","6106308","6106321","6106327","6106334","6106390","6106393","6106406"]},{"do":"rank","id":"T","of":["#10171","#10205","#10235","#10252","#10260","#10269","#178475","#6019","#7787","#8342","#8402","#8456","#8478","#8563","#8588","#8603","#8633","#8634","#8636","#8637","#8639","#8640","#8650","#8686","#8695","#951893","#9728","#9768","#9773","#9789","#9823","#9825","#9847","#9875","#9906","#9977"],"by":["L"],"criteria":["points","gd","gf","away_gf","wins","away_wins","const:uefa"]},{"do":"draw","id":"DPA","of":["T:17","T:18"]},{"do":"tie","id":"PA1","a":"T:15","b":"DPA:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"PA2","a":"T:16","b":"DPA:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DPB","of":["T:19","T:20"]},{"do":"tie","id":"PB1","a":"T:13","b":"DPB:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"PB2","a":"T:14","b":"DPB:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DPC","of":["T:21","T:22"]},{"do":"tie","id":"PC1","a":"T:11","b":"DPC:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"PC2","a":"T:12","b":"DPC:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DPD","of":["T:23","T:24"]},{"do":"tie","id":"PD1","a":"T:9","b":"DPD:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"PD2","a":"T:10","b":"DPD:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DRA","of":["PA1:w","PA2:w"]},{"do":"tie","id":"RA1","a":"T:1","b":"DRA:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"RA2","a":"T:2","b":"DRA:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DRB","of":["PB1:w","PB2:w"]},{"do":"tie","id":"RB1","a":"T:3","b":"DRB:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"RB2","a":"T:4","b":"DRB:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DRC","of":["PC1:w","PC2:w"]},{"do":"tie","id":"RC1","a":"T:5","b":"DRC:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"RC2","a":"T:6","b":"DRC:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"DRD","of":["PD1:w","PD2:w"]},{"do":"tie","id":"RD1","a":"T:7","b":"DRD:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"RD2","a":"T:8","b":"DRD:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"HC","of":["RC1:w","RC2:w"]},{"do":"draw","id":"HD","of":["RD1:w","RD2:w"]},{"do":"tie","id":"Q1","a":"RA1:w","b":"HD:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"Q2","a":"RA2:w","b":"HD:2","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"Q3","a":"RB1:w","b":"HC:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"Q4","a":"RB2:w","b":"HC:2","legs":2,"extra":true,"matches":[]},{"do":"draw","id":"HB","of":["Q3:w","Q4:w"]},{"do":"tie","id":"S1","a":"Q1:w","b":"HB:1","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"S2","a":"Q2:w","b":"HB:2","legs":2,"extra":true,"matches":[]},{"do":"tie","id":"F","a":"S1:w","b":"S2:w","legs":1,"neutral":true,"extra":true,"matches":[]}],"columns":[{"key":"champion","of":["F:w"]},{"key":"final","of":["S1:w","S2:w"]},{"key":"semi","of":["Q1:w","Q2:w","Q3:w","Q4:w"]},{"key":"quarter","of":["RA1:w","RA2:w","RB1:w","RB2:w","RC1:w","RC2:w","RD1:w","RD2:w"]},{"key":"last16","of":["T:1-8","PA1:w","PA2:w","PB1:w","PB2:w","PC1:w","PC2:w","PD1:w","PD2:w"]},{"key":"top8","of":["T:1-8"]},{"key":"top24","of":["T:1-24"]}],"tables":[{"key":"T","rank":"T"}]},"names":{"10171":"Como","10205":"Villarreal","10235":"Feyenoord","10252":"Aston Villa","10260":"Manchester United","10269":"VfB Stuttgart","178475":"RB Leipzig","6019":"Slovan Bratislava","7787":"Slavia Prague","8342":"Club Brugge","8402":"Bodø/Glimt","8456":"Manchester City","8478":"Viking","8563":"AEK Athens","8588":"Lens","8603":"Real Betis","8633":"Real Madrid","8634":"Barcelona","8636":"Inter","8637":"Galatasaray","8639":"Lille","8640":"PSV Eindhoven","8650":"Liverpool","8686":"Roma","8695":"Fenerbahçe","951893":"Sabah FK","9728":"Shakhtar Donetsk","9768":"Sporting CP","9773":"FC Porto","9789":"Borussia Dortmund","9823":"Bayern München","9825":"Arsenal","9847":"Paris Saint-Germain","9875":"Napoli","9906":"Atlético Madrid","9977":"LASK"},"down":[],"lead":"champion","lead_label":"Título"}</script><script>/*
+ * The tournament engine: plays a competition described as data (a "spec"), many times.
+ *
+ * One copy for every page but Série A's: Node runs it in the daily build and in the replays
+ * (src/tournament/spec.py), the browser when the reader picks results. The spec's format and
+ * its steps are documented in docs/tournament_contract.md.
+ *
+ * Every match draws its own random numbers, from its name and the simulation's number: a
+ * picked or played result changes nothing but what follows from it, so the difference
+ * between two scenarios is not blurred by the draw.
+ */
+(function (root) {
+  "use strict";
+
+  var SIDE = 9;  // 0 to 8 goals a side, as the Python simulators
+  var CELLS = SIDE * SIDE;
+  var EXTRA_TIME = 1 / 3;  // thirty minutes over ninety
+  var OUTCOMES = "HDA";
+  var NOBODY = -1;
+  var REACH = 12;  // a club's shift stops at four standard deviations (in thirds)
+
+  function fail(message) { throw new Error(message); }
+
+  // ---------- random numbers: a pure function of (stream, simulation) ----------
+  function hashText(text, seed) {
+    var h = (0x811c9dc5 ^ seed) >>> 0;
+    for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function uniform(stream, i) {
+    var a = (stream + Math.imul(i + 1, 0x6d2b79f5)) >>> 0, t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  /** The standard normal value below which a share u of the draws falls (Acklam). */
+  function normal(u) {
+    u = Math.min(Math.max(u, 1e-12), 1 - 1e-12);
+    if (u > 0.5) return -normal(1 - u);
+    var q, r;
+    if (u < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(u));
+      return (((((-7.784894002430293e-3 * q - 3.223964580411365e-1) * q - 2.400758277161838) * q - 2.549732539343734) * q + 4.374664141464968) * q + 2.938163982698783) /
+        ((((7.784695709041462e-3 * q + 3.224671290700398e-1) * q + 2.445134137142996) * q + 3.754408661907416) * q + 1);
+    }
+    q = u - 0.5; r = q * q;
+    return (((((-3.969683028665376e1 * r + 2.209460984245205e2) * r - 2.759285104469687e2) * r + 1.383577518672690e2) * r - 3.066479806614716e1) * r + 2.506628277459239) * q /
+      (((((-5.447609879822406e1 * r + 1.615858368580409e2) * r - 1.556989798598866e2) * r + 6.680131188771972e1) * r - 1.328068155288572e1) * r + 1);
+  }
+
+  // ---------- scores ----------
+  /** Dixon-Coles chances of every score (row: home goals), as score_matrices() in Python. */
+  function scoreMatrix(lh, la, rho) {
+    var ph = [Math.exp(-lh)], pa = [Math.exp(-la)], m = new Float64Array(CELLS), total = 0, i, j;
+    for (i = 1; i < SIDE; i++) { ph.push(ph[i - 1] * lh / i); pa.push(pa[i - 1] * la / i); }
+    for (i = 0; i < SIDE; i++) for (j = 0; j < SIDE; j++) m[i * SIDE + j] = ph[i] * pa[j];
+    m[0] *= 1 - lh * la * rho;
+    m[1] *= 1 + lh * rho;
+    m[SIDE] *= 1 + la * rho;
+    m[SIDE + 1] *= 1 - rho;
+    for (i = 0; i < CELLS; i++) { if (m[i] < 0) m[i] = 0; total += m[i]; }
+    if (!(total > 0)) {  // every score is out of the grid: the nearest one
+      m[Math.min(SIDE - 1, Math.round(lh)) * SIDE + Math.min(SIDE - 1, Math.round(la))] = total = 1;
+    }
+    for (i = 0; i < CELLS; i++) m[i] /= total;
+    return m;
+  }
+  function outcomeOf(cell) {
+    var h = Math.floor(cell / SIDE), a = cell % SIDE;
+    return h > a ? "H" : h === a ? "D" : "A";
+  }
+  /** Home win, draw and away win chances. */
+  function split(m) {
+    var p = [0, 0, 0];
+    for (var i = 0; i < CELLS; i++) p[OUTCOMES.indexOf(outcomeOf(i))] += m[i];
+    return p;
+  }
+  /** Cumulative chances, of every score or of those with one outcome. */
+  function cumulative(m, outcome) {
+    var out = new Float64Array(CELLS), acc = 0, last = 0, i;
+    for (i = 0; i < CELLS; i++) {
+      if (!outcome || outcomeOf(i) === outcome) { acc += m[i]; if (m[i] > 0) last = i; }
+      out[i] = acc;
+    }
+    if (!(acc > 0)) fail("no score has the outcome " + outcome);
+    for (i = 0; i < CELLS; i++) out[i] = i >= last ? 1 : out[i] / acc;
+    return out;
+  }
+  function draw(cdf, u) {
+    var lo = 0, hi = CELLS - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (cdf[mid] > u) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  // ---------- one run ----------
+  function Run(spec, picks) {
+    var self = this;
+    this.spec = spec;
+    this.n = spec.n_sims;
+    this.seed = spec.seed || 0;
+    this.picks = picks || {};
+    this.clubs = spec.clubs;
+    this.C = spec.clubs.length;
+    if (!(this.n > 0)) fail("n_sims must be positive");
+    this.index = {};
+    this.att = new Float64Array(this.C); this.def = new Float64Array(this.C);
+    spec.clubs.forEach(function (c, i) {
+      if (typeof c.att !== "number" || typeof c.def !== "number") fail("club without a side: " + c.id);
+      if (self.index[c.id] !== undefined) fail("club twice: " + c.id);
+      self.index[c.id] = i; self.att[i] = c.att; self.def[i] = c.def;
+    });
+    this.model = spec.model;
+    this.cdfs = {};   // by neutral ground / extra time: one table per pair of clubs, made when needed
+    this.known = {};  // listed matches by id
+    this.weight = null;  // of each simulation, once a pick says something about the clubs
+    this.shift(spec.model.sd || 0);
+    this.slots = {};  // "T:1" -> club index of each simulation
+    this.sizes = {};  // "T" -> how many columns it has
+    this.pools = {};
+    this.keepScores = /"[^"]*h2h2?_/.test(JSON.stringify(spec.steps));
+  }
+
+  Run.prototype.club = function (id) {
+    var i = this.index[id];
+    if (i === undefined) fail("unknown club: " + id);
+    return i;
+  };
+  /**
+   * How far each club's strength is from its estimate in each simulation, for the whole of
+   * what is left to play: normal with standard deviation sd (log expected goals), in steps of
+   * a third of it. A match depends only on the difference between its two clubs.
+   */
+  Run.prototype.shift = function (sd) {
+    if (!(sd >= 0)) fail("model.sd must not be negative");
+    this.unit = sd / 3;
+    this.z = null;
+    if (!sd) return;
+    this.z = new Int8Array(this.n * this.C);
+    for (var c = 0; c < this.C; c++) {
+      var stream = hashText("z" + this.clubs[c].id, this.seed);
+      for (var s = 0; s < this.n; s++) {
+        this.z[s * this.C + c] = Math.max(-REACH, Math.min(REACH, Math.round(3 * normal(uniform(stream, s)))));
+      }
+    }
+  };
+  /** The difference between two clubs' shifts in a simulation, in units. */
+  Run.prototype.gap = function (h, a, s) {
+    return this.z ? this.z[s * this.C + h] - this.z[s * this.C + a] : 0;
+  };
+  Run.prototype.matrix = function (h, a, neutral, adj, extra, gap) {
+    var m = this.model, home = neutral ? 0 : m.home, edge = neutral ? 0 : m.edge || 0;
+    if (gap) adj = [(adj ? adj[0] : 0) + gap * this.unit, (adj ? adj[1] : 0) - gap * this.unit];
+    var lh = Math.exp(m.mu + home + edge + this.att[h] - this.def[a] + (adj ? adj[0] : 0));
+    var la = Math.exp(m.mu - edge + this.att[a] - this.def[h] + (adj ? adj[1] : 0));
+    return extra ? scoreMatrix(lh * EXTRA_TIME, la * EXTRA_TIME, 0) : scoreMatrix(lh, la, m.rho);
+  };
+  /** Cumulative score chances of two clubs in a simulation, kept for the next time. */
+  Run.prototype.cdf = function (h, a, s, neutral, extra) {
+    var kind = (neutral ? 1 : 0) + (extra ? 2 : 0);
+    var table = this.cdfs[kind] || (this.cdfs[kind] = new Array(this.C * this.C));
+    var k = h * this.C + a, gap = this.gap(h, a, s), mine = table[k] || (table[k] = {});
+    return mine[gap] || (mine[gap] = cumulative(this.matrix(h, a, neutral, null, extra, gap)));
+  };
+  /** A listed match as the simulation needs it. */
+  Run.prototype.listed = function (id) {
+    return this.known[id] || (this.known[id] = this.list(id));
+  };
+  Run.prototype.list = function (id) {
+    var self = this, m = this.spec.matches[id];
+    if (!m) fail("unknown match: " + id);
+    var out = { id: id, h: this.club(m.h), a: this.club(m.a), s: m.s || null, voided: !!m.void, out: null };
+    if (m.out != null) out.out = this.club(m.out);
+    if (!out.s && !out.voided) {
+      var pick = this.picks[id];
+      if (pick && OUTCOMES.indexOf(pick) < 0) fail("unknown pick: " + pick);
+      var made = {};
+      out.cdf = function (s) {
+        var gap = self.gap(out.h, out.a, s);
+        return made[gap] || (made[gap] = cumulative(self.matrix(out.h, out.a, m.neutral, m.adj, false, gap), pick));
+      };
+      if (pick && this.z) this.weigh(out.h, out.a, m, pick);
+    }
+    out.stream = hashText("m" + id, this.seed);
+    return out;
+  };
+
+  /** A pick says something about its clubs: each simulation counts as much as the pick was
+      likely in it, so its other matches agree with the pick. */
+  Run.prototype.weigh = function (h, a, m, pick) {
+    if (!this.weight) this.weight = new Float64Array(this.n).fill(1);
+    var likely = {};
+    for (var s = 0; s < this.n; s++) {
+      var gap = this.gap(h, a, s);
+      if (likely[gap] === undefined) likely[gap] = split(this.matrix(h, a, m.neutral, m.adj, false, gap))[OUTCOMES.indexOf(pick)];
+      this.weight[s] *= likely[gap];
+    }
+  };
+
+  /** The club indices "T:1" (or "#id", or null: nobody) stands for, one per simulation. */
+  Run.prototype.ref = function (ref) {
+    if (ref === null) ref = "";
+    var known = this.slots[ref];
+    if (known) return known;
+    var out = new Int16Array(this.n);
+    if (ref === "") out.fill(NOBODY);
+    else if (ref[0] === "#") out.fill(this.club(ref.slice(1)));
+    else {
+      var at = ref.lastIndexOf(":"), step = at < 0 ? ref : ref.slice(0, at), place = at < 0 ? "1" : ref.slice(at + 1);
+      var size = this.sizes[step];
+      if (size === undefined) fail("reference to a step not run yet: " + ref);
+      var k = place === "w" ? 1 : place === "l" ? 2 : +place;
+      if (k < 0) k = size + 1 + k;
+      if (!(k >= 1 && k <= size)) fail("reference out of range: " + ref);
+      out = this.slots[step + ":" + k];
+    }
+    this.slots[ref] = out;
+    return out;
+  };
+  /** A list of references, "T:1-8" being eight of them. */
+  Run.prototype.refs = function (list) {
+    var self = this, out = [];
+    (list || []).forEach(function (r) {
+      var range = r && /^(.*):(\d+)-(\d+)$/.exec(r);
+      if (!range || r[0] === "#") { out.push(self.ref(r)); return; }
+      for (var k = +range[2]; k <= +range[3]; k++) out.push(self.ref(range[1] + ":" + k));
+    });
+    return out;
+  };
+  Run.prototype.give = function (id, columns) {
+    var self = this;
+    if (this.sizes[id] !== undefined) fail("two steps named " + id);
+    this.sizes[id] = columns.length;
+    columns.forEach(function (c, k) { self.slots[id + ":" + (k + 1)] = c; });
+  };
+
+  // ---------- pools: what matches add up to ----------
+  Run.prototype.pool = function (id, create) {
+    var p = this.pools[id], size = this.n * this.C;
+    if (!p) {
+      if (!create) fail("unknown pool: " + id);
+      p = this.pools[id] = { results: [] };
+      ["points", "wins", "gd", "gf", "away_gf", "away_wins", "played"].forEach(function (k) { p[k] = new Int16Array(size); });
+    }
+    return p;
+  };
+  function addResult(p, base, h, a, hg, ag) {
+    var i = base + h, j = base + a;
+    if (hg > ag) { p.points[i] += 3; p.wins[i]++; } else if (hg === ag) { p.points[i]++; p.points[j]++; }
+    else { p.points[j] += 3; p.wins[j]++; p.away_wins[j]++; }
+    p.gd[i] += hg - ag; p.gd[j] += ag - hg;
+    p.gf[i] += hg; p.gf[j] += ag; p.away_gf[j] += ag;
+    p.played[i]++; p.played[j]++;
+  }
+  /** Keep a match's scores for the head-to-head: clubs and goals of each simulation. */
+  Run.prototype.keep = function (p, h, a, goals) {
+    if (this.keepScores) p.results.push({ h: h, a: a, goals: goals });
+  };
+
+  // ---------- steps ----------
+  var STEPS = {};
+
+  STEPS.play = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C;
+    Object.keys(step.start || {}).forEach(function (id) {
+      var i = run.club(id), extra = step.start[id];
+      for (var s = 0; s < n; s++) p.points[s * C + i] += extra;
+    });
+    step.matches.forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var goals = run.keepScores ? new Uint8Array(n) : null;
+      for (var s = 0; s < n; s++) {
+        var cell = m.s ? 0 : draw(m.cdf(s), uniform(m.stream, s));
+        var hg = m.s ? m.s[0] : (cell / SIDE) | 0, ag = m.s ? m.s[1] : cell % SIDE;
+        addResult(p, s * C, m.h, m.a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, m.h, m.a, goals);
+    });
+  };
+
+  STEPS.bonus = function (run, step) {
+    var p = run.pool(step.id, true);
+    run.refs(step.of).forEach(function (club, k) {
+      for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) p.points[s * run.C + club[s]] += step.points[k];
+    });
+  };
+
+  STEPS.robin = function (run, step) {
+    var p = run.pool(step.id, true), n = run.n, C = run.C, clubs = run.refs(step.of);
+    var fixtures = step.fixtures, i, j;
+    if (!fixtures) {
+      fixtures = [];
+      for (i = 0; i < clubs.length; i++) for (j = 0; j < clubs.length; j++) {
+        if (i !== j && (step.legs !== 1 || i < j)) fixtures.push([i, j]);
+      }
+    }
+    var known = {}, any = false;
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      known[m.h * C + m.a] = m; any = true;
+    });
+    fixtures.forEach(function (fx) {
+      var H = clubs[fx[0]], A = clubs[fx[1]], stream = hashText("r" + step.id + "/" + fx[0] + "/" + fx[1], run.seed);
+      var goals = run.keepScores ? new Uint8Array(n) : null, hs = new Int16Array(n), as = new Int16Array(n);
+      for (var s = 0; s < n; s++) {
+        var h = H[s], a = A[s];
+        hs[s] = h; as[s] = a;
+        if (h === NOBODY || a === NOBODY) { hs[s] = NOBODY; continue; }
+        var m = any ? known[h * C + a] : undefined, hg, ag;
+        if (m === undefined && any && step.legs === 1 && known[a * C + h]) {  // listed the other way round
+          m = known[a * C + h]; hs[s] = h = m.h; as[s] = a = m.a;
+        }
+        if (m && m.voided) { hs[s] = NOBODY; continue; }
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; }
+        else {
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s)) : draw(run.cdf(h, a, s, step.neutral), uniform(stream, s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        addResult(p, s * C, h, a, hg, ag);
+        if (goals) goals[s] = Math.min(15, hg) * 16 + Math.min(15, ag);
+      }
+      run.keep(p, hs, as, goals);
+    });
+  };
+
+  var PLAIN = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1, away_wins: 1 };
+  var HEAD = { points: 1, wins: 1, gd: 1, gf: 1, away_gf: 1 };
+
+  /** A criterion as a function (simulation, club) -> number, higher is better. */
+  function criterion(run, text, by) {
+    var parts = /^([\w]+)(?::([^@]*))?(?:@(.+))?$/.exec(text) || fail("unknown criterion: " + text);
+    var name = parts[1], arg = parts[2], C = run.C;
+    var pools = (parts[3] ? parts[3].split(",") : by).map(function (id) { return run.pool(id); });
+    if (PLAIN[name]) {
+      var cols = pools.map(function (p) { return p[name]; });
+      if (cols.length === 1) { var only = cols[0]; return function (s, c) { return only[s * C + c]; }; }
+      return function (s, c) { var v = 0; for (var k = 0; k < cols.length; k++) v += cols[k][s * C + c]; return v; };
+    }
+    if (name === "place") {  // the better placed in an earlier table
+      var place = new Int16Array(run.n * C).fill(-999);
+      arg.split(",").forEach(function (id) {
+        if (run.sizes[id] === undefined) fail("unknown table: " + id);
+        for (var k = 1; k <= run.sizes[id]; k++) {
+          var club = run.slots[id + ":" + k];
+          for (var s = 0; s < run.n; s++) if (club[s] !== NOBODY) place[s * C + club[s]] = -k;
+        }
+      });
+      return function (s, c) { return place[s * C + c]; };
+    }
+    if (name === "const") {
+      var values = run.clubs.map(function (c) { return (c.k && c.k[arg]) || 0; });
+      return function (s, c) { return values[c]; };
+    }
+    if (name === "ratio") {  // points per match, with earlier seasons' [points, matches]
+      var before = run.clubs.map(function (c) { return (c.k && c.k[arg]) || [0, 0]; });
+      return function (s, c) {
+        var pts = before[c][0], games = before[c][1];
+        for (var k = 0; k < pools.length; k++) { pts += pools[k].points[s * C + c]; games += pools[k].played[s * C + c]; }
+        return games ? pts / games : 0;
+      };
+    }
+    return fail("unknown criterion: " + text);
+  }
+
+  STEPS.rank = function (run, step) {
+    var n = run.n, C = run.C, clubs = run.refs(step.of), size = clubs.length, by = step.by || [];
+    by.forEach(function (id) { run.pool(id); });
+    var pinned = new Uint8Array(C);
+    (step.first || []).forEach(function (id) { pinned[run.club(id)] = 1; });
+    var before = [], head = [], after = [];
+    step.criteria.forEach(function (text) {
+      var h = /^h2h(2?)_(\w+)$/.exec(text);
+      if (h) {
+        if (!HEAD[h[2]]) fail("unknown criterion: " + text);
+        if (after.length) fail("head-to-head criteria must follow one another: " + text);
+        head.push({ name: h[2], two: h[1] === "2" });
+      } else (head.length ? after : before).push(criterion(run, text, by));
+    });
+    var lots = hashText("lots" + step.id, run.seed);
+    var out = clubs.map(function () { return new Int16Array(n); });
+    var results = head.length ? [].concat.apply([], by.map(function (id) { return run.pools[id].results; })) : [];
+    var order = new Int16Array(size), tally = null, inBlock = new Uint8Array(C);
+    var plain = before.length, all = plain + after.length;
+    var keys = new Float64Array(C * (all + 1));
+    for (var s = 0; s < n; s++) {
+      var i, j, k, c, count = 0;
+      for (i = 0; i < size; i++) {
+        c = clubs[i][s];
+        if (c === NOBODY) continue;
+        for (k = 0; k < all; k++) keys[c * (all + 1) + k] = k < plain ? before[k](s, c) : after[k - plain](s, c);
+        keys[c * (all + 1) + all] = uniform(lots, s * C + c);
+        order[count++] = c;
+      }
+      tally = null;
+      var from = 0;
+      var better = function (x, y) {  // positive: x goes before y
+        if (pinned[x] !== pinned[y]) return pinned[x] - pinned[y];
+        var bx = x * (all + 1), b2 = y * (all + 1), q, d;
+        for (q = 0; q < plain; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        if (tally) for (q = 0; q < head.length; q++) {
+          if (head[q].two && tally.size !== 2) continue;
+          d = tally[head[q].name][x] - tally[head[q].name][y]; if (d) return d;
+        } else if (head.length) return 0;  // settled below, block by block
+        for (q = plain; q <= all; q++) { d = keys[bx + q] - keys[b2 + q]; if (d) return d; }
+        return 0;
+      };
+      sort(order, 0, count, better);
+      if (head.length) {
+        for (from = 0; from < count; from = j) {
+          for (j = from + 1; j < count && better(order[from], order[j]) === 0; j++);
+          if (j - from < 2) continue;
+          for (i = from; i < j; i++) inBlock[order[i]] = 1;
+          var t = { size: j - from };
+          for (k = 0; k < head.length; k++) if (!t[head[k].name]) t[head[k].name] = new Float64Array(C);
+          for (k = 0; k < results.length; k++) {
+            var r = results[k], h = typeof r.h === "number" ? r.h : r.h[s];
+            if (h === NOBODY || !inBlock[h]) continue;
+            var a = typeof r.a === "number" ? r.a : r.a[s];
+            if (!inBlock[a]) continue;
+            var hg = r.goals[s] >> 4, ag = r.goals[s] & 15;
+            if (t.points) { t.points[h] += hg > ag ? 3 : hg === ag ? 1 : 0; t.points[a] += ag > hg ? 3 : hg === ag ? 1 : 0; }
+            if (t.wins) { t.wins[h] += hg > ag ? 1 : 0; t.wins[a] += ag > hg ? 1 : 0; }
+            if (t.gd) { t.gd[h] += hg - ag; t.gd[a] += ag - hg; }
+            if (t.gf) { t.gf[h] += hg; t.gf[a] += ag; }
+            if (t.away_gf) t.away_gf[a] += ag;
+          }
+          tally = t;
+          sort(order, from, j, better);
+          tally = null;
+          for (i = from; i < j; i++) inBlock[order[i]] = 0;
+        }
+      }
+      for (i = 0; i < size; i++) out[i][s] = i < count ? order[i] : NOBODY;
+    }
+    run.give(step.id, out);
+  };
+  function sort(list, from, to, better) {
+    for (var i = from + 1; i < to; i++) {
+      var x = list[i], j = i;
+      while (j > from && better(x, list[j - 1]) > 0) { list[j] = list[j - 1]; j--; }
+      list[j] = x;
+    }
+  }
+
+  STEPS.tie = function (run, step) {
+    var n = run.n, C = run.C, legs = step.legs || 1, A = run.ref(step.a), B = run.ref(step.b);
+    var winner = new Int16Array(n), loser = new Int16Array(n);
+    var pools = (step.add || []).map(function (id) { return run.pool(id, true); });
+    var listed = {};
+    (step.matches || []).forEach(function (id) {
+      var m = run.listed(id);
+      if (m.voided) return;
+      var key = Math.min(m.h, m.a) * C + Math.max(m.h, m.a);
+      (listed[key] = listed[key] || []).push(m);
+    });
+    if (["goals", "points"].indexOf(step.by || "goals") < 0) fail("unknown way to win a tie: " + step.by);
+    if (["pens", "a"].indexOf(step.level || "pens") < 0) fail("unknown end of a level tie: " + step.level);
+    var streams = [0, 1, "x", "p"].map(function (k) { return hashText("t" + step.id + "/" + k, run.seed); });
+    var kept = pools.length && run.keepScores
+      ? Array.from({ length: legs }, function () { return { h: new Int16Array(n), a: new Int16Array(n), g: new Uint8Array(n) }; }) : null;
+    for (var s = 0; s < n; s++) {
+      var a = A[s], b = B[s];
+      if (kept) kept.forEach(function (k) { k.h[s] = NOBODY; });
+      if (a === NOBODY || b === NOBODY || a === b) {
+        winner[s] = a === NOBODY ? b : a;
+        loser[s] = NOBODY;
+        continue;
+      }
+      var ms = listed[Math.min(a, b) * C + Math.max(a, b)] || [];
+      var goals = 0, points = 0, out = NOBODY, host = a;  // margins of a over b
+      for (var leg = 0; leg < legs; leg++) {
+        var m = ms[leg], guest, hg, ag;
+        // The better placed hosts the last leg, unless the listing says otherwise
+        if (m) host = m.h;
+        else if (leg > 0 && ms.length) host = ms[0].h === a ? b : a;
+        else host = leg === legs - 1 ? a : b;
+        guest = host === a ? b : a;
+        if (m && m.s) { hg = m.s[0]; ag = m.s[1]; if (m.out !== null) out = m.out; }
+        else {
+          var cell = m ? draw(m.cdf(s), uniform(m.stream, s))
+            : draw(run.cdf(host, guest, s, step.neutral), uniform(streams[leg], s));
+          hg = (cell / SIDE) | 0; ag = cell % SIDE;
+        }
+        for (var k = 0; k < pools.length; k++) addResult(pools[k], s * C, host, guest, hg, ag);
+        if (kept) { kept[leg].h[s] = host; kept[leg].a[s] = guest; kept[leg].g[s] = Math.min(15, hg) * 16 + Math.min(15, ag); }
+        var d = host === a ? hg - ag : ag - hg;
+        goals += d;
+        points += d > 0 ? 1 : d < 0 ? -1 : 0;
+      }
+      var margin = step.by === "points" ? points : goals;
+      var over = ms.length >= legs && ms[legs - 1].s;  // played out: nothing more to add
+      if (margin === 0 && out === NOBODY && step.extra && !over) {
+        var extra = draw(run.cdf(host, host === a ? b : a, s, step.neutral, true), uniform(streams[2], s));
+        margin = ((extra / SIDE) | 0) - extra % SIDE;
+        if (host !== a) margin = -margin;
+      }
+      var first = margin > 0;
+      if (margin === 0) first = out !== NOBODY ? out === b : step.level === "a" ? true : uniform(streams[3], s) < 0.5;
+      winner[s] = first ? a : b;
+      loser[s] = first ? b : a;
+    }
+    if (kept) kept.forEach(function (k) { pools.forEach(function (p) { run.keep(p, k.h, k.a, k.g); }); });
+    run.give(step.id, [winner, loser]);
+  };
+
+  STEPS.draw = function (run, step) {
+    var clubs = run.refs(step.of), size = clubs.length;
+    var out = clubs.map(function () { return new Int16Array(run.n); });
+    var streams = clubs.map(function (_, k) { return hashText("d" + step.id + "/" + k, run.seed); });
+    for (var s = 0; s < run.n; s++) {
+      for (var i = 0; i < size; i++) {  // Fisher-Yates, from the front
+        var j = Math.floor(uniform(streams[i], s) * (i + 1));
+        out[i][s] = out[j][s];
+        out[j][s] = clubs[i][s];
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.sample = function (run, step) {
+    var from = step.from.map(function (id) { return run.club(id); }), size = from.length, k, s;
+    if (!size && step.n) fail("nothing to sample from in " + step.id);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n); });
+    var streams = out.map(function (_, i) { return hashText("s" + step.id + "/" + i, run.seed); });
+    var bag = new Int16Array(size);
+    for (s = 0; s < run.n; s++) {
+      for (k = 0; k < size; k++) bag[k] = from[k];
+      for (k = 0; k < step.n; k++) {
+        if (step.n > size) { out[k][s] = from[Math.floor(uniform(streams[k], s) * size)]; continue; }  // repeats
+        var j = k + Math.floor(uniform(streams[k], s) * (size - k)), x = bag[j];
+        bag[j] = bag[k]; bag[k] = x;
+        out[k][s] = x;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.pick = function (run, step) {
+    var of = run.refs(step.of), not = run.refs(step.not), stamp = new Int32Array(run.C);
+    var out = Array.from({ length: step.n }, function () { return new Int16Array(run.n).fill(NOBODY); });
+    for (var s = 0; s < run.n; s++) {
+      var i, got = 0;
+      for (i = 0; i < not.length; i++) if (not[i][s] !== NOBODY) stamp[not[i][s]] = s + 1;
+      for (i = 0; i < of.length && got < step.n; i++) {
+        var c = of[i][s];
+        if (c === NOBODY || stamp[c] === s + 1) continue;
+        stamp[c] = s + 1;
+        out[got++][s] = c;
+      }
+    }
+    run.give(step.id, out);
+  };
+
+  STEPS.choose = function (run, step) {
+    var same = run.refs(step.same), yes = run.ref(step.then), no = run.ref(step.else), out = new Int16Array(run.n);
+    for (var s = 0; s < run.n; s++) {
+      var hit = false;
+      for (var k = 1; k < same.length; k++) if (same[0][s] !== NOBODY && same[k][s] === same[0][s]) hit = true;
+      out[s] = hit ? yes[s] : no[s];
+    }
+    run.give(step.id, [out]);
+  };
+
+  // ---------- results ----------
+  function byClub(run, counts, divide) {
+    var out = {}, others = 0, hidden = false;
+    run.clubs.forEach(function (c, i) {
+      if (c.hidden) { hidden = true; others += counts[i]; } else out[c.id] = counts[i] / divide;
+    });
+    if (hidden) out["?"] = others / divide;
+    return out;
+  }
+
+  /**
+   * Play the rest of a tournament many times.
+   *
+   * @param {object} spec  the tournament (docs/tournament_contract.md)
+   * @param {object} [picks]  match id -> "H", "D" or "A": outcomes taken as given; those of
+   *   matches played or not in the spec are ignored
+   * @returns {{columns: object, tables: object}} per column, each club's share of the
+   *   simulations; per table, each club's chance of every place and its mean points
+   */
+  function simulate(spec, picks) {
+    var run = new Run(spec, picks);
+    spec.steps.forEach(function (step) {
+      if (!STEPS[step.do]) fail("unknown step: " + step.do);
+      STEPS[step.do](run, step);
+    });
+    var out = { columns: {}, tables: {} }, w = run.weight, total = run.n;
+    if (w) {
+      total = w.reduce(function (sum, x) { return sum + x; }, 0);
+      if (!(total > 0)) fail("no simulation agrees with the picks");
+    }
+    spec.columns.forEach(function (column) {
+      var refs = run.refs(column.of), counts = new Float64Array(run.C), stamp = new Int32Array(run.C);
+      for (var s = 0; s < run.n; s++) for (var k = 0; k < refs.length; k++) {
+        var c = refs[k][s];
+        if (c === NOBODY) continue;
+        if (!run.clubs[c].hidden && stamp[c] === s + 1) continue;  // a club counts once
+        stamp[c] = s + 1;
+        counts[c] += w ? w[s] : 1;
+      }
+      out.columns[column.key] = byClub(run, counts, total);
+    });
+    (spec.tables || []).forEach(function (table) {
+      var size = run.sizes[table.rank], places = {}, points = {};
+      if (size === undefined) fail("unknown table: " + table.rank);
+      var pools = (table.by || spec.steps.filter(function (s) { return s.id === table.rank; })[0].by || []).map(function (id) { return run.pool(id); });
+      var sum = new Float64Array(run.C), seen = new Float64Array(run.C);
+      for (var k = 1; k <= size; k++) {
+        var club = run.slots[table.rank + ":" + k], counts = new Float64Array(run.C);
+        for (var s = 0; s < run.n; s++) {
+          var c = club[s];
+          if (c === NOBODY) continue;
+          var weight = w ? w[s] : 1;
+          counts[c] += weight; seen[c] += weight;
+          for (var q = 0; q < pools.length; q++) sum[c] += weight * pools[q].points[s * run.C + c];
+        }
+        run.clubs.forEach(function (x, i) { if (!x.hidden) (places[x.id] = places[x.id] || []).push(counts[i] / total); });
+      }
+      run.clubs.forEach(function (x, i) {
+        if (!seen[i]) delete places[x.id]; else if (!x.hidden) points[x.id] = sum[i] / seen[i];
+      });
+      out.tables[table.key] = { positions: places, points: points };
+    });
+    return out;
+  }
+
+  /** Home win, draw and away win chances of every open listed match. */
+  function outcomes(spec) {
+    var run = new Run(Object.assign({}, spec, { n_sims: 1 })), out = {};
+    Object.keys(spec.matches).forEach(function (id) {
+      var m = spec.matches[id];
+      if (m.s || m.void) return;
+      var p = [0, 0, 0], sum = 0, reach = run.z ? 2 * REACH : 0;
+      for (var gap = -reach; gap <= reach; gap++) {  // over how far the two clubs may be off
+        var weight = Math.exp(-gap * gap / 36);  // variance 2 sd^2, in thirds of sd: 18
+        var mine = split(run.matrix(run.club(m.h), run.club(m.a), m.neutral, m.adj, false, gap));
+        for (var k = 0; k < 3; k++) p[k] += weight * mine[k];
+        sum += weight;
+      }
+      out[id] = p.map(function (x) { return x / sum; });
+    });
+    return out;
+  }
+
+  // ---------- the link that keeps the picks ----------
+  /** Picks as text: match ids in order, each as its distance to the one before (base 36,
+      lower case) and the outcome's letter. */
+  function encodePicks(picks) {
+    var last = 0;
+    return Object.keys(picks).map(Number).sort(function (a, b) { return a - b; }).map(function (id) {
+      var step = (id - last).toString(36);
+      last = id;
+      return step + picks[id];
+    }).join("");
+  }
+  /** The picks of a link; {} if the text is not one. */
+  function decodePicks(text) {
+    if (!/^([0-9a-z]+[HDA])+$/.test(text)) return {};
+    var out = {}, last = 0;
+    (text.match(/[0-9a-z]+[HDA]/g) || []).forEach(function (part) {
+      last += parseInt(part.slice(0, -1), 36);
+      if (Number.isSafeInteger(last)) out[last] = part.slice(-1);
+    });
+    return out;
+  }
+
+  /** A chance as every page shows it: –, <1%, whole percents, >99%. */
+  function chanceText(p) {
+    if (p <= 0) return "–";
+    if (p < 0.005) return "<1%";
+    if (p > 0.995 && p < 1) return ">99%";
+    return Math.round(p * 100) + "%";
+  }
+
+  var api = {
+    simulate: simulate, outcomes: outcomes, encodePicks: encodePicks, decodePicks: decodePicks, chanceText: chanceText,
+  };
+  root.TournamentEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/*
+ * The tournament pages' scenario: the reader picks results of open matches and every chance
+ * on the page is simulated again (src/tournament/engine.js). The page itself is static HTML
+ * (src/hub/interactive.py); the markup this needs is in docs/tournament_contract.md.
+ */
+(function (root) {
+  "use strict";
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  /** The change of a chance in whole points, as the simulator of the Série A shows it; "" if
+      it rounds to none. */
+  function deltaHtml(d, down) {
+    var v = d * 100;
+    if (Math.abs(v) < 0.5) return "";
+    var good = down ? v < 0 : v > 0;
+    return '<span class="delta ' + (good ? "up" : "down") + '">' + (v > 0 ? "▲ +" : "▼ −") + Math.round(Math.abs(v)) + "</span>";
+  }
+
+  /** A scenario's picks that still are open matches of the page, and how many were dropped. */
+  function usable(picks, matches) {
+    var out = {}, dropped = 0;
+    Object.keys(picks).forEach(function (id) {
+      var m = matches[id];
+      if (m && !m.s && !m["void"]) out[id] = picks[id]; else dropped++;
+    });
+    return { picks: out, dropped: dropped };
+  }
+
+  /** The clubs most affected or likeliest in one column, likeliest first. */
+  function leaders(now, base, size) {
+    return Object.keys(now).filter(function (id) { return id !== "?" && (now[id] >= 0.005 || base[id] >= 0.005); })
+      .sort(function (a, b) { return now[b] - now[a] || base[b] - base[a]; }).slice(0, size);
+  }
+
+  /** Several clubs' chances together (a side still to be decided). */
+  function total(column, ids) {
+    return Math.min(1, ids.reduce(function (sum, id) { return sum + (column[id] || 0); }, 0));
+  }
+
+  function countText(n) { return n === 1 ? "1 resultado escolhido" : n + " resultados escolhidos"; }
+
+  var api = { deltaHtml: deltaHtml, usable: usable, leaders: leaders, total: total, countText: countText, esc: esc };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  var source = document.getElementById("tour-data");
+  if (!source) return;
+  var D = JSON.parse(source.textContent), E = root.TournamentEngine;
+  var picks = {}, past = [], base = null, dropped = 0, timer = null;
+  var bar = document.getElementById("tour-bar");
+  var $ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function fromLink() {
+    var hash = location.hash;
+    if (hash.indexOf("#j=") !== 0) return {};
+    var read = usable(E.decodePicks(hash.slice(3)), D.spec.matches);
+    dropped = read.dropped;
+    return read.picks;
+  }
+  function toLink() {
+    var text = E.encodePicks(picks), url = location.pathname + location.search + (text ? "#j=" + text : "");
+    try { history.replaceState(null, "", url); } catch (e) { /* not allowed here */ }
+  }
+  function set(next, remember) {
+    if (remember) past.push(picks);
+    picks = next;
+    toLink();
+    marks();
+    clearTimeout(timer);
+    timer = setTimeout(run, 10);  // the buttons change first
+  }
+
+  function marks() {
+    $("[data-match]").forEach(function (card) {
+      var pick = picks[card.getAttribute("data-match")];
+      card.classList.toggle("is-fixed", !!pick);
+      Array.prototype.forEach.call(card.querySelectorAll("button[data-pick]"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === pick));
+      });
+    });
+  }
+  function run() {
+    var n = Object.keys(picks).length;
+    if (!base) {
+      if (!n) { show(null); return; }
+      base = E.simulate(D.spec);
+    }
+    show(n ? E.simulate(D.spec, picks) : base);
+  }
+  function show(now) {
+    var n = Object.keys(picks).length;
+    if (now) {
+      $("[data-chance]").forEach(function (cell) {
+        var key = cell.getAttribute("data-chance"), ids = cell.getAttribute("data-club").split(",");
+        var p = total(now.columns[key], ids), p0 = total(base.columns[key], ids);
+        cell.innerHTML = E.chanceText(p) + (n ? deltaHtml(p - p0, D.down.indexOf(key) >= 0) : "");
+        cell.classList.toggle("cp-hi", p >= 0.5);
+        cell.classList.toggle("cp-zero", p <= 0);
+      });
+      $("[data-points]").forEach(function (cell) {
+        var t = now.tables[cell.getAttribute("data-points")], id = cell.getAttribute("data-club");
+        if (t && t.points[id] !== undefined) cell.textContent = Math.round(t.points[id]);
+      });
+    }
+    bar.hidden = !n && !past.length && !dropped;
+    if (bar.hidden) return;
+    document.getElementById("tour-count").textContent = n ? countText(n) : dropped ? "Os jogos deste link já foram disputados" : "Nenhum resultado escolhido";
+    document.getElementById("tour-undo").disabled = !past.length;
+    document.getElementById("tour-clear").disabled = !n;
+    document.getElementById("tour-link").disabled = !n;
+    var lead = document.getElementById("tour-lead");
+    lead.innerHTML = !n || !now || !D.lead ? "" : '<span class="lbl">' + esc(D.lead_label) + ":</span> " +
+      leaders(now.columns[D.lead], base.columns[D.lead], 5).map(function (id) {
+        var p = now.columns[D.lead][id];
+        return '<span class="tour-club"><b>' + esc(D.names[id]) + "</b> " + E.chanceText(p) + deltaHtml(p - base.columns[D.lead][id], D.down.indexOf(D.lead) >= 0) + "</span>";
+      }).join("");
+    document.getElementById("tour-chips").innerHTML = Object.keys(picks).map(function (id) {
+      var m = D.spec.matches[id], h = esc(D.names[m.h]), a = esc(D.names[m.a]), o = picks[id];
+      return '<span class="chip">' + (o === "H" ? "<b>" + h + "</b>" : h) + " × " + (o === "A" ? "<b>" + a + "</b>" : a) +
+        (o === "D" ? ' <span class="draw-tag">· empate</span>' : "") +
+        '<button type="button" data-unpick="' + esc(id) + '" aria-label="Remover ' + h + " × " + a + '">✕</button></span>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var next = Object.assign({}, picks), id;
+    if (b.hasAttribute("data-pick")) {
+      id = b.closest("[data-match]").getAttribute("data-match");
+      if (next[id] === b.getAttribute("data-pick")) delete next[id]; else next[id] = b.getAttribute("data-pick");
+    } else if (b.hasAttribute("data-unpick")) delete next[b.getAttribute("data-unpick")];
+    else if (b.id === "tour-clear") next = {};
+    else if (b.id === "tour-undo") { if (past.length) set(past.pop(), false); return; }
+    else if (b.id === "tour-link") { copy(b); return; }
+    else return;
+    dropped = 0;
+    set(next, true);
+  });
+  function copy(b) {
+    var url = location.href, say = function (text) { b.textContent = text; setTimeout(function () { b.textContent = "Copiar link"; }, 2000); };
+    var byHand = function () { root.prompt("Copie o link do cenário:", url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say("Copiado"); }, byHand);
+    else byHand();
+  }
+  root.addEventListener("hashchange", function () { past.push(picks); picks = fromLink(); marks(); run(); });
+
+  $("button[data-pick]").forEach(function (b) { b.disabled = false; });
+  $(".tour-hint").forEach(function (h) { h.hidden = false; });
+  picks = fromLink();
+  if (Object.keys(picks).length || dropped) { marks(); setTimeout(run, 10); toLink(); }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+  (function () {
+    var source = document.getElementById("cup-hist-data");
+    if (!source || !window.HubCharts) return;
+    var H = JSON.parse(source.textContent);
+    var days = H.dates.map(HubCharts.day), stage = "champion", lit = H.lit.slice();
+    var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    var geom = null, drawnWidth = 0;
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function fmt(v) {  // as the simulator shows chances
+      if (v === null) return "–";
+      if (v <= 0) return "0%";
+      if (v < 0.5) return "<1%";
+      if (v > 99.5 && v < 100) return ">99%";
+      return Math.round(v) + "%";
+    }
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + MONTHS[parseInt(p[1], 10) - 1];
+    }
+    function slot(id) { return lit.indexOf(id) >= 0 ? H.chips.indexOf(id) + 1 : null; }
+    function controls() {
+      document.getElementById("cup-hist-stage").innerHTML = '<span class="lbl">Chance de:</span>' +
+        H.stages.map(function (s) {
+          var on = s.key === stage;
+          return '<button type="button" class="evo-chip' + (on ? " on" : "") + '" data-stage="' + s.key +
+            '" aria-pressed="' + on + '">' + esc(s.label) + "</button>";
+        }).join("");
+      document.getElementById("cup-hist-clubs").innerHTML = '<span class="lbl">Destacar:</span>' +
+        H.chips.map(function (id) {
+          var s = slot(id);
+          return '<button type="button" class="evo-chip' + (s ? " on s" + s : "") + '" data-club="' + esc(id) +
+            '" aria-pressed="' + Boolean(s) + '">' + esc(H.names[id]) + "</button>";
+        }).join("");
+    }
+    function table() {
+      var ids = Object.keys(H.clubs).filter(function (id) { return H.names[id]; });
+      var last = H.moments[H.moments.length - 1].i;
+      ids.sort(function (a, b) {
+        return (H.clubs[b][stage][last] || 0) - (H.clubs[a][stage][last] || 0) ||
+          (H.clubs[b][stage][0] || 0) - (H.clubs[a][stage][0] || 0);
+      });
+      document.getElementById("cup-hist-table").innerHTML = '<thead><tr><th class="l">Clube</th>' +
+        H.moments.map(function (m) { return "<th>" + esc(m.label) + "<br>" + when(H.dates[m.i]) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + ids.map(function (id) {
+          return '<tr><td class="l">' + esc(H.names[id]) + "</td>" +
+            H.moments.map(function (m) {
+              var v = H.clubs[id][stage][m.i];
+              return "<td>" + (v !== null && v <= 0 ? "–" : fmt(v)) + "</td>";  // as in the chances table
+            }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+    }
+    function draw(force) {
+      var box = document.getElementById("cup-hist-chart");
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (!force && Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      var series = Object.keys(H.clubs).filter(function (id) { return H.names[id]; }).map(function (id) {
+        return {
+          name: H.names[id], slot: slot(id),
+          points: H.clubs[id][stage].map(function (v, k) { return [days[k], v]; }),
+        };
+      });
+      series.sort(function (a, b) { return (a.slot ? 1 : 0) - (b.slot ? 1 : 0); });  // highlighted on top
+      var chart = HubCharts.lineChart({
+        series: series, width: width, height: width < 600 ? 280 : 360, labels: width >= 600, steps: true,
+        yRange: [0, 100, 25], months: true, format: fmt,
+        aria: "Chance de cada clube ao longo da Copa",
+      });
+      box.innerHTML = chart.svg;
+      geom = chart.geom;
+      var svg = box.querySelector("svg");
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        document.getElementById("cup-hist-tip").hidden = true;
+        svg.querySelector(".cross").setAttribute("visibility", "hidden");
+      });
+    }
+    function hover(e) {
+      var svg = e.currentTarget, rect = svg.getBoundingClientRect(), tip = document.getElementById("cup-hist-tip");
+      var cross = svg.querySelector(".cross");
+      if (!lit.length) { tip.hidden = true; cross.setAttribute("visibility", "hidden"); return; }
+      // Step lines: the value in force at the pointer is the last recorded day's.
+      var k = HubCharts.atOrBefore(days, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
+      var x = geom.x(days[k]);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      var shown = lit.slice().sort(function (a, b) { return (H.clubs[b][stage][k] || 0) - (H.clubs[a][stage][k] || 0); });
+      tip.innerHTML = "<strong>" + when(H.dates[k]) + "</strong>" + shown.map(function (id) {
+        return '<div class="row"><span class="sw" style="background:var(--s' + slot(id) + ')"></span>' +
+          esc(H.names[id]) + ": " + fmt(H.clubs[id][stage][k]) + "</div>";
+      }).join("");
+      tip.hidden = false;
+      var wrap = document.getElementById("cup-hist-wrap").getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    function redraw() { controls(); table(); draw(true); }
+    document.getElementById("cup-hist-stage").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-stage]");
+      if (b) { stage = b.getAttribute("data-stage"); redraw(); }
+    });
+    document.getElementById("cup-hist-clubs").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-club]");
+      if (!b) return;
+      var id = b.getAttribute("data-club"), at = lit.indexOf(id);
+      if (at >= 0) lit.splice(at, 1); else lit.push(id);
+      redraw();
+    });
+    window.addEventListener("resize", function () { draw(false); });
+    redraw();
+  })();
+</script>
+
+</body>
+</html>

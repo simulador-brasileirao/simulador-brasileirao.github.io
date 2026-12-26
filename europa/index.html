@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Chances de título e de rebaixamento na Champions League e nas ligas da Inglaterra, Espanha, Itália, Alemanha, França e Portugal, e o ranking dos clubes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Futebol europeu">
+<meta property="og:description" content="Chances de título e de rebaixamento na Champions League e nas ligas da Inglaterra, Espanha, Itália, Alemanha, França e Portugal, e o ranking dos clubes.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Futebol europeu">
+<meta name="twitter:description" content="Chances de título e de rebaixamento na Champions League e nas ligas da Inglaterra, Espanha, Itália, Alemanha, França e Portugal, e o ranking dos clubes.">
+<title>Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Cup page: on top of the simulator's and the hub's styles. */
+  .cup .top { align-items: flex-start; }
+  .cup .back { font-weight: 600; text-decoration: none; }
+  .cup-table { max-width: 900px; }
+  .cup-table td.club { font-weight: 600; white-space: normal; }
+  .cup-table td.cp { font-variant-numeric: tabular-nums; }
+  .cup-table td.cp.cp-hi { font-weight: 600; }
+  .cup-table td.cp.cp-zero { color: var(--ink-3); }
+  .cup-table .few { color: var(--ink-3); font-weight: 400; }
+  .cup-champion strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .cup-round { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .cup-tie { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+  .cup-tie .tie-when { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .cup-tie table { width: 100%; border-collapse: collapse; }
+  .cup-tie td { padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .cup-tie td.tie-club { font-weight: 600; text-align: left; white-space: normal; padding-right: 8px; }
+  .cup-tie td.tie-g { width: 2em; text-align: center; }
+  .cup-tie td.tie-ch { width: 3.5em; text-align: right; color: var(--ink-2); }
+  .cup-tie tr.tie-won td { color: var(--up); }
+  .cup-tie tr.tie-lost td.tie-club { color: var(--ink-3); font-weight: 500; }
+  .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
+  .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
+  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup-games td.l { white-space: normal; }
+  .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .cup-group h3 { margin-top: 0; }
+  .cup-group table { width: 100%; }
+  .cup-group td.club { font-weight: 600; white-space: normal; }
+  .cup-group tr.grp-in td.grp-pos { color: var(--up); font-weight: 600; }
+  .cup-group details { margin-top: 6px; }
+  .cup-group summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .cup-games { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .cup-games td { padding: 4px 2px; border-top: 1px solid var(--line); vertical-align: top; }
+  .cup-games td.g-date { color: var(--ink-3); white-space: nowrap; }
+  .cup-games td.g-score { text-align: center; white-space: nowrap; font-weight: 600; }
+  .cup-games td.g-ch { white-space: nowrap; color: var(--ink-2); text-align: right; }
+  .cup-games .g-before { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cup-games .g-before strong { color: var(--ink-2); }
+  #cup-hist-wrap { max-width: 900px; }
+  #cup-hist-stage .evo-chip { cursor: pointer; }
+  .cup-hist-more { margin-top: 8px; }
+  .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
+  #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .cup-table .where { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
+  @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
+    .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
+    .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
+    .cup-table th { font-size: 10px; letter-spacing: 0; }
+    .cup-group .wdl { display: none; }
+    .cup-games td.g-ch .fx-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub"><header class="top"><div><a class="eyebrow back" href="/">← Futebol sul-americano</a><h1>Futebol europeu</h1><p class="meta">Simuladores dos campeonatos e a força de 271 clubes de seis países da Europa. Atualizado em 26 dez 2026.</p></div></header><section class="panel hub-comp" id="torneios"><h2>Principais torneios</h2><div class="home-cards"><a class="home-card" href="/europa/champions-league/"><strong>Champions League 2026-27</strong><span class="status">108 de 144 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Barcelona</span><b>21%</b></span><span class="row"><span>Real Madrid</span><b>15%</b></span><span class="row"><span>Paris Saint-Germain</span><b>14%</b></span></a><a class="home-card" href="/europa/premier-league/"><strong>Premier League 2026-27</strong><span class="status">Inglaterra · 161 de 380 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Arsenal</span><b>61%</b></span><span class="row"><span>Brighton &amp; Hove Albion</span><b>15%</b></span><span class="row"><span>Manchester City</span><b>13%</b></span></a><a class="home-card" href="/europa/laliga/"><strong>LaLiga 2026-27</strong><span class="status">Espanha · 172 de 380 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Barcelona</span><b>86%</b></span><span class="row"><span>Real Madrid</span><b>14%</b></span><span class="row"><span>Atlético Madrid</span><b>&lt;1%</b></span></a><a class="home-card" href="/europa/serie-a-italia/"><strong>Serie A italiana 2026-27</strong><span class="status">Itália · 160 de 380 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Lazio</span><b>36%</b></span><span class="row"><span>Inter</span><b>30%</b></span><span class="row"><span>Como</span><b>14%</b></span></a><a class="home-card" href="/europa/bundesliga/"><strong>Bundesliga 2026-27</strong><span class="status">Alemanha · 126 de 306 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Bayern München</span><b>48%</b></span><span class="row"><span>Bayer Leverkusen</span><b>24%</b></span><span class="row"><span>Borussia Dortmund</span><b>16%</b></span></a><a class="home-card" href="/europa/ligue-1/"><strong>Ligue 1 2026-27</strong><span class="status">França · 126 de 306 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>Paris Saint-Germain</span><b>97%</b></span><span class="row"><span>Marseille</span><b>2%</b></span><span class="row"><span>Paris FC</span><b>&lt;1%</b></span></a><a class="home-card" href="/europa/liga-portugal/"><strong>Liga Portugal 2026-27</strong><span class="status">Portugal · 134 de 306 jogos disputados</span><span class="label">Chance de título</span><span class="row"><span>FC Porto</span><b>53%</b></span><span class="row"><span>Benfica</span><b>41%</b></span><span class="row"><span>Sporting CP</span><b>5%</b></span></a></div><h3>Também com jogos nos próximos 14 dias</h3><div class="hub-links"><a class="hub-pick" href="/europa/paises/inglaterra.html">Inglaterra <small>Championship</small></a><a class="hub-pick" href="/europa/paises/espanha.html">Espanha <small>LaLiga 2</small></a><a class="hub-pick" href="/europa/paises/italia.html">Itália <small>Serie B</small></a><a class="hub-pick" href="/europa/paises/franca.html">França <small>Ligue 2</small></a><a class="hub-pick" href="/europa/paises/portugal.html">Portugal <small>Liga Portugal 2</small></a></div></section><section class="panel hub-comp" id="paises"><h2>Países</h2><p class="note">O nível é a média dos ratings dos clubes da primeira divisão. Na página de cada país estão todos os seus campeonatos, os clubes e os próximos jogos.</p><div class="scroll"><table class="hub-table"><thead><tr><th>#</th><th class="l">País</th><th>Nível</th><th class="l">Melhor clube</th></tr></thead><tbody><tr><td class="rank">1</td><td class="l club"><a href="/europa/paises/inglaterra.html">Inglaterra</a></td><td>1796</td><td class="l"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a></td></tr><tr><td class="rank">2</td><td class="l club"><a href="/europa/paises/espanha.html">Espanha</a></td><td>1701</td><td class="l"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td></tr><tr><td class="rank">3</td><td class="l club"><a href="/europa/paises/franca.html">França</a></td><td>1668</td><td class="l"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a></td></tr><tr><td class="rank">4</td><td class="l club"><a href="/europa/paises/italia.html">Itália</a></td><td>1658</td><td class="l"><a href="/europa/clubes/inter-8636.html">Inter</a></td></tr><tr><td class="rank">5</td><td class="l club"><a href="/europa/paises/alemanha.html">Alemanha</a></td><td>1654</td><td class="l"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a></td></tr><tr><td class="rank">6</td><td class="l club"><a href="/europa/paises/portugal.html">Portugal</a></td><td>1464</td><td class="l"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a></td></tr></tbody></table></div></section><section class="panel hub-comp" id="ranking"><h2>Ranking da Europa</h2><p class="note">Clubes com pelo menos 5 jogos e algum jogo no último ano. <strong>Rating do time = rating nacional + nível do país.</strong> O nível do país é a média dos clubes da sua primeira divisão. O rating nacional diz quantos pontos o clube está acima ou abaixo dessa média.</p><div class="evo-controls" id="rank-clubs" role="group" aria-label="Clubes em destaque no gráfico (até 8)"></div><div class="evo-wrap" id="rank-wrap"><div id="rank-chart"></div><div class="evo-tip" id="rank-tip" hidden></div></div><p class="note">Rating do time no fim de cada mês desde 2019, e o de hoje, dos 10 melhores clubes de hoje. Toque nos nomes para destacar ou esconder.</p><div class="scroll"><table class="hub-table" id="ranking-table"><thead><tr><th>#</th><th class="l">Clube</th><th class="l country">País</th><th class="l league">Liga</th><th title="Pontos acima ou abaixo da média da primeira divisão do país">Rating nacional</th><th title="Média dos clubes da primeira divisão do país">Nível do país</th><th title="Rating nacional + nível do país">Rating do time</th><th class="chg" title="Variação nos últimos 30 dias">30 dias</th></tr></thead><tbody><tr data-country="FRA"><td class="rank">1</td><td class="l club"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+514</td><td class="part">1668</td><td class="total">2182</td><td class="chg up">+12</td></tr><tr data-country="ESP"><td class="rank">2</td><td class="l club"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+475</td><td class="part">1701</td><td class="total">2176</td><td class="chg up">+41</td></tr><tr data-country="ENG"><td class="rank">3</td><td class="l club"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+371</td><td class="part">1796</td><td class="total">2167</td><td class="chg down">−45</td></tr><tr data-country="ESP"><td class="rank">4</td><td class="l club"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+436</td><td class="part">1701</td><td class="total">2137</td><td class="chg up">+23</td></tr><tr data-country="GER"><td class="rank">5</td><td class="l club"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+451</td><td class="part">1654</td><td class="total">2105</td><td class="chg down">−51</td></tr><tr data-country="ENG"><td class="rank">6</td><td class="l club"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+250</td><td class="part">1796</td><td class="total">2046</td><td class="chg down">−25</td></tr><tr data-country="ITA"><td class="rank">7</td><td class="l club"><a href="/europa/clubes/inter-8636.html">Inter</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+341</td><td class="part">1658</td><td class="total">1999</td><td class="chg down">−18</td></tr><tr data-country="ENG"><td class="rank">8</td><td class="l club"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+161</td><td class="part">1796</td><td class="total">1957</td><td class="chg down">−54</td></tr><tr data-country="GER"><td class="rank">9</td><td class="l club"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+276</td><td class="part">1654</td><td class="total">1930</td><td class="chg down">−12</td></tr><tr data-country="POR"><td class="rank">10</td><td class="l club"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+461</td><td class="part">1464</td><td class="total">1925</td><td class="chg up">+38</td></tr><tr data-country="ESP"><td class="rank">11</td><td class="l club"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+220</td><td class="part">1701</td><td class="total">1921</td><td class="chg up">+1</td></tr><tr data-country="POR"><td class="rank">12</td><td class="l club"><a href="/europa/clubes/benfica-9772.html">Benfica</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+456</td><td class="part">1464</td><td class="total">1920</td><td class="chg up">+26</td></tr><tr data-country="ENG"><td class="rank">13</td><td class="l club"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+121</td><td class="part">1796</td><td class="total">1917</td><td class="chg up">+18</td></tr><tr data-country="POR"><td class="rank">14</td><td class="l club"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+443</td><td class="part">1464</td><td class="total">1907</td><td class="chg up">+10</td></tr><tr data-country="ENG"><td class="rank">15</td><td class="l club"><a href="/europa/clubes/brighton-hove-albion-10204.html">Brighton &amp; Hove Albion</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+90</td><td class="part">1796</td><td class="total">1886</td><td class="chg down">−25</td></tr><tr data-country="GER"><td class="rank">16</td><td class="l club"><a href="/europa/clubes/bayer-leverkusen-8178.html">Bayer Leverkusen</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+229</td><td class="part">1654</td><td class="total">1883</td><td class="chg up">+37</td></tr><tr data-country="ENG"><td class="rank">17</td><td class="l club"><a href="/europa/clubes/brentford-9937.html">Brentford</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+52</td><td class="part">1796</td><td class="total">1848</td><td class="chg down">−4</td></tr><tr data-country="ITA"><td class="rank">18</td><td class="l club"><a href="/europa/clubes/milan-8564.html">Milan</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+190</td><td class="part">1658</td><td class="total">1848</td><td class="chg up">+3</td></tr><tr data-country="ENG"><td class="rank">19</td><td class="l club"><a href="/europa/clubes/afc-bournemouth-8678.html">AFC Bournemouth</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+48</td><td class="part">1796</td><td class="total">1844</td><td class="chg down">−48</td></tr><tr data-country="ENG"><td class="rank">20</td><td class="l club"><a href="/europa/clubes/newcastle-united-10261.html">Newcastle United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+44</td><td class="part">1796</td><td class="total">1840</td><td class="chg up">+16</td></tr></tbody></table></div><p class="hub-more"><a href="/europa/ranking/">Ranking completo: 271 clubes</a></p></section><footer><h2>Como funciona</h2><p>Cada clube tem um único rating, calculado com todos os seus jogos desde 2015 na primeira e na segunda divisão de seis países (Inglaterra, Espanha, Itália, Alemanha, França e Portugal) e na Champions League. Ganhar sobe o rating, perder baixa, e mais ainda quando o resultado surpreende.</p><p>Clubes de países diferentes só se enfrentam, nesses dados, na Champions League, e são esses jogos que dizem quanto vale o futebol de um país comparado com o de outro. O nível do país é a média dos ratings dos clubes da sua primeira divisão, e o rating nacional diz quantos pontos o clube está acima ou abaixo dessa média. A soma dos dois é o rating do time.</p><p>Este ranking não se compara com o da América do Sul: nenhuma das competições acompanhadas junta clubes dos dois continentes.</p><p>As chances de cada jogo vêm de outro modelo: cada clube tem uma força de ataque e uma de defesa, ajustadas com os jogos dos últimos cinco anos nessas competições, e quem tem poucos jogos fica perto da média da sua liga. A final da Champions é em campo neutro. Só os placares entram na conta: nada de xG, odds, escalações ou lesões. Copas nacionais, Liga Europa e Conference League não entram.</p></footer></div><script id="hub-data" type="application/json">{"history":{"dates":["2019-01-31","2019-02-28","2019-03-31","2019-04-30","2019-05-31","2019-06-30","2019-07-31","2019-08-31","2019-09-30","2019-10-31","2019-11-30","2019-12-31","2020-01-31","2020-02-29","2020-03-31","2020-04-30","2020-05-31","2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-31","2020-11-30","2020-12-31","2021-01-31","2021-02-28","2021-03-31","2021-04-30","2021-05-31","2021-06-30","2021-07-31","2021-08-31","2021-09-30","2021-10-31","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-30","2022-05-31","2022-06-30","2022-07-31","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-31","2023-01-31","2023-02-28","2023-03-31","2023-04-30","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-30","2023-10-31","2023-11-30","2023-12-31","2024-01-31","2024-02-29","2024-03-31","2024-04-30","2024-05-31","2024-06-30","2024-07-31","2024-08-31","2024-09-30","2024-10-31","2024-11-30","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-31","2025-06-30","2025-07-31","2025-08-31","2025-09-30","2025-10-31","2025-11-30","2025-12-31","2026-01-31","2026-02-28","2026-03-31","2026-04-30","2026-05-31","2026-06-30","2026-07-31","2026-08-31","2026-09-30","2026-10-31","2026-11-30","2026-12-26"],"clubs":{"9847":[1956,1978,1958,1890,1870,1870,1870,1867,1882,1914,1912,1935,1943,1946,1959,1959,1959,1959,1959,1993,1972,1957,1912,1921,1909,1936,1930,1922,1921,1921,1921,1938,1973,1963,1970,1970,1973,1981,1925,1934,1938,1938,1938,1964,1982,2002,2016,2018,1978,1971,1943,1918,1924,1904,1904,1901,1917,1941,1935,1949,1955,1978,2002,2010,1958,1958,1958,1969,1997,2012,1979,1995,2033,2066,2087,2072,2105,2105,2105,2115,2112,2144,2121,2121,2095,2088,2114,2155,2143,2143,2143,2136,2119,2169,2172,2182],"8634":[2108,2108,2130,2155,2115,2115,2115,2095,2083,2108,2082,2101,2078,2083,2069,2069,2069,2067,2069,2028,2034,2018,2035,1988,2015,1987,2009,1998,1973,1973,1973,1977,1931,1885,1876,1875,1883,1903,1965,1951,1950,1950,1950,1962,1970,1928,1938,1932,1950,1970,1994,1995,1963,1945,1945,1954,1977,2000,2011,1979,1977,1982,2015,2005,2013,2018,2018,2039,2026,2058,2020,2007,2020,2051,2102,2069,2077,2077,2077,2083,2105,2040,2021,2054,2048,2050,2092,2092,2068,2068,2068,2081,2111,2123,2140,2176],"9825":[1739,1751,1798,1750,1762,1762,1762,1771,1757,1745,1720,1687,1699,1701,1695,1695,1695,1687,1704,1693,1705,1722,1703,1692,1724,1741,1765,1751,1814,1814,1814,1778,1808,1836,1863,1881,1869,1906,1902,1889,1875,1875,1875,1916,1906,1952,1984,2000,2018,1977,2004,1990,1978,1981,1981,1986,2006,2014,2032,1979,1990,2015,2040,2040,2055,2055,2055,2064,2078,2091,2099,2112,2116,2097,2096,2110,2085,2085,2085,2089,2123,2167,2190,2210,2244,2244,2223,2181,2201,2201,2201,2211,2213,2209,2209,2167],"8633":[1960,1978,1950,1932,1890,1890,1890,1893,1898,1894,1911,1923,1949,1924,1922,1922,1922,1951,1974,1943,1949,1944,1934,1941,1929,1939,1953,1978,1977,1977,1977,1985,1979,1974,1975,2026,2005,1997,2020,2048,2058,2058,2058,2074,2087,2039,2019,2024,2011,2032,2036,2039,2004,1998,1998,2015,2026,2078,2106,2120,2128,2133,2139,2153,2163,2176,2176,2167,2178,2128,2096,2104,2129,2140,2135,2079,2083,2083,2083,2093,2094,2095,2058,2036,2035,2054,2098,2045,2048,2048,2048,2059,2053,2107,2093,2137],"9823":[1982,1963,1940,1953,1956,1956,1956,1960,1977,1961,1951,1956,1968,2017,2020,2020,2040,2064,2064,2135,2112,2125,2137,2127,2121,2113,2122,2094,2095,2095,2095,2094,2137,2150,2132,2159,2146,2125,2120,2078,2066,2066,2066,2077,2090,2143,2168,2168,2152,2161,2143,2108,2095,2095,2095,2102,2101,2109,2140,2127,2114,2053,2048,2062,2027,2022,2022,2027,2040,2002,2021,2014,1995,2026,2035,2037,2044,2044,2044,2055,2081,2095,2121,2133,2110,2126,2154,2181,2175,2175,2175,2180,2177,2166,2150,2105],"8456":[1934,1968,2014,2042,2055,2055,2055,2065,2044,2037,2015,2006,2015,2005,1975,1975,1975,1971,1991,1965,1947,1997,1995,2004,2031,2102,2109,2128,2105,2105,2105,2100,2104,2102,2152,2159,2167,2184,2161,2191,2185,2185,2185,2195,2197,2203,2197,2195,2196,2165,2186,2219,2218,2226,2226,2237,2226,2233,2235,2203,2210,2212,2216,2226,2243,2243,2243,2255,2245,2277,2182,2114,2105,2057,2034,2064,2069,2069,2069,2038,2073,2099,2101,2151,2133,2161,2085,2101,2092,2092,2092,2107,2144,2093,2074,2046],"8636":[1743,1735,1729,1748,1744,1744,1744,1751,1799,1808,1832,1827,1832,1837,1836,1836,1836,1842,1852,1862,1878,1853,1842,1897,1900,1919,1929,1936,1945,1945,1945,1954,1930,1923,1947,1942,1948,1886,1895,1905,1921,1921,1921,1914,1876,1886,1869,1869,1861,1880,1858,1861,1906,1904,1904,1914,1927,1943,1950,1983,2000,2050,2027,2039,2015,2015,2015,2019,2005,2013,2050,2064,2083,2050,2070,2051,2032,2032,2032,2016,2013,2023,2018,2016,2026,2012,1982,1995,1998,1998,1998,2005,2005,1987,2021,1999],"8650":[1919,1925,1982,2027,2050,2058,2058,2075,2056,2064,2077,2100,2121,2070,2051,2051,2051,2050,2026,2015,2031,2038,2036,2036,2013,1972,1967,1968,2014,2014,2014,2022,2058,2096,2128,2126,2134,2174,2155,2185,2172,2172,2172,2151,2117,2098,2128,2137,2089,2027,2022,2031,2040,2043,2043,2054,2055,2060,2069,2068,2087,2080,2092,2045,2053,2053,2053,2061,2073,2120,2155,2183,2154,2161,2156,2161,2113,2113,2113,2133,2123,2104,2065,2093,2124,2126,2037,2022,1991,1991,1991,1986,2018,2011,2009,1957],"9789":[1824,1799,1769,1750,1764,1764,1764,1757,1776,1761,1776,1780,1794,1840,1841,1841,1855,1827,1827,1852,1840,1850,1844,1800,1800,1812,1800,1799,1825,1825,1825,1823,1852,1855,1822,1812,1841,1837,1845,1803,1812,1812,1812,1819,1831,1863,1842,1842,1868,1913,1900,1894,1913,1913,1913,1912,1914,1923,1940,1915,1934,1897,1949,1932,1951,1938,1938,1940,1927,1873,1872,1858,1791,1803,1809,1853,1883,1883,1883,1885,1906,1914,1938,1938,1905,1897,1919,1914,1908,1908,1908,1912,1936,1921,1926,1930],"9773":[1857,1839,1842,1815,1832,1832,1832,1832,1840,1842,1841,1841,1839,1861,1860,1860,1860,1846,1848,1848,1861,1813,1852,1869,1879,1884,1894,1896,1907,1907,1907,1910,1897,1912,1914,1910,1922,1913,1926,1921,1934,1934,1934,1926,1911,1922,1931,1934,1935,1916,1916,1928,1941,1941,1941,1950,1938,1920,1885,1881,1890,1881,1871,1848,1864,1864,1864,1863,1882,1902,1895,1902,1844,1830,1821,1787,1797,1797,1797,1828,1839,1836,1843,1859,1888,1867,1881,1883,1862,1862,1862,1875,1877,1861,1898,1925]}},"clubs":{"9847":{"name":"Paris Saint-Germain","country":"FRA","rating":2182},"8634":{"name":"Barcelona","country":"ESP","rating":2176},"9825":{"name":"Arsenal","country":"ENG","rating":2167},"8633":{"name":"Real Madrid","country":"ESP","rating":2137},"9823":{"name":"Bayern München","country":"GER","rating":2105},"8456":{"name":"Manchester City","country":"ENG","rating":2046},"8636":{"name":"Inter","country":"ITA","rating":1999},"8650":{"name":"Liverpool","country":"ENG","rating":1957},"9789":{"name":"Borussia Dortmund","country":"GER","rating":1930},"9773":{"name":"FC Porto","country":"POR","rating":1925}}}</script><script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  /** Index of the last day at or before d (the first when d is before them all). */
+  function atOrBefore(days, d) {
+    var k = 0;
+    for (var i = 0; i < days.length; i++) if (days[i] <= d) k = i;
+    return k;
+  }
+
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  /** A line and label at each new year (charts over several years). */
+  function yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H) {
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+  }
+
+  /** A line and label at each month start after the first day (charts within a season). */
+  function monthTicks(out, xMin, xMax, x, mt, ph, H) {
+    var d = new Date(xMin * DAY_MS);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;; m++) {
+      if (m === 12) { m = 0; y++; }
+      var start = Math.round(Date.UTC(y, m, 1) / DAY_MS);
+      if (start > xMax) break;
+      var xd = x(start);
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + MONTHS[m] + "</text>");
+    }
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
+   *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
+   *   value (default String); spec.months: label month starts instead of years;
+   *   spec.steps: each value holds until the next point, then the line jumps (for values
+   *   recorded on some days only)
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var fmt = spec.format || String;
+    var step, yLo, yHi;
+    if (spec.yRange) {
+      yLo = spec.yRange[0]; yHi = spec.yRange[1]; step = spec.yRange[2];
+    } else {
+      step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+      yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+      yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+      if (yHi === yLo) yHi = yLo + step;
+    }
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + esc(fmt(g)) + "</text>");
+    }
+    if (spec.months) monthTicks(out, xMin, xMax, x, mt, ph, H);
+    else yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H);
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else {
+          // Steps: the last value holds until this day, then the line jumps to the new one.
+          if (spec.steps && cur.length) cur.push(x(p[0]).toFixed(1) + "," + cur[cur.length - 1].split(",")[1]);
+          cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        }
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + fmt(end[1]) });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, atOrBefore: atOrBefore, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/* The ranking chart, and the country filter where the page has one (src/hub/page.py,
+   chart_scripts()): the home page has the top clubs, /ranking/ all of them. */
+(function () {
+  var filter = document.getElementById("country-filter");
+  if (filter) filter.addEventListener("change", function () {
+    var rank = 0;
+    document.querySelectorAll("#ranking-table tbody tr").forEach(function (tr) {
+      var on = !filter.value || tr.getAttribute("data-country") === filter.value;
+      tr.hidden = !on;
+      if (on) tr.querySelector(".rank").textContent = ++rank;
+    });
+    if (!hist) return;
+    chooseClubs();
+    drawRanking();
+  });
+
+  // The ranking chart: the top clubs of the chosen country, 5 highlighted at first.
+  var DATA = JSON.parse(document.getElementById("hub-data").textContent);
+  var hist = document.getElementById("rank-chart") ? DATA.history : null, clubs = DATA.clubs;
+  var histDays = hist ? hist.dates.map(HubCharts.day) : [];
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var shown = [], slots = [], geom = null;
+  function chooseClubs() {
+    shown = Object.keys(hist.clubs)
+      .filter(function (id) { return !filter || !filter.value || clubs[id].country === filter.value; })
+      .sort(function (a, b) { return clubs[b].rating - clubs[a].rating; })
+      .slice(0, 10);
+    slots = [null, null, null, null, null, null, null, null];
+    shown.slice(0, 5).forEach(function (id, i) { slots[i] = id; });
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function drawRanking() {
+    document.getElementById("rank-clubs").innerHTML = '<span class="lbl">Destacar:</span>' + shown.map(function (id) {
+      var slot = slots.indexOf(id);
+      return '<button type="button" class="evo-chip' + (slot >= 0 ? " on s" + (slot + 1) : "") + '" data-club="' + esc(id) +
+        '" aria-pressed="' + (slot >= 0) + '">' + esc(clubs[id].name) + "</button>";
+    }).join("");
+    var series = shown.map(function (id) {
+      var slot = slots.indexOf(id);
+      return {
+        name: clubs[id].name,
+        slot: slot >= 0 ? slot + 1 : null,
+        points: hist.clubs[id].map(function (v, k) { return [histDays[k], v]; }),
+      };
+    });
+    series.sort(function (a, b) { return (a.slot ? 1 : 0) - (b.slot ? 1 : 0); });  // highlighted on top
+    var box = document.getElementById("rank-chart"), width = Math.max(320, Math.min(900, box.clientWidth || 760));
+    var chart = HubCharts.lineChart({
+      series: series, width: width, height: width < 600 ? 300 : 380, labels: width >= 600,
+      aria: "Rating do time no fim de cada mês desde 2019",
+    });
+    box.innerHTML = chart.svg;
+    geom = chart.geom;
+    var svg = document.querySelector("#rank-chart svg");
+    svg.addEventListener("pointermove", hover);
+    svg.addEventListener("pointerdown", hover);
+    svg.addEventListener("pointerleave", function () {
+      document.getElementById("rank-tip").hidden = true;
+      svg.querySelector(".cross").setAttribute("visibility", "hidden");
+    });
+  }
+  function hover(e) {
+    var svg = e.currentTarget, rect = svg.getBoundingClientRect(), tip = document.getElementById("rank-tip");
+    var lit = slots.map(function (id, s) { return id === null ? null : { id: id, slot: s + 1 }; }).filter(Boolean);
+    var cross = svg.querySelector(".cross");
+    if (!lit.length) { tip.hidden = true; cross.setAttribute("visibility", "hidden"); return; }
+    var k = HubCharts.nearest(histDays, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
+    var x = geom.x(histDays[k]);
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    var d = hist.dates[k].split("-"), last = k === hist.dates.length - 1;
+    lit.sort(function (a, b) { return (hist.clubs[b.id][k] || 0) - (hist.clubs[a.id][k] || 0); });
+    tip.innerHTML = "<strong>" + (last ? "Hoje" : "Fim de " + MONTHS[parseInt(d[1], 10) - 1] + " " + d[0]) + "</strong>" +
+      lit.map(function (h) {
+        var v = hist.clubs[h.id][k];
+        return '<div class="row"><span class="sw" style="background:var(--s' + h.slot + ')"></span>' +
+          esc(clubs[h.id].name) + ": " + (v === null ? "sem rating" : v) + "</div>";
+      }).join("");
+    tip.hidden = false;
+    var wrap = document.getElementById("rank-wrap").getBoundingClientRect();
+    var left = e.clientX - wrap.left + 14;
+    if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+  }
+  document.getElementById("rank-clubs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-club]");
+    if (!b) return;
+    var id = b.getAttribute("data-club"), slot = slots.indexOf(id);
+    if (slot >= 0) slots[slot] = null;
+    else {
+      var free = slots.indexOf(null);
+      if (free < 0) return;
+      slots[free] = id;
+    }
+    drawRanking();
+  });
+  var lastWidth = 0;
+  function resizeRanking() {
+    if (!hist) return;
+    var w = document.getElementById("rank-chart").clientWidth;
+    if (w && Math.abs(w - lastWidth) > 40) { lastWidth = w; drawRanking(); }
+  }
+  window.addEventListener("resize", resizeRanking);
+  if (hist) {
+    chooseClubs();
+    drawRanking();
+  }
+})();
+</script>
+</body>
+</html>

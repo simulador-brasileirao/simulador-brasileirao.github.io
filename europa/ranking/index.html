@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="O rating de 271 clubes de seis países da Europa, com a força de cada país.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ranking da Europa · Futebol europeu">
+<meta property="og:description" content="O rating de 271 clubes de seis países da Europa, com a força de cada país.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/ranking/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ranking da Europa · Futebol europeu">
+<meta name="twitter:description" content="O rating de 271 clubes de seis países da Europa, com a força de cada país.">
+<title>Ranking da Europa · Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Cup page: on top of the simulator's and the hub's styles. */
+  .cup .top { align-items: flex-start; }
+  .cup .back { font-weight: 600; text-decoration: none; }
+  .cup-table { max-width: 900px; }
+  .cup-table td.club { font-weight: 600; white-space: normal; }
+  .cup-table td.cp { font-variant-numeric: tabular-nums; }
+  .cup-table td.cp.cp-hi { font-weight: 600; }
+  .cup-table td.cp.cp-zero { color: var(--ink-3); }
+  .cup-table .few { color: var(--ink-3); font-weight: 400; }
+  .cup-champion strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .cup-round { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .cup-tie { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+  .cup-tie .tie-when { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .cup-tie table { width: 100%; border-collapse: collapse; }
+  .cup-tie td { padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .cup-tie td.tie-club { font-weight: 600; text-align: left; white-space: normal; padding-right: 8px; }
+  .cup-tie td.tie-g { width: 2em; text-align: center; }
+  .cup-tie td.tie-ch { width: 3.5em; text-align: right; color: var(--ink-2); }
+  .cup-tie tr.tie-won td { color: var(--up); }
+  .cup-tie tr.tie-lost td.tie-club { color: var(--ink-3); font-weight: 500; }
+  .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
+  .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
+  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup-games td.l { white-space: normal; }
+  .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .cup-group h3 { margin-top: 0; }
+  .cup-group table { width: 100%; }
+  .cup-group td.club { font-weight: 600; white-space: normal; }
+  .cup-group tr.grp-in td.grp-pos { color: var(--up); font-weight: 600; }
+  .cup-group details { margin-top: 6px; }
+  .cup-group summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .cup-games { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .cup-games td { padding: 4px 2px; border-top: 1px solid var(--line); vertical-align: top; }
+  .cup-games td.g-date { color: var(--ink-3); white-space: nowrap; }
+  .cup-games td.g-score { text-align: center; white-space: nowrap; font-weight: 600; }
+  .cup-games td.g-ch { white-space: nowrap; color: var(--ink-2); text-align: right; }
+  .cup-games .g-before { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cup-games .g-before strong { color: var(--ink-2); }
+  #cup-hist-wrap { max-width: 900px; }
+  #cup-hist-stage .evo-chip { cursor: pointer; }
+  .cup-hist-more { margin-top: 8px; }
+  .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
+  #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .cup-table .where { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
+  @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
+    .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
+    .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
+    .cup-table th { font-size: 10px; letter-spacing: 0; }
+    .cup-group .wdl { display: none; }
+    .cup-games td.g-ch .fx-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub ranking"><header class="top"><div><a class="eyebrow back" href="/europa/">← Futebol europeu</a><h1>Ranking da Europa</h1><p class="meta">271 clubes. Atualizado em 26 dez 2026.</p></div></header><section class="panel hub-comp"><p class="note">Clubes com pelo menos 5 jogos e algum jogo no último ano. <strong>Rating do time = rating nacional + nível do país.</strong> O nível do país é a média dos clubes da sua primeira divisão. O rating nacional diz quantos pontos o clube está acima ou abaixo dessa média.</p><label class="hub-filter">País <select id="country-filter"><option value="">Todos</option><option value="ENG">Inglaterra</option><option value="ESP">Espanha</option><option value="FRA">França</option><option value="GER">Alemanha</option><option value="ITA">Itália</option><option value="POR">Portugal</option></select></label><div class="evo-controls" id="rank-clubs" role="group" aria-label="Clubes em destaque no gráfico (até 8)"></div><div class="evo-wrap" id="rank-wrap"><div id="rank-chart"></div><div class="evo-tip" id="rank-tip" hidden></div></div><p class="note">Rating do time no fim de cada mês desde 2019, e o de hoje, dos 10 melhores clubes de hoje. Toque nos nomes para destacar ou esconder.</p><div class="scroll"><table class="hub-table" id="ranking-table"><thead><tr><th>#</th><th class="l">Clube</th><th class="l country">País</th><th class="l league">Liga</th><th title="Pontos acima ou abaixo da média da primeira divisão do país">Rating nacional</th><th title="Média dos clubes da primeira divisão do país">Nível do país</th><th title="Rating nacional + nível do país">Rating do time</th><th class="chg" title="Variação nos últimos 30 dias">30 dias</th></tr></thead><tbody><tr data-country="FRA"><td class="rank">1</td><td class="l club"><a href="/europa/clubes/paris-saint-germain-9847.html">Paris Saint-Germain</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+514</td><td class="part">1668</td><td class="total">2182</td><td class="chg up">+12</td></tr><tr data-country="ESP"><td class="rank">2</td><td class="l club"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+475</td><td class="part">1701</td><td class="total">2176</td><td class="chg up">+41</td></tr><tr data-country="ENG"><td class="rank">3</td><td class="l club"><a href="/europa/clubes/arsenal-9825.html">Arsenal</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+371</td><td class="part">1796</td><td class="total">2167</td><td class="chg down">−45</td></tr><tr data-country="ESP"><td class="rank">4</td><td class="l club"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+436</td><td class="part">1701</td><td class="total">2137</td><td class="chg up">+23</td></tr><tr data-country="GER"><td class="rank">5</td><td class="l club"><a href="/europa/clubes/bayern-munchen-9823.html">Bayern München</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+451</td><td class="part">1654</td><td class="total">2105</td><td class="chg down">−51</td></tr><tr data-country="ENG"><td class="rank">6</td><td class="l club"><a href="/europa/clubes/manchester-city-8456.html">Manchester City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+250</td><td class="part">1796</td><td class="total">2046</td><td class="chg down">−25</td></tr><tr data-country="ITA"><td class="rank">7</td><td class="l club"><a href="/europa/clubes/inter-8636.html">Inter</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+341</td><td class="part">1658</td><td class="total">1999</td><td class="chg down">−18</td></tr><tr data-country="ENG"><td class="rank">8</td><td class="l club"><a href="/europa/clubes/liverpool-8650.html">Liverpool</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+161</td><td class="part">1796</td><td class="total">1957</td><td class="chg down">−54</td></tr><tr data-country="GER"><td class="rank">9</td><td class="l club"><a href="/europa/clubes/borussia-dortmund-9789.html">Borussia Dortmund</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+276</td><td class="part">1654</td><td class="total">1930</td><td class="chg down">−12</td></tr><tr data-country="POR"><td class="rank">10</td><td class="l club"><a href="/europa/clubes/fc-porto-9773.html">FC Porto</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+461</td><td class="part">1464</td><td class="total">1925</td><td class="chg up">+38</td></tr><tr data-country="ESP"><td class="rank">11</td><td class="l club"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+220</td><td class="part">1701</td><td class="total">1921</td><td class="chg up">+1</td></tr><tr data-country="POR"><td class="rank">12</td><td class="l club"><a href="/europa/clubes/benfica-9772.html">Benfica</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+456</td><td class="part">1464</td><td class="total">1920</td><td class="chg up">+26</td></tr><tr data-country="ENG"><td class="rank">13</td><td class="l club"><a href="/europa/clubes/aston-villa-10252.html">Aston Villa</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+121</td><td class="part">1796</td><td class="total">1917</td><td class="chg up">+18</td></tr><tr data-country="POR"><td class="rank">14</td><td class="l club"><a href="/europa/clubes/sporting-cp-9768.html">Sporting CP</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+443</td><td class="part">1464</td><td class="total">1907</td><td class="chg up">+10</td></tr><tr data-country="ENG"><td class="rank">15</td><td class="l club"><a href="/europa/clubes/brighton-hove-albion-10204.html">Brighton &amp; Hove Albion</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+90</td><td class="part">1796</td><td class="total">1886</td><td class="chg down">−25</td></tr><tr data-country="GER"><td class="rank">16</td><td class="l club"><a href="/europa/clubes/bayer-leverkusen-8178.html">Bayer Leverkusen</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+229</td><td class="part">1654</td><td class="total">1883</td><td class="chg up">+37</td></tr><tr data-country="ENG"><td class="rank">17</td><td class="l club"><a href="/europa/clubes/brentford-9937.html">Brentford</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+52</td><td class="part">1796</td><td class="total">1848</td><td class="chg down">−4</td></tr><tr data-country="ITA"><td class="rank">18</td><td class="l club"><a href="/europa/clubes/milan-8564.html">Milan</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+190</td><td class="part">1658</td><td class="total">1848</td><td class="chg up">+3</td></tr><tr data-country="ENG"><td class="rank">19</td><td class="l club"><a href="/europa/clubes/afc-bournemouth-8678.html">AFC Bournemouth</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+48</td><td class="part">1796</td><td class="total">1844</td><td class="chg down">−48</td></tr><tr data-country="ENG"><td class="rank">20</td><td class="l club"><a href="/europa/clubes/newcastle-united-10261.html">Newcastle United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+44</td><td class="part">1796</td><td class="total">1840</td><td class="chg up">+16</td></tr><tr data-country="ITA"><td class="rank">21</td><td class="l club"><a href="/europa/clubes/roma-8686.html">Roma</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+181</td><td class="part">1658</td><td class="total">1839</td><td class="chg down">−48</td></tr><tr data-country="ITA"><td class="rank">22</td><td class="l club"><a href="/europa/clubes/lazio-8543.html">Lazio</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+178</td><td class="part">1658</td><td class="total">1836</td><td class="chg up">+24</td></tr><tr data-country="ITA"><td class="rank">23</td><td class="l club"><a href="/europa/clubes/como-10171.html">Como</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+175</td><td class="part">1658</td><td class="total">1833</td><td class="chg down">−4</td></tr><tr data-country="ESP"><td class="rank">24</td><td class="l club"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+132</td><td class="part">1701</td><td class="total">1833</td><td class="chg down">−6</td></tr><tr data-country="ENG"><td class="rank">25</td><td class="l club"><a href="/europa/clubes/chelsea-8455.html">Chelsea</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+19</td><td class="part">1796</td><td class="total">1815</td><td class="chg down">−19</td></tr><tr data-country="ENG"><td class="rank">26</td><td class="l club"><a href="/europa/clubes/leeds-united-8463.html">Leeds United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">+19</td><td class="part">1796</td><td class="total">1815</td><td class="chg down">−11</td></tr><tr data-country="ITA"><td class="rank">27</td><td class="l club"><a href="/europa/clubes/juventus-9885.html">Juventus</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+149</td><td class="part">1658</td><td class="total">1807</td><td class="chg down">−9</td></tr><tr data-country="ESP"><td class="rank">28</td><td class="l club"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+106</td><td class="part">1701</td><td class="total">1807</td><td class="chg up">+57</td></tr><tr data-country="FRA"><td class="rank">29</td><td class="l club"><a href="/europa/clubes/marseille-8592.html">Marseille</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+123</td><td class="part">1668</td><td class="total">1791</td><td class="chg up">+37</td></tr><tr data-country="FRA"><td class="rank">30</td><td class="l club"><a href="/europa/clubes/lille-8639.html">Lille</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+121</td><td class="part">1668</td><td class="total">1789</td><td class="chg down">−20</td></tr><tr data-country="ITA"><td class="rank">31</td><td class="l club"><a href="/europa/clubes/napoli-9875.html">Napoli</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+131</td><td class="part">1658</td><td class="total">1789</td><td class="chg down">−22</td></tr><tr data-country="GER"><td class="rank">32</td><td class="l club"><a href="/europa/clubes/rb-leipzig-178475.html">RB Leipzig</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+125</td><td class="part">1654</td><td class="total">1779</td><td class="chg down">−24</td></tr><tr data-country="ENG"><td class="rank">33</td><td class="l club"><a href="/europa/clubes/manchester-united-10260.html">Manchester United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−20</td><td class="part">1796</td><td class="total">1776</td><td class="chg down">−62</td></tr><tr data-country="FRA"><td class="rank">34</td><td class="l club"><a href="/europa/clubes/monaco-9829.html">Monaco</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+107</td><td class="part">1668</td><td class="total">1775</td><td class="chg up">+13</td></tr><tr data-country="FRA"><td class="rank">35</td><td class="l club"><a href="/europa/clubes/lyon-9748.html">Lyon</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+104</td><td class="part">1668</td><td class="total">1772</td><td class="chg down">−19</td></tr><tr data-country="ENG"><td class="rank">36</td><td class="l club"><a href="/europa/clubes/nottingham-forest-10203.html">Nottingham Forest</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−37</td><td class="part">1796</td><td class="total">1759</td><td class="chg down">−5</td></tr><tr data-country="ITA"><td class="rank">37</td><td class="l club"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+90</td><td class="part">1658</td><td class="total">1748</td><td class="chg up">+11</td></tr><tr data-country="ESP"><td class="rank">38</td><td class="l club"><a href="/europa/clubes/athletic-club-8315.html">Athletic Club</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">+38</td><td class="part">1701</td><td class="total">1739</td><td class="chg up">+60</td></tr><tr data-country="ENG"><td class="rank">39</td><td class="l club"><a href="/europa/clubes/everton-8668.html">Everton</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−59</td><td class="part">1796</td><td class="total">1737</td><td class="chg down">−45</td></tr><tr data-country="FRA"><td class="rank">40</td><td class="l club"><a href="/europa/clubes/rennes-9851.html">Rennes</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+69</td><td class="part">1668</td><td class="total">1737</td><td class="chg up">+15</td></tr><tr data-country="FRA"><td class="rank">41</td><td class="l club"><a href="/europa/clubes/lens-8588.html">Lens</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">+68</td><td class="part">1668</td><td class="total">1736</td><td class="chg up">+21</td></tr><tr data-country="ENG"><td class="rank">42</td><td class="l club"><a href="/europa/clubes/tottenham-hotspur-8586.html">Tottenham Hotspur</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−63</td><td class="part">1796</td><td class="total">1733</td><td class="chg down">−28</td></tr><tr data-country="GER"><td class="rank">43</td><td class="l club"><a href="/europa/clubes/freiburg-8358.html">Freiburg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+78</td><td class="part">1654</td><td class="total">1732</td><td class="chg up">+23</td></tr><tr data-country="ITA"><td class="rank">44</td><td class="l club"><a href="/europa/clubes/bologna-9857.html">Bologna</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">+60</td><td class="part">1658</td><td class="total">1718</td><td class="chg up">+12</td></tr><tr data-country="ENG"><td class="rank">45</td><td class="l club"><a href="/europa/clubes/fulham-9879.html">Fulham</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−79</td><td class="part">1796</td><td class="total">1717</td><td class="chg down">−54</td></tr><tr data-country="GER"><td class="rank">46</td><td class="l club"><a href="/europa/clubes/vfb-stuttgart-10269.html">VfB Stuttgart</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+54</td><td class="part">1654</td><td class="total">1708</td><td class="chg down">−39</td></tr><tr data-country=""><td class="rank">47</td><td class="l club"><a href="/europa/clubes/ajax-8593.html">Ajax</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1684</td><td class="chg ">0</td></tr><tr data-country="ENG"><td class="rank">48</td><td class="l club"><a href="/europa/clubes/crystal-palace-9826.html">Crystal Palace</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−112</td><td class="part">1796</td><td class="total">1684</td><td class="chg down">−29</td></tr><tr data-country="ESP"><td class="rank">49</td><td class="l club"><a href="/europa/clubes/sevilla-8302.html">Sevilla</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−37</td><td class="part">1701</td><td class="total">1664</td><td class="chg up">+55</td></tr><tr data-country="ESP"><td class="rank">50</td><td class="l club"><a href="/europa/clubes/real-sociedad-8560.html">Real Sociedad</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−41</td><td class="part">1701</td><td class="total">1660</td><td class="chg down">−14</td></tr><tr data-country="GER"><td class="rank">51</td><td class="l club"><a href="/europa/clubes/hoffenheim-8226.html">Hoffenheim</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">+5</td><td class="part">1654</td><td class="total">1659</td><td class="chg up">+19</td></tr><tr data-country="FRA"><td class="rank">52</td><td class="l club"><a href="/europa/clubes/paris-fc-6379.html">Paris FC</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−13</td><td class="part">1668</td><td class="total">1655</td><td class="chg down">−11</td></tr><tr data-country="FRA"><td class="rank">53</td><td class="l club"><a href="/europa/clubes/lorient-8689.html">Lorient</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−16</td><td class="part">1668</td><td class="total">1652</td><td class="chg up">+37</td></tr><tr data-country="FRA"><td class="rank">54</td><td class="l club"><a href="/europa/clubes/toulouse-9941.html">Toulouse</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−17</td><td class="part">1668</td><td class="total">1651</td><td class="chg up">+12</td></tr><tr data-country="FRA"><td class="rank">55</td><td class="l club"><a href="/europa/clubes/strasbourg-9848.html">Strasbourg</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−21</td><td class="part">1668</td><td class="total">1647</td><td class="chg down">−16</td></tr><tr data-country="ESP"><td class="rank">56</td><td class="l club"><a href="/europa/clubes/valencia-10267.html">Valencia</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−56</td><td class="part">1701</td><td class="total">1645</td><td class="chg up">+16</td></tr><tr data-country="GER"><td class="rank">57</td><td class="l club"><a href="/europa/clubes/eintracht-frankfurt-9810.html">Eintracht Frankfurt</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−12</td><td class="part">1654</td><td class="total">1642</td><td class="chg up">+4</td></tr><tr data-country="ESP"><td class="rank">58</td><td class="l club"><a href="/europa/clubes/celta-vigo-9910.html">Celta Vigo</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−60</td><td class="part">1701</td><td class="total">1641</td><td class="chg down">−9</td></tr><tr data-country="FRA"><td class="rank">59</td><td class="l club"><a href="/europa/clubes/nice-9831.html">Nice</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−27</td><td class="part">1668</td><td class="total">1641</td><td class="chg down">−6</td></tr><tr data-country="ESP"><td class="rank">60</td><td class="l club"><a href="/europa/clubes/rayo-vallecano-8370.html">Rayo Vallecano</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−62</td><td class="part">1701</td><td class="total">1639</td><td class="chg up">+16</td></tr><tr data-country="FRA"><td class="rank">61</td><td class="l club"><a href="/europa/clubes/brest-8521.html">Brest</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−31</td><td class="part">1668</td><td class="total">1637</td><td class="chg down">−10</td></tr><tr data-country="ESP"><td class="rank">62</td><td class="l club"><a href="/europa/clubes/deportivo-alaves-9866.html">Deportivo Alavés</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−64</td><td class="part">1701</td><td class="total">1637</td><td class="chg up">+43</td></tr><tr data-country="POR"><td class="rank">63</td><td class="l club"><a href="/europa/clubes/braga-10264.html">Braga</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+171</td><td class="part">1464</td><td class="total">1635</td><td class="chg up">+11</td></tr><tr data-country="ESP"><td class="rank">64</td><td class="l club"><a href="/europa/clubes/castellon-10279.html">Castellón</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−67</td><td class="part">1701</td><td class="total">1634</td><td class="chg up">+57</td></tr><tr data-country="ENG"><td class="rank">65</td><td class="l club"><a href="/europa/clubes/sunderland-8472.html">Sunderland</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−163</td><td class="part">1796</td><td class="total">1633</td><td class="chg down">−23</td></tr><tr data-country="ENG"><td class="rank">66</td><td class="l club"><a href="/europa/clubes/west-ham-united-8654.html">West Ham United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−163</td><td class="part">1796</td><td class="total">1633</td><td class="chg down">−21</td></tr><tr data-country=""><td class="rank">67</td><td class="l club"><a href="/europa/clubes/club-brugge-8342.html">Club Brugge</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1621</td><td class="chg down">−6</td></tr><tr data-country=""><td class="rank">68</td><td class="l club"><a href="/europa/clubes/bod-glimt-8402.html">Bodø/Glimt</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1620</td><td class="chg down">−12</td></tr><tr data-country="ESP"><td class="rank">69</td><td class="l club"><a href="/europa/clubes/espanyol-8558.html">Espanyol</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−81</td><td class="part">1701</td><td class="total">1620</td><td class="chg up">+31</td></tr><tr data-country="GER"><td class="rank">70</td><td class="l club"><a href="/europa/clubes/augsburg-8406.html">Augsburg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−42</td><td class="part">1654</td><td class="total">1612</td><td class="chg up">+35</td></tr><tr data-country="GER"><td class="rank">71</td><td class="l club"><a href="/europa/clubes/mainz-05-9905.html">Mainz 05</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−46</td><td class="part">1654</td><td class="total">1608</td><td class="chg up">+9</td></tr><tr data-country="ENG"><td class="rank">72</td><td class="l club"><a href="/europa/clubes/coventry-city-8669.html">Coventry City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−191</td><td class="part">1796</td><td class="total">1605</td><td class="chg down">−38</td></tr><tr data-country="ESP"><td class="rank">73</td><td class="l club"><a href="/europa/clubes/mallorca-8661.html">Mallorca</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−99</td><td class="part">1701</td><td class="total">1602</td><td class="chg up">+13</td></tr><tr data-country=""><td class="rank">74</td><td class="l club"><a href="/europa/clubes/psv-eindhoven-8640.html">PSV Eindhoven</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1600</td><td class="chg up">+3</td></tr><tr data-country="ITA"><td class="rank">75</td><td class="l club"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−59</td><td class="part">1658</td><td class="total">1599</td><td class="chg up">+6</td></tr><tr data-country="ESP"><td class="rank">76</td><td class="l club"><a href="/europa/clubes/osasuna-8371.html">Osasuna</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−108</td><td class="part">1701</td><td class="total">1593</td><td class="chg up">+12</td></tr><tr data-country="ENG"><td class="rank">77</td><td class="l club"><a href="/europa/clubes/wolverhampton-wanderers-8602.html">Wolverhampton Wanderers</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−209</td><td class="part">1796</td><td class="total">1587</td><td class="chg down">−21</td></tr><tr data-country="ENG"><td class="rank">78</td><td class="l club"><a href="/europa/clubes/hull-city-8667.html">Hull City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−213</td><td class="part">1796</td><td class="total">1583</td><td class="chg up">+32</td></tr><tr data-country="ESP"><td class="rank">79</td><td class="l club"><a href="/europa/clubes/girona-7732.html">Girona</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−120</td><td class="part">1701</td><td class="total">1581</td><td class="chg down">−9</td></tr><tr data-country="ESP"><td class="rank">80</td><td class="l club"><a href="/europa/clubes/racing-santander-8696.html">Racing Santander</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−122</td><td class="part">1701</td><td class="total">1579</td><td class="chg up">+9</td></tr><tr data-country="ESP"><td class="rank">81</td><td class="l club"><a href="/europa/clubes/almeria-9865.html">Almería</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−123</td><td class="part">1701</td><td class="total">1578</td><td class="chg down">−18</td></tr><tr data-country="ESP"><td class="rank">82</td><td class="l club"><a href="/europa/clubes/getafe-8305.html">Getafe</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−124</td><td class="part">1701</td><td class="total">1577</td><td class="chg down">−2</td></tr><tr data-country="ESP"><td class="rank">83</td><td class="l club"><a href="/europa/clubes/levante-8581.html">Levante</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−127</td><td class="part">1701</td><td class="total">1574</td><td class="chg down">−21</td></tr><tr data-country="ITA"><td class="rank">84</td><td class="l club"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−85</td><td class="part">1658</td><td class="total">1573</td><td class="chg down">−33</td></tr><tr data-country="GER"><td class="rank">85</td><td class="l club"><a href="/europa/clubes/werder-bremen-8697.html">Werder Bremen</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−85</td><td class="part">1654</td><td class="total">1569</td><td class="chg down">−23</td></tr><tr data-country="ENG"><td class="rank">86</td><td class="l club"><a href="/europa/clubes/middlesbrough-8549.html">Middlesbrough</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−229</td><td class="part">1796</td><td class="total">1567</td><td class="chg down">−16</td></tr><tr data-country="ENG"><td class="rank">87</td><td class="l club"><a href="/europa/clubes/southampton-8466.html">Southampton</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−230</td><td class="part">1796</td><td class="total">1566</td><td class="chg down">−45</td></tr><tr data-country="ITA"><td class="rank">88</td><td class="l club"><a href="/europa/clubes/torino-9804.html">Torino</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−93</td><td class="part">1658</td><td class="total">1565</td><td class="chg up">+2</td></tr><tr data-country="ESP"><td class="rank">89</td><td class="l club"><a href="/europa/clubes/deportivo-a-coruna-9783.html">Deportivo A Coruña</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−143</td><td class="part">1701</td><td class="total">1558</td><td class="chg up">+20</td></tr><tr data-country="ESP"><td class="rank">90</td><td class="l club"><a href="/europa/clubes/elche-10268.html">Elche</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−146</td><td class="part">1701</td><td class="total">1555</td><td class="chg down">−13</td></tr><tr data-country="ENG"><td class="rank">91</td><td class="l club"><a href="/europa/clubes/ipswich-town-9902.html">Ipswich Town</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Premier League</td><td class="part">−246</td><td class="part">1796</td><td class="total">1550</td><td class="chg down">−53</td></tr><tr data-country="FRA"><td class="rank">92</td><td class="l club"><a href="/europa/clubes/auxerre-8583.html">Auxerre</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−121</td><td class="part">1668</td><td class="total">1547</td><td class="chg down">−1</td></tr><tr data-country="GER"><td class="rank">93</td><td class="l club"><a href="/europa/clubes/elversberg-8232.html">Elversberg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−107</td><td class="part">1654</td><td class="total">1547</td><td class="chg up">+21</td></tr><tr data-country="ESP"><td class="rank">94</td><td class="l club"><a href="/europa/clubes/eibar-8372.html">Eibar</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−156</td><td class="part">1701</td><td class="total">1545</td><td class="chg up">+24</td></tr><tr data-country=""><td class="rank">95</td><td class="l club"><a href="/europa/clubes/galatasaray-8637.html">Galatasaray</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1544</td><td class="chg down">−1</td></tr><tr data-country="GER"><td class="rank">96</td><td class="l club"><a href="/europa/clubes/hertha-bsc-8177.html">Hertha BSC</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−114</td><td class="part">1654</td><td class="total">1540</td><td class="chg up">+21</td></tr><tr data-country="GER"><td class="rank">97</td><td class="l club"><a href="/europa/clubes/hamburger-sv-9790.html">Hamburger SV</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−115</td><td class="part">1654</td><td class="total">1539</td><td class="chg up">+2</td></tr><tr data-country="FRA"><td class="rank">98</td><td class="l club"><a href="/europa/clubes/reims-9837.html">Reims</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−130</td><td class="part">1668</td><td class="total">1538</td><td class="chg up">+28</td></tr><tr data-country=""><td class="rank">99</td><td class="l club"><a href="/europa/clubes/fc-kbenhavn-8391.html">FC København</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1534</td><td class="chg ">0</td></tr><tr data-country=""><td class="rank">100</td><td class="l club"><a href="/europa/clubes/shakhtar-donetsk-9728.html">Shakhtar Donetsk</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1534</td><td class="chg up">+12</td></tr><tr data-country="ITA"><td class="rank">101</td><td class="l club"><a href="/europa/clubes/sassuolo-7943.html">Sassuolo</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−127</td><td class="part">1658</td><td class="total">1531</td><td class="chg up">+12</td></tr><tr data-country="ITA"><td class="rank">102</td><td class="l club"><a href="/europa/clubes/genoa-10233.html">Genoa</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−128</td><td class="part">1658</td><td class="total">1530</td><td class="chg down">−37</td></tr><tr data-country="ESP"><td class="rank">103</td><td class="l club"><a href="/europa/clubes/burgos-cf-7876.html">Burgos CF</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−173</td><td class="part">1701</td><td class="total">1528</td><td class="chg up">+12</td></tr><tr data-country="ITA"><td class="rank">104</td><td class="l club"><a href="/europa/clubes/palermo-8540.html">Palermo</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−131</td><td class="part">1658</td><td class="total">1527</td><td class="chg up">+11</td></tr><tr data-country="GER"><td class="rank">105</td><td class="l club"><a href="/europa/clubes/1-fc-koln-8722.html">1. FC Köln</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−129</td><td class="part">1654</td><td class="total">1525</td><td class="chg up">+33</td></tr><tr data-country="ITA"><td class="rank">106</td><td class="l club"><a href="/europa/clubes/monza-6504.html">Monza</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−134</td><td class="part">1658</td><td class="total">1524</td><td class="chg up">+42</td></tr><tr data-country="GER"><td class="rank">107</td><td class="l club"><a href="/europa/clubes/wolfsburg-8721.html">Wolfsburg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−133</td><td class="part">1654</td><td class="total">1521</td><td class="chg down">−19</td></tr><tr data-country="FRA"><td class="rank">108</td><td class="l club"><a href="/europa/clubes/saint-etienne-9853.html">Saint-Étienne</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−151</td><td class="part">1668</td><td class="total">1517</td><td class="chg down">−1</td></tr><tr data-country=""><td class="rank">109</td><td class="l club"><a href="/europa/clubes/fenerbahce-8695.html">Fenerbahçe</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1514</td><td class="chg up">+2</td></tr><tr data-country="ITA"><td class="rank">110</td><td class="l club"><a href="/europa/clubes/udinese-8600.html">Udinese</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−144</td><td class="part">1658</td><td class="total">1514</td><td class="chg up">+5</td></tr><tr data-country="ESP"><td class="rank">111</td><td class="l club"><a href="/europa/clubes/las-palmas-8306.html">Las Palmas</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−195</td><td class="part">1701</td><td class="total">1506</td><td class="chg down">−9</td></tr><tr data-country=""><td class="rank">112</td><td class="l club"><a href="/europa/clubes/feyenoord-10235.html">Feyenoord</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1502</td><td class="chg down">−10</td></tr><tr data-country=""><td class="rank">113</td><td class="l club"><a href="/europa/clubes/union-st-gilloise-7978.html">Union St.Gilloise</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1500</td><td class="chg ">0</td></tr><tr data-country="ITA"><td class="rank">114</td><td class="l club"><a href="/europa/clubes/venezia-7881.html">Venezia</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−159</td><td class="part">1658</td><td class="total">1499</td><td class="chg down">−7</td></tr><tr data-country="GER"><td class="rank">115</td><td class="l club"><a href="/europa/clubes/borussia-monchengladbach-9788.html">Borussia Mönchengladbach</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−157</td><td class="part">1654</td><td class="total">1497</td><td class="chg down">−10</td></tr><tr data-country="ITA"><td class="rank">116</td><td class="l club"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−163</td><td class="part">1658</td><td class="total">1495</td><td class="chg down">−31</td></tr><tr data-country=""><td class="rank">117</td><td class="l club"><a href="/europa/clubes/pafos-fc-2137.html">Pafos FC</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1495</td><td class="chg ">0</td></tr><tr data-country="GER"><td class="rank">118</td><td class="l club"><a href="/europa/clubes/paderborn-8460.html">Paderborn</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−161</td><td class="part">1654</td><td class="total">1493</td><td class="chg down">−10</td></tr><tr data-country="ENG"><td class="rank">119</td><td class="l club"><a href="/europa/clubes/west-bromwich-albion-8659.html">West Bromwich Albion</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−303</td><td class="part">1796</td><td class="total">1493</td><td class="chg down">−6</td></tr><tr data-country=""><td class="rank">120</td><td class="l club"><a href="/europa/clubes/viking-8478.html">Viking</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1489</td><td class="chg up">+20</td></tr><tr data-country="POR"><td class="rank">121</td><td class="l club"><a href="/europa/clubes/famalicao-1634.html">Famalicão</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">+20</td><td class="part">1464</td><td class="total">1484</td><td class="chg up">+7</td></tr><tr data-country="ENG"><td class="rank">122</td><td class="l club"><a href="/europa/clubes/wrexham-9841.html">Wrexham</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−315</td><td class="part">1796</td><td class="total">1481</td><td class="chg down">−13</td></tr><tr data-country="ENG"><td class="rank">123</td><td class="l club"><a href="/europa/clubes/norwich-city-9850.html">Norwich City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−316</td><td class="part">1796</td><td class="total">1480</td><td class="chg down">−11</td></tr><tr data-country="ITA"><td class="rank">124</td><td class="l club"><a href="/europa/clubes/parma-10167.html">Parma</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−181</td><td class="part">1658</td><td class="total">1477</td><td class="chg down">−19</td></tr><tr data-country="ESP"><td class="rank">125</td><td class="l club"><a href="/europa/clubes/real-oviedo-8670.html">Real Oviedo</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−224</td><td class="part">1701</td><td class="total">1477</td><td class="chg up">+5</td></tr><tr data-country="ENG"><td class="rank">126</td><td class="l club"><a href="/europa/clubes/sheffield-united-8657.html">Sheffield United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−319</td><td class="part">1796</td><td class="total">1477</td><td class="chg down">−6</td></tr><tr data-country="GER"><td class="rank">127</td><td class="l club"><a href="/europa/clubes/union-berlin-8149.html">Union Berlin</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−177</td><td class="part">1654</td><td class="total">1477</td><td class="chg down">−41</td></tr><tr data-country=""><td class="rank">128</td><td class="l club"><a href="/europa/clubes/qarabag-fk-7981.html">Qarabağ FK</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1475</td><td class="chg ">0</td></tr><tr data-country="GER"><td class="rank">129</td><td class="l club"><a href="/europa/clubes/schalke-04-10189.html">Schalke 04</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">Bundesliga</td><td class="part">−180</td><td class="part">1654</td><td class="total">1474</td><td class="chg up">+9</td></tr><tr data-country=""><td class="rank">130</td><td class="l club"><a href="/europa/clubes/lask-9977.html">LASK</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1466</td><td class="chg down">−2</td></tr><tr data-country="ESP"><td class="rank">131</td><td class="l club"><a href="/europa/clubes/malaga-9864.html">Málaga</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga</td><td class="part">−236</td><td class="part">1701</td><td class="total">1465</td><td class="chg down">−16</td></tr><tr data-country="FRA"><td class="rank">132</td><td class="l club"><a href="/europa/clubes/troyes-10242.html">Troyes</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−204</td><td class="part">1668</td><td class="total">1464</td><td class="chg up">+8</td></tr><tr data-country=""><td class="rank">133</td><td class="l club"><a href="/europa/clubes/olympiacos-8638.html">Olympiacos</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1463</td><td class="chg ">0</td></tr><tr data-country="FRA"><td class="rank">134</td><td class="l club"><a href="/europa/clubes/le-havre-9746.html">Le Havre</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−209</td><td class="part">1668</td><td class="total">1459</td><td class="chg up">+25</td></tr><tr data-country="ENG"><td class="rank">135</td><td class="l club"><a href="/europa/clubes/swansea-city-10003.html">Swansea City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−341</td><td class="part">1796</td><td class="total">1455</td><td class="chg down">−24</td></tr><tr data-country="ESP"><td class="rank">136</td><td class="l club"><a href="/europa/clubes/cordoba-7869.html">Córdoba</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−248</td><td class="part">1701</td><td class="total">1453</td><td class="chg up">+28</td></tr><tr data-country="ESP"><td class="rank">137</td><td class="l club"><a href="/europa/clubes/granada-7878.html">Granada</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−248</td><td class="part">1701</td><td class="total">1453</td><td class="chg down">−2</td></tr><tr data-country="FRA"><td class="rank">138</td><td class="l club"><a href="/europa/clubes/angers-8121.html">Angers</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−219</td><td class="part">1668</td><td class="total">1449</td><td class="chg up">+5</td></tr><tr data-country="GER"><td class="rank">139</td><td class="l club"><a href="/europa/clubes/hannover-96-9904.html">Hannover 96</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−206</td><td class="part">1654</td><td class="total">1448</td><td class="chg ">0</td></tr><tr data-country="ESP"><td class="rank">140</td><td class="l club"><a href="/europa/clubes/sporting-gijon-9869.html">Sporting Gijón</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−253</td><td class="part">1701</td><td class="total">1448</td><td class="chg up">+21</td></tr><tr data-country="POR"><td class="rank">141</td><td class="l club"><a href="/europa/clubes/santa-clara-1567.html">Santa Clara</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−17</td><td class="part">1464</td><td class="total">1447</td><td class="chg up">+12</td></tr><tr data-country="ENG"><td class="rank">142</td><td class="l club"><a href="/europa/clubes/burnley-8191.html">Burnley</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−353</td><td class="part">1796</td><td class="total">1443</td><td class="chg down">−40</td></tr><tr data-country="ITA"><td class="rank">143</td><td class="l club"><a href="/europa/clubes/lecce-9888.html">Lecce</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie A</td><td class="part">−217</td><td class="part">1658</td><td class="total">1441</td><td class="chg down">−12</td></tr><tr data-country="GER"><td class="rank">144</td><td class="l club"><a href="/europa/clubes/magdeburg-8188.html">Magdeburg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−213</td><td class="part">1654</td><td class="total">1441</td><td class="chg up">+42</td></tr><tr data-country="ENG"><td class="rank">145</td><td class="l club"><a href="/europa/clubes/birmingham-city-8658.html">Birmingham City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−356</td><td class="part">1796</td><td class="total">1440</td><td class="chg down">−61</td></tr><tr data-country="FRA"><td class="rank">146</td><td class="l club"><a href="/europa/clubes/montpellier-10249.html">Montpellier</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−229</td><td class="part">1668</td><td class="total">1439</td><td class="chg up">+3</td></tr><tr data-country="FRA"><td class="rank">147</td><td class="l club"><a href="/europa/clubes/le-mans-8682.html">Le Mans</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 1</td><td class="part">−230</td><td class="part">1668</td><td class="total">1438</td><td class="chg up">+16</td></tr><tr data-country="POR"><td class="rank">148</td><td class="l club"><a href="/europa/clubes/gil-vicente-9764.html">Gil Vicente</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−31</td><td class="part">1464</td><td class="total">1433</td><td class="chg up">+11</td></tr><tr data-country="ENG"><td class="rank">149</td><td class="l club"><a href="/europa/clubes/millwall-10004.html">Millwall</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−365</td><td class="part">1796</td><td class="total">1431</td><td class="chg down">−26</td></tr><tr data-country="POR"><td class="rank">150</td><td class="l club"><a href="/europa/clubes/arouca-158085.html">Arouca</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−38</td><td class="part">1464</td><td class="total">1426</td><td class="chg down">−3</td></tr><tr data-country="ENG"><td class="rank">151</td><td class="l club"><a href="/europa/clubes/stoke-city-10194.html">Stoke City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−372</td><td class="part">1796</td><td class="total">1424</td><td class="chg down">−19</td></tr><tr data-country="POR"><td class="rank">152</td><td class="l club"><a href="/europa/clubes/vitoria-de-guimaraes-7844.html">Vitória de Guimarães</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−40</td><td class="part">1464</td><td class="total">1424</td><td class="chg up">+16</td></tr><tr data-country=""><td class="rank">153</td><td class="l club"><a href="/europa/clubes/slavia-prague-7787.html">Slavia Prague</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1421</td><td class="chg up">+27</td></tr><tr data-country="FRA"><td class="rank">154</td><td class="l club"><a href="/europa/clubes/metz-8550.html">Metz</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−250</td><td class="part">1668</td><td class="total">1418</td><td class="chg up">+8</td></tr><tr data-country="ESP"><td class="rank">155</td><td class="l club"><a href="/europa/clubes/albacete-8393.html">Albacete</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−284</td><td class="part">1701</td><td class="total">1417</td><td class="chg up">+33</td></tr><tr data-country=""><td class="rank">156</td><td class="l club"><a href="/europa/clubes/sabah-fk-951893.html">Sabah FK</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1414</td><td class="chg down">−8</td></tr><tr data-country="ITA"><td class="rank">157</td><td class="l club"><a href="/europa/clubes/modena-9887.html">Modena</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−246</td><td class="part">1658</td><td class="total">1412</td><td class="chg up">+24</td></tr><tr data-country="GER"><td class="rank">158</td><td class="l club"><a href="/europa/clubes/fc-heidenheim-94937.html">FC Heidenheim</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−243</td><td class="part">1654</td><td class="total">1411</td><td class="chg down">−3</td></tr><tr data-country="FRA"><td class="rank">159</td><td class="l club"><a href="/europa/clubes/nantes-9830.html">Nantes</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−259</td><td class="part">1668</td><td class="total">1409</td><td class="chg up">+5</td></tr><tr data-country="ESP"><td class="rank">160</td><td class="l club"><a href="/europa/clubes/sabadell-4033.html">Sabadell</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−294</td><td class="part">1701</td><td class="total">1407</td><td class="chg up">+28</td></tr><tr data-country="ITA"><td class="rank">161</td><td class="l club"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−252</td><td class="part">1658</td><td class="total">1406</td><td class="chg up">+3</td></tr><tr data-country="ESP"><td class="rank">162</td><td class="l club"><a href="/europa/clubes/fc-andorra-494050.html">FC Andorra</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−296</td><td class="part">1701</td><td class="total">1405</td><td class="chg up">+52</td></tr><tr data-country="GER"><td class="rank">163</td><td class="l club"><a href="/europa/clubes/st-pauli-8152.html">St. Pauli</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−254</td><td class="part">1654</td><td class="total">1400</td><td class="chg down">−20</td></tr><tr data-country="GER"><td class="rank">164</td><td class="l club"><a href="/europa/clubes/kaiserslautern-8350.html">Kaiserslautern</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−256</td><td class="part">1654</td><td class="total">1398</td><td class="chg down">−19</td></tr><tr data-country="ENG"><td class="rank">165</td><td class="l club"><a href="/europa/clubes/queens-park-rangers-10172.html">Queens Park Rangers</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−398</td><td class="part">1796</td><td class="total">1398</td><td class="chg down">−44</td></tr><tr data-country="GER"><td class="rank">166</td><td class="l club"><a href="/europa/clubes/1-fc-nurnberg-8165.html">1. FC Nürnberg</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−260</td><td class="part">1654</td><td class="total">1394</td><td class="chg down">−31</td></tr><tr data-country="ESP"><td class="rank">167</td><td class="l club"><a href="/europa/clubes/real-valladolid-10281.html">Real Valladolid</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−309</td><td class="part">1701</td><td class="total">1392</td><td class="chg up">+49</td></tr><tr data-country="GER"><td class="rank">168</td><td class="l club"><a href="/europa/clubes/bochum-9911.html">Bochum</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−265</td><td class="part">1654</td><td class="total">1389</td><td class="chg up">+28</td></tr><tr data-country="ENG"><td class="rank">169</td><td class="l club"><a href="/europa/clubes/leicester-city-8197.html">Leicester City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−407</td><td class="part">1796</td><td class="total">1389</td><td class="chg down">−23</td></tr><tr data-country="ENG"><td class="rank">170</td><td class="l club"><a href="/europa/clubes/portsmouth-8462.html">Portsmouth</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−410</td><td class="part">1796</td><td class="total">1386</td><td class="chg down">−52</td></tr><tr data-country="FRA"><td class="rank">171</td><td class="l club"><a href="/europa/clubes/annecy-fc-293352.html">Annecy FC</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−293</td><td class="part">1668</td><td class="total">1375</td><td class="chg up">+4</td></tr><tr data-country="POR"><td class="rank">172</td><td class="l club"><a href="/europa/clubes/moreirense-8348.html">Moreirense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−89</td><td class="part">1464</td><td class="total">1375</td><td class="chg down">−17</td></tr><tr data-country="FRA"><td class="rank">173</td><td class="l club"><a href="/europa/clubes/rodez-4120.html">Rodez</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−293</td><td class="part">1668</td><td class="total">1375</td><td class="chg down">−17</td></tr><tr data-country="ESP"><td class="rank">174</td><td class="l club"><a href="/europa/clubes/cd-mirandes-4032.html">CD Mirandés</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−330</td><td class="part">1701</td><td class="total">1371</td><td class="chg up">+14</td></tr><tr data-country="ENG"><td class="rank">175</td><td class="l club"><a href="/europa/clubes/blackburn-rovers-8655.html">Blackburn Rovers</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−428</td><td class="part">1796</td><td class="total">1368</td><td class="chg down">−53</td></tr><tr data-country="ESP"><td class="rank">176</td><td class="l club"><a href="/europa/clubes/tenerife-9867.html">Tenerife</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−334</td><td class="part">1701</td><td class="total">1367</td><td class="chg up">+9</td></tr><tr data-country="ESP"><td class="rank">177</td><td class="l club"><a href="/europa/clubes/celta-fortuna-161743.html">Celta Fortuna</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−336</td><td class="part">1701</td><td class="total">1365</td><td class="chg down">−6</td></tr><tr data-country=""><td class="rank">178</td><td class="l club"><a href="/europa/clubes/aek-athens-8563.html">AEK Athens</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1364</td><td class="chg up">+1</td></tr><tr data-country="ITA"><td class="rank">179</td><td class="l club"><a href="/europa/clubes/mantova-9889.html">Mantova</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−294</td><td class="part">1658</td><td class="total">1364</td><td class="chg up">+34</td></tr><tr data-country="ESP"><td class="rank">180</td><td class="l club"><a href="/europa/clubes/eldense-8288.html">Eldense</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−338</td><td class="part">1701</td><td class="total">1363</td><td class="chg up">+35</td></tr><tr data-country="FRA"><td class="rank">181</td><td class="l club"><a href="/europa/clubes/dunkerque-47214.html">Dunkerque</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−306</td><td class="part">1668</td><td class="total">1362</td><td class="chg up">+29</td></tr><tr data-country="POR"><td class="rank">182</td><td class="l club"><a href="/europa/clubes/alverca-9780.html">Alverca</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−103</td><td class="part">1464</td><td class="total">1361</td><td class="chg up">+13</td></tr><tr data-country="GER"><td class="rank">183</td><td class="l club"><a href="/europa/clubes/darmstadt-8262.html">Darmstadt</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−293</td><td class="part">1654</td><td class="total">1361</td><td class="chg up">+10</td></tr><tr data-country="ITA"><td class="rank">184</td><td class="l club"><a href="/europa/clubes/catanzaro-10168.html">Catanzaro</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−298</td><td class="part">1658</td><td class="total">1360</td><td class="chg ">0</td></tr><tr data-country="ESP"><td class="rank">185</td><td class="l club"><a href="/europa/clubes/leganes-7854.html">Leganés</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−341</td><td class="part">1701</td><td class="total">1360</td><td class="chg down">−15</td></tr><tr data-country="GER"><td class="rank">186</td><td class="l club"><a href="/europa/clubes/holstein-kiel-8150.html">Holstein Kiel</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−295</td><td class="part">1654</td><td class="total">1359</td><td class="chg up">+37</td></tr><tr data-country="ENG"><td class="rank">187</td><td class="l club"><a href="/europa/clubes/lincoln-city-8430.html">Lincoln City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−438</td><td class="part">1796</td><td class="total">1358</td><td class="chg down">−17</td></tr><tr data-country=""><td class="rank">188</td><td class="l club"><a href="/europa/clubes/kairat-almaty-8037.html">Kairat Almaty</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1357</td><td class="chg ">0</td></tr><tr data-country="ENG"><td class="rank">189</td><td class="l club"><a href="/europa/clubes/derby-county-10170.html">Derby County</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−444</td><td class="part">1796</td><td class="total">1352</td><td class="chg up">+6</td></tr><tr data-country="FRA"><td class="rank">190</td><td class="l club"><a href="/europa/clubes/red-star-6390.html">Red Star</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−320</td><td class="part">1668</td><td class="total">1348</td><td class="chg up">+3</td></tr><tr data-country="GER"><td class="rank">191</td><td class="l club"><a href="/europa/clubes/arminia-bielefeld-9912.html">Arminia Bielefeld</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−307</td><td class="part">1654</td><td class="total">1347</td><td class="chg up">+2</td></tr><tr data-country="GER"><td class="rank">192</td><td class="l club"><a href="/europa/clubes/fortuna-dusseldorf-8194.html">Fortuna Düsseldorf</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−310</td><td class="part">1654</td><td class="total">1344</td><td class="chg ">0</td></tr><tr data-country="ITA"><td class="rank">193</td><td class="l club"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−320</td><td class="part">1658</td><td class="total">1338</td><td class="chg down">−7</td></tr><tr data-country="ENG"><td class="rank">194</td><td class="l club"><a href="/europa/clubes/cardiff-city-8344.html">Cardiff City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−459</td><td class="part">1796</td><td class="total">1337</td><td class="chg up">+24</td></tr><tr data-country="GER"><td class="rank">195</td><td class="l club"><a href="/europa/clubes/energie-cottbus-8398.html">Energie Cottbus</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−320</td><td class="part">1654</td><td class="total">1334</td><td class="chg down">−5</td></tr><tr data-country="ENG"><td class="rank">196</td><td class="l club"><a href="/europa/clubes/oxford-united-8653.html">Oxford United</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−465</td><td class="part">1796</td><td class="total">1331</td><td class="chg down">−23</td></tr><tr data-country="FRA"><td class="rank">197</td><td class="l club"><a href="/europa/clubes/dijon-9836.html">Dijon</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−344</td><td class="part">1668</td><td class="total">1324</td><td class="chg up">+17</td></tr><tr data-country="ITA"><td class="rank">198</td><td class="l club"><a href="/europa/clubes/pisa-6479.html">Pisa</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−334</td><td class="part">1658</td><td class="total">1324</td><td class="chg down">−36</td></tr><tr data-country="ITA"><td class="rank">199</td><td class="l club"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−335</td><td class="part">1658</td><td class="total">1323</td><td class="chg down">−12</td></tr><tr data-country="GER"><td class="rank">200</td><td class="l club"><a href="/europa/clubes/dynamo-dresden-8480.html">Dynamo Dresden</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−332</td><td class="part">1654</td><td class="total">1322</td><td class="chg up">+42</td></tr><tr data-country="ESP"><td class="rank">201</td><td class="l club"><a href="/europa/clubes/sd-huesca-96925.html">SD Huesca</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−384</td><td class="part">1701</td><td class="total">1317</td><td class="chg up">+14</td></tr><tr data-country="ITA"><td class="rank">202</td><td class="l club"><a href="/europa/clubes/benevento-6266.html">Benevento</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−342</td><td class="part">1658</td><td class="total">1316</td><td class="chg up">+4</td></tr><tr data-country="FRA"><td class="rank">203</td><td class="l club"><a href="/europa/clubes/nancy-8481.html">Nancy</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−354</td><td class="part">1668</td><td class="total">1314</td><td class="chg up">+7</td></tr><tr data-country="FRA"><td class="rank">204</td><td class="l club"><a href="/europa/clubes/sochaux-9874.html">Sochaux</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−355</td><td class="part">1668</td><td class="total">1313</td><td class="chg up">+7</td></tr><tr data-country="ITA"><td class="rank">205</td><td class="l club"><a href="/europa/clubes/juve-stabia-6106.html">Juve Stabia</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−346</td><td class="part">1658</td><td class="total">1312</td><td class="chg down">−13</td></tr><tr data-country="ITA"><td class="rank">206</td><td class="l club"><a href="/europa/clubes/avellino-6722.html">Avellino</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−347</td><td class="part">1658</td><td class="total">1311</td><td class="chg down">−16</td></tr><tr data-country="POR"><td class="rank">207</td><td class="l club"><a href="/europa/clubes/academico-viseu-1786.html">Académico Viseu</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−154</td><td class="part">1464</td><td class="total">1310</td><td class="chg down">−14</td></tr><tr data-country="ITA"><td class="rank">208</td><td class="l club"><a href="/europa/clubes/carrarese-6488.html">Carrarese</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−348</td><td class="part">1658</td><td class="total">1310</td><td class="chg up">+38</td></tr><tr data-country="ITA"><td class="rank">209</td><td class="l club"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−349</td><td class="part">1658</td><td class="total">1309</td><td class="chg up">+18</td></tr><tr data-country="ENG"><td class="rank">210</td><td class="l club"><a href="/europa/clubes/charlton-athletic-8451.html">Charlton Athletic</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−490</td><td class="part">1796</td><td class="total">1306</td><td class="chg down">−20</td></tr><tr data-country="ESP"><td class="rank">211</td><td class="l club"><a href="/europa/clubes/real-sociedad-b-161744.html">Real Sociedad B</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−396</td><td class="part">1701</td><td class="total">1305</td><td class="chg up">+12</td></tr><tr data-country="ESP"><td class="rank">212</td><td class="l club"><a href="/europa/clubes/ad-ceuta-fc-357259.html">AD Ceuta FC</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−397</td><td class="part">1701</td><td class="total">1304</td><td class="chg down">−2</td></tr><tr data-country="ESP"><td class="rank">213</td><td class="l club"><a href="/europa/clubes/cadiz-8385.html">Cádiz</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−397</td><td class="part">1701</td><td class="total">1304</td><td class="chg down">−13</td></tr><tr data-country="POR"><td class="rank">214</td><td class="l club"><a href="/europa/clubes/estoril-7842.html">Estoril</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−161</td><td class="part">1464</td><td class="total">1303</td><td class="chg up">+15</td></tr><tr data-country="POR"><td class="rank">215</td><td class="l club"><a href="/europa/clubes/nacional-10214.html">Nacional</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−161</td><td class="part">1464</td><td class="total">1303</td><td class="chg up">+32</td></tr><tr data-country="ENG"><td class="rank">216</td><td class="l club"><a href="/europa/clubes/bristol-city-8427.html">Bristol City</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−495</td><td class="part">1796</td><td class="total">1301</td><td class="chg down">−81</td></tr><tr data-country="POR"><td class="rank">217</td><td class="l club"><a href="/europa/clubes/rio-ave-7841.html">Rio Ave</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−163</td><td class="part">1464</td><td class="total">1301</td><td class="chg up">+21</td></tr><tr data-country="FRA"><td class="rank">218</td><td class="l club"><a href="/europa/clubes/boulogne-4170.html">Boulogne</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−368</td><td class="part">1668</td><td class="total">1300</td><td class="chg up">+26</td></tr><tr data-country="FRA"><td class="rank">219</td><td class="l club"><a href="/europa/clubes/pau-6355.html">Pau</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−370</td><td class="part">1668</td><td class="total">1298</td><td class="chg down">−2</td></tr><tr data-country="FRA"><td class="rank">220</td><td class="l club"><a href="/europa/clubes/sc-bastia-7794.html">SC Bastia</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−374</td><td class="part">1668</td><td class="total">1294</td><td class="chg up">+5</td></tr><tr data-country="FRA"><td class="rank">221</td><td class="l club"><a href="/europa/clubes/guingamp-9747.html">Guingamp</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−375</td><td class="part">1668</td><td class="total">1293</td><td class="chg up">+5</td></tr><tr data-country="ENG"><td class="rank">222</td><td class="l club"><a href="/europa/clubes/preston-north-end-8411.html">Preston North End</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−508</td><td class="part">1796</td><td class="total">1288</td><td class="chg down">−35</td></tr><tr data-country=""><td class="rank">223</td><td class="l club"><a href="/europa/clubes/slovan-bratislava-6019.html">Slovan Bratislava</a><span class="under">–</span></td><td class="l country">–</td><td class="l league">–</td><td class="part">–</td><td class="part">–</td><td class="total">1288</td><td class="chg down">−12</td></tr><tr data-country="ENG"><td class="rank">224</td><td class="l club"><a href="/europa/clubes/watford-9817.html">Watford</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−511</td><td class="part">1796</td><td class="total">1285</td><td class="chg down">−26</td></tr><tr data-country="POR"><td class="rank">225</td><td class="l club"><a href="/europa/clubes/casa-pia-ac-212821.html">Casa Pia AC</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−181</td><td class="part">1464</td><td class="total">1283</td><td class="chg up">+5</td></tr><tr data-country="GER"><td class="rank">226</td><td class="l club"><a href="/europa/clubes/karlsruher-sc-8295.html">Karlsruher SC</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−372</td><td class="part">1654</td><td class="total">1282</td><td class="chg down">−47</td></tr><tr data-country="ESP"><td class="rank">227</td><td class="l club"><a href="/europa/clubes/real-zaragoza-8394.html">Real Zaragoza</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−419</td><td class="part">1701</td><td class="total">1282</td><td class="chg up">+14</td></tr><tr data-country="ITA"><td class="rank">228</td><td class="l club"><a href="/europa/clubes/spezia-9881.html">Spezia</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−376</td><td class="part">1658</td><td class="total">1282</td><td class="chg down">−6</td></tr><tr data-country="ESP"><td class="rank">229</td><td class="l club"><a href="/europa/clubes/cultural-leonesa-1753.html">Cultural Leonesa</a><span class="under">Espanha</span></td><td class="l country">Espanha</td><td class="l league">LaLiga 2</td><td class="part">−422</td><td class="part">1701</td><td class="total">1279</td><td class="chg up">+14</td></tr><tr data-country="ITA"><td class="rank">230</td><td class="l club"><a href="/europa/clubes/arezzo-9849.html">Arezzo</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−380</td><td class="part">1658</td><td class="total">1278</td><td class="chg up">+20</td></tr><tr data-country="ENG"><td class="rank">231</td><td class="l club"><a href="/europa/clubes/bolton-wanderers-8559.html">Bolton Wanderers</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−522</td><td class="part">1796</td><td class="total">1274</td><td class="chg up">+52</td></tr><tr data-country="GER"><td class="rank">232</td><td class="l club"><a href="/europa/clubes/eintracht-braunschweig-9776.html">Eintracht Braunschweig</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−387</td><td class="part">1654</td><td class="total">1267</td><td class="chg up">+1</td></tr><tr data-country="ITA"><td class="rank">233</td><td class="l club"><a href="/europa/clubes/cesena-584022.html">Cesena</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−392</td><td class="part">1658</td><td class="total">1266</td><td class="chg down">−55</td></tr><tr data-country="POR"><td class="rank">234</td><td class="l club"><a href="/europa/clubes/maritimo-10212.html">Marítimo</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−200</td><td class="part">1464</td><td class="total">1264</td><td class="chg down">−17</td></tr><tr data-country="ITA"><td class="rank">235</td><td class="l club"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−394</td><td class="part">1658</td><td class="total">1264</td><td class="chg down">−19</td></tr><tr data-country="ITA"><td class="rank">236</td><td class="l club"><a href="/europa/clubes/bari-9976.html">Bari</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−402</td><td class="part">1658</td><td class="total">1256</td><td class="chg down">−6</td></tr><tr data-country="POR"><td class="rank">237</td><td class="l club"><a href="/europa/clubes/benfica-b-338302.html">Benfica B</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−209</td><td class="part">1464</td><td class="total">1255</td><td class="chg up">+29</td></tr><tr data-country="FRA"><td class="rank">238</td><td class="l club"><a href="/europa/clubes/clermont-foot-8311.html">Clermont Foot</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−415</td><td class="part">1668</td><td class="total">1253</td><td class="chg down">−7</td></tr><tr data-country="POR"><td class="rank">239</td><td class="l club"><a href="/europa/clubes/estrela-da-amadora-1074320.html">Estrela da Amadora</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal</td><td class="part">−211</td><td class="part">1464</td><td class="total">1253</td><td class="chg up">+24</td></tr><tr data-country="FRA"><td class="rank">240</td><td class="l club"><a href="/europa/clubes/grenoble-9855.html">Grenoble</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−417</td><td class="part">1668</td><td class="total">1251</td><td class="chg down">−15</td></tr><tr data-country="POR"><td class="rank">241</td><td class="l club"><a href="/europa/clubes/tondela-188163.html">Tondela</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−215</td><td class="part">1464</td><td class="total">1249</td><td class="chg down">−11</td></tr><tr data-country="GER"><td class="rank">242</td><td class="l club"><a href="/europa/clubes/preussen-munster-8171.html">Preussen Münster</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−407</td><td class="part">1654</td><td class="total">1247</td><td class="chg ">0</td></tr><tr data-country="POR"><td class="rank">243</td><td class="l club"><a href="/europa/clubes/torreense-212820.html">Torreense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−222</td><td class="part">1464</td><td class="total">1242</td><td class="chg up">+14</td></tr><tr data-country="GER"><td class="rank">244</td><td class="l club"><a href="/europa/clubes/greuther-furth-8357.html">Greuther Fürth</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−413</td><td class="part">1654</td><td class="total">1241</td><td class="chg down">−25</td></tr><tr data-country="FRA"><td class="rank">245</td><td class="l club"><a href="/europa/clubes/laval-7853.html">Laval</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−430</td><td class="part">1668</td><td class="total">1238</td><td class="chg down">−5</td></tr><tr data-country="ITA"><td class="rank">246</td><td class="l club"><a href="/europa/clubes/empoli-8534.html">Empoli</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−424</td><td class="part">1658</td><td class="total">1234</td><td class="chg down">−16</td></tr><tr data-country="ITA"><td class="rank">247</td><td class="l club"><a href="/europa/clubes/padova-583944.html">Padova</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−426</td><td class="part">1658</td><td class="total">1232</td><td class="chg down">−21</td></tr><tr data-country="POR"><td class="rank">248</td><td class="l club"><a href="/europa/clubes/lusitania-lourosa-188154.html">Lusitânia Lourosa</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−236</td><td class="part">1464</td><td class="total">1228</td><td class="chg up">+26</td></tr><tr data-country="POR"><td class="rank">249</td><td class="l club"><a href="/europa/clubes/vizela-4531.html">Vizela</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−239</td><td class="part">1464</td><td class="total">1225</td><td class="chg down">−15</td></tr><tr data-country="POR"><td class="rank">250</td><td class="l club"><a href="/europa/clubes/uniao-de-leiria-9771.html">União de Leiria</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−255</td><td class="part">1464</td><td class="total">1209</td><td class="chg down">−22</td></tr><tr data-country="ITA"><td class="rank">251</td><td class="l club"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−461</td><td class="part">1658</td><td class="total">1197</td><td class="chg down">−6</td></tr><tr data-country="POR"><td class="rank">252</td><td class="l club"><a href="/europa/clubes/avs-futebol-sad-1889.html">AVS Futebol SAD</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−275</td><td class="part">1464</td><td class="total">1189</td><td class="chg up">+7</td></tr><tr data-country="POR"><td class="rank">253</td><td class="l club"><a href="/europa/clubes/sporting-cp-b-338301.html">Sporting CP B</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−278</td><td class="part">1464</td><td class="total">1186</td><td class="chg up">+10</td></tr><tr data-country="ITA"><td class="rank">254</td><td class="l club"><a href="/europa/clubes/pescara-9878.html">Pescara</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−474</td><td class="part">1658</td><td class="total">1184</td><td class="chg down">−6</td></tr><tr data-country="GER"><td class="rank">255</td><td class="l club"><a href="/europa/clubes/vfl-osnabruck-9775.html">VfL Osnabrück</a><span class="under">Alemanha</span></td><td class="l country">Alemanha</td><td class="l league">2. Bundesliga</td><td class="part">−470</td><td class="part">1654</td><td class="total">1184</td><td class="chg down">−7</td></tr><tr data-country="POR"><td class="rank">256</td><td class="l club"><a href="/europa/clubes/penafiel-6547.html">Penafiel</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−281</td><td class="part">1464</td><td class="total">1183</td><td class="chg ">0</td></tr><tr data-country="POR"><td class="rank">257</td><td class="l club"><a href="/europa/clubes/farense-6004.html">Farense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−283</td><td class="part">1464</td><td class="total">1181</td><td class="chg up">+6</td></tr><tr data-country="ITA"><td class="rank">258</td><td class="l club"><a href="/europa/clubes/vicenza-9877.html">Vicenza</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−485</td><td class="part">1658</td><td class="total">1173</td><td class="chg down">−37</td></tr><tr data-country="POR"><td class="rank">259</td><td class="l club"><a href="/europa/clubes/felgueiras-1932-474326.html">Felgueiras 1932</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−302</td><td class="part">1464</td><td class="total">1162</td><td class="chg up">+8</td></tr><tr data-country="FRA"><td class="rank">260</td><td class="l club"><a href="/europa/clubes/amiens-8587.html">Amiens</a><span class="under">França</span></td><td class="l country">França</td><td class="l league">Ligue 2</td><td class="part">−510</td><td class="part">1668</td><td class="total">1158</td><td class="chg up">+5</td></tr><tr data-country="POR"><td class="rank">261</td><td class="l club"><a href="/europa/clubes/leixoes-6421.html">Leixões</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−312</td><td class="part">1464</td><td class="total">1152</td><td class="chg up">+9</td></tr><tr data-country="POR"><td class="rank">262</td><td class="l club"><a href="/europa/clubes/academica-10215.html">Académica</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−316</td><td class="part">1464</td><td class="total">1148</td><td class="chg up">+37</td></tr><tr data-country="POR"><td class="rank">263</td><td class="l club"><a href="/europa/clubes/chaves-9774.html">Chaves</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−316</td><td class="part">1464</td><td class="total">1148</td><td class="chg up">+32</td></tr><tr data-country="ITA"><td class="rank">264</td><td class="l club"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a><span class="under">Itália</span></td><td class="l country">Itália</td><td class="l league">Serie B</td><td class="part">−511</td><td class="part">1658</td><td class="total">1147</td><td class="chg down">−37</td></tr><tr data-country="ENG"><td class="rank">265</td><td class="l club"><a href="/europa/clubes/sheffield-wednesday-10163.html">Sheffield Wednesday</a><span class="under">Inglaterra</span></td><td class="l country">Inglaterra</td><td class="l league">Championship</td><td class="part">−650</td><td class="part">1796</td><td class="total">1146</td><td class="chg down">−23</td></tr><tr data-country="POR"><td class="rank">266</td><td class="l club"><a href="/europa/clubes/amarante-fc-280216.html">Amarante FC</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−323</td><td class="part">1464</td><td class="total">1141</td><td class="chg up">+1</td></tr><tr data-country="POR"><td class="rank">267</td><td class="l club"><a href="/europa/clubes/portimonense-9765.html">Portimonense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−328</td><td class="part">1464</td><td class="total">1136</td><td class="chg up">+25</td></tr><tr data-country="POR"><td class="rank">268</td><td class="l club"><a href="/europa/clubes/fc-porto-b-338304.html">FC Porto B</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−349</td><td class="part">1464</td><td class="total">1115</td><td class="chg ">0</td></tr><tr data-country="POR"><td class="rank">269</td><td class="l club"><a href="/europa/clubes/feirense-4064.html">Feirense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−354</td><td class="part">1464</td><td class="total">1110</td><td class="chg up">+15</td></tr><tr data-country="POR"><td class="rank">270</td><td class="l club"><a href="/europa/clubes/pacos-de-ferreira-6403.html">Paços de Ferreira</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−357</td><td class="part">1464</td><td class="total">1107</td><td class="chg up">+9</td></tr><tr data-country="POR"><td class="rank">271</td><td class="l club"><a href="/europa/clubes/oliveirense-1785.html">Oliveirense</a><span class="under">Portugal</span></td><td class="l country">Portugal</td><td class="l league">Liga Portugal 2</td><td class="part">−444</td><td class="part">1464</td><td class="total">1020</td><td class="chg up">+9</td></tr></tbody></table></div></section><footer><h2>Como funciona</h2><p>Cada clube tem um único rating, calculado com todos os seus jogos desde 2015 na primeira e na segunda divisão de seis países (Inglaterra, Espanha, Itália, Alemanha, França e Portugal) e na Champions League. Ganhar sobe o rating, perder baixa, e mais ainda quando o resultado surpreende.</p><p>Clubes de países diferentes só se enfrentam, nesses dados, na Champions League, e são esses jogos que dizem quanto vale o futebol de um país comparado com o de outro. O nível do país é a média dos ratings dos clubes da sua primeira divisão, e o rating nacional diz quantos pontos o clube está acima ou abaixo dessa média. A soma dos dois é o rating do time.</p><p>Este ranking não se compara com o da América do Sul: nenhuma das competições acompanhadas junta clubes dos dois continentes.</p></footer></div><script id="hub-data" type="application/json">{"history":{"dates":["2019-01-31","2019-02-28","2019-03-31","2019-04-30","2019-05-31","2019-06-30","2019-07-31","2019-08-31","2019-09-30","2019-10-31","2019-11-30","2019-12-31","2020-01-31","2020-02-29","2020-03-31","2020-04-30","2020-05-31","2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-31","2020-11-30","2020-12-31","2021-01-31","2021-02-28","2021-03-31","2021-04-30","2021-05-31","2021-06-30","2021-07-31","2021-08-31","2021-09-30","2021-10-31","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-30","2022-05-31","2022-06-30","2022-07-31","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-31","2023-01-31","2023-02-28","2023-03-31","2023-04-30","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-30","2023-10-31","2023-11-30","2023-12-31","2024-01-31","2024-02-29","2024-03-31","2024-04-30","2024-05-31","2024-06-30","2024-07-31","2024-08-31","2024-09-30","2024-10-31","2024-11-30","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-31","2025-06-30","2025-07-31","2025-08-31","2025-09-30","2025-10-31","2025-11-30","2025-12-31","2026-01-31","2026-02-28","2026-03-31","2026-04-30","2026-05-31","2026-06-30","2026-07-31","2026-08-31","2026-09-30","2026-10-31","2026-11-30","2026-12-26"],"clubs":{"9847":[1956,1978,1958,1890,1870,1870,1870,1867,1882,1914,1912,1935,1943,1946,1959,1959,1959,1959,1959,1993,1972,1957,1912,1921,1909,1936,1930,1922,1921,1921,1921,1938,1973,1963,1970,1970,1973,1981,1925,1934,1938,1938,1938,1964,1982,2002,2016,2018,1978,1971,1943,1918,1924,1904,1904,1901,1917,1941,1935,1949,1955,1978,2002,2010,1958,1958,1958,1969,1997,2012,1979,1995,2033,2066,2087,2072,2105,2105,2105,2115,2112,2144,2121,2121,2095,2088,2114,2155,2143,2143,2143,2136,2119,2169,2172,2182],"8634":[2108,2108,2130,2155,2115,2115,2115,2095,2083,2108,2082,2101,2078,2083,2069,2069,2069,2067,2069,2028,2034,2018,2035,1988,2015,1987,2009,1998,1973,1973,1973,1977,1931,1885,1876,1875,1883,1903,1965,1951,1950,1950,1950,1962,1970,1928,1938,1932,1950,1970,1994,1995,1963,1945,1945,1954,1977,2000,2011,1979,1977,1982,2015,2005,2013,2018,2018,2039,2026,2058,2020,2007,2020,2051,2102,2069,2077,2077,2077,2083,2105,2040,2021,2054,2048,2050,2092,2092,2068,2068,2068,2081,2111,2123,2140,2176],"9825":[1739,1751,1798,1750,1762,1762,1762,1771,1757,1745,1720,1687,1699,1701,1695,1695,1695,1687,1704,1693,1705,1722,1703,1692,1724,1741,1765,1751,1814,1814,1814,1778,1808,1836,1863,1881,1869,1906,1902,1889,1875,1875,1875,1916,1906,1952,1984,2000,2018,1977,2004,1990,1978,1981,1981,1986,2006,2014,2032,1979,1990,2015,2040,2040,2055,2055,2055,2064,2078,2091,2099,2112,2116,2097,2096,2110,2085,2085,2085,2089,2123,2167,2190,2210,2244,2244,2223,2181,2201,2201,2201,2211,2213,2209,2209,2167],"8633":[1960,1978,1950,1932,1890,1890,1890,1893,1898,1894,1911,1923,1949,1924,1922,1922,1922,1951,1974,1943,1949,1944,1934,1941,1929,1939,1953,1978,1977,1977,1977,1985,1979,1974,1975,2026,2005,1997,2020,2048,2058,2058,2058,2074,2087,2039,2019,2024,2011,2032,2036,2039,2004,1998,1998,2015,2026,2078,2106,2120,2128,2133,2139,2153,2163,2176,2176,2167,2178,2128,2096,2104,2129,2140,2135,2079,2083,2083,2083,2093,2094,2095,2058,2036,2035,2054,2098,2045,2048,2048,2048,2059,2053,2107,2093,2137],"9823":[1982,1963,1940,1953,1956,1956,1956,1960,1977,1961,1951,1956,1968,2017,2020,2020,2040,2064,2064,2135,2112,2125,2137,2127,2121,2113,2122,2094,2095,2095,2095,2094,2137,2150,2132,2159,2146,2125,2120,2078,2066,2066,2066,2077,2090,2143,2168,2168,2152,2161,2143,2108,2095,2095,2095,2102,2101,2109,2140,2127,2114,2053,2048,2062,2027,2022,2022,2027,2040,2002,2021,2014,1995,2026,2035,2037,2044,2044,2044,2055,2081,2095,2121,2133,2110,2126,2154,2181,2175,2175,2175,2180,2177,2166,2150,2105],"8456":[1934,1968,2014,2042,2055,2055,2055,2065,2044,2037,2015,2006,2015,2005,1975,1975,1975,1971,1991,1965,1947,1997,1995,2004,2031,2102,2109,2128,2105,2105,2105,2100,2104,2102,2152,2159,2167,2184,2161,2191,2185,2185,2185,2195,2197,2203,2197,2195,2196,2165,2186,2219,2218,2226,2226,2237,2226,2233,2235,2203,2210,2212,2216,2226,2243,2243,2243,2255,2245,2277,2182,2114,2105,2057,2034,2064,2069,2069,2069,2038,2073,2099,2101,2151,2133,2161,2085,2101,2092,2092,2092,2107,2144,2093,2074,2046],"8636":[1743,1735,1729,1748,1744,1744,1744,1751,1799,1808,1832,1827,1832,1837,1836,1836,1836,1842,1852,1862,1878,1853,1842,1897,1900,1919,1929,1936,1945,1945,1945,1954,1930,1923,1947,1942,1948,1886,1895,1905,1921,1921,1921,1914,1876,1886,1869,1869,1861,1880,1858,1861,1906,1904,1904,1914,1927,1943,1950,1983,2000,2050,2027,2039,2015,2015,2015,2019,2005,2013,2050,2064,2083,2050,2070,2051,2032,2032,2032,2016,2013,2023,2018,2016,2026,2012,1982,1995,1998,1998,1998,2005,2005,1987,2021,1999],"8650":[1919,1925,1982,2027,2050,2058,2058,2075,2056,2064,2077,2100,2121,2070,2051,2051,2051,2050,2026,2015,2031,2038,2036,2036,2013,1972,1967,1968,2014,2014,2014,2022,2058,2096,2128,2126,2134,2174,2155,2185,2172,2172,2172,2151,2117,2098,2128,2137,2089,2027,2022,2031,2040,2043,2043,2054,2055,2060,2069,2068,2087,2080,2092,2045,2053,2053,2053,2061,2073,2120,2155,2183,2154,2161,2156,2161,2113,2113,2113,2133,2123,2104,2065,2093,2124,2126,2037,2022,1991,1991,1991,1986,2018,2011,2009,1957],"9789":[1824,1799,1769,1750,1764,1764,1764,1757,1776,1761,1776,1780,1794,1840,1841,1841,1855,1827,1827,1852,1840,1850,1844,1800,1800,1812,1800,1799,1825,1825,1825,1823,1852,1855,1822,1812,1841,1837,1845,1803,1812,1812,1812,1819,1831,1863,1842,1842,1868,1913,1900,1894,1913,1913,1913,1912,1914,1923,1940,1915,1934,1897,1949,1932,1951,1938,1938,1940,1927,1873,1872,1858,1791,1803,1809,1853,1883,1883,1883,1885,1906,1914,1938,1938,1905,1897,1919,1914,1908,1908,1908,1912,1936,1921,1926,1930],"9773":[1857,1839,1842,1815,1832,1832,1832,1832,1840,1842,1841,1841,1839,1861,1860,1860,1860,1846,1848,1848,1861,1813,1852,1869,1879,1884,1894,1896,1907,1907,1907,1910,1897,1912,1914,1910,1922,1913,1926,1921,1934,1934,1934,1926,1911,1922,1931,1934,1935,1916,1916,1928,1941,1941,1941,1950,1938,1920,1885,1881,1890,1881,1871,1848,1864,1864,1864,1863,1882,1902,1895,1902,1844,1830,1821,1787,1797,1797,1797,1828,1839,1836,1843,1859,1888,1867,1881,1883,1862,1862,1862,1875,1877,1861,1898,1925],"9906":[1950,1950,1942,1966,1930,1930,1930,1941,1922,1930,1900,1909,1889,1899,1900,1900,1900,1929,1939,1905,1909,1926,1951,1953,1982,1927,1915,1899,1913,1913,1913,1918,1910,1904,1868,1855,1864,1850,1912,1883,1919,1919,1919,1916,1892,1840,1806,1809,1810,1835,1864,1899,1890,1890,1890,1907,1910,1949,1964,1949,1951,1928,1911,1910,1922,1926,1926,1941,1954,1884,1926,1958,1962,1986,1972,1946,1948,1948,1948,1923,1953,1936,1950,1943,1909,1891,1911,1880,1859,1859,1859,1870,1884,1938,1926,1921],"9772":[1737,1766,1787,1801,1815,1815,1815,1808,1807,1806,1797,1816,1844,1820,1808,1808,1808,1760,1777,1777,1791,1800,1774,1785,1780,1766,1794,1801,1821,1821,1821,1836,1863,1829,1844,1822,1823,1801,1819,1820,1814,1814,1814,1830,1873,1900,1913,1893,1905,1915,1928,1879,1892,1892,1892,1879,1874,1832,1822,1831,1848,1859,1847,1854,1832,1832,1832,1811,1833,1841,1872,1866,1834,1851,1840,1866,1867,1867,1867,1876,1835,1823,1824,1851,1882,1858,1869,1882,1879,1879,1879,1880,1875,1885,1898,1920],"10252":[1460,1432,1521,1566,1566,1566,1566,1552,1527,1554,1551,1500,1518,1474,1454,1454,1454,1442,1465,1454,1484,1545,1539,1589,1595,1616,1607,1613,1653,1653,1653,1651,1683,1649,1687,1692,1697,1700,1698,1692,1688,1688,1688,1656,1660,1656,1699,1693,1731,1691,1716,1770,1788,1791,1791,1803,1832,1846,1855,1869,1849,1854,1850,1860,1828,1828,1828,1837,1854,1902,1862,1861,1858,1819,1844,1901,1902,1902,1902,1866,1884,1935,1959,2010,2048,2010,1948,1925,1938,1938,1938,1913,1922,1928,1897,1917],"9768":[1720,1712,1734,1743,1740,1740,1740,1730,1705,1721,1699,1690,1678,1673,1657,1657,1657,1671,1655,1655,1664,1679,1712,1718,1736,1775,1786,1783,1790,1790,1790,1802,1775,1797,1827,1832,1801,1796,1820,1815,1827,1827,1827,1796,1837,1792,1783,1786,1773,1786,1793,1792,1804,1804,1804,1814,1821,1815,1794,1795,1813,1833,1846,1871,1878,1878,1878,1902,1924,1942,1941,1907,1890,1853,1859,1868,1875,1875,1875,1873,1885,1879,1885,1897,1935,1939,1925,1897,1909,1909,1909,1912,1900,1887,1886,1907],"10204":[1491,1466,1503,1463,1469,1469,1469,1470,1451,1478,1468,1486,1469,1448,1441,1441,1441,1449,1470,1459,1463,1487,1508,1484,1512,1530,1563,1562,1593,1593,1593,1604,1636,1648,1657,1661,1680,1664,1621,1678,1706,1706,1706,1735,1738,1747,1753,1755,1794,1759,1782,1791,1792,1795,1795,1797,1817,1812,1820,1808,1782,1787,1776,1734,1721,1721,1721,1755,1740,1786,1809,1779,1784,1787,1798,1772,1814,1814,1814,1813,1833,1850,1890,1866,1898,1894,1881,1891,1857,1857,1857,1865,1913,1922,1896,1886],"8178":[1604,1632,1596,1611,1639,1639,1639,1653,1653,1613,1667,1640,1657,1696,1710,1710,1722,1706,1706,1731,1731,1732,1758,1774,1731,1716,1684,1693,1679,1679,1679,1703,1721,1708,1723,1705,1722,1744,1744,1731,1759,1759,1759,1724,1718,1703,1746,1746,1750,1739,1762,1790,1745,1745,1745,1772,1798,1813,1856,1870,1885,1908,1937,1953,1987,1982,1982,1973,1986,1961,1949,1968,1967,1982,1960,1959,1934,1934,1934,1912,1915,1903,1940,1934,1880,1856,1867,1878,1868,1868,1868,1852,1860,1832,1861,1883],"8564":[1685,1715,1705,1692,1720,1720,1720,1711,1682,1687,1674,1676,1699,1693,1682,1682,1682,1708,1786,1785,1799,1814,1829,1863,1856,1817,1809,1783,1838,1838,1838,1850,1840,1861,1838,1814,1808,1811,1831,1836,1868,1868,1868,1872,1867,1846,1841,1841,1792,1834,1803,1851,1825,1826,1826,1842,1861,1843,1815,1834,1852,1858,1873,1863,1837,1837,1837,1817,1832,1796,1850,1842,1831,1798,1787,1800,1800,1800,1800,1789,1811,1819,1859,1858,1864,1862,1863,1830,1787,1787,1787,1801,1808,1817,1852,1848],"9937":[1386,1402,1435,1433,1451,1451,1451,1443,1424,1454,1455,1464,1474,1466,1467,1467,1467,1506,1503,1488,1479,1507,1519,1560,1572,1578,1585,1609,1647,1647,1647,1665,1674,1667,1684,1665,1636,1626,1628,1690,1684,1684,1684,1695,1685,1681,1712,1731,1760,1744,1753,1744,1791,1794,1794,1806,1770,1789,1786,1710,1711,1693,1682,1691,1689,1689,1689,1702,1692,1722,1736,1723,1735,1733,1733,1756,1768,1768,1768,1753,1767,1811,1823,1835,1865,1893,1854,1828,1835,1835,1835,1847,1871,1848,1873,1848],"8678":[1519,1496,1522,1520,1531,1531,1531,1531,1543,1537,1522,1502,1472,1453,1440,1440,1440,1422,1431,1420,1434,1483,1498,1504,1468,1467,1493,1560,1537,1537,1537,1549,1586,1640,1636,1618,1594,1630,1611,1632,1638,1638,1638,1630,1636,1627,1643,1623,1608,1590,1600,1633,1599,1601,1601,1588,1578,1565,1603,1655,1647,1631,1662,1675,1651,1651,1651,1666,1662,1702,1718,1761,1799,1761,1747,1749,1754,1754,1754,1770,1795,1837,1810,1795,1864,1873,1834,1852,1880,1880,1880,1872,1873,1874,1902,1844],"10261":[1499,1518,1549,1560,1579,1579,1579,1574,1538,1547,1559,1559,1564,1526,1528,1528,1528,1540,1521,1510,1509,1543,1556,1551,1521,1531,1532,1576,1615,1615,1615,1589,1590,1578,1597,1588,1602,1661,1653,1696,1711,1711,1711,1724,1710,1789,1825,1839,1849,1807,1822,1874,1869,1872,1872,1871,1887,1893,1891,1809,1816,1801,1812,1818,1830,1830,1830,1833,1841,1839,1847,1885,1877,1843,1850,1889,1873,1873,1873,1866,1867,1913,1914,1909,1943,1929,1890,1848,1856,1856,1856,1871,1870,1833,1839,1840],"8686":[1784,1805,1764,1780,1794,1794,1794,1788,1799,1811,1809,1833,1808,1768,1783,1783,1783,1774,1785,1799,1799,1812,1807,1830,1834,1796,1764,1734,1727,1727,1727,1745,1721,1711,1712,1692,1691,1682,1703,1711,1700,1700,1700,1719,1688,1708,1678,1678,1698,1708,1701,1722,1692,1692,1692,1674,1660,1680,1686,1698,1700,1731,1736,1736,1717,1717,1717,1697,1711,1687,1672,1667,1708,1732,1756,1787,1802,1802,1802,1816,1806,1823,1824,1803,1810,1812,1779,1788,1820,1820,1820,1839,1852,1863,1891,1839],"8543":[1696,1691,1734,1701,1677,1677,1677,1692,1694,1718,1748,1781,1806,1833,1840,1840,1840,1843,1797,1780,1772,1763,1753,1764,1815,1767,1761,1781,1739,1739,1739,1757,1738,1715,1700,1691,1692,1694,1693,1702,1706,1706,1706,1724,1725,1726,1719,1719,1725,1734,1764,1773,1777,1783,1783,1749,1754,1763,1731,1738,1751,1763,1732,1741,1744,1744,1744,1735,1739,1746,1788,1778,1761,1771,1761,1787,1769,1769,1769,1758,1737,1747,1754,1747,1712,1704,1715,1717,1708,1708,1708,1726,1746,1788,1820,1836],"10171":[1255,1252,1258,1258,1258,1258,1258,1258,1267,1270,1273,1273,1273,1273,1280,1280,1280,1280,1280,1273,1273,1270,1262,1282,1282,1263,1256,1256,1256,1256,1256,1263,1219,1256,1279,1264,1254,1266,1261,1252,1242,1242,1242,1236,1197,1192,1196,1228,1235,1260,1293,1298,1301,1298,1298,1284,1338,1327,1337,1363,1355,1391,1389,1434,1435,1435,1435,1432,1455,1424,1430,1461,1477,1506,1492,1552,1559,1559,1559,1570,1573,1607,1649,1644,1679,1699,1716,1709,1732,1732,1732,1746,1760,1791,1849,1833],"8603":[1632,1652,1642,1615,1632,1632,1632,1622,1620,1613,1625,1633,1643,1621,1635,1635,1635,1614,1585,1563,1570,1575,1563,1560,1589,1608,1620,1630,1649,1649,1649,1639,1663,1668,1651,1695,1699,1687,1711,1719,1748,1748,1748,1770,1771,1732,1707,1705,1710,1720,1736,1705,1717,1714,1714,1716,1711,1747,1774,1780,1770,1779,1737,1749,1758,1763,1763,1762,1753,1745,1720,1732,1716,1743,1789,1777,1769,1769,1769,1762,1776,1755,1752,1748,1730,1767,1753,1754,1765,1765,1765,1763,1815,1846,1822,1833],"8455":[1760,1770,1792,1798,1808,1808,1808,1794,1773,1818,1800,1778,1764,1727,1727,1727,1727,1749,1739,1723,1721,1782,1817,1801,1786,1844,1892,1892,1928,1928,1928,1949,1954,1991,2030,2009,2008,2033,2039,2013,1989,1989,1989,1959,1928,1965,1951,1956,1938,1865,1894,1803,1795,1797,1797,1793,1759,1775,1796,1780,1781,1775,1784,1789,1840,1840,1840,1848,1877,1899,1910,1909,1893,1862,1859,1887,1905,1905,1905,1922,1902,1938,1984,1951,2018,2015,1934,1878,1858,1858,1858,1879,1869,1868,1823,1815],"8463":[1453,1440,1505,1489,1477,1477,1477,1509,1486,1491,1529,1536,1512,1507,1502,1502,1502,1495,1551,1540,1558,1600,1589,1604,1613,1611,1630,1670,1723,1723,1723,1712,1693,1708,1731,1699,1707,1677,1658,1675,1665,1665,1665,1687,1665,1656,1670,1670,1660,1618,1637,1586,1570,1573,1573,1560,1563,1578,1608,1583,1612,1655,1670,1615,1597,1597,1597,1611,1614,1646,1647,1681,1678,1712,1685,1726,1726,1726,1726,1730,1748,1751,1725,1772,1811,1824,1773,1787,1791,1791,1791,1804,1831,1796,1834,1815],"10205":[1650,1665,1659,1691,1691,1691,1691,1677,1709,1712,1660,1693,1703,1705,1676,1676,1676,1716,1729,1707,1711,1728,1764,1743,1757,1704,1709,1709,1714,1714,1714,1714,1713,1684,1649,1715,1716,1752,1779,1780,1803,1803,1803,1833,1815,1757,1738,1744,1745,1717,1747,1772,1778,1779,1779,1763,1735,1745,1746,1736,1726,1733,1766,1768,1785,1789,1789,1805,1810,1789,1788,1776,1787,1820,1817,1791,1838,1838,1838,1850,1851,1821,1810,1785,1744,1756,1788,1783,1773,1773,1773,1760,1750,1761,1762,1807],"9885":[2038,2024,2030,1995,1946,1946,1946,1958,1973,1991,2023,2013,2014,1986,2001,2001,2001,2013,1957,1934,1937,1914,1919,1947,1966,1929,1918,1912,1922,1922,1922,1898,1899,1872,1873,1864,1875,1872,1858,1852,1814,1814,1814,1817,1768,1754,1768,1768,1742,1786,1800,1778,1765,1770,1770,1777,1786,1809,1814,1849,1860,1847,1804,1804,1804,1804,1804,1818,1824,1814,1853,1864,1850,1862,1831,1828,1831,1831,1831,1843,1841,1815,1835,1850,1861,1816,1815,1842,1817,1817,1817,1829,1822,1785,1803,1807],"8592":[1591,1611,1606,1589,1591,1591,1591,1585,1603,1589,1629,1650,1657,1672,1672,1672,1672,1672,1672,1696,1687,1659,1633,1621,1578,1589,1579,1600,1589,1589,1589,1605,1622,1639,1645,1655,1677,1662,1661,1691,1682,1682,1682,1714,1708,1707,1721,1730,1750,1741,1750,1766,1730,1712,1712,1722,1704,1707,1684,1722,1716,1700,1703,1705,1691,1691,1691,1719,1735,1751,1742,1756,1766,1760,1722,1737,1772,1772,1772,1757,1804,1806,1828,1830,1775,1751,1776,1771,1769,1769,1769,1770,1731,1762,1765,1791],"8639":[1492,1528,1530,1571,1577,1577,1577,1582,1583,1570,1544,1551,1531,1563,1591,1591,1591,1591,1591,1618,1635,1639,1609,1645,1657,1693,1682,1720,1737,1737,1737,1709,1689,1678,1696,1741,1727,1730,1725,1692,1672,1672,1672,1659,1660,1685,1687,1696,1686,1699,1706,1701,1705,1701,1701,1687,1685,1722,1720,1717,1722,1717,1740,1758,1733,1733,1733,1749,1729,1810,1811,1815,1814,1813,1784,1799,1802,1802,1802,1825,1800,1817,1811,1825,1758,1751,1792,1842,1828,1828,1828,1839,1814,1803,1792,1789],"9875":[1893,1897,1906,1874,1874,1874,1874,1873,1894,1890,1872,1840,1805,1815,1823,1823,1823,1834,1813,1811,1826,1846,1821,1825,1817,1790,1818,1843,1853,1853,1853,1862,1885,1892,1889,1826,1843,1848,1841,1826,1843,1843,1843,1849,1898,1941,1937,1937,1948,1995,2002,1969,1952,1951,1951,1960,1957,1930,1902,1869,1850,1858,1821,1806,1777,1777,1777,1771,1787,1810,1820,1837,1886,1862,1873,1894,1882,1882,1882,1893,1881,1876,1889,1868,1847,1850,1853,1843,1836,1836,1836,1828,1822,1811,1808,1789],"178475":[1662,1669,1673,1710,1697,1697,1697,1729,1748,1705,1756,1779,1766,1822,1827,1827,1827,1822,1822,1843,1847,1825,1838,1857,1838,1850,1848,1822,1795,1795,1795,1776,1758,1766,1748,1742,1767,1790,1793,1804,1789,1789,1789,1776,1743,1810,1861,1861,1877,1888,1851,1821,1863,1863,1863,1858,1888,1882,1873,1896,1845,1829,1858,1907,1907,1902,1902,1920,1901,1879,1786,1776,1756,1765,1756,1752,1739,1739,1739,1738,1766,1783,1796,1780,1750,1751,1778,1815,1788,1788,1788,1796,1759,1779,1803,1779],"9829":[1465,1508,1489,1483,1463,1463,1463,1436,1466,1483,1477,1512,1492,1508,1505,1505,1505,1505,1505,1533,1541,1502,1536,1506,1568,1622,1625,1659,1659,1659,1659,1630,1641,1633,1632,1664,1660,1651,1666,1709,1732,1732,1732,1698,1721,1739,1734,1741,1750,1758,1740,1705,1684,1667,1667,1686,1701,1714,1699,1715,1697,1708,1731,1756,1765,1765,1765,1782,1821,1833,1814,1787,1790,1777,1787,1783,1797,1797,1797,1799,1776,1799,1758,1741,1692,1720,1782,1783,1768,1768,1768,1787,1807,1795,1779,1775],"9748":[1690,1692,1692,1667,1694,1694,1694,1695,1667,1670,1684,1662,1675,1678,1678,1678,1678,1678,1678,1710,1689,1685,1685,1727,1729,1741,1731,1726,1730,1730,1730,1706,1716,1719,1717,1701,1716,1707,1688,1692,1708,1708,1708,1721,1682,1690,1678,1687,1661,1663,1654,1690,1703,1689,1689,1654,1634,1607,1592,1614,1586,1635,1646,1677,1692,1692,1692,1670,1679,1712,1706,1720,1719,1720,1730,1749,1745,1745,1745,1774,1778,1769,1760,1748,1763,1771,1756,1804,1781,1781,1781,1788,1799,1798,1774,1772],"8524":[1679,1661,1693,1719,1750,1750,1750,1757,1757,1754,1740,1756,1770,1796,1828,1828,1828,1849,1883,1847,1872,1846,1815,1858,1871,1858,1850,1876,1870,1870,1870,1870,1855,1833,1858,1813,1823,1788,1775,1732,1707,1707,1707,1727,1744,1737,1691,1691,1709,1705,1707,1725,1699,1705,1705,1703,1719,1726,1697,1700,1717,1758,1754,1748,1779,1763,1763,1754,1745,1772,1848,1871,1874,1843,1836,1845,1838,1838,1838,1829,1837,1822,1820,1806,1798,1838,1799,1779,1772,1772,1772,1784,1749,1739,1745,1748],"8315":[1642,1664,1681,1696,1677,1677,1677,1707,1700,1693,1709,1712,1710,1653,1678,1678,1678,1691,1664,1642,1643,1636,1651,1616,1629,1625,1625,1643,1615,1615,1615,1631,1624,1639,1595,1611,1638,1638,1660,1685,1682,1682,1682,1703,1705,1667,1658,1661,1630,1640,1653,1682,1631,1636,1636,1659,1671,1694,1730,1767,1777,1776,1795,1775,1792,1796,1796,1783,1800,1776,1774,1824,1834,1859,1862,1845,1853,1853,1853,1874,1813,1772,1741,1717,1690,1718,1725,1692,1667,1667,1667,1661,1680,1697,1688,1739],"9851":[1505,1523,1506,1480,1503,1503,1503,1547,1532,1516,1516,1566,1573,1568,1588,1588,1588,1588,1588,1614,1650,1604,1544,1551,1551,1516,1527,1557,1545,1545,1545,1536,1533,1580,1624,1613,1599,1630,1654,1655,1657,1657,1657,1644,1646,1703,1709,1693,1687,1675,1679,1656,1675,1684,1684,1690,1693,1677,1649,1643,1668,1700,1686,1664,1646,1646,1646,1645,1647,1663,1617,1606,1583,1595,1606,1608,1621,1621,1621,1615,1631,1630,1676,1680,1644,1680,1698,1756,1743,1743,1743,1751,1746,1743,1711,1737],"8588":[1328,1368,1340,1331,1365,1365,1378,1360,1396,1409,1428,1449,1447,1417,1440,1440,1440,1440,1440,1449,1492,1475,1444,1469,1468,1489,1513,1529,1494,1494,1494,1511,1544,1550,1545,1539,1546,1552,1535,1572,1598,1598,1598,1643,1638,1681,1692,1692,1711,1684,1696,1722,1759,1767,1767,1741,1732,1751,1733,1744,1743,1744,1743,1721,1709,1709,1709,1724,1730,1740,1724,1726,1735,1680,1673,1652,1703,1703,1703,1708,1723,1742,1778,1792,1784,1788,1800,1810,1828,1828,1828,1822,1789,1777,1725,1736],"8358":[1460,1468,1461,1422,1416,1416,1416,1432,1477,1471,1500,1489,1481,1478,1491,1491,1476,1513,1513,1538,1550,1532,1501,1534,1562,1582,1561,1541,1540,1540,1540,1570,1587,1628,1591,1624,1621,1626,1636,1652,1626,1626,1626,1646,1678,1719,1744,1744,1730,1741,1735,1746,1724,1724,1724,1739,1699,1690,1693,1712,1700,1649,1680,1663,1660,1655,1655,1670,1660,1652,1644,1641,1608,1660,1653,1672,1669,1669,1669,1633,1662,1647,1676,1677,1662,1653,1647,1659,1661,1661,1661,1670,1688,1691,1709,1732],"9857":[1353,1364,1404,1443,1475,1475,1475,1484,1491,1494,1478,1517,1521,1517,1524,1524,1524,1532,1523,1515,1523,1506,1513,1523,1510,1529,1528,1522,1498,1498,1498,1511,1490,1491,1512,1499,1471,1465,1447,1487,1476,1476,1476,1467,1457,1462,1471,1471,1477,1524,1523,1560,1569,1577,1577,1572,1587,1608,1613,1634,1622,1687,1690,1702,1705,1705,1705,1685,1688,1674,1685,1702,1732,1735,1770,1781,1729,1729,1729,1728,1714,1732,1778,1734,1688,1679,1654,1648,1681,1681,1681,1661,1649,1687,1704,1718],"10269":[1473,1440,1421,1404,1415,1415,1422,1430,1481,1422,1437,1433,1446,1481,1481,1481,1479,1473,1473,1498,1505,1512,1514,1541,1538,1552,1559,1522,1527,1527,1527,1519,1522,1526,1510,1518,1498,1476,1500,1471,1489,1489,1489,1486,1496,1519,1525,1525,1524,1516,1497,1516,1530,1530,1530,1539,1600,1611,1645,1661,1657,1675,1715,1743,1790,1786,1786,1767,1788,1769,1713,1714,1716,1702,1690,1670,1706,1706,1706,1701,1706,1725,1725,1731,1756,1745,1783,1775,1787,1787,1787,1783,1766,1767,1744,1708],"8593":[1562,1552,1608,1674,1664,1664,1664,1664,1674,1685,1702,1690,1690,1690,1690,1690,1690,1690,1690,1690,1690,1687,1700,1686,1686,1686,1686,1686,1686,1686,1686,1686,1719,1738,1767,1780,1780,1781,1768,1768,1768,1768,1768,1768,1771,1737,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1723,1715,1675,1687,1684,1684,1684,1684,1684,1684,1684,1684,1684,1684,1684,1684],"8302":[1754,1721,1715,1734,1720,1720,1720,1742,1737,1755,1769,1772,1771,1761,1770,1770,1770,1786,1815,1793,1802,1781,1821,1810,1831,1803,1795,1845,1813,1813,1813,1823,1823,1818,1788,1821,1825,1825,1842,1838,1850,1850,1850,1817,1790,1714,1693,1692,1696,1693,1678,1734,1717,1709,1709,1665,1678,1691,1676,1651,1612,1636,1650,1672,1646,1650,1650,1641,1636,1637,1613,1622,1638,1659,1667,1617,1600,1600,1600,1599,1614,1592,1558,1568,1543,1550,1556,1535,1560,1560,1560,1581,1606,1633,1628,1664],"8560":[1658,1686,1658,1654,1669,1669,1669,1672,1705,1700,1704,1725,1704,1714,1720,1720,1720,1670,1684,1661,1664,1708,1752,1718,1706,1712,1698,1706,1704,1704,1704,1710,1727,1739,1711,1692,1693,1686,1727,1737,1743,1743,1743,1747,1729,1702,1707,1715,1753,1738,1742,1755,1782,1789,1789,1778,1807,1848,1870,1883,1869,1826,1826,1808,1818,1823,1823,1796,1777,1750,1763,1771,1748,1750,1741,1701,1683,1683,1683,1670,1659,1633,1633,1604,1642,1664,1682,1663,1636,1636,1636,1634,1650,1697,1656,1660],"8226":[1636,1636,1622,1634,1603,1603,1603,1603,1572,1600,1596,1596,1598,1594,1596,1596,1592,1634,1634,1658,1694,1662,1630,1627,1606,1610,1586,1581,1594,1594,1594,1602,1609,1617,1623,1652,1639,1653,1649,1596,1570,1570,1570,1598,1623,1640,1619,1619,1590,1552,1539,1542,1568,1568,1568,1571,1608,1608,1614,1607,1595,1589,1576,1579,1633,1628,1628,1627,1588,1580,1571,1547,1536,1542,1547,1542,1540,1540,1540,1548,1563,1568,1625,1635,1685,1670,1672,1687,1673,1673,1673,1660,1644,1643,1617,1659],"6379":[1369,1375,1389,1363,1385,1385,1372,1331,1300,1308,1323,1269,1269,1301,1296,1296,1296,1296,1296,1340,1335,1362,1332,1319,1307,1330,1350,1351,1368,1368,1395,1413,1374,1373,1394,1431,1426,1467,1437,1424,1443,1443,1443,1430,1396,1414,1404,1413,1371,1367,1355,1349,1365,1372,1372,1339,1319,1323,1322,1357,1345,1348,1377,1405,1391,1391,1391,1425,1428,1472,1451,1448,1443,1462,1456,1483,1503,1503,1503,1496,1508,1516,1510,1493,1487,1480,1525,1573,1605,1605,1605,1618,1638,1640,1657,1655],"8689":[1375,1423,1367,1366,1375,1375,1389,1397,1439,1425,1447,1444,1456,1442,1436,1436,1436,1436,1436,1454,1435,1417,1361,1353,1361,1385,1391,1398,1413,1413,1413,1423,1466,1443,1413,1392,1379,1408,1407,1413,1391,1391,1391,1414,1465,1490,1488,1470,1492,1460,1474,1477,1467,1478,1478,1504,1485,1484,1452,1427,1421,1459,1465,1436,1429,1429,1429,1435,1444,1487,1471,1485,1496,1495,1506,1533,1540,1540,1540,1535,1547,1540,1543,1557,1583,1584,1604,1617,1620,1620,1620,1605,1599,1628,1612,1652],"9941":[1354,1349,1340,1339,1320,1320,1320,1341,1337,1334,1316,1275,1258,1228,1227,1227,1227,1227,1227,1222,1239,1250,1240,1301,1347,1363,1348,1363,1365,1365,1381,1416,1427,1442,1454,1456,1459,1501,1499,1527,1505,1505,1505,1502,1482,1507,1491,1482,1523,1520,1500,1503,1492,1509,1509,1514,1518,1524,1496,1480,1483,1524,1537,1568,1547,1547,1547,1535,1532,1560,1572,1579,1580,1585,1574,1553,1590,1590,1590,1614,1597,1628,1606,1630,1631,1592,1617,1614,1643,1643,1643,1631,1622,1641,1651,1651],"10267":[1731,1736,1763,1761,1789,1789,1789,1773,1790,1762,1773,1800,1802,1763,1748,1748,1748,1720,1695,1673,1680,1646,1671,1641,1648,1617,1627,1607,1608,1608,1608,1626,1622,1611,1591,1627,1620,1602,1649,1626,1633,1633,1633,1625,1628,1583,1598,1592,1563,1554,1561,1559,1577,1580,1580,1591,1596,1621,1636,1640,1676,1662,1668,1669,1638,1643,1643,1621,1617,1582,1582,1564,1578,1607,1637,1642,1647,1647,1647,1650,1645,1602,1590,1582,1584,1591,1632,1611,1650,1650,1650,1623,1612,1619,1627,1645],"9810":[1564,1573,1593,1580,1541,1541,1541,1546,1564,1555,1565,1508,1542,1552,1543,1543,1539,1570,1570,1594,1607,1601,1606,1606,1661,1689,1693,1686,1673,1673,1673,1659,1664,1655,1679,1707,1672,1646,1670,1624,1615,1615,1615,1616,1653,1700,1745,1745,1758,1742,1706,1675,1682,1682,1682,1690,1667,1683,1701,1715,1736,1700,1716,1711,1710,1705,1705,1709,1733,1710,1729,1706,1728,1735,1731,1739,1750,1750,1750,1771,1753,1732,1740,1726,1646,1649,1663,1661,1640,1640,1640,1640,1631,1619,1641,1642],"9910":[1581,1575,1560,1592,1598,1598,1598,1606,1581,1566,1565,1547,1551,1569,1571,1571,1571,1583,1565,1543,1558,1544,1552,1593,1565,1545,1549,1577,1605,1605,1605,1586,1583,1562,1555,1578,1605,1600,1627,1617,1626,1626,1626,1630,1609,1545,1528,1529,1543,1580,1614,1604,1557,1574,1574,1558,1554,1551,1562,1569,1568,1571,1592,1581,1617,1622,1622,1636,1619,1591,1588,1615,1603,1634,1659,1647,1664,1664,1664,1648,1634,1628,1615,1650,1662,1664,1677,1647,1665,1665,1665,1635,1653,1666,1639,1641],"10264":[1688,1658,1667,1635,1608,1608,1608,1602,1567,1562,1565,1539,1587,1615,1626,1626,1626,1587,1599,1599,1576,1599,1636,1640,1622,1666,1658,1631,1626,1626,1626,1629,1625,1625,1630,1640,1638,1624,1615,1654,1642,1642,1642,1673,1700,1697,1680,1701,1720,1700,1717,1731,1727,1727,1727,1717,1704,1695,1685,1681,1672,1686,1686,1667,1671,1671,1671,1677,1673,1682,1686,1669,1690,1698,1695,1707,1687,1687,1687,1690,1645,1650,1643,1657,1680,1678,1671,1667,1660,1660,1660,1662,1647,1604,1621,1635],"8342":[1397,1397,1397,1397,1397,1397,1397,1397,1396,1396,1395,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1411,1401,1424,1424,1424,1424,1424,1424,1424,1424,1424,1448,1444,1431,1428,1428,1428,1428,1428,1428,1428,1428,1428,1475,1495,1499,1499,1499,1493,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1482,1490,1508,1525,1527,1566,1551,1551,1551,1551,1551,1551,1567,1564,1564,1560,1593,1590,1590,1590,1590,1590,1590,1590,1583,1622,1627,1621],"8402":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1412,1425,1515,1602,1618,1618,1618,1618,1618,1618,1615,1624,1632,1620],"8406":[1421,1399,1396,1408,1385,1385,1385,1380,1389,1378,1410,1449,1430,1434,1433,1433,1433,1430,1430,1454,1494,1484,1471,1456,1448,1454,1447,1418,1421,1421,1421,1400,1421,1428,1439,1454,1443,1448,1454,1456,1457,1457,1457,1443,1480,1503,1497,1497,1500,1510,1506,1488,1479,1479,1479,1478,1478,1485,1508,1506,1513,1509,1564,1547,1541,1536,1536,1536,1513,1512,1510,1485,1512,1554,1590,1592,1547,1547,1547,1563,1526,1511,1519,1535,1534,1550,1538,1564,1575,1575,1575,1585,1593,1571,1601,1612],"9905":[1492,1457,1408,1422,1461,1461,1461,1429,1431,1433,1449,1457,1437,1469,1468,1468,1451,1486,1486,1510,1486,1435,1456,1418,1411,1436,1459,1495,1506,1506,1506,1521,1543,1552,1532,1559,1546,1565,1570,1545,1556,1556,1556,1565,1582,1628,1608,1608,1611,1652,1646,1671,1624,1624,1624,1614,1549,1539,1578,1561,1555,1526,1544,1577,1630,1625,1625,1627,1601,1587,1616,1647,1630,1659,1686,1660,1674,1674,1674,1658,1652,1611,1603,1593,1600,1602,1637,1639,1640,1640,1640,1637,1647,1613,1606,1608],"8640":[1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1456,1463,1496,1501,1501,1506,1502,1502,1502,1502,1502,1502,1497,1508,1540,1533,1564,1581,1581,1581,1581,1581,1581,1581,1561,1592,1619,1612,1604,1604,1604,1604,1604,1604,1604,1604,1601,1614,1597,1600],"9891":[1423,1422,1399,1405,1385,1385,1385,1372,1366,1392,1413,1416,1427,1475,1460,1460,1460,1431,1409,1415,1399,1430,1412,1444,1419,1378,1356,1334,1380,1380,1380,1395,1393,1379,1405,1386,1415,1382,1390,1373,1360,1360,1360,1377,1380,1402,1406,1420,1447,1469,1475,1489,1526,1523,1523,1530,1546,1523,1528,1506,1495,1478,1447,1468,1466,1466,1466,1446,1411,1369,1380,1388,1356,1344,1391,1395,1380,1380,1380,1390,1417,1401,1445,1462,1468,1480,1490,1510,1529,1529,1529,1544,1571,1588,1604,1599],"8637":[1412,1412,1412,1412,1412,1412,1412,1412,1413,1404,1398,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1395,1413,1417,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1425,1437,1450,1446,1449,1477,1494,1494,1494,1494,1494,1494,1491,1510,1545,1544],"8391":[1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1503,1505,1509,1509,1509,1509,1509,1509,1509,1509,1509,1509,1509,1503,1526,1533,1533,1530,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1529,1533,1513,1514,1533,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534],"9728":[1506,1506,1506,1506,1506,1506,1506,1506,1501,1515,1520,1508,1508,1508,1508,1508,1508,1508,1508,1508,1508,1532,1506,1533,1533,1533,1533,1533,1533,1533,1533,1533,1524,1516,1510,1508,1508,1508,1508,1508,1508,1508,1508,1508,1530,1533,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1515,1525,1550,1546,1546,1546,1546,1546,1546,1546,1546,1546,1549,1534,1532,1526,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1537,1542,1522,1534],"8695":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1512,1514],"10235":[1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1408,1430,1466,1453,1442,1442,1442,1442,1442,1442,1442,1442,1442,1436,1480,1471,1481,1501,1523,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1517,1514,1525,1512,1502],"7978":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1483,1470,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500],"1634":[1371,1357,1339,1375,1385,1385,1385,1424,1453,1457,1437,1416,1421,1380,1399,1399,1399,1415,1436,1436,1436,1427,1428,1414,1387,1383,1391,1406,1423,1423,1423,1402,1385,1385,1384,1355,1362,1388,1382,1373,1399,1399,1399,1387,1381,1380,1370,1389,1403,1401,1418,1421,1405,1405,1405,1420,1435,1392,1388,1372,1369,1377,1374,1368,1386,1386,1386,1429,1422,1427,1441,1406,1408,1428,1422,1445,1430,1430,1430,1458,1446,1453,1452,1438,1462,1446,1472,1489,1497,1497,1497,1466,1478,1473,1472,1484],"1567":[1365,1385,1392,1375,1381,1381,1381,1377,1381,1376,1351,1341,1349,1370,1365,1365,1365,1388,1380,1380,1407,1382,1385,1374,1381,1405,1407,1400,1425,1425,1425,1402,1382,1354,1354,1341,1374,1378,1389,1395,1403,1403,1403,1367,1381,1386,1396,1386,1362,1318,1282,1246,1263,1263,1263,1282,1290,1280,1290,1310,1322,1349,1350,1341,1366,1366,1366,1398,1410,1420,1445,1444,1425,1431,1426,1424,1448,1448,1448,1417,1421,1412,1392,1397,1371,1348,1382,1377,1385,1385,1385,1404,1426,1433,1451,1447],"9764":[1191,1186,1186,1174,1174,1174,1174,1190,1176,1176,1199,1219,1237,1253,1253,1253,1253,1237,1267,1267,1277,1268,1281,1296,1268,1267,1298,1299,1322,1322,1322,1336,1330,1337,1340,1369,1389,1428,1443,1413,1402,1402,1402,1397,1417,1385,1364,1373,1381,1406,1393,1367,1368,1368,1368,1369,1363,1350,1325,1316,1333,1343,1322,1321,1323,1323,1323,1330,1335,1348,1332,1352,1358,1311,1287,1311,1311,1311,1311,1340,1363,1385,1369,1376,1401,1427,1407,1405,1385,1385,1385,1404,1376,1405,1432,1433],"158085":[1286,1325,1312,1274,1274,1274,1274,1274,1265,1269,1261,1261,1261,1261,1261,1261,1261,1261,1261,1261,1252,1270,1288,1294,1267,1321,1306,1347,1387,1387,1387,1376,1363,1368,1379,1328,1331,1321,1309,1312,1307,1307,1307,1318,1325,1359,1356,1354,1377,1388,1404,1419,1424,1424,1424,1427,1405,1357,1325,1372,1383,1415,1420,1452,1428,1428,1428,1414,1410,1399,1399,1376,1400,1407,1396,1385,1392,1392,1392,1396,1378,1366,1336,1326,1354,1357,1361,1362,1387,1387,1387,1419,1407,1427,1426,1426],"7844":[1469,1463,1462,1426,1449,1449,1449,1444,1464,1473,1450,1455,1442,1461,1479,1479,1479,1476,1470,1470,1455,1458,1476,1495,1520,1502,1468,1436,1415,1415,1415,1421,1409,1423,1431,1428,1419,1391,1409,1428,1442,1442,1442,1434,1454,1482,1478,1461,1452,1480,1467,1434,1463,1463,1463,1488,1460,1478,1450,1480,1485,1480,1511,1526,1518,1518,1518,1519,1539,1541,1542,1537,1519,1524,1535,1549,1534,1534,1534,1517,1505,1493,1491,1493,1502,1477,1445,1470,1433,1433,1433,1418,1395,1406,1404,1424],"8348":[1358,1394,1390,1367,1353,1353,1353,1365,1332,1338,1341,1347,1326,1353,1369,1369,1369,1382,1375,1375,1381,1374,1382,1376,1384,1399,1398,1393,1411,1411,1411,1399,1399,1394,1384,1361,1347,1335,1312,1316,1309,1309,1309,1348,1385,1400,1401,1397,1419,1410,1431,1415,1449,1449,1449,1446,1448,1461,1467,1472,1463,1474,1455,1441,1463,1463,1463,1479,1451,1481,1474,1469,1446,1425,1419,1406,1413,1413,1413,1434,1442,1418,1421,1416,1435,1418,1396,1396,1382,1382,1382,1383,1380,1389,1376,1375]}},"clubs":{"9847":{"name":"Paris Saint-Germain","country":"FRA","rating":2182},"8634":{"name":"Barcelona","country":"ESP","rating":2176},"9825":{"name":"Arsenal","country":"ENG","rating":2167},"8633":{"name":"Real Madrid","country":"ESP","rating":2137},"9823":{"name":"Bayern München","country":"GER","rating":2105},"8456":{"name":"Manchester City","country":"ENG","rating":2046},"8636":{"name":"Inter","country":"ITA","rating":1999},"8650":{"name":"Liverpool","country":"ENG","rating":1957},"9789":{"name":"Borussia Dortmund","country":"GER","rating":1930},"9773":{"name":"FC Porto","country":"POR","rating":1925},"9906":{"name":"Atlético Madrid","country":"ESP","rating":1921},"9772":{"name":"Benfica","country":"POR","rating":1920},"10252":{"name":"Aston Villa","country":"ENG","rating":1917},"9768":{"name":"Sporting CP","country":"POR","rating":1907},"10204":{"name":"Brighton \u0026 Hove Albion","country":"ENG","rating":1886},"8178":{"name":"Bayer Leverkusen","country":"GER","rating":1883},"8564":{"name":"Milan","country":"ITA","rating":1848},"9937":{"name":"Brentford","country":"ENG","rating":1848},"8678":{"name":"AFC Bournemouth","country":"ENG","rating":1844},"10261":{"name":"Newcastle United","country":"ENG","rating":1840},"8686":{"name":"Roma","country":"ITA","rating":1839},"8543":{"name":"Lazio","country":"ITA","rating":1836},"10171":{"name":"Como","country":"ITA","rating":1833},"8603":{"name":"Real Betis","country":"ESP","rating":1833},"8455":{"name":"Chelsea","country":"ENG","rating":1815},"8463":{"name":"Leeds United","country":"ENG","rating":1815},"10205":{"name":"Villarreal","country":"ESP","rating":1807},"9885":{"name":"Juventus","country":"ITA","rating":1807},"8592":{"name":"Marseille","country":"FRA","rating":1791},"8639":{"name":"Lille","country":"FRA","rating":1789},"9875":{"name":"Napoli","country":"ITA","rating":1789},"178475":{"name":"RB Leipzig","country":"GER","rating":1779},"9829":{"name":"Monaco","country":"FRA","rating":1775},"9748":{"name":"Lyon","country":"FRA","rating":1772},"8524":{"name":"Atalanta","country":"ITA","rating":1748},"8315":{"name":"Athletic Club","country":"ESP","rating":1739},"9851":{"name":"Rennes","country":"FRA","rating":1737},"8588":{"name":"Lens","country":"FRA","rating":1736},"8358":{"name":"Freiburg","country":"GER","rating":1732},"9857":{"name":"Bologna","country":"ITA","rating":1718},"10269":{"name":"VfB Stuttgart","country":"GER","rating":1708},"8593":{"name":"Ajax","country":null,"rating":1684},"8302":{"name":"Sevilla","country":"ESP","rating":1664},"8560":{"name":"Real Sociedad","country":"ESP","rating":1660},"8226":{"name":"Hoffenheim","country":"GER","rating":1659},"6379":{"name":"Paris FC","country":"FRA","rating":1655},"8689":{"name":"Lorient","country":"FRA","rating":1652},"9941":{"name":"Toulouse","country":"FRA","rating":1651},"10267":{"name":"Valencia","country":"ESP","rating":1645},"9810":{"name":"Eintracht Frankfurt","country":"GER","rating":1642},"9910":{"name":"Celta Vigo","country":"ESP","rating":1641},"10264":{"name":"Braga","country":"POR","rating":1635},"8342":{"name":"Club Brugge","country":null,"rating":1621},"8402":{"name":"Bodø/Glimt","country":null,"rating":1620},"8406":{"name":"Augsburg","country":"GER","rating":1612},"9905":{"name":"Mainz 05","country":"GER","rating":1608},"8640":{"name":"PSV Eindhoven","country":null,"rating":1600},"9891":{"name":"Frosinone","country":"ITA","rating":1599},"8637":{"name":"Galatasaray","country":null,"rating":1544},"8391":{"name":"FC København","country":null,"rating":1534},"9728":{"name":"Shakhtar Donetsk","country":null,"rating":1534},"8695":{"name":"Fenerbahçe","country":null,"rating":1514},"10235":{"name":"Feyenoord","country":null,"rating":1502},"7978":{"name":"Union St.Gilloise","country":null,"rating":1500},"1634":{"name":"Famalicão","country":"POR","rating":1484},"1567":{"name":"Santa Clara","country":"POR","rating":1447},"9764":{"name":"Gil Vicente","country":"POR","rating":1433},"158085":{"name":"Arouca","country":"POR","rating":1426},"7844":{"name":"Vitória de Guimarães","country":"POR","rating":1424},"8348":{"name":"Moreirense","country":"POR","rating":1375}}}</script><script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  /** Index of the last day at or before d (the first when d is before them all). */
+  function atOrBefore(days, d) {
+    var k = 0;
+    for (var i = 0; i < days.length; i++) if (days[i] <= d) k = i;
+    return k;
+  }
+
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  /** A line and label at each new year (charts over several years). */
+  function yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H) {
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+  }
+
+  /** A line and label at each month start after the first day (charts within a season). */
+  function monthTicks(out, xMin, xMax, x, mt, ph, H) {
+    var d = new Date(xMin * DAY_MS);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;; m++) {
+      if (m === 12) { m = 0; y++; }
+      var start = Math.round(Date.UTC(y, m, 1) / DAY_MS);
+      if (start > xMax) break;
+      var xd = x(start);
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + MONTHS[m] + "</text>");
+    }
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
+   *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
+   *   value (default String); spec.months: label month starts instead of years;
+   *   spec.steps: each value holds until the next point, then the line jumps (for values
+   *   recorded on some days only)
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var fmt = spec.format || String;
+    var step, yLo, yHi;
+    if (spec.yRange) {
+      yLo = spec.yRange[0]; yHi = spec.yRange[1]; step = spec.yRange[2];
+    } else {
+      step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+      yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+      yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+      if (yHi === yLo) yHi = yLo + step;
+    }
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + esc(fmt(g)) + "</text>");
+    }
+    if (spec.months) monthTicks(out, xMin, xMax, x, mt, ph, H);
+    else yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H);
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else {
+          // Steps: the last value holds until this day, then the line jumps to the new one.
+          if (spec.steps && cur.length) cur.push(x(p[0]).toFixed(1) + "," + cur[cur.length - 1].split(",")[1]);
+          cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        }
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + fmt(end[1]) });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, atOrBefore: atOrBefore, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script>/* The ranking chart, and the country filter where the page has one (src/hub/page.py,
+   chart_scripts()): the home page has the top clubs, /ranking/ all of them. */
+(function () {
+  var filter = document.getElementById("country-filter");
+  if (filter) filter.addEventListener("change", function () {
+    var rank = 0;
+    document.querySelectorAll("#ranking-table tbody tr").forEach(function (tr) {
+      var on = !filter.value || tr.getAttribute("data-country") === filter.value;
+      tr.hidden = !on;
+      if (on) tr.querySelector(".rank").textContent = ++rank;
+    });
+    if (!hist) return;
+    chooseClubs();
+    drawRanking();
+  });
+
+  // The ranking chart: the top clubs of the chosen country, 5 highlighted at first.
+  var DATA = JSON.parse(document.getElementById("hub-data").textContent);
+  var hist = document.getElementById("rank-chart") ? DATA.history : null, clubs = DATA.clubs;
+  var histDays = hist ? hist.dates.map(HubCharts.day) : [];
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var shown = [], slots = [], geom = null;
+  function chooseClubs() {
+    shown = Object.keys(hist.clubs)
+      .filter(function (id) { return !filter || !filter.value || clubs[id].country === filter.value; })
+      .sort(function (a, b) { return clubs[b].rating - clubs[a].rating; })
+      .slice(0, 10);
+    slots = [null, null, null, null, null, null, null, null];
+    shown.slice(0, 5).forEach(function (id, i) { slots[i] = id; });
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function drawRanking() {
+    document.getElementById("rank-clubs").innerHTML = '<span class="lbl">Destacar:</span>' + shown.map(function (id) {
+      var slot = slots.indexOf(id);
+      return '<button type="button" class="evo-chip' + (slot >= 0 ? " on s" + (slot + 1) : "") + '" data-club="' + esc(id) +
+        '" aria-pressed="' + (slot >= 0) + '">' + esc(clubs[id].name) + "</button>";
+    }).join("");
+    var series = shown.map(function (id) {
+      var slot = slots.indexOf(id);
+      return {
+        name: clubs[id].name,
+        slot: slot >= 0 ? slot + 1 : null,
+        points: hist.clubs[id].map(function (v, k) { return [histDays[k], v]; }),
+      };
+    });
+    series.sort(function (a, b) { return (a.slot ? 1 : 0) - (b.slot ? 1 : 0); });  // highlighted on top
+    var box = document.getElementById("rank-chart"), width = Math.max(320, Math.min(900, box.clientWidth || 760));
+    var chart = HubCharts.lineChart({
+      series: series, width: width, height: width < 600 ? 300 : 380, labels: width >= 600,
+      aria: "Rating do time no fim de cada mês desde 2019",
+    });
+    box.innerHTML = chart.svg;
+    geom = chart.geom;
+    var svg = document.querySelector("#rank-chart svg");
+    svg.addEventListener("pointermove", hover);
+    svg.addEventListener("pointerdown", hover);
+    svg.addEventListener("pointerleave", function () {
+      document.getElementById("rank-tip").hidden = true;
+      svg.querySelector(".cross").setAttribute("visibility", "hidden");
+    });
+  }
+  function hover(e) {
+    var svg = e.currentTarget, rect = svg.getBoundingClientRect(), tip = document.getElementById("rank-tip");
+    var lit = slots.map(function (id, s) { return id === null ? null : { id: id, slot: s + 1 }; }).filter(Boolean);
+    var cross = svg.querySelector(".cross");
+    if (!lit.length) { tip.hidden = true; cross.setAttribute("visibility", "hidden"); return; }
+    var k = HubCharts.nearest(histDays, geom.dayAt((e.clientX - rect.left) * geom.width / rect.width));
+    var x = geom.x(histDays[k]);
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    var d = hist.dates[k].split("-"), last = k === hist.dates.length - 1;
+    lit.sort(function (a, b) { return (hist.clubs[b.id][k] || 0) - (hist.clubs[a.id][k] || 0); });
+    tip.innerHTML = "<strong>" + (last ? "Hoje" : "Fim de " + MONTHS[parseInt(d[1], 10) - 1] + " " + d[0]) + "</strong>" +
+      lit.map(function (h) {
+        var v = hist.clubs[h.id][k];
+        return '<div class="row"><span class="sw" style="background:var(--s' + h.slot + ')"></span>' +
+          esc(clubs[h.id].name) + ": " + (v === null ? "sem rating" : v) + "</div>";
+      }).join("");
+    tip.hidden = false;
+    var wrap = document.getElementById("rank-wrap").getBoundingClientRect();
+    var left = e.clientX - wrap.left + 14;
+    if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+  }
+  document.getElementById("rank-clubs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-club]");
+    if (!b) return;
+    var id = b.getAttribute("data-club"), slot = slots.indexOf(id);
+    if (slot >= 0) slots[slot] = null;
+    else {
+      var free = slots.indexOf(null);
+      if (free < 0) return;
+      slots[free] = id;
+    }
+    drawRanking();
+  });
+  var lastWidth = 0;
+  function resizeRanking() {
+    if (!hist) return;
+    var w = document.getElementById("rank-chart").clientWidth;
+    if (w && Math.abs(w - lastWidth) > 40) { lastWidth = w; drawRanking(); }
+  }
+  window.addEventListener("resize", resizeRanking);
+  if (hist) {
+    chooseClubs();
+    drawRanking();
+  }
+})();
+</script>
+</body>
+</html>

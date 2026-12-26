@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Venezia: rating, ranking, próximos jogos e resultados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Venezia · Futebol europeu">
+<meta property="og:description" content="Venezia: rating, ranking, próximos jogos e resultados.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/clubes/venezia-7881.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Venezia · Futebol europeu">
+<meta name="twitter:description" content="Venezia: rating, ranking, próximos jogos e resultados.">
+<title>Venezia · Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Club page: on top of the simulator's and the hub's styles. */
+  .club .top { align-items: flex-start; }
+  .club .back { font-weight: 600; text-decoration: none; }
+  .club-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .club-tiles .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .club-tiles .k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .club-tiles strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .club-tiles .sub, .club .sub { color: var(--ink-3); font-size: 12px; }
+  .club-table td .sub { display: block; }
+  .club-table td.l { white-space: normal; }
+  .club-table td.opp { font-weight: 600; }
+  .club-table td.na { color: var(--ink-3); text-align: center; }
+  .club-table td.score { font-weight: 600; white-space: nowrap; }
+  .club-table td.score .sub { font-weight: 400; white-space: normal; max-width: 8em; margin-left: auto; }
+  .club-table tbody td.l:first-child { white-space: nowrap; }
+  .club-table td.score.win { color: var(--up); }
+  .club-table td.score.loss { color: var(--down); }
+  .club-table td.chg.up { color: var(--up); }
+  .club-table td.chg.down { color: var(--down); }
+  .club .hub-table { max-width: 900px; }
+  .club details.season { border-top: 1px solid var(--line); padding: 8px 0; }
+  .club details.season summary { cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 600; }
+  .club-chart { position: relative; max-width: 900px; }
+  .club-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .club-chart text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .club-chart .evo-tip .up { color: var(--up); }
+  .club-chart .evo-tip .down { color: var(--down); }
+  @media (max-width: 640px) {
+    .club-table .venue, .club-table .after { display: none; }
+    .club-table { font-size: 13px; }
+    .club-table th, .club-table td { padding-left: 3px; padding-right: 3px; }
+    .club-tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .club-tiles .tile { padding: 8px 10px; }
+    .club-tiles .k { font-size: 10px; letter-spacing: 0.02em; }
+    .club-tiles strong { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub club">
+  <header class="top">
+    <div>
+      <a class="eyebrow back" href="/europa/">← Futebol europeu</a>
+      <h1>Venezia</h1>
+      <p class="meta">Serie A · Itália. Atualizado em 26 dez 2026.</p>
+    </div>
+  </header>
+  <div class="club-tiles"><div class="tile"><span class="k">Rating do time</span><strong>1499</strong><span class="sub">rating nacional −159 · nível do país 1658</span></div><div class="tile"><span class="k">Ranking</span><strong>114º</strong><span class="sub">na Europa · 18º na Itália</span></div><div class="tile"><span class="k">Últimos 30 dias</span><strong>−7</strong><span class="sub">variação do rating</span></div></div>
+  <section class="panel hub-comp">
+    <h2>Rating desde 2019</h2>
+    <div class="club-chart" id="club-chart"></div>
+    <p class="note">Rating do time depois de cada jogo; o último ponto é o de hoje. Ele também muda sem jogos do clube, quando o nível do país sobe ou desce com os jogos de outros clubes na Libertadores e na Sul-Americana. Passe o mouse ou toque no gráfico para ver cada jogo.</p>
+  </section>
+  <section class="panel hub-comp">
+    <h2>Próximos jogos</h2>
+    <div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Quando</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th title="Vitória">V</th><th title="Empate">E</th><th title="Derrota">D</th></tr></thead><tbody><tr><td class="l">sáb 2 jan<span class="sub">11h00</span></td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/torino-9804.html">Torino</a></td><td>26%</td><td>26%</td><td>48%</td></tr><tr><td class="l">ter 5 jan<span class="sub">14h30</span></td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td>18%</td><td>23%</td><td>59%</td></tr><tr><td class="l">dom 10 jan<span class="sub">11h00</span></td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td>35%</td><td>31%</td><td>34%</td></tr><tr><td class="l">seg 18 jan<span class="sub">16h45</span></td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td>36%</td><td>23%</td><td>41%</td></tr><tr><td class="l">sáb 23 jan<span class="sub">14h00</span></td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td>10%</td><td>14%</td><td>76%</td></tr></tbody></table></div>
+    <p class="note">Chances de vitória (V), empate (E) e derrota (D) pelas forças de ataque e defesa dos dois clubes, com a vantagem de jogar em casa; nas Séries C e D, no Baiano e no Goiano, pela diferença de rating. A Série A tem as suas no simulador, com xG e odds.</p>
+  </section>
+  
+  <section class="panel hub-comp">
+    <h2>Jogos</h2>
+    <details class="season" open><summary>2026 <span class="sub">36 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">20 dez</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score loss">1–2</td><td class="after">1499</td><td class="chg down">−13</td></tr><tr><td class="l">12 dez</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score draw">0–0</td><td class="after">1512</td><td class="chg up">+1</td></tr><tr><td class="l">7 dez</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sassuolo-7943.html">Sassuolo</a></td><td class="score win">2–1</td><td class="after">1517</td><td class="chg up">+10</td></tr><tr><td class="l">27 nov</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bologna-9857.html">Bologna</a></td><td class="score draw">0–0</td><td class="after">1507</td><td class="chg up">+1</td></tr><tr><td class="l">22 nov</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score loss">0–4</td><td class="after">1497</td><td class="chg down">−6</td></tr><tr><td class="l">6 nov</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/udinese-8600.html">Udinese</a></td><td class="score win">2–1</td><td class="after">1503</td><td class="chg up">+9</td></tr><tr><td class="l">1 nov</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score loss">0–1</td><td class="after">1489</td><td class="chg down">−4</td></tr><tr><td class="l">28 out</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score loss">0–2</td><td class="after">1493</td><td class="chg down">−5</td></tr><tr><td class="l">25 out</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score loss">0–1</td><td class="after">1498</td><td class="chg down">−9</td></tr><tr><td class="l">17 out</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="score win">1–0</td><td class="after">1497</td><td class="chg up">+16</td></tr><tr><td class="l">12 out</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a></td><td class="score loss">1–3</td><td class="after">1494</td><td class="chg down">−5</td></tr><tr><td class="l">19 set</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lazio-8543.html">Lazio</a></td><td class="score loss">0–2</td><td class="after">1499</td><td class="chg down">−11</td></tr><tr><td class="l">11 set</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a></td><td class="score loss">2–4</td><td class="after">1510</td><td class="chg down">−14</td></tr><tr><td class="l">6 set</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score loss">2–3</td><td class="after">1524</td><td class="chg down">−9</td></tr><tr><td class="l">28 ago</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score loss">0–2</td><td class="after">1533</td><td class="chg down">−5</td></tr><tr><td class="l">23 ago</td><td class="l"><a href="/europa/serie-a-italia/">Serie A</a><span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score loss">0–2</td><td class="after">1538</td><td class="chg down">−19</td></tr><tr><td class="l">8 mai</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">2–0</td><td class="after">1557</td><td class="chg up">+9</td></tr><tr><td class="l">1 mai</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score draw">2–2</td><td class="after">1548</td><td class="chg down">−3</td></tr><tr><td class="l">25 abr</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score win">2–0</td><td class="after">1551</td><td class="chg up">+6</td></tr><tr><td class="l">18 abr</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score win">3–0</td><td class="after">1545</td><td class="chg up">+10</td></tr><tr><td class="l">11 abr</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score draw">1–1</td><td class="after">1535</td><td class="chg down">−4</td></tr><tr><td class="l">6 abr</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/juve-stabia-6106.html">Juve Stabia</a></td><td class="score win">3–1</td><td class="after">1539</td><td class="chg up">+7</td></tr><tr><td class="l">21 mar</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score draw">1–1</td><td class="after">1532</td><td class="chg ">0</td></tr><tr><td class="l">17 mar</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/padova-583944.html">Padova</a></td><td class="score win">3–1</td><td class="after">1535</td><td class="chg up">+5</td></tr><tr><td class="l">14 mar</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score draw">0–0</td><td class="after">1530</td><td class="chg down">−2</td></tr><tr><td class="l">7 mar</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score win">2–0</td><td class="after">1539</td><td class="chg up">+5</td></tr><tr><td class="l">3 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/avellino-6722.html">Avellino</a></td><td class="score win">4–0</td><td class="after">1534</td><td class="chg up">+6</td></tr><tr><td class="l">28 fev</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score draw">1–1</td><td class="after">1528</td><td class="chg down">−1</td></tr><tr><td class="l">21 fev</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score win">3–2</td><td class="after">1520</td><td class="chg up">+3</td></tr><tr><td class="l">14 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cesena-584022.html">Cesena</a></td><td class="score win">4–0</td><td class="after">1521</td><td class="chg up">+15</td></tr><tr><td class="l">10 fev</td><td class="l">Serie B<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score loss">0–2</td><td class="after">1506</td><td class="chg down">−21</td></tr><tr><td class="l">7 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score win">2–1</td><td class="after">1527</td><td class="chg up">+12</td></tr><tr><td class="l">31 jan</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/carrarese-6488.html">Carrarese</a></td><td class="score win">2–1</td><td class="after">1515</td><td class="chg up">+6</td></tr><tr><td class="l">24 jan</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/mantova-9889.html">Mantova</a></td><td class="score win">5–2</td><td class="after">1508</td><td class="chg up">+12</td></tr><tr><td class="l">17 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/catanzaro-10168.html">Catanzaro</a></td><td class="score win">3–1</td><td class="after">1505</td><td class="chg up">+9</td></tr><tr><td class="l">10 jan</td><td class="l">Serie B<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score win">3–1</td><td class="after">1496</td><td class="chg up">+11</td></tr></tbody></table></div></details><details class="season"><summary>2025 <span class="sub">38 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">27 dez</td><td class="l">Serie B<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score win">1–0</td><td class="after">1485</td><td class="chg up">+3</td></tr><tr><td class="l">20 dez</td><td class="l">Serie B<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score win">2–1</td><td class="after">1482</td><td class="chg up">+11</td></tr><tr><td class="l">13 dez</td><td class="l">Serie B<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score win">2–0</td><td class="after">1471</td><td class="chg up">+11</td></tr><tr><td class="l">8 dez</td><td class="l">Serie B<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/avellino-6722.html">Avellino</a></td><td class="score draw">1–1</td><td class="after">1468</td><td class="chg down">−1</td></tr><tr><td class="l">29 nov</td><td class="l">Serie B<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/mantova-9889.html">Mantova</a></td><td class="score win">3–0</td><td class="after">1469</td><td class="chg up">+8</td></tr><tr><td class="l">22 nov</td><td class="l">Serie B<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/padova-583944.html">Padova</a></td><td class="score win">2–0</td><td class="after">1457</td><td class="chg up">+12</td></tr><tr><td class="l">8 nov</td><td class="l">Serie B<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score win">3–1</td><td class="after">1445</td><td class="chg up">+7</td></tr><tr><td class="l">2 nov</td><td class="l">Serie B<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/catanzaro-10168.html">Catanzaro</a></td><td class="score loss">1–2</td><td class="after">1433</td><td class="chg down">−10</td></tr><tr><td class="l">29 out</td><td class="l">Serie B<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score win">3–0</td><td class="after">1443</td><td class="chg up">+10</td></tr><tr><td class="l">25 out</td><td class="l">Serie B<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/carrarese-6488.html">Carrarese</a></td><td class="score loss">2–3</td><td class="after">1433</td><td class="chg down">−12</td></tr><tr><td class="l">19 out</td><td class="l">Serie B<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">1–1</td><td class="after">1448</td><td class="chg up">+1</td></tr><tr><td class="l">4 out</td><td class="l">Serie B<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score win">3–0</td><td class="after">1447</td><td class="chg up">+13</td></tr><tr><td class="l">30 set</td><td class="l">Serie B<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score draw">0–0</td><td class="after">1428</td><td class="chg up">+1</td></tr><tr><td class="l">27 set</td><td class="l">Serie B<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score win">2–0</td><td class="after">1427</td><td class="chg up">+11</td></tr><tr><td class="l">20 set</td><td class="l">Serie B<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cesena-584022.html">Cesena</a></td><td class="score loss">1–2</td><td class="after">1416</td><td class="chg down">−15</td></tr><tr><td class="l">13 set</td><td class="l">Serie B<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score draw">2–2</td><td class="after">1440</td><td class="chg down">−2</td></tr><tr><td class="l">30 ago</td><td class="l">Serie B<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juve-stabia-6106.html">Juve Stabia</a></td><td class="score draw">0–0</td><td class="after">1442</td><td class="chg ">0</td></tr><tr><td class="l">24 ago</td><td class="l">Serie B<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score win">2–1</td><td class="after">1442</td><td class="chg up">+7</td></tr><tr><td class="l">25 mai</td><td class="l">Serie A<span class="sub">Rodada 38</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score loss">2–3</td><td class="after">1446</td><td class="chg down">−5</td></tr><tr><td class="l">18 mai</td><td class="l">Serie A<span class="sub">Rodada 37</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score loss">0–3</td><td class="after">1451</td><td class="chg down">−13</td></tr><tr><td class="l">12 mai</td><td class="l">Serie A<span class="sub">Rodada 36</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a></td><td class="score win">2–1</td><td class="after">1464</td><td class="chg up">+15</td></tr><tr><td class="l">2 mai</td><td class="l">Serie A<span class="sub">Rodada 35</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/torino-9804.html">Torino</a></td><td class="score draw">1–1</td><td class="after">1447</td><td class="chg up">+4</td></tr><tr><td class="l">27 abr</td><td class="l">Serie A<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score loss">0–2</td><td class="after">1442</td><td class="chg down">−8</td></tr><tr><td class="l">20 abr</td><td class="l">Serie A<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">2–2</td><td class="after">1450</td><td class="chg up">+2</td></tr><tr><td class="l">12 abr</td><td class="l">Serie A<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score win">1–0</td><td class="after">1450</td><td class="chg up">+9</td></tr><tr><td class="l">6 abr</td><td class="l">Serie A<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score draw">1–1</td><td class="after">1434</td><td class="chg up">+2</td></tr><tr><td class="l">29 mar</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bologna-9857.html">Bologna</a></td><td class="score loss">0–1</td><td class="after">1432</td><td class="chg down">−7</td></tr><tr><td class="l">16 mar</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="score draw">0–0</td><td class="after">1439</td><td class="chg up">+5</td></tr><tr><td class="l">8 mar</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score draw">1–1</td><td class="after">1434</td><td class="chg up">+2</td></tr><tr><td class="l">1 mar</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a></td><td class="score draw">0–0</td><td class="after">1432</td><td class="chg up">+6</td></tr><tr><td class="l">22 fev</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lazio-8543.html">Lazio</a></td><td class="score draw">0–0</td><td class="after">1426</td><td class="chg up">+4</td></tr><tr><td class="l">17 fev</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score loss">0–2</td><td class="after">1422</td><td class="chg down">−8</td></tr><tr><td class="l">9 fev</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="score loss">0–1</td><td class="after">1430</td><td class="chg down">−7</td></tr><tr><td class="l">1 fev</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/udinese-8600.html">Udinese</a></td><td class="score loss">2–3</td><td class="after">1437</td><td class="chg down">−8</td></tr><tr><td class="l">27 jan</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a></td><td class="score draw">1–1</td><td class="after">1447</td><td class="chg down">−2</td></tr><tr><td class="l">19 jan</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score draw">1–1</td><td class="after">1439</td><td class="chg up">+3</td></tr><tr><td class="l">12 jan</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score loss">0–1</td><td class="after">1436</td><td class="chg down">−3</td></tr><tr><td class="l">4 jan</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">1–1</td><td class="after">1439</td><td class="chg down">−1</td></tr></tbody></table></div></details><details class="season"><summary>2024 <span class="sub">41 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">29 dez</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="score loss">0–1</td><td class="after">1440</td><td class="chg down">−3</td></tr><tr><td class="l">22 dez</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score win">2–1</td><td class="after">1443</td><td class="chg up">+10</td></tr><tr><td class="l">14 dez</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score draw">2–2</td><td class="after">1433</td><td class="chg up">+6</td></tr><tr><td class="l">8 dez</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score draw">2–2</td><td class="after">1424</td><td class="chg down">−2</td></tr><tr><td class="l">30 nov</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bologna-9857.html">Bologna</a></td><td class="score loss">0–3</td><td class="after">1426</td><td class="chg down">−7</td></tr><tr><td class="l">25 nov</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score loss">0–1</td><td class="after">1435</td><td class="chg down">−14</td></tr><tr><td class="l">9 nov</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score loss">1–2</td><td class="after">1449</td><td class="chg down">−13</td></tr><tr><td class="l">3 nov</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score loss">0–1</td><td class="after">1440</td><td class="chg down">−2</td></tr><tr><td class="l">30 out</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/udinese-8600.html">Udinese</a></td><td class="score win">3–2</td><td class="after">1442</td><td class="chg up">+12</td></tr><tr><td class="l">27 out</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score draw">2–2</td><td class="after">1430</td><td class="chg up">+3</td></tr><tr><td class="l">20 out</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a></td><td class="score loss">0–2</td><td class="after">1439</td><td class="chg down">−8</td></tr><tr><td class="l">4 out</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a></td><td class="score loss">1–2</td><td class="after">1447</td><td class="chg down">−9</td></tr><tr><td class="l">29 set</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="score loss">1–2</td><td class="after">1453</td><td class="chg down">−5</td></tr><tr><td class="l">21 set</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score win">2–0</td><td class="after">1458</td><td class="chg up">+15</td></tr><tr><td class="l">14 set</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score loss">0–4</td><td class="after">1445</td><td class="chg down">−5</td></tr><tr><td class="l">30 ago</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/torino-9804.html">Torino</a></td><td class="score loss">0–1</td><td class="after">1450</td><td class="chg down">−9</td></tr><tr><td class="l">25 ago</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a></td><td class="score draw">0–0</td><td class="after">1459</td><td class="chg up">+4</td></tr><tr><td class="l">18 ago</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/lazio-8543.html">Lazio</a></td><td class="score loss">1–3</td><td class="after">1455</td><td class="chg down">−5</td></tr><tr><td class="l">2 jun</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score win">1–0</td><td class="after">1460</td><td class="chg up">+9</td></tr><tr><td class="l">30 mai</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score draw">0–0</td><td class="after">1451</td><td class="chg up">+1</td></tr><tr><td class="l">24 mai</td><td class="l">Serie B<span class="sub">Semifinal</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">2–1</td><td class="after">1450</td><td class="chg up">+8</td></tr><tr><td class="l">20 mai</td><td class="l">Serie B<span class="sub">Semifinal</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">1–0</td><td class="after">1442</td><td class="chg up">+12</td></tr><tr><td class="l">10 mai</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score loss">1–2</td><td class="after">1430</td><td class="chg down">−12</td></tr><tr><td class="l">5 mai</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Casa</td><td class="l opp">Union Brescia</td><td class="score win">2–1</td><td class="after">1442</td><td class="chg up">+6</td></tr><tr><td class="l">1 mai</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/catanzaro-10168.html">Catanzaro</a></td><td class="score loss">2–3</td><td class="after">1436</td><td class="chg down">−10</td></tr><tr><td class="l">26 abr</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score win">2–1</td><td class="after">1446</td><td class="chg up">+9</td></tr><tr><td class="l">20 abr</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp">Lecco</td><td class="score win">2–1</td><td class="after">1437</td><td class="chg up">+8</td></tr><tr><td class="l">14 abr</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp">Brescia</td><td class="score win">2–0</td><td class="after">1429</td><td class="chg up">+9</td></tr><tr><td class="l">7 abr</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score draw">0–0</td><td class="after">1420</td><td class="chg down">−1</td></tr><tr><td class="l">1 abr</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score loss">2–3</td><td class="after">1421</td><td class="chg down">−17</td></tr><tr><td class="l">15 mar</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">3–0</td><td class="after">1438</td><td class="chg up">+19</td></tr><tr><td class="l">10 mar</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score win">3–1</td><td class="after">1430</td><td class="chg up">+10</td></tr><tr><td class="l">3 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score loss">1–2</td><td class="after">1423</td><td class="chg down">−10</td></tr><tr><td class="l">28 fev</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score win">2–0</td><td class="after">1433</td><td class="chg up">+8</td></tr><tr><td class="l">24 fev</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score win">2–1</td><td class="after">1425</td><td class="chg up">+12</td></tr><tr><td class="l">18 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score draw">2–2</td><td class="after">1409</td><td class="chg down">−3</td></tr><tr><td class="l">10 fev</td><td class="l">Serie B<span class="sub">Rodada 24</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score win">3–0</td><td class="after">1403</td><td class="chg up">+18</td></tr><tr><td class="l">3 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score loss">1–2</td><td class="after">1385</td><td class="chg down">−7</td></tr><tr><td class="l">27 jan</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp">Ternana</td><td class="score win">1–0</td><td class="after">1392</td><td class="chg up">+6</td></tr><tr><td class="l">20 jan</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp">Cosenza</td><td class="score loss">2–4</td><td class="after">1386</td><td class="chg down">−16</td></tr><tr><td class="l">14 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score win">5–3</td><td class="after">1402</td><td class="chg up">+9</td></tr></tbody></table></div></details><details class="season"><summary>2023 <span class="sub">39 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">26 dez</td><td class="l">Serie B<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp">Union Brescia</td><td class="score draw">2–2</td><td class="after">1393</td><td class="chg down">−1</td></tr><tr><td class="l">23 dez</td><td class="l">Serie B<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp">Lecco</td><td class="score draw">2–2</td><td class="after">1394</td><td class="chg down">−4</td></tr><tr><td class="l">16 dez</td><td class="l">Serie B<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score loss">2–3</td><td class="after">1398</td><td class="chg down">−14</td></tr><tr><td class="l">9 dez</td><td class="l">Serie B<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score loss">0–1</td><td class="after">1405</td><td class="chg down">−10</td></tr><tr><td class="l">2 dez</td><td class="l">Serie B<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score win">3–1</td><td class="after">1415</td><td class="chg up">+8</td></tr><tr><td class="l">25 nov</td><td class="l">Serie B<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score win">3–0</td><td class="after">1419</td><td class="chg up">+21</td></tr><tr><td class="l">10 nov</td><td class="l">Serie B<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/catanzaro-10168.html">Catanzaro</a></td><td class="score win">2–1</td><td class="after">1398</td><td class="chg up">+9</td></tr><tr><td class="l">4 nov</td><td class="l">Serie B<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp">Ternana</td><td class="score win">1–0</td><td class="after">1385</td><td class="chg up">+10</td></tr><tr><td class="l">29 out</td><td class="l">Serie B<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score win">2–1</td><td class="after">1375</td><td class="chg up">+8</td></tr><tr><td class="l">22 out</td><td class="l">Serie B<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score loss">0–1</td><td class="after">1369</td><td class="chg down">−13</td></tr><tr><td class="l">7 out</td><td class="l">Serie B<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score win">3–2</td><td class="after">1382</td><td class="chg up">+11</td></tr><tr><td class="l">30 set</td><td class="l">Serie B<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score win">3–1</td><td class="after">1372</td><td class="chg up">+16</td></tr><tr><td class="l">26 set</td><td class="l">Serie B<span class="sub">Rodada 7</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score loss">1–3</td><td class="after">1356</td><td class="chg down">−15</td></tr><tr><td class="l">23 set</td><td class="l">Serie B<span class="sub">Rodada 6</span></td><td class="l venue">Fora</td><td class="l opp">Brescia</td><td class="score draw">0–0</td><td class="after">1371</td><td class="chg ">0</td></tr><tr><td class="l">15 set</td><td class="l">Serie B<span class="sub">Rodada 5</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score win">1–0</td><td class="after">1367</td><td class="chg up">+9</td></tr><tr><td class="l">3 set</td><td class="l">Serie B<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp">Cittadella</td><td class="score draw">0–0</td><td class="after">1358</td><td class="chg ">0</td></tr><tr><td class="l">30 ago</td><td class="l">Serie B<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score win">2–1</td><td class="after">1358</td><td class="chg up">+13</td></tr><tr><td class="l">26 ago</td><td class="l">Serie B<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp">Cosenza</td><td class="score draw">1–1</td><td class="after">1345</td><td class="chg down">−3</td></tr><tr><td class="l">20 ago</td><td class="l">Serie B<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score win">3–0</td><td class="after">1348</td><td class="chg up">+12</td></tr><tr><td class="l">27 mai</td><td class="l">Serie B<span class="sub">Quartas de final</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score loss">1–2</td><td class="after">1339</td><td class="chg down">−7</td></tr><tr><td class="l">19 mai</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score loss">1–2</td><td class="after">1346</td><td class="chg down">−9</td></tr><tr><td class="l">13 mai</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Casa</td><td class="l opp">Perugia</td><td class="score win">3–2</td><td class="after">1355</td><td class="chg up">+8</td></tr><tr><td class="l">6 mai</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Fora</td><td class="l opp">Cosenza</td><td class="score draw">1–1</td><td class="after">1347</td><td class="chg down">−1</td></tr><tr><td class="l">1 mai</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score win">5–0</td><td class="after">1348</td><td class="chg up">+15</td></tr><tr><td class="l">23 abr</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp">Ternana</td><td class="score win">4–1</td><td class="after">1333</td><td class="chg up">+18</td></tr><tr><td class="l">15 abr</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">3–2</td><td class="after">1316</td><td class="chg up">+12</td></tr><tr><td class="l">10 abr</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp">AS Reggina 1914</td><td class="score loss">0–1</td><td class="after">1293</td><td class="chg down">−10</td></tr><tr><td class="l">1 abr</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score win">3–2</td><td class="after">1303</td><td class="chg up">+9</td></tr><tr><td class="l">18 mar</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score win">1–0</td><td class="after">1294</td><td class="chg up">+15</td></tr><tr><td class="l">11 mar</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp">Brescia</td><td class="score draw">1–1</td><td class="after">1274</td><td class="chg down">−2</td></tr><tr><td class="l">5 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score loss">0–3</td><td class="after">1274</td><td class="chg down">−8</td></tr><tr><td class="l">1 mar</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score loss">0–1</td><td class="after">1282</td><td class="chg down">−6</td></tr><tr><td class="l">25 fev</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score draw">0–0</td><td class="after">1288</td><td class="chg down">−1</td></tr><tr><td class="l">17 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score draw">1–1</td><td class="after">1277</td><td class="chg up">+4</td></tr><tr><td class="l">11 fev</td><td class="l">Serie B<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp">SPAL</td><td class="score win">2–1</td><td class="after">1267</td><td class="chg up">+9</td></tr><tr><td class="l">4 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/benevento-6266.html">Benevento</a></td><td class="score win">2–1</td><td class="after">1258</td><td class="chg up">+15</td></tr><tr><td class="l">28 jan</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score draw">1–1</td><td class="after">1243</td><td class="chg down">−1</td></tr><tr><td class="l">21 jan</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score loss">0–1</td><td class="after">1244</td><td class="chg down">−11</td></tr><tr><td class="l">16 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score loss">0–1</td><td class="after">1255</td><td class="chg down">−7</td></tr></tbody></table></div></details><details class="season"><summary>2022 <span class="sub">38 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">26 dez</td><td class="l">Serie B<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/parma-10167.html">Parma</a></td><td class="score draw">2–2</td><td class="after">1262</td><td class="chg down">−1</td></tr><tr><td class="l">19 dez</td><td class="l">Serie B<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp">Perugia</td><td class="score loss">1–2</td><td class="after">1263</td><td class="chg down">−10</td></tr><tr><td class="l">11 dez</td><td class="l">Serie B<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp">Cosenza</td><td class="score win">2–0</td><td class="after">1273</td><td class="chg up">+9</td></tr><tr><td class="l">8 dez</td><td class="l">Serie B<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/modena-9887.html">Modena</a></td><td class="score draw">2–2</td><td class="after">1264</td><td class="chg up">+1</td></tr><tr><td class="l">3 dez</td><td class="l">Serie B<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp">Ternana</td><td class="score win">2–1</td><td class="after">1263</td><td class="chg up">+10</td></tr><tr><td class="l">27 nov</td><td class="l">Serie B<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score win">1–0</td><td class="after">1253</td><td class="chg up">+16</td></tr><tr><td class="l">12 nov</td><td class="l">Serie B<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp">AS Reggina 1914</td><td class="score loss">1–2</td><td class="after">1237</td><td class="chg down">−12</td></tr><tr><td class="l">6 nov</td><td class="l">Serie B<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/como-10171.html">Como</a></td><td class="score loss">0–1</td><td class="after">1249</td><td class="chg down">−11</td></tr><tr><td class="l">29 out</td><td class="l">Serie B<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score loss">0–2</td><td class="after">1272</td><td class="chg down">−15</td></tr><tr><td class="l">22 out</td><td class="l">Serie B<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp">Brescia</td><td class="score draw">1–1</td><td class="after">1290</td><td class="chg up">+3</td></tr><tr><td class="l">14 out</td><td class="l">Serie B<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score loss">1–3</td><td class="after">1287</td><td class="chg down">−15</td></tr><tr><td class="l">8 out</td><td class="l">Serie B<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bari-9976.html">Bari</a></td><td class="score loss">1–2</td><td class="after">1308</td><td class="chg down">−11</td></tr><tr><td class="l">1 out</td><td class="l">Serie B<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score win">4–1</td><td class="after">1319</td><td class="chg up">+22</td></tr><tr><td class="l">17 set</td><td class="l">Serie B<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score draw">1–1</td><td class="after">1297</td><td class="chg down">−1</td></tr><tr><td class="l">11 set</td><td class="l">Serie B<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp">SPAL</td><td class="score loss">0–2</td><td class="after">1305</td><td class="chg down">−13</td></tr><tr><td class="l">3 set</td><td class="l">Serie B<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/benevento-6266.html">Benevento</a></td><td class="score loss">0–2</td><td class="after">1316</td><td class="chg down">−14</td></tr><tr><td class="l">28 ago</td><td class="l">Serie B<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp">Cittadella</td><td class="score draw">1–1</td><td class="after">1330</td><td class="chg up">+2</td></tr><tr><td class="l">21 ago</td><td class="l">Serie B<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sudtirol-189475.html">Südtirol</a></td><td class="score win">2–1</td><td class="after">1328</td><td class="chg up">+14</td></tr><tr><td class="l">14 ago</td><td class="l">Serie B<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score loss">1–2</td><td class="after">1314</td><td class="chg down">−13</td></tr><tr><td class="l">22 mai</td><td class="l">Serie A<span class="sub">Rodada 38</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score draw">0–0</td><td class="after">1327</td><td class="chg ">0</td></tr><tr><td class="l">14 mai</td><td class="l">Serie A<span class="sub">Rodada 37</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="score draw">1–1</td><td class="after">1327</td><td class="chg up">+5</td></tr><tr><td class="l">8 mai</td><td class="l">Serie A<span class="sub">Rodada 36</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/bologna-9857.html">Bologna</a></td><td class="score win">4–3</td><td class="after">1322</td><td class="chg up">+13</td></tr><tr><td class="l">5 mai</td><td class="l">Serie A<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp">Salernitana</td><td class="score loss">1–2</td><td class="after">1309</td><td class="chg down">−8</td></tr><tr><td class="l">1 mai</td><td class="l">Serie A<span class="sub">Rodada 35</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score loss">1–2</td><td class="after">1317</td><td class="chg down">−2</td></tr><tr><td class="l">23 abr</td><td class="l">Serie A<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a></td><td class="score loss">1–3</td><td class="after">1319</td><td class="chg down">−6</td></tr><tr><td class="l">16 abr</td><td class="l">Serie A<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a></td><td class="score loss">0–1</td><td class="after">1325</td><td class="chg down">−4</td></tr><tr><td class="l">10 abr</td><td class="l">Serie A<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/udinese-8600.html">Udinese</a></td><td class="score loss">1–2</td><td class="after">1329</td><td class="chg down">−11</td></tr><tr><td class="l">2 abr</td><td class="l">Serie A<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score loss">0–1</td><td class="after">1340</td><td class="chg down">−8</td></tr><tr><td class="l">20 mar</td><td class="l">Serie A<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score loss">0–2</td><td class="after">1348</td><td class="chg down">−14</td></tr><tr><td class="l">14 mar</td><td class="l">Serie A<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/lazio-8543.html">Lazio</a></td><td class="score loss">0–1</td><td class="after">1375</td><td class="chg down">−3</td></tr><tr><td class="l">6 mar</td><td class="l">Serie A<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/sassuolo-7943.html">Sassuolo</a></td><td class="score loss">1–4</td><td class="after">1368</td><td class="chg down">−12</td></tr><tr><td class="l">27 fev</td><td class="l">Serie A<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a></td><td class="score loss">1–3</td><td class="after">1380</td><td class="chg down">−9</td></tr><tr><td class="l">20 fev</td><td class="l">Serie A<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score draw">1–1</td><td class="after">1389</td><td class="chg down">−2</td></tr><tr><td class="l">12 fev</td><td class="l">Serie A<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/torino-9804.html">Torino</a></td><td class="score win">2–1</td><td class="after">1397</td><td class="chg up">+16</td></tr><tr><td class="l">6 fev</td><td class="l">Serie A<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="score loss">0–2</td><td class="after">1381</td><td class="chg down">−5</td></tr><tr><td class="l">22 jan</td><td class="l">Serie A<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score loss">1–2</td><td class="after">1386</td><td class="chg down">−2</td></tr><tr><td class="l">16 jan</td><td class="l">Serie A<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">1–1</td><td class="after">1388</td><td class="chg up">+1</td></tr><tr><td class="l">9 jan</td><td class="l">Serie A<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score loss">0–3</td><td class="after">1387</td><td class="chg down">−7</td></tr></tbody></table></div></details><details class="season"><summary>2021 <span class="sub">46 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">22 dez</td><td class="l">Serie A<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lazio-8543.html">Lazio</a></td><td class="score loss">1–3</td><td class="after">1394</td><td class="chg down">−10</td></tr><tr><td class="l">19 dez</td><td class="l">Serie A<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sampdoria-9882.html">Sampdoria</a></td><td class="score draw">1–1</td><td class="after">1404</td><td class="chg up">+3</td></tr><tr><td class="l">11 dez</td><td class="l">Serie A<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/juventus-9885.html">Juventus</a></td><td class="score draw">1–1</td><td class="after">1401</td><td class="chg up">+5</td></tr><tr><td class="l">5 dez</td><td class="l">Serie A<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a></td><td class="score loss">3–4</td><td class="after">1415</td><td class="chg down">−12</td></tr><tr><td class="l">30 nov</td><td class="l">Serie A<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/atalanta-8524.html">Atalanta</a></td><td class="score loss">0–4</td><td class="after">1427</td><td class="chg down">−4</td></tr><tr><td class="l">27 nov</td><td class="l">Serie A<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/inter-8636.html">Inter</a></td><td class="score loss">0–2</td><td class="after">1431</td><td class="chg down">−5</td></tr><tr><td class="l">21 nov</td><td class="l">Serie A<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/bologna-9857.html">Bologna</a></td><td class="score win">1–0</td><td class="after">1434</td><td class="chg up">+16</td></tr><tr><td class="l">7 nov</td><td class="l">Serie A<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/roma-8686.html">Roma</a></td><td class="score win">3–2</td><td class="after">1418</td><td class="chg up">+15</td></tr><tr><td class="l">31 out</td><td class="l">Serie A<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/genoa-10233.html">Genoa</a></td><td class="score draw">0–0</td><td class="after">1403</td><td class="chg up">+2</td></tr><tr><td class="l">26 out</td><td class="l">Serie A<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp">Salernitana</td><td class="score loss">1–2</td><td class="after">1401</td><td class="chg down">−15</td></tr><tr><td class="l">23 out</td><td class="l">Serie A<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/sassuolo-7943.html">Sassuolo</a></td><td class="score loss">1–3</td><td class="after">1416</td><td class="chg down">−7</td></tr><tr><td class="l">18 out</td><td class="l">Serie A<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/fiorentina-8535.html">Fiorentina</a></td><td class="score win">1–0</td><td class="after">1432</td><td class="chg up">+13</td></tr><tr><td class="l">1 out</td><td class="l">Serie A<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cagliari-8529.html">Cagliari</a></td><td class="score draw">1–1</td><td class="after">1419</td><td class="chg up">+2</td></tr><tr><td class="l">27 set</td><td class="l">Serie A<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/torino-9804.html">Torino</a></td><td class="score draw">1–1</td><td class="after">1418</td><td class="chg ">0</td></tr><tr><td class="l">22 set</td><td class="l">Serie A<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/milan-8564.html">Milan</a></td><td class="score loss">0–2</td><td class="after">1418</td><td class="chg down">−4</td></tr><tr><td class="l">19 set</td><td class="l">Serie A<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score loss">1–2</td><td class="after">1422</td><td class="chg down">−13</td></tr><tr><td class="l">11 set</td><td class="l">Serie A<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score win">2–1</td><td class="after">1446</td><td class="chg up">+16</td></tr><tr><td class="l">27 ago</td><td class="l">Serie A<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/udinese-8600.html">Udinese</a></td><td class="score loss">0–3</td><td class="after">1430</td><td class="chg down">−12</td></tr><tr><td class="l">22 ago</td><td class="l">Serie A<span class="sub">Rodada 1</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/napoli-9875.html">Napoli</a></td><td class="score loss">0–2</td><td class="after">1442</td><td class="chg down">−3</td></tr><tr><td class="l">27 mai</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score draw">1–1</td><td class="after">1445</td><td class="chg down">−2</td></tr><tr><td class="l">23 mai</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp">Cittadella</td><td class="score win">1–0</td><td class="after">1447</td><td class="chg up">+13</td></tr><tr><td class="l">20 mai</td><td class="l">Serie B<span class="sub">Semifinal</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score draw">1–1</td><td class="after">1434</td><td class="chg up">+2</td></tr><tr><td class="l">17 mai</td><td class="l">Serie B<span class="sub">Semifinal</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score win">1–0</td><td class="after">1432</td><td class="chg up">+11</td></tr><tr><td class="l">13 mai</td><td class="l">Serie B<span class="sub">Quartas de final</span></td><td class="l venue">Casa</td><td class="l opp">Chievo Verona</td><td class="score win">3–2<span class="sub">prorrogação</span></td><td class="after">1421</td><td class="chg up">+1</td></tr><tr><td class="l">10 mai</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Fora</td><td class="l opp">Cittadella</td><td class="score draw">1–1</td><td class="after">1420</td><td class="chg up">+2</td></tr><tr><td class="l">7 mai</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Casa</td><td class="l opp">Pordenone Calcio</td><td class="score draw">0–0</td><td class="after">1418</td><td class="chg down">−3</td></tr><tr><td class="l">4 mai</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score draw">2–2</td><td class="after">1421</td><td class="chg ">0</td></tr><tr><td class="l">1 mai</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Casa</td><td class="l opp">Chievo Verona</td><td class="score win">3–1</td><td class="after">1421</td><td class="chg up">+11</td></tr><tr><td class="l">17 abr</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp">Salernitana</td><td class="score loss">1–2</td><td class="after">1410</td><td class="chg down">−9</td></tr><tr><td class="l">11 abr</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp">Cosenza</td><td class="score win">3–0</td><td class="after">1419</td><td class="chg up">+10</td></tr><tr><td class="l">5 abr</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp">SPAL</td><td class="score draw">1–1</td><td class="after">1409</td><td class="chg up">+1</td></tr><tr><td class="l">2 abr</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp">AS Reggina 1914</td><td class="score loss">0–2</td><td class="after">1408</td><td class="chg down">−18</td></tr><tr><td class="l">20 mar</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score win">4–1</td><td class="after">1426</td><td class="chg up">+21</td></tr><tr><td class="l">16 mar</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score loss">2–3</td><td class="after">1412</td><td class="chg down">−13</td></tr><tr><td class="l">13 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score draw">1–1</td><td class="after">1425</td><td class="chg down">−1</td></tr><tr><td class="l">6 mar</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Casa</td><td class="l opp">Brescia</td><td class="score loss">0–1</td><td class="after">1426</td><td class="chg down">−15</td></tr><tr><td class="l">1 mar</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score win">2–1</td><td class="after">1441</td><td class="chg up">+7</td></tr><tr><td class="l">26 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">1–1</td><td class="after">1434</td><td class="chg up">+3</td></tr><tr><td class="l">20 fev</td><td class="l">Serie B<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score win">3–2</td><td class="after">1444</td><td class="chg up">+6</td></tr><tr><td class="l">13 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score win">2–0</td><td class="after">1444</td><td class="chg up">+12</td></tr><tr><td class="l">9 fev</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score win">3–1</td><td class="after">1432</td><td class="chg up">+10</td></tr><tr><td class="l">6 fev</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score win">2–1</td><td class="after">1422</td><td class="chg up">+13</td></tr><tr><td class="l">29 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp">LR Vicenza</td><td class="score draw">0–0</td><td class="after">1409</td><td class="chg up">+2</td></tr><tr><td class="l">23 jan</td><td class="l">Serie B<span class="sub">Rodada 19</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score win">1–0</td><td class="after">1407</td><td class="chg up">+11</td></tr><tr><td class="l">16 jan</td><td class="l">Serie B<span class="sub">Rodada 18</span></td><td class="l venue">Fora</td><td class="l opp">Pordenone Calcio</td><td class="score loss">0–2</td><td class="after">1396</td><td class="chg down">−10</td></tr><tr><td class="l">4 jan</td><td class="l">Serie B<span class="sub">Rodada 17</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score draw">1–1</td><td class="after">1406</td><td class="chg down">−2</td></tr></tbody></table></div></details><details class="season"><summary>2020 <span class="sub">35 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">30 dez</td><td class="l">Serie B<span class="sub">Rodada 16</span></td><td class="l venue">Fora</td><td class="l opp">Chievo Verona</td><td class="score draw">1–1</td><td class="after">1408</td><td class="chg up">+2</td></tr><tr><td class="l">27 dez</td><td class="l">Serie B<span class="sub">Rodada 15</span></td><td class="l venue">Casa</td><td class="l opp">Salernitana</td><td class="score loss">1–2</td><td class="after">1406</td><td class="chg down">−14</td></tr><tr><td class="l">22 dez</td><td class="l">Serie B<span class="sub">Rodada 14</span></td><td class="l venue">Fora</td><td class="l opp">Cosenza</td><td class="score draw">0–0</td><td class="after">1420</td><td class="chg up">+1</td></tr><tr><td class="l">19 dez</td><td class="l">Serie B<span class="sub">Rodada 13</span></td><td class="l venue">Casa</td><td class="l opp">SPAL</td><td class="score draw">0–0</td><td class="after">1419</td><td class="chg down">−2</td></tr><tr><td class="l">14 dez</td><td class="l">Serie B<span class="sub">Rodada 12</span></td><td class="l venue">Fora</td><td class="l opp">AS Reggina 1914</td><td class="score win">2–1</td><td class="after">1421</td><td class="chg up">+12</td></tr><tr><td class="l">11 dez</td><td class="l">Serie B<span class="sub">Rodada 11</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/monza-6504.html">Monza</a></td><td class="score loss">0–2</td><td class="after">1409</td><td class="chg down">−16</td></tr><tr><td class="l">5 dez</td><td class="l">Serie B<span class="sub">Rodada 10</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score draw">2–2</td><td class="after">1413</td><td class="chg up">+3</td></tr><tr><td class="l">28 nov</td><td class="l">Serie B<span class="sub">Rodada 9</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score win">2–1</td><td class="after">1403</td><td class="chg up">+7</td></tr><tr><td class="l">21 nov</td><td class="l">Serie B<span class="sub">Rodada 8</span></td><td class="l venue">Fora</td><td class="l opp">Brescia</td><td class="score draw">2–2</td><td class="after">1391</td><td class="chg up">+1</td></tr><tr><td class="l">14 nov</td><td class="l">Serie B<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score win">2–0</td><td class="after">1390</td><td class="chg up">+14</td></tr><tr><td class="l">8 nov</td><td class="l">Serie B<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/reggiana-6500.html">Reggiana</a></td><td class="score loss">1–2</td><td class="after">1376</td><td class="chg down">−9</td></tr><tr><td class="l">1 nov</td><td class="l">Serie B<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score win">2–0</td><td class="after">1398</td><td class="chg up">+14</td></tr><tr><td class="l">20 out</td><td class="l">Serie B<span class="sub">Rodada 4</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score win">4–0</td><td class="after">1387</td><td class="chg up">+12</td></tr><tr><td class="l">17 out</td><td class="l">Serie B<span class="sub">Rodada 3</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score draw">0–0</td><td class="after">1375</td><td class="chg up">+2</td></tr><tr><td class="l">3 out</td><td class="l">Serie B<span class="sub">Rodada 2</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score loss">0–2</td><td class="after">1373</td><td class="chg down">−16</td></tr><tr><td class="l">26 set</td><td class="l">Serie B<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp">LR Vicenza</td><td class="score win">1–0</td><td class="after">1389</td><td class="chg up">+10</td></tr><tr><td class="l">31 jul</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Casa</td><td class="l opp">Perugia</td><td class="score win">3–1</td><td class="after">1387</td><td class="chg up">+11</td></tr><tr><td class="l">27 jul</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Fora</td><td class="l opp">Cittadella</td><td class="score loss">0–1</td><td class="after">1376</td><td class="chg down">−9</td></tr><tr><td class="l">24 jul</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/juve-stabia-6106.html">Juve Stabia</a></td><td class="score win">1–0</td><td class="after">1385</td><td class="chg up">+9</td></tr><tr><td class="l">17 jul</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score win">1–0</td><td class="after">1376</td><td class="chg up">+15</td></tr><tr><td class="l">13 jul</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score draw">1–1</td><td class="after">1361</td><td class="chg down">−1</td></tr><tr><td class="l">10 jul</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/benevento-6266.html">Benevento</a></td><td class="score draw">1–1</td><td class="after">1362</td><td class="chg up">+4</td></tr><tr><td class="l">3 jul</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score loss">0–2</td><td class="after">1358</td><td class="chg down">−13</td></tr><tr><td class="l">29 jun</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Fora</td><td class="l opp">Livorno</td><td class="score win">2–0</td><td class="after">1371</td><td class="chg up">+12</td></tr><tr><td class="l">26 jun</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score win">2–1</td><td class="after">1359</td><td class="chg up">+8</td></tr><tr><td class="l">20 jun</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Fora</td><td class="l opp">Pordenone Calcio</td><td class="score draw">0–0</td><td class="after">1351</td><td class="chg up">+3</td></tr><tr><td class="l">7 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp">Crotone</td><td class="score loss">1–3</td><td class="after">1341</td><td class="chg down">−14</td></tr><tr><td class="l">3 mar</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp">Salernitana</td><td class="score loss">0–2</td><td class="after">1355</td><td class="chg down">−11</td></tr><tr><td class="l">29 fev</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp">Cosenza</td><td class="score draw">1–1</td><td class="after">1366</td><td class="chg down">−2</td></tr><tr><td class="l">22 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score win">2–1</td><td class="after">1376</td><td class="chg up">+13</td></tr><tr><td class="l">15 fev</td><td class="l">Serie B<span class="sub">Rodada 24</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score draw">2–2</td><td class="after">1356</td><td class="chg down">−1</td></tr><tr><td class="l">8 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score loss">0–1</td><td class="after">1357</td><td class="chg down">−12</td></tr><tr><td class="l">2 fev</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp">Chievo Verona</td><td class="score win">1–0</td><td class="after">1369</td><td class="chg up">+14</td></tr><tr><td class="l">26 jan</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp">Trapani</td><td class="score draw">1–1</td><td class="after">1355</td><td class="chg down">−2</td></tr><tr><td class="l">18 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score draw">0–0</td><td class="after">1357</td><td class="chg up">+2</td></tr></tbody></table></div></details><details class="season"><summary>2019 <span class="sub">39 jogos</span></summary><div class="scroll"><table class="hub-table club-table"><thead><tr><th class="l">Data</th><th class="l">Competição</th><th class="l venue">Local</th><th class="l">Adversário</th><th>Placar</th><th class="after" title="Rating do time depois do jogo">Rating</th><th title="Variação do rating no jogo">±</th></tr></thead><tbody><tr><td class="l">29 dez</td><td class="l">Serie B<span class="sub">Rodada 19</span></td><td class="l venue">Fora</td><td class="l opp">Perugia</td><td class="score win">1–0</td><td class="after">1355</td><td class="chg up">+15</td></tr><tr><td class="l">26 dez</td><td class="l">Serie B<span class="sub">Rodada 18</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score loss">1–2</td><td class="after">1340</td><td class="chg down">−11</td></tr><tr><td class="l">21 dez</td><td class="l">Serie B<span class="sub">Rodada 17</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/juve-stabia-6106.html">Juve Stabia</a></td><td class="score loss">0–2</td><td class="after">1351</td><td class="chg down">−12</td></tr><tr><td class="l">14 dez</td><td class="l">Serie B<span class="sub">Rodada 16</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score draw">0–0</td><td class="after">1363</td><td class="chg down">−1</td></tr><tr><td class="l">7 dez</td><td class="l">Serie B<span class="sub">Rodada 15</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score draw">2–2</td><td class="after">1364</td><td class="chg up">+2</td></tr><tr><td class="l">30 nov</td><td class="l">Serie B<span class="sub">Rodada 14</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/benevento-6266.html">Benevento</a></td><td class="score loss">0–2</td><td class="after">1362</td><td class="chg down">−13</td></tr><tr><td class="l">23 nov</td><td class="l">Serie B<span class="sub">Rodada 13</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/empoli-8534.html">Empoli</a></td><td class="score draw">1–1</td><td class="after">1369</td><td class="chg up">+3</td></tr><tr><td class="l">9 nov</td><td class="l">Serie B<span class="sub">Rodada 12</span></td><td class="l venue">Casa</td><td class="l opp">Livorno</td><td class="score win">1–0</td><td class="after">1366</td><td class="chg up">+8</td></tr><tr><td class="l">2 nov</td><td class="l">Serie B<span class="sub">Rodada 11</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score draw">1–1</td><td class="after">1362</td><td class="chg up">+1</td></tr><tr><td class="l">29 out</td><td class="l">Serie B<span class="sub">Rodada 10</span></td><td class="l venue">Casa</td><td class="l opp">Pordenone Calcio</td><td class="score loss">1–2</td><td class="after">1361</td><td class="chg down">−13</td></tr><tr><td class="l">26 out</td><td class="l">Serie B<span class="sub">Rodada 9</span></td><td class="l venue">Fora</td><td class="l opp">Crotone</td><td class="score loss">2–3</td><td class="after">1374</td><td class="chg down">−7</td></tr><tr><td class="l">19 out</td><td class="l">Serie B<span class="sub">Rodada 8</span></td><td class="l venue">Casa</td><td class="l opp">Salernitana</td><td class="score win">1–0</td><td class="after">1379</td><td class="chg up">+8</td></tr><tr><td class="l">5 out</td><td class="l">Serie B<span class="sub">Rodada 7</span></td><td class="l venue">Fora</td><td class="l opp">Cosenza</td><td class="score draw">1–1</td><td class="after">1371</td><td class="chg up">+1</td></tr><tr><td class="l">28 set</td><td class="l">Serie B<span class="sub">Rodada 6</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pisa-6479.html">Pisa</a></td><td class="score draw">1–1</td><td class="after">1369</td><td class="chg down">−2</td></tr><tr><td class="l">24 set</td><td class="l">Serie B<span class="sub">Rodada 5</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/virtus-entella-208932.html">Virtus Entella</a></td><td class="score win">2–0</td><td class="after">1371</td><td class="chg up">+17</td></tr><tr><td class="l">20 set</td><td class="l">Serie B<span class="sub">Rodada 4</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/frosinone-9891.html">Frosinone</a></td><td class="score draw">1–1</td><td class="after">1354</td><td class="chg up">+2</td></tr><tr><td class="l">14 set</td><td class="l">Serie B<span class="sub">Rodada 3</span></td><td class="l venue">Casa</td><td class="l opp">Chievo Verona</td><td class="score loss">0–2</td><td class="after">1343</td><td class="chg down">−18</td></tr><tr><td class="l">31 ago</td><td class="l">Serie B<span class="sub">Rodada 2</span></td><td class="l venue">Fora</td><td class="l opp">Trapani</td><td class="score win">1–0</td><td class="after">1361</td><td class="chg up">+15</td></tr><tr><td class="l">24 ago</td><td class="l">Serie B<span class="sub">Rodada 1</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score loss">1–2</td><td class="after">1346</td><td class="chg down">−13</td></tr><tr><td class="l">9 jun</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Casa</td><td class="l opp">Salernitana</td><td class="score win">1–0<span class="sub">perdeu nos pênaltis</span></td><td class="after">1359</td><td class="chg up">+8</td></tr><tr><td class="l">5 jun</td><td class="l">Serie B<span class="sub">Final</span></td><td class="l venue">Fora</td><td class="l opp">Salernitana</td><td class="score loss">1–2</td><td class="after">1351</td><td class="chg down">−12</td></tr><tr><td class="l">11 mai</td><td class="l">Serie B<span class="sub">Rodada 38</span></td><td class="l venue">Fora</td><td class="l opp">Carpi</td><td class="score win">3–2</td><td class="after">1363</td><td class="chg up">+12</td></tr><tr><td class="l">4 mai</td><td class="l">Serie B<span class="sub">Rodada 37</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/pescara-9878.html">Pescara</a></td><td class="score draw">2–2</td><td class="after">1351</td><td class="chg down">−2</td></tr><tr><td class="l">1 mai</td><td class="l">Serie B<span class="sub">Rodada 36</span></td><td class="l venue">Fora</td><td class="l opp">Cosenza</td><td class="score draw">1–1</td><td class="after">1353</td><td class="chg up">+2</td></tr><tr><td class="l">27 abr</td><td class="l">Serie B<span class="sub">Rodada 35</span></td><td class="l venue">Casa</td><td class="l opp">Crotone</td><td class="score loss">1–4</td><td class="after">1351</td><td class="chg down">−19</td></tr><tr><td class="l">22 abr</td><td class="l">Serie B<span class="sub">Rodada 34</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/ascoli-8522.html">Ascoli</a></td><td class="score loss">0–1</td><td class="after">1370</td><td class="chg down">−11</td></tr><tr><td class="l">13 abr</td><td class="l">Serie B<span class="sub">Rodada 33</span></td><td class="l venue">Casa</td><td class="l opp">Foggia</td><td class="score win">1–0</td><td class="after">1381</td><td class="chg up">+10</td></tr><tr><td class="l">5 abr</td><td class="l">Serie B<span class="sub">Rodada 32</span></td><td class="l venue">Fora</td><td class="l opp">Brescia</td><td class="score loss">0–2</td><td class="after">1371</td><td class="chg down">−9</td></tr><tr><td class="l">2 abr</td><td class="l">Serie B<span class="sub">Rodada 31</span></td><td class="l venue">Casa</td><td class="l opp">Cittadella</td><td class="score draw">1–1</td><td class="after">1380</td><td class="chg down">−1</td></tr><tr><td class="l">30 mar</td><td class="l">Serie B<span class="sub">Rodada 30</span></td><td class="l venue">Fora</td><td class="l opp">Salernitana</td><td class="score draw">1–1</td><td class="after">1381</td><td class="chg up">+1</td></tr><tr><td class="l">17 mar</td><td class="l">Serie B<span class="sub">Rodada 29</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/cremonese-7801.html">Cremonese</a></td><td class="score draw">1–1</td><td class="after">1380</td><td class="chg down">−2</td></tr><tr><td class="l">11 mar</td><td class="l">Serie B<span class="sub">Rodada 28</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/palermo-8540.html">Palermo</a></td><td class="score draw">1–1</td><td class="after">1376</td><td class="chg ">0</td></tr><tr><td class="l">3 mar</td><td class="l">Serie B<span class="sub">Rodada 27</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/hellas-verona-9876.html">Hellas Verona</a></td><td class="score loss">0–1</td><td class="after">1377</td><td class="chg down">−9</td></tr><tr><td class="l">27 fev</td><td class="l">Serie B<span class="sub">Rodada 26</span></td><td class="l venue">Casa</td><td class="l opp">Perugia</td><td class="score loss">2–3</td><td class="after">1386</td><td class="chg down">−14</td></tr><tr><td class="l">24 fev</td><td class="l">Serie B<span class="sub">Rodada 25</span></td><td class="l venue">Fora</td><td class="l opp">Livorno</td><td class="score loss">0–1</td><td class="after">1400</td><td class="chg down">−12</td></tr><tr><td class="l">11 fev</td><td class="l">Serie B<span class="sub">Rodada 23</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/lecce-9888.html">Lecce</a></td><td class="score draw">1–1</td><td class="after">1414</td><td class="chg down">−1</td></tr><tr><td class="l">3 fev</td><td class="l">Serie B<span class="sub">Rodada 22</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/benevento-6266.html">Benevento</a></td><td class="score loss">0–3</td><td class="after">1415</td><td class="chg down">−15</td></tr><tr><td class="l">27 jan</td><td class="l">Serie B<span class="sub">Rodada 21</span></td><td class="l venue">Casa</td><td class="l opp"><a href="/europa/clubes/padova-583944.html">Padova</a></td><td class="score win">2–1</td><td class="after">1430</td><td class="chg up">+7</td></tr><tr><td class="l">21 jan</td><td class="l">Serie B<span class="sub">Rodada 20</span></td><td class="l venue">Fora</td><td class="l opp"><a href="/europa/clubes/spezia-9881.html">Spezia</a></td><td class="score draw">1–1</td><td class="after">1423</td><td class="chg up">+1</td></tr></tbody></table></div></details>
+  </section>
+</div>
+<script>/**
+ * Rating charts of the hub and the club pages (browser + Node).
+ *
+ * Pure functions: they return SVG markup and the geometry a page needs for its hover layer,
+ * and touch no DOM, so Node can test them. Colors are the site's series slots (--s1 to --s8)
+ * and text inks, set by the page's CSS.
+ */
+(function (root) {
+  "use strict";
+
+  var DAY_MS = 86400000;
+  var LABEL_GAP = 15;
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /** Days since 1970-01-01 of an ISO date ("2026-12-15"). */
+  function day(iso) {
+    return Math.round(Date.parse(String(iso).slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  }
+
+  /** Grid step for a value span: about 4 to 8 lines, at 25, 50, 100 or 200 points. */
+  function gridStep(span) {
+    var steps = [25, 50, 100, 200, 400];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 8) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  /** Index of the entry of sorted `days` nearest to d (-1 when empty). */
+  /** Index of the last day at or before d (the first when d is before them all). */
+  function atOrBefore(days, d) {
+    var k = 0;
+    for (var i = 0; i < days.length; i++) if (days[i] <= d) k = i;
+    return k;
+  }
+
+  function nearest(days, d) {
+    if (!days.length) return -1;
+    var lo = 0, hi = days.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (days[mid] < d) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0 && d - days[lo - 1] <= days[lo] - d) return lo - 1;
+    return lo;
+  }
+
+  /** Spread end labels so none overlaps, keeping the stack inside [top, bottom]. */
+  function spreadLabels(labels, top, bottom) {
+    labels.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + LABEL_GAP);
+    if (labels.length) labels[labels.length - 1].y = Math.min(labels[labels.length - 1].y, bottom);
+    for (var j = labels.length - 2; j >= 0; j--) labels[j].y = Math.min(labels[j].y, labels[j + 1].y - LABEL_GAP);
+    if (labels.length && labels[0].y < top) {
+      var shift = top - labels[0].y;
+      labels.forEach(function (l) { l.y += shift; });
+    }
+    return labels;
+  }
+
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  /** A line and label at each new year (charts over several years). */
+  function yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H) {
+    var first = new Date(xMin * DAY_MS).getUTCFullYear(), last = new Date(xMax * DAY_MS).getUTCFullYear();
+    var everyOther = (last - first) * 46 > pw;  // room for each year's label?
+    if (x(day(first + 1 + "-01-01")) - ml > 40) out.push('<text x="' + (ml + 4) + '" y="' + (H - 8) + '">' + first + "</text>");
+    for (var yr = first + 1; yr <= last; yr++) {
+      var xd = x(day(yr + "-01-01"));
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      if (!everyOther || yr % 2 === 0) out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + yr + "</text>");
+    }
+  }
+
+  /** A line and label at each month start after the first day (charts within a season). */
+  function monthTicks(out, xMin, xMax, x, mt, ph, H) {
+    var d = new Date(xMin * DAY_MS);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;; m++) {
+      if (m === 12) { m = 0; y++; }
+      var start = Math.round(Date.UTC(y, m, 1) / DAY_MS);
+      if (start > xMax) break;
+      var xd = x(start);
+      out.push('<line x1="' + xd + '" x2="' + xd + '" y1="' + mt + '" y2="' + (mt + ph + 4) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (xd + 4) + '" y="' + (H - 8) + '">' + MONTHS[m] + "</text>");
+    }
+  }
+
+  /**
+   * A rating chart: one line per series, over dates.
+   *
+   * spec.series: [{ name, points: [[day, value or null], ...] (sorted by day; null breaks
+   *   the line), slot: 1-8 for a highlighted line in that color, null for a gray one }]
+   * spec.width, spec.height: viewBox size; spec.labels: name the highlighted lines at their
+   *   end (default true); spec.aria: accessible description; spec.yRange: [low, high, step]
+   *   instead of a range fitted to the values; spec.format(value): text of a tick or an end
+   *   value (default String); spec.months: label month starts instead of years;
+   *   spec.steps: each value holds until the next point, then the line jumps (for values
+   *   recorded on some days only)
+   *
+   * Returns { svg, geom }: geom has x(day), y(value), dayAt(svgX), ml, mt, pw, ph, width,
+   * height, for the page's crosshair and tooltip.
+   */
+  function lineChart(spec) {
+    var W = spec.width || 760, H = spec.height || 360;
+    var withLabels = spec.labels !== false;
+    var ml = 44, mr = withLabels ? 190 : 16, mt = 14, mb = 28;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var days = [], vals = [];
+    spec.series.forEach(function (s) {
+      s.points.forEach(function (p) {
+        days.push(p[0]);
+        if (p[1] !== null) vals.push(p[1]);
+      });
+    });
+    var xMin = Math.min.apply(null, days), xMax = Math.max.apply(null, days);
+    var fmt = spec.format || String;
+    var step, yLo, yHi;
+    if (spec.yRange) {
+      yLo = spec.yRange[0]; yHi = spec.yRange[1]; step = spec.yRange[2];
+    } else {
+      step = gridStep(Math.max.apply(null, vals) - Math.min.apply(null, vals));
+      yLo = Math.floor(Math.min.apply(null, vals) / step) * step;
+      yHi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+      if (yHi === yLo) yHi = yLo + step;
+    }
+    var x = function (d) { return ml + (d - xMin) / Math.max(1, xMax - xMin) * pw; };
+    var y = function (v) { return mt + (yHi - v) / (yHi - yLo) * ph; };
+    var out = [];
+    for (var g = yLo; g <= yHi; g += step) {
+      out.push('<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/>');
+      out.push('<text x="' + (ml - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + esc(fmt(g)) + "</text>");
+    }
+    if (spec.months) monthTicks(out, xMin, xMax, x, mt, ph, H);
+    else yearTicks(out, xMin, xMax, x, ml, mt, ph, pw, H);
+    var path = function (points) {
+      var parts = [], cur = [];
+      points.forEach(function (p) {
+        if (p[1] === null) {
+          if (cur.length) parts.push(cur);
+          cur = [];
+        } else {
+          // Steps: the last value holds until this day, then the line jumps to the new one.
+          if (spec.steps && cur.length) cur.push(x(p[0]).toFixed(1) + "," + cur[cur.length - 1].split(",")[1]);
+          cur.push(x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+        }
+      });
+      if (cur.length) parts.push(cur);
+      return parts.map(function (c) { return "M" + c.join("L"); }).join("");
+    };
+    var gray = spec.series.filter(function (s) { return !s.slot; });
+    var lit = spec.series.filter(function (s) { return s.slot; });
+    gray.forEach(function (s) {
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="var(--ink-3)" stroke-opacity="0.35" stroke-width="1"/>');
+    });
+    var labels = [];
+    lit.forEach(function (s) {
+      var c = "var(--s" + s.slot + ")";
+      out.push('<path d="' + path(s.points) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>');
+      var end = null;
+      for (var i = s.points.length - 1; i >= 0 && end === null; i--) if (s.points[i][1] !== null) end = s.points[i];
+      if (!end) return;
+      out.push('<circle cx="' + x(end[0]) + '" cy="' + y(end[1]) + '" r="3.5" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>');
+      labels.push({ y: y(end[1]), c: c, text: s.name + " " + fmt(end[1]) });
+    });
+    if (withLabels) {
+      spreadLabels(labels, mt + 4, mt + ph).forEach(function (l) {
+        out.push('<rect x="' + (ml + pw + 8) + '" y="' + (l.y - 1.5) + '" width="10" height="3" rx="1.5" fill="' + l.c + '"/>');
+        out.push('<text class="lbl" x="' + (ml + pw + 22) + '" y="' + (l.y + 4) + '">' + esc(l.text) + "</text>");
+      });
+    }
+    out.push('<line class="cross" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ph) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    out.push('<circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>');
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>');
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(spec.aria || "") + '">' + out.join("") + "</svg>";
+    return {
+      svg: svg,
+      geom: {
+        x: x, y: y, ml: ml, mt: mt, pw: pw, ph: ph, width: W, height: H,
+        dayAt: function (sx) { return xMin + (sx - ml) / pw * (xMax - xMin); },
+      },
+    };
+  }
+
+  var api = { day: day, gridStep: gridStep, nearest: nearest, atOrBefore: atOrBefore, spreadLabels: spreadLabels, lineChart: lineChart };
+  root.HubCharts = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="club-data" type="application/json">{"points":[{"date":"2019-01-21","rating":1423,"change":1,"match":["Serie B · Rodada 20","Fora · Spezia · 1–1"]},{"date":"2019-01-27","rating":1430,"change":7,"match":["Serie B · Rodada 21","Casa · Padova · 2–1"]},{"date":"2019-02-03","rating":1415,"change":-15,"match":["Serie B · Rodada 22","Fora · Benevento · 0–3"]},{"date":"2019-02-11","rating":1414,"change":-1,"match":["Serie B · Rodada 23","Casa · Lecce · 1–1"]},{"date":"2019-02-24","rating":1400,"change":-12,"match":["Serie B · Rodada 25","Fora · Livorno · 0–1"]},{"date":"2019-02-27","rating":1386,"change":-14,"match":["Serie B · Rodada 26","Casa · Perugia · 2–3"]},{"date":"2019-03-03","rating":1377,"change":-9,"match":["Serie B · Rodada 27","Fora · Hellas Verona · 0–1"]},{"date":"2019-03-11","rating":1376,"change":0,"match":["Serie B · Rodada 28","Casa · Palermo · 1–1"]},{"date":"2019-03-17","rating":1380,"change":-2,"match":["Serie B · Rodada 29","Casa · Cremonese · 1–1"]},{"date":"2019-03-30","rating":1381,"change":1,"match":["Serie B · Rodada 30","Fora · Salernitana · 1–1"]},{"date":"2019-04-02","rating":1380,"change":-1,"match":["Serie B · Rodada 31","Casa · Cittadella · 1–1"]},{"date":"2019-04-05","rating":1371,"change":-9,"match":["Serie B · Rodada 32","Fora · Brescia · 0–2"]},{"date":"2019-04-13","rating":1381,"change":10,"match":["Serie B · Rodada 33","Casa · Foggia · 1–0"]},{"date":"2019-04-22","rating":1370,"change":-11,"match":["Serie B · Rodada 34","Fora · Ascoli · 0–1"]},{"date":"2019-04-27","rating":1351,"change":-19,"match":["Serie B · Rodada 35","Casa · Crotone · 1–4"]},{"date":"2019-05-01","rating":1353,"change":2,"match":["Serie B · Rodada 36","Fora · Cosenza · 1–1"]},{"date":"2019-05-04","rating":1351,"change":-2,"match":["Serie B · Rodada 37","Casa · Pescara · 2–2"]},{"date":"2019-05-11","rating":1363,"change":12,"match":["Serie B · Rodada 38","Fora · Carpi · 3–2"]},{"date":"2019-06-05","rating":1351,"change":-12,"match":["Serie B · Final","Fora · Salernitana · 1–2"]},{"date":"2019-06-09","rating":1359,"change":8,"match":["Serie B · Final","Casa · Salernitana · 1–0"]},{"date":"2019-08-24","rating":1346,"change":-13,"match":["Serie B · Rodada 1","Casa · Cremonese · 1–2"]},{"date":"2019-08-31","rating":1361,"change":15,"match":["Serie B · Rodada 2","Fora · Trapani · 1–0"]},{"date":"2019-09-14","rating":1343,"change":-18,"match":["Serie B · Rodada 3","Casa · Chievo Verona · 0–2"]},{"date":"2019-09-20","rating":1354,"change":2,"match":["Serie B · Rodada 4","Fora · Frosinone · 1–1"]},{"date":"2019-09-24","rating":1371,"change":17,"match":["Serie B · Rodada 5","Fora · Virtus Entella · 2–0"]},{"date":"2019-09-28","rating":1369,"change":-2,"match":["Serie B · Rodada 6","Casa · Pisa · 1–1"]},{"date":"2019-10-05","rating":1371,"change":1,"match":["Serie B · Rodada 7","Fora · Cosenza · 1–1"]},{"date":"2019-10-19","rating":1379,"change":8,"match":["Serie B · Rodada 8","Casa · Salernitana · 1–0"]},{"date":"2019-10-26","rating":1374,"change":-7,"match":["Serie B · Rodada 9","Fora · Crotone · 2–3"]},{"date":"2019-10-29","rating":1361,"change":-13,"match":["Serie B · Rodada 10","Casa · Pordenone Calcio · 1–2"]},{"date":"2019-11-02","rating":1362,"change":1,"match":["Serie B · Rodada 11","Fora · Ascoli · 1–1"]},{"date":"2019-11-09","rating":1366,"change":8,"match":["Serie B · Rodada 12","Casa · Livorno · 1–0"]},{"date":"2019-11-23","rating":1369,"change":3,"match":["Serie B · Rodada 13","Fora · Empoli · 1–1"]},{"date":"2019-11-30","rating":1362,"change":-13,"match":["Serie B · Rodada 14","Casa · Benevento · 0–2"]},{"date":"2019-12-07","rating":1364,"change":2,"match":["Serie B · Rodada 15","Fora · Pescara · 2–2"]},{"date":"2019-12-14","rating":1363,"change":-1,"match":["Serie B · Rodada 16","Casa · Spezia · 0–0"]},{"date":"2019-12-21","rating":1351,"change":-12,"match":["Serie B · Rodada 17","Fora · Juve Stabia · 0–2"]},{"date":"2019-12-26","rating":1340,"change":-11,"match":["Serie B · Rodada 18","Casa · Cittadella · 1–2"]},{"date":"2019-12-29","rating":1355,"change":15,"match":["Serie B · Rodada 19","Fora · Perugia · 1–0"]},{"date":"2020-01-18","rating":1357,"change":2,"match":["Serie B · Rodada 20","Fora · Cremonese · 0–0"]},{"date":"2020-01-26","rating":1355,"change":-2,"match":["Serie B · Rodada 21","Casa · Trapani · 1–1"]},{"date":"2020-02-02","rating":1369,"change":14,"match":["Serie B · Rodada 22","Fora · Chievo Verona · 1–0"]},{"date":"2020-02-08","rating":1357,"change":-12,"match":["Serie B · Rodada 23","Casa · Frosinone · 0–1"]},{"date":"2020-02-15","rating":1356,"change":-1,"match":["Serie B · Rodada 24","Casa · Virtus Entella · 2–2"]},{"date":"2020-02-22","rating":1376,"change":13,"match":["Serie B · Rodada 25","Fora · Pisa · 2–1"]},{"date":"2020-02-29","rating":1366,"change":-2,"match":["Serie B · Rodada 26","Casa · Cosenza · 1–1"]},{"date":"2020-03-03","rating":1355,"change":-11,"match":["Serie B · Rodada 27","Fora · Salernitana · 0–2"]},{"date":"2020-03-07","rating":1341,"change":-14,"match":["Serie B · Rodada 28","Casa · Crotone · 1–3"]},{"date":"2020-06-20","rating":1351,"change":3,"match":["Serie B · Rodada 29","Fora · Pordenone Calcio · 0–0"]},{"date":"2020-06-26","rating":1359,"change":8,"match":["Serie B · Rodada 30","Casa · Ascoli · 2–1"]},{"date":"2020-06-29","rating":1371,"change":12,"match":["Serie B · Rodada 31","Fora · Livorno · 2–0"]},{"date":"2020-07-03","rating":1358,"change":-13,"match":["Serie B · Rodada 32","Casa · Empoli · 0–2"]},{"date":"2020-07-10","rating":1362,"change":4,"match":["Serie B · Rodada 33","Fora · Benevento · 1–1"]},{"date":"2020-07-13","rating":1361,"change":-1,"match":["Serie B · Rodada 34","Casa · Pescara · 1–1"]},{"date":"2020-07-17","rating":1376,"change":15,"match":["Serie B · Rodada 35","Fora · Spezia · 1–0"]},{"date":"2020-07-24","rating":1385,"change":9,"match":["Serie B · Rodada 36","Casa · Juve Stabia · 1–0"]},{"date":"2020-07-27","rating":1376,"change":-9,"match":["Serie B · Rodada 37","Fora · Cittadella · 0–1"]},{"date":"2020-07-31","rating":1387,"change":11,"match":["Serie B · Rodada 38","Casa · Perugia · 3–1"]},{"date":"2020-09-26","rating":1389,"change":10,"match":["Serie B · Rodada 1","Casa · LR Vicenza · 1–0"]},{"date":"2020-10-03","rating":1373,"change":-16,"match":["Serie B · Rodada 2","Casa · Frosinone · 0–2"]},{"date":"2020-10-17","rating":1375,"change":2,"match":["Serie B · Rodada 3","Fora · Cremonese · 0–0"]},{"date":"2020-10-20","rating":1387,"change":12,"match":["Serie B · Rodada 4","Casa · Pescara · 4–0"]},{"date":"2020-11-01","rating":1398,"change":14,"match":["Serie B · Rodada 6","Casa · Empoli · 2–0"]},{"date":"2020-11-08","rating":1376,"change":-9,"match":["Serie B · Rodada 7","Fora · Reggiana · 1–2"]},{"date":"2020-11-14","rating":1390,"change":14,"match":["Serie B · Rodada 5","Fora · Virtus Entella · 2–0"]},{"date":"2020-11-21","rating":1391,"change":1,"match":["Serie B · Rodada 8","Fora · Brescia · 2–2"]},{"date":"2020-11-28","rating":1403,"change":7,"match":["Serie B · Rodada 9","Casa · Ascoli · 2–1"]},{"date":"2020-12-05","rating":1413,"change":3,"match":["Serie B · Rodada 10","Fora · Lecce · 2–2"]},{"date":"2020-12-11","rating":1409,"change":-16,"match":["Serie B · Rodada 11","Casa · Monza · 0–2"]},{"date":"2020-12-14","rating":1421,"change":12,"match":["Serie B · Rodada 12","Fora · AS Reggina 1914 · 2–1"]},{"date":"2020-12-19","rating":1419,"change":-2,"match":["Serie B · Rodada 13","Casa · SPAL · 0–0"]},{"date":"2020-12-22","rating":1420,"change":1,"match":["Serie B · Rodada 14","Fora · Cosenza · 0–0"]},{"date":"2020-12-27","rating":1406,"change":-14,"match":["Serie B · Rodada 15","Casa · Salernitana · 1–2"]},{"date":"2020-12-30","rating":1408,"change":2,"match":["Serie B · Rodada 16","Fora · Chievo Verona · 1–1"]},{"date":"2021-01-04","rating":1406,"change":-2,"match":["Serie B · Rodada 17","Casa · Pisa · 1–1"]},{"date":"2021-01-16","rating":1396,"change":-10,"match":["Serie B · Rodada 18","Fora · Pordenone Calcio · 0–2"]},{"date":"2021-01-23","rating":1407,"change":11,"match":["Serie B · Rodada 19","Casa · Cittadella · 1–0"]},{"date":"2021-01-29","rating":1409,"change":2,"match":["Serie B · Rodada 20","Fora · LR Vicenza · 0–0"]},{"date":"2021-02-06","rating":1422,"change":13,"match":["Serie B · Rodada 21","Fora · Frosinone · 2–1"]},{"date":"2021-02-09","rating":1432,"change":10,"match":["Serie B · Rodada 22","Casa · Cremonese · 3–1"]},{"date":"2021-02-13","rating":1444,"change":12,"match":["Serie B · Rodada 23","Fora · Pescara · 2–0"]},{"date":"2021-02-20","rating":1444,"change":6,"match":["Serie B · Rodada 24","Casa · Virtus Entella · 3–2"]},{"date":"2021-02-26","rating":1434,"change":3,"match":["Serie B · Rodada 25","Fora · Empoli · 1–1"]},{"date":"2021-03-01","rating":1441,"change":7,"match":["Serie B · Rodada 26","Casa · Reggiana · 2–1"]},{"date":"2021-03-06","rating":1426,"change":-15,"match":["Serie B · Rodada 27","Casa · Brescia · 0–1"]},{"date":"2021-03-13","rating":1425,"change":-1,"match":["Serie B · Rodada 28","Fora · Ascoli · 1–1"]},{"date":"2021-03-16","rating":1412,"change":-13,"match":["Serie B · Rodada 29","Casa · Lecce · 2–3"]},{"date":"2021-03-20","rating":1426,"change":21,"match":["Serie B · Rodada 30","Fora · Monza · 4–1"]},{"date":"2021-04-02","rating":1408,"change":-18,"match":["Serie B · Rodada 31","Casa · AS Reggina 1914 · 0–2"]},{"date":"2021-04-05","rating":1409,"change":1,"match":["Serie B · Rodada 32","Fora · SPAL · 1–1"]},{"date":"2021-04-11","rating":1419,"change":10,"match":["Serie B · Rodada 33","Casa · Cosenza · 3–0"]},{"date":"2021-04-17","rating":1410,"change":-9,"match":["Serie B · Rodada 34","Fora · Salernitana · 1–2"]},{"date":"2021-05-01","rating":1421,"change":11,"match":["Serie B · Rodada 35","Casa · Chievo Verona · 3–1"]},{"date":"2021-05-04","rating":1421,"change":0,"match":["Serie B · Rodada 36","Fora · Pisa · 2–2"]},{"date":"2021-05-07","rating":1418,"change":-3,"match":["Serie B · Rodada 37","Casa · Pordenone Calcio · 0–0"]},{"date":"2021-05-10","rating":1420,"change":2,"match":["Serie B · Rodada 38","Fora · Cittadella · 1–1"]},{"date":"2021-05-13","rating":1421,"change":1,"match":["Serie B · Quartas de final","Casa · Chievo Verona · 3–2"]},{"date":"2021-05-17","rating":1432,"change":11,"match":["Serie B · Semifinal","Casa · Lecce · 1–0"]},{"date":"2021-05-20","rating":1434,"change":2,"match":["Serie B · Semifinal","Fora · Lecce · 1–1"]},{"date":"2021-05-23","rating":1447,"change":13,"match":["Serie B · Final","Fora · Cittadella · 1–0"]},{"date":"2021-05-27","rating":1445,"change":-2,"match":["Serie B · Final","Casa · Cittadella · 1–1"]},{"date":"2021-08-22","rating":1442,"change":-3,"match":["Serie A · Rodada 1","Fora · Napoli · 0–2"]},{"date":"2021-08-27","rating":1430,"change":-12,"match":["Serie A · Rodada 2","Fora · Udinese · 0–3"]},{"date":"2021-09-11","rating":1446,"change":16,"match":["Serie A · Rodada 3","Fora · Empoli · 2–1"]},{"date":"2021-09-19","rating":1422,"change":-13,"match":["Serie A · Rodada 4","Casa · Spezia · 1–2"]},{"date":"2021-09-22","rating":1418,"change":-4,"match":["Serie A · Rodada 5","Fora · Milan · 0–2"]},{"date":"2021-09-27","rating":1418,"change":0,"match":["Serie A · Rodada 6","Casa · Torino · 1–1"]},{"date":"2021-10-01","rating":1419,"change":2,"match":["Serie A · Rodada 7","Fora · Cagliari · 1–1"]},{"date":"2021-10-18","rating":1432,"change":13,"match":["Serie A · Rodada 8","Casa · Fiorentina · 1–0"]},{"date":"2021-10-23","rating":1416,"change":-7,"match":["Serie A · Rodada 9","Fora · Sassuolo · 1–3"]},{"date":"2021-10-26","rating":1401,"change":-15,"match":["Serie A · Rodada 10","Casa · Salernitana · 1–2"]},{"date":"2021-10-31","rating":1403,"change":2,"match":["Serie A · Rodada 11","Fora · Genoa · 0–0"]},{"date":"2021-11-07","rating":1418,"change":15,"match":["Serie A · Rodada 12","Casa · Roma · 3–2"]},{"date":"2021-11-21","rating":1434,"change":16,"match":["Serie A · Rodada 13","Fora · Bologna · 1–0"]},{"date":"2021-11-27","rating":1431,"change":-5,"match":["Serie A · Rodada 14","Casa · Inter · 0–2"]},{"date":"2021-11-30","rating":1427,"change":-4,"match":["Serie A · Rodada 15","Fora · Atalanta · 0–4"]},{"date":"2021-12-05","rating":1415,"change":-12,"match":["Serie A · Rodada 16","Casa · Hellas Verona · 3–4"]},{"date":"2021-12-11","rating":1401,"change":5,"match":["Serie A · Rodada 17","Casa · Juventus · 1–1"]},{"date":"2021-12-19","rating":1404,"change":3,"match":["Serie A · Rodada 18","Fora · Sampdoria · 1–1"]},{"date":"2021-12-22","rating":1394,"change":-10,"match":["Serie A · Rodada 19","Casa · Lazio · 1–3"]},{"date":"2022-01-09","rating":1387,"change":-7,"match":["Serie A · Rodada 21","Casa · Milan · 0–3"]},{"date":"2022-01-16","rating":1388,"change":1,"match":["Serie A · Rodada 22","Casa · Empoli · 1–1"]},{"date":"2022-01-22","rating":1386,"change":-2,"match":["Serie A · Rodada 23","Fora · Inter · 1–2"]},{"date":"2022-02-06","rating":1381,"change":-5,"match":["Serie A · Rodada 24","Casa · Napoli · 0–2"]},{"date":"2022-02-12","rating":1397,"change":16,"match":["Serie A · Rodada 25","Fora · Torino · 2–1"]},{"date":"2022-02-20","rating":1389,"change":-2,"match":["Serie A · Rodada 26","Casa · Genoa · 1–1"]},{"date":"2022-02-27","rating":1380,"change":-9,"match":["Serie A · Rodada 27","Fora · Hellas Verona · 1–3"]},{"date":"2022-03-06","rating":1368,"change":-12,"match":["Serie A · Rodada 28","Casa · Sassuolo · 1–4"]},{"date":"2022-03-14","rating":1375,"change":-3,"match":["Serie A · Rodada 29","Fora · Lazio · 0–1"]},{"date":"2022-03-20","rating":1348,"change":-14,"match":["Serie A · Rodada 30","Casa · Sampdoria · 0–2"]},{"date":"2022-04-02","rating":1340,"change":-8,"match":["Serie A · Rodada 31","Fora · Spezia · 0–1"]},{"date":"2022-04-10","rating":1329,"change":-11,"match":["Serie A · Rodada 32","Casa · Udinese · 1–2"]},{"date":"2022-04-16","rating":1325,"change":-4,"match":["Serie A · Rodada 33","Fora · Fiorentina · 0–1"]},{"date":"2022-04-23","rating":1319,"change":-6,"match":["Serie A · Rodada 34","Casa · Atalanta · 1–3"]},{"date":"2022-05-01","rating":1317,"change":-2,"match":["Serie A · Rodada 35","Fora · Juventus · 1–2"]},{"date":"2022-05-05","rating":1309,"change":-8,"match":["Serie A · Rodada 20","Fora · Salernitana · 1–2"]},{"date":"2022-05-08","rating":1322,"change":13,"match":["Serie A · Rodada 36","Casa · Bologna · 4–3"]},{"date":"2022-05-14","rating":1327,"change":5,"match":["Serie A · Rodada 37","Fora · Roma · 1–1"]},{"date":"2022-05-22","rating":1327,"change":0,"match":["Serie A · Rodada 38","Casa · Cagliari · 0–0"]},{"date":"2022-08-14","rating":1314,"change":-13,"match":["Serie B · Rodada 1","Casa · Genoa · 1–2"]},{"date":"2022-08-21","rating":1328,"change":14,"match":["Serie B · Rodada 2","Fora · Südtirol · 2–1"]},{"date":"2022-08-28","rating":1330,"change":2,"match":["Serie B · Rodada 3","Fora · Cittadella · 1–1"]},{"date":"2022-09-03","rating":1316,"change":-14,"match":["Serie B · Rodada 4","Casa · Benevento · 0–2"]},{"date":"2022-09-11","rating":1305,"change":-13,"match":["Serie B · Rodada 5","Fora · SPAL · 0–2"]},{"date":"2022-09-17","rating":1297,"change":-1,"match":["Serie B · Rodada 6","Casa · Pisa · 1–1"]},{"date":"2022-10-01","rating":1319,"change":22,"match":["Serie B · Rodada 7","Fora · Cagliari · 4–1"]},{"date":"2022-10-08","rating":1308,"change":-11,"match":["Serie B · Rodada 8","Casa · Bari · 1–2"]},{"date":"2022-10-14","rating":1287,"change":-15,"match":["Serie B · Rodada 9","Casa · Frosinone · 1–3"]},{"date":"2022-10-22","rating":1290,"change":3,"match":["Serie B · Rodada 10","Fora · Brescia · 1–1"]},{"date":"2022-10-29","rating":1272,"change":-15,"match":["Serie B · Rodada 11","Casa · Ascoli · 0–2"]},{"date":"2022-11-06","rating":1249,"change":-11,"match":["Serie B · Rodada 12","Fora · Como · 0–1"]},{"date":"2022-11-12","rating":1237,"change":-12,"match":["Serie B · Rodada 13","Casa · AS Reggina 1914 · 1–2"]},{"date":"2022-11-27","rating":1253,"change":16,"match":["Serie B · Rodada 14","Fora · Palermo · 1–0"]},{"date":"2022-12-03","rating":1263,"change":10,"match":["Serie B · Rodada 15","Casa · Ternana · 2–1"]},{"date":"2022-12-08","rating":1264,"change":1,"match":["Serie B · Rodada 16","Fora · Modena · 2–2"]},{"date":"2022-12-11","rating":1273,"change":9,"match":["Serie B · Rodada 17","Casa · Cosenza · 2–0"]},{"date":"2022-12-19","rating":1263,"change":-10,"match":["Serie B · Rodada 18","Fora · Perugia · 1–2"]},{"date":"2022-12-26","rating":1262,"change":-1,"match":["Serie B · Rodada 19","Casa · Parma · 2–2"]},{"date":"2023-01-16","rating":1255,"change":-7,"match":["Serie B · Rodada 20","Fora · Genoa · 0–1"]},{"date":"2023-01-21","rating":1244,"change":-11,"match":["Serie B · Rodada 21","Casa · Südtirol · 0–1"]},{"date":"2023-01-28","rating":1243,"change":-1,"match":["Serie B · Rodada 22","Casa · Cittadella · 1–1"]},{"date":"2023-02-04","rating":1258,"change":15,"match":["Serie B · Rodada 23","Fora · Benevento · 2–1"]},{"date":"2023-02-11","rating":1267,"change":9,"match":["Serie B · Rodada 24","Casa · SPAL · 2–1"]},{"date":"2023-02-17","rating":1277,"change":4,"match":["Serie B · Rodada 25","Fora · Pisa · 1–1"]},{"date":"2023-02-25","rating":1288,"change":-1,"match":["Serie B · Rodada 26","Casa · Cagliari · 0–0"]},{"date":"2023-03-01","rating":1282,"change":-6,"match":["Serie B · Rodada 27","Fora · Bari · 0–1"]},{"date":"2023-03-05","rating":1274,"change":-8,"match":["Serie B · Rodada 28","Fora · Frosinone · 0–3"]},{"date":"2023-03-11","rating":1274,"change":-2,"match":["Serie B · Rodada 29","Casa · Brescia · 1–1"]},{"date":"2023-03-18","rating":1294,"change":15,"match":["Serie B · Rodada 30","Fora · Ascoli · 1–0"]},{"date":"2023-04-01","rating":1303,"change":9,"match":["Serie B · Rodada 31","Casa · Como · 3–2"]},{"date":"2023-04-10","rating":1293,"change":-10,"match":["Serie B · Rodada 32","Fora · AS Reggina 1914 · 0–1"]},{"date":"2023-04-15","rating":1316,"change":12,"match":["Serie B · Rodada 33","Casa · Palermo · 3–2"]},{"date":"2023-04-23","rating":1333,"change":18,"match":["Serie B · Rodada 34","Fora · Ternana · 4–1"]},{"date":"2023-05-01","rating":1348,"change":15,"match":["Serie B · Rodada 35","Casa · Modena · 5–0"]},{"date":"2023-05-06","rating":1347,"change":-1,"match":["Serie B · Rodada 36","Fora · Cosenza · 1–1"]},{"date":"2023-05-13","rating":1355,"change":8,"match":["Serie B · Rodada 37","Casa · Perugia · 3–2"]},{"date":"2023-05-19","rating":1346,"change":-9,"match":["Serie B · Rodada 38","Fora · Parma · 1–2"]},{"date":"2023-05-27","rating":1339,"change":-7,"match":["Serie B · Quartas de final","Fora · Cagliari · 1–2"]},{"date":"2023-08-20","rating":1348,"change":12,"match":["Serie B · Rodada 1","Casa · Como · 3–0"]},{"date":"2023-08-26","rating":1345,"change":-3,"match":["Serie B · Rodada 2","Casa · Cosenza · 1–1"]},{"date":"2023-08-30","rating":1358,"change":13,"match":["Serie B · Rodada 3","Fora · Sampdoria · 2–1"]},{"date":"2023-09-03","rating":1358,"change":0,"match":["Serie B · Rodada 4","Fora · Cittadella · 0–0"]},{"date":"2023-09-15","rating":1367,"change":9,"match":["Serie B · Rodada 5","Casa · Spezia · 1–0"]},{"date":"2023-09-23","rating":1371,"change":0,"match":["Serie B · Rodada 6","Fora · Brescia · 0–0"]},{"date":"2023-09-26","rating":1356,"change":-15,"match":["Serie B · Rodada 7","Casa · Palermo · 1–3"]},{"date":"2023-09-30","rating":1372,"change":16,"match":["Serie B · Rodada 8","Fora · Modena · 3–1"]},{"date":"2023-10-07","rating":1382,"change":11,"match":["Serie B · Rodada 9","Casa · Parma · 3–2"]},{"date":"2023-10-22","rating":1369,"change":-13,"match":["Serie B · Rodada 10","Fora · Reggiana · 0–1"]},{"date":"2023-10-29","rating":1375,"change":8,"match":["Serie B · Rodada 11","Casa · Pisa · 2–1"]},{"date":"2023-11-04","rating":1385,"change":10,"match":["Serie B · Rodada 12","Fora · Ternana · 1–0"]},{"date":"2023-11-10","rating":1398,"change":9,"match":["Serie B · Rodada 13","Casa · Catanzaro · 2–1"]},{"date":"2023-11-25","rating":1419,"change":21,"match":["Serie B · Rodada 14","Fora · Bari · 3–0"]},{"date":"2023-12-02","rating":1415,"change":8,"match":["Serie B · Rodada 15","Casa · Ascoli · 3–1"]},{"date":"2023-12-09","rating":1405,"change":-10,"match":["Serie B · Rodada 16","Fora · Cremonese · 0–1"]},{"date":"2023-12-16","rating":1398,"change":-14,"match":["Serie B · Rodada 17","Casa · Südtirol · 2–3"]},{"date":"2023-12-23","rating":1394,"change":-4,"match":["Serie B · Rodada 18","Casa · Lecco · 2–2"]},{"date":"2023-12-26","rating":1393,"change":-1,"match":["Serie B · Rodada 19","Fora · Union Brescia · 2–2"]},{"date":"2024-01-14","rating":1402,"change":9,"match":["Serie B · Rodada 20","Casa · Sampdoria · 5–3"]},{"date":"2024-01-20","rating":1386,"change":-16,"match":["Serie B · Rodada 21","Fora · Cosenza · 2–4"]},{"date":"2024-01-27","rating":1392,"change":6,"match":["Serie B · Rodada 22","Casa · Ternana · 1–0"]},{"date":"2024-02-03","rating":1385,"change":-7,"match":["Serie B · Rodada 23","Fora · Parma · 1–2"]},{"date":"2024-02-10","rating":1403,"change":18,"match":["Serie B · Rodada 24","Fora · Südtirol · 3–0"]},{"date":"2024-02-18","rating":1409,"change":-3,"match":["Serie B · Rodada 25","Casa · Modena · 2–2"]},{"date":"2024-02-24","rating":1425,"change":12,"match":["Serie B · Rodada 26","Fora · Pisa · 2–1"]},{"date":"2024-02-28","rating":1433,"change":8,"match":["Serie B · Rodada 27","Casa · Cittadella · 2–0"]},{"date":"2024-03-03","rating":1423,"change":-10,"match":["Serie B · Rodada 28","Fora · Como · 1–2"]},{"date":"2024-03-10","rating":1430,"change":10,"match":["Serie B · Rodada 29","Casa · Bari · 3–1"]},{"date":"2024-03-15","rating":1438,"change":19,"match":["Serie B · Rodada 30","Fora · Palermo · 3–0"]},{"date":"2024-04-01","rating":1421,"change":-17,"match":["Serie B · Rodada 31","Casa · Reggiana · 2–3"]},{"date":"2024-04-07","rating":1420,"change":-1,"match":["Serie B · Rodada 32","Fora · Ascoli · 0–0"]},{"date":"2024-04-14","rating":1429,"change":9,"match":["Serie B · Rodada 33","Casa · Brescia · 2–0"]},{"date":"2024-04-20","rating":1437,"change":8,"match":["Serie B · Rodada 34","Fora · Lecco · 2–1"]},{"date":"2024-04-26","rating":1446,"change":9,"match":["Serie B · Rodada 35","Casa · Cremonese · 2–1"]},{"date":"2024-05-01","rating":1436,"change":-10,"match":["Serie B · Rodada 36","Fora · Catanzaro · 2–3"]},{"date":"2024-05-05","rating":1442,"change":6,"match":["Serie B · Rodada 37","Casa · Union Brescia · 2–1"]},{"date":"2024-05-10","rating":1430,"change":-12,"match":["Serie B · Rodada 38","Fora · Spezia · 1–2"]},{"date":"2024-05-20","rating":1442,"change":12,"match":["Serie B · Semifinal","Fora · Palermo · 1–0"]},{"date":"2024-05-24","rating":1450,"change":8,"match":["Serie B · Semifinal","Casa · Palermo · 2–1"]},{"date":"2024-05-30","rating":1451,"change":1,"match":["Serie B · Final","Fora · Cremonese · 0–0"]},{"date":"2024-06-02","rating":1460,"change":9,"match":["Serie B · Final","Casa · Cremonese · 1–0"]},{"date":"2024-08-18","rating":1455,"change":-5,"match":["Serie A · Rodada 1","Fora · Lazio · 1–3"]},{"date":"2024-08-25","rating":1459,"change":4,"match":["Serie A · Rodada 2","Fora · Fiorentina · 0–0"]},{"date":"2024-08-30","rating":1450,"change":-9,"match":["Serie A · Rodada 3","Casa · Torino · 0–1"]},{"date":"2024-09-14","rating":1445,"change":-5,"match":["Serie A · Rodada 4","Fora · Milan · 0–4"]},{"date":"2024-09-21","rating":1458,"change":15,"match":["Serie A · Rodada 5","Casa · Genoa · 2–0"]},{"date":"2024-09-29","rating":1453,"change":-5,"match":["Serie A · Rodada 6","Fora · Roma · 1–2"]},{"date":"2024-10-04","rating":1447,"change":-9,"match":["Serie A · Rodada 7","Fora · Hellas Verona · 1–2"]},{"date":"2024-10-20","rating":1439,"change":-8,"match":["Serie A · Rodada 8","Casa · Atalanta · 0–2"]},{"date":"2024-10-27","rating":1430,"change":3,"match":["Serie A · Rodada 9","Fora · Monza · 2–2"]},{"date":"2024-10-30","rating":1442,"change":12,"match":["Serie A · Rodada 10","Casa · Udinese · 3–2"]},{"date":"2024-11-03","rating":1440,"change":-2,"match":["Serie A · Rodada 11","Fora · Inter · 0–1"]},{"date":"2024-11-09","rating":1449,"change":-13,"match":["Serie A · Rodada 12","Casa · Parma · 1–2"]},{"date":"2024-11-25","rating":1435,"change":-14,"match":["Serie A · Rodada 13","Casa · Lecce · 0–1"]},{"date":"2024-11-30","rating":1426,"change":-7,"match":["Serie A · Rodada 14","Fora · Bologna · 0–3"]},{"date":"2024-12-08","rating":1424,"change":-2,"match":["Serie A · Rodada 15","Casa · Como · 2–2"]},{"date":"2024-12-14","rating":1433,"change":6,"match":["Serie A · Rodada 16","Fora · Juventus · 2–2"]},{"date":"2024-12-22","rating":1443,"change":10,"match":["Serie A · Rodada 17","Casa · Cagliari · 2–1"]},{"date":"2024-12-29","rating":1440,"change":-3,"match":["Serie A · Rodada 18","Fora · Napoli · 0–1"]},{"date":"2025-01-04","rating":1439,"change":-1,"match":["Serie A · Rodada 19","Casa · Empoli · 1–1"]},{"date":"2025-01-12","rating":1436,"change":-3,"match":["Serie A · Rodada 20","Casa · Inter · 0–1"]},{"date":"2025-01-19","rating":1439,"change":3,"match":["Serie A · Rodada 21","Fora · Parma · 1–1"]},{"date":"2025-01-27","rating":1447,"change":-2,"match":["Serie A · Rodada 22","Casa · Hellas Verona · 1–1"]},{"date":"2025-02-01","rating":1437,"change":-8,"match":["Serie A · Rodada 23","Fora · Udinese · 2–3"]},{"date":"2025-02-09","rating":1430,"change":-7,"match":["Serie A · Rodada 24","Casa · Roma · 0–1"]},{"date":"2025-02-17","rating":1422,"change":-8,"match":["Serie A · Rodada 25","Fora · Genoa · 0–2"]},{"date":"2025-02-22","rating":1426,"change":4,"match":["Serie A · Rodada 26","Casa · Lazio · 0–0"]},{"date":"2025-03-01","rating":1432,"change":6,"match":["Serie A · Rodada 27","Fora · Atalanta · 0–0"]},{"date":"2025-03-08","rating":1434,"change":2,"match":["Serie A · Rodada 28","Fora · Como · 1–1"]},{"date":"2025-03-16","rating":1439,"change":5,"match":["Serie A · Rodada 29","Casa · Napoli · 0–0"]},{"date":"2025-03-29","rating":1432,"change":-7,"match":["Serie A · Rodada 30","Casa · Bologna · 0–1"]},{"date":"2025-04-06","rating":1434,"change":2,"match":["Serie A · Rodada 31","Fora · Lecce · 1–1"]},{"date":"2025-04-12","rating":1450,"change":9,"match":["Serie A · Rodada 32","Casa · Monza · 1–0"]},{"date":"2025-04-20","rating":1450,"change":2,"match":["Serie A · Rodada 33","Fora · Empoli · 2–2"]},{"date":"2025-04-27","rating":1442,"change":-8,"match":["Serie A · Rodada 34","Casa · Milan · 0–2"]},{"date":"2025-05-02","rating":1447,"change":4,"match":["Serie A · Rodada 35","Fora · Torino · 1–1"]},{"date":"2025-05-12","rating":1464,"change":15,"match":["Serie A · Rodada 36","Casa · Fiorentina · 2–1"]},{"date":"2025-05-18","rating":1451,"change":-13,"match":["Serie A · Rodada 37","Fora · Cagliari · 0–3"]},{"date":"2025-05-25","rating":1446,"change":-5,"match":["Serie A · Rodada 38","Casa · Juventus · 2–3"]},{"date":"2025-08-24","rating":1442,"change":7,"match":["Serie B · Rodada 1","Casa · Bari · 2–1"]},{"date":"2025-08-30","rating":1442,"change":0,"match":["Serie B · Rodada 2","Fora · Juve Stabia · 0–0"]},{"date":"2025-09-13","rating":1440,"change":-2,"match":["Serie B · Rodada 3","Fora · Pescara · 2–2"]},{"date":"2025-09-20","rating":1416,"change":-15,"match":["Serie B · Rodada 4","Casa · Cesena · 1–2"]},{"date":"2025-09-27","rating":1427,"change":11,"match":["Serie B · Rodada 5","Casa · Spezia · 2–0"]},{"date":"2025-09-30","rating":1428,"change":1,"match":["Serie B · Rodada 6","Fora · Palermo · 0–0"]},{"date":"2025-10-04","rating":1447,"change":13,"match":["Serie B · Rodada 7","Casa · Frosinone · 3–0"]},{"date":"2025-10-19","rating":1448,"change":1,"match":["Serie B · Rodada 8","Fora · Empoli · 1–1"]},{"date":"2025-10-25","rating":1433,"change":-12,"match":["Serie B · Rodada 9","Fora · Carrarese · 2–3"]},{"date":"2025-10-29","rating":1443,"change":10,"match":["Serie B · Rodada 10","Casa · Südtirol · 3–0"]},{"date":"2025-11-02","rating":1433,"change":-10,"match":["Serie B · Rodada 11","Fora · Catanzaro · 1–2"]},{"date":"2025-11-08","rating":1445,"change":7,"match":["Serie B · Rodada 12","Casa · Sampdoria · 3–1"]},{"date":"2025-11-22","rating":1457,"change":12,"match":["Serie B · Rodada 13","Fora · Padova · 2–0"]},{"date":"2025-11-29","rating":1469,"change":8,"match":["Serie B · Rodada 14","Casa · Mantova · 3–0"]},{"date":"2025-12-08","rating":1468,"change":-1,"match":["Serie B · Rodada 15","Fora · Avellino · 1–1"]},{"date":"2025-12-13","rating":1471,"change":11,"match":["Serie B · Rodada 16","Casa · Monza · 2–0"]},{"date":"2025-12-20","rating":1482,"change":11,"match":["Serie B · Rodada 17","Fora · Modena · 2–1"]},{"date":"2025-12-27","rating":1485,"change":3,"match":["Serie B · Rodada 18","Casa · Virtus Entella · 1–0"]},{"date":"2026-01-10","rating":1496,"change":11,"match":["Serie B · Rodada 19","Fora · Reggiana · 3–1"]},{"date":"2026-01-17","rating":1505,"change":9,"match":["Serie B · Rodada 20","Casa · Catanzaro · 3–1"]},{"date":"2026-01-24","rating":1508,"change":12,"match":["Serie B · Rodada 21","Fora · Mantova · 5–2"]},{"date":"2026-01-31","rating":1515,"change":6,"match":["Serie B · Rodada 22","Casa · Carrarese · 2–1"]},{"date":"2026-02-07","rating":1527,"change":12,"match":["Serie B · Rodada 23","Fora · Frosinone · 2–1"]},{"date":"2026-02-10","rating":1506,"change":-21,"match":["Serie B · Rodada 24","Casa · Modena · 0–2"]},{"date":"2026-02-14","rating":1521,"change":15,"match":["Serie B · Rodada 25","Fora · Cesena · 4–0"]},{"date":"2026-02-21","rating":1520,"change":3,"match":["Serie B · Rodada 26","Casa · Pescara · 3–2"]},{"date":"2026-02-28","rating":1528,"change":-1,"match":["Serie B · Rodada 27","Fora · Südtirol · 1–1"]},{"date":"2026-03-03","rating":1534,"change":6,"match":["Serie B · Rodada 28","Casa · Avellino · 4–0"]},{"date":"2026-03-07","rating":1539,"change":5,"match":["Serie B · Rodada 29","Casa · Reggiana · 2–0"]},{"date":"2026-03-14","rating":1530,"change":-2,"match":["Serie B · Rodada 30","Fora · Sampdoria · 0–0"]},{"date":"2026-03-17","rating":1535,"change":5,"match":["Serie B · Rodada 31","Casa · Padova · 3–1"]},{"date":"2026-03-21","rating":1532,"change":0,"match":["Serie B · Rodada 32","Fora · Monza · 1–1"]},{"date":"2026-04-06","rating":1539,"change":7,"match":["Serie B · Rodada 33","Casa · Juve Stabia · 3–1"]},{"date":"2026-04-11","rating":1535,"change":-4,"match":["Serie B · Rodada 34","Fora · Virtus Entella · 1–1"]},{"date":"2026-04-18","rating":1545,"change":10,"match":["Serie B · Rodada 35","Fora · Bari · 3–0"]},{"date":"2026-04-25","rating":1551,"change":6,"match":["Serie B · Rodada 36","Casa · Empoli · 2–0"]},{"date":"2026-05-01","rating":1548,"change":-3,"match":["Serie B · Rodada 37","Fora · Spezia · 2–2"]},{"date":"2026-05-08","rating":1557,"change":9,"match":["Serie B · Rodada 38","Casa · Palermo · 2–0"]},{"date":"2026-08-23","rating":1538,"change":-19,"match":["Serie A · Rodada 1","Casa · Lecce · 0–2"]},{"date":"2026-08-28","rating":1533,"change":-5,"match":["Serie A · Rodada 2","Fora · Milan · 0–2"]},{"date":"2026-09-06","rating":1524,"change":-9,"match":["Serie A · Rodada 3","Fora · Frosinone · 2–3"]},{"date":"2026-09-11","rating":1510,"change":-14,"match":["Serie A · Rodada 4","Casa · Fiorentina · 2–4"]},{"date":"2026-09-19","rating":1499,"change":-11,"match":["Serie A · Rodada 5","Casa · Lazio · 0–2"]},{"date":"2026-10-12","rating":1494,"change":-5,"match":["Serie A · Rodada 6","Fora · Atalanta · 1–3"]},{"date":"2026-10-17","rating":1497,"change":16,"match":["Serie A · Rodada 7","Casa · Napoli · 1–0"]},{"date":"2026-10-25","rating":1498,"change":-9,"match":["Serie A · Rodada 8","Fora · Genoa · 0–1"]},{"date":"2026-10-28","rating":1493,"change":-5,"match":["Serie A · Rodada 9","Casa · Inter · 0–2"]},{"date":"2026-11-01","rating":1489,"change":-4,"match":["Serie A · Rodada 10","Fora · Como · 0–1"]},{"date":"2026-11-06","rating":1503,"change":9,"match":["Serie A · Rodada 11","Casa · Udinese · 2–1"]},{"date":"2026-11-22","rating":1497,"change":-6,"match":["Serie A · Rodada 12","Fora · Juventus · 0–4"]},{"date":"2026-11-27","rating":1507,"change":1,"match":["Serie A · Rodada 13","Casa · Bologna · 0–0"]},{"date":"2026-12-07","rating":1517,"change":10,"match":["Serie A · Rodada 14","Casa · Sassuolo · 2–1"]},{"date":"2026-12-12","rating":1512,"change":1,"match":["Serie A · Rodada 15","Fora · Cagliari · 0–0"]},{"date":"2026-12-20","rating":1499,"change":-13,"match":["Serie A · Rodada 16","Casa · Monza · 1–2"]},{"date":"2026-12-26","rating":1499,"change":null}]}</script>
+<script>
+  (function () {
+    var data = JSON.parse(document.getElementById("club-data").textContent);
+    var box = document.getElementById("club-chart");
+    var pts = data.points, days = pts.map(function (p) { return HubCharts.day(p.date); });
+    var chart, svg, tip, cross, dot, g, drawnWidth = 0;
+    function draw() {
+      var width = Math.max(320, Math.min(900, box.clientWidth || 760));
+      if (Math.abs(width - drawnWidth) <= 40) return;
+      drawnWidth = width;
+      chart = HubCharts.lineChart({
+        series: [{ name: "", slot: 1, points: pts.map(function (p, i) { return [days[i], p.rating]; }) }],
+        labels: false,
+        width: width,
+        height: width < 600 ? 240 : 320,
+        aria: "Rating do time depois de cada jogo, desde 2019",
+      });
+      box.innerHTML = chart.svg + '<div class="evo-tip" hidden></div>';
+      svg = box.querySelector("svg"); tip = box.querySelector(".evo-tip");
+      cross = svg.querySelector(".cross"); dot = svg.querySelector(".dot"); g = chart.geom;
+      svg.addEventListener("pointermove", hover);
+      svg.addEventListener("pointerdown", hover);
+      svg.addEventListener("pointerleave", function () {
+        tip.hidden = true;
+        cross.setAttribute("visibility", "hidden");
+        dot.setAttribute("visibility", "hidden");
+      });
+    }
+    var months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    function when(iso) {
+      var p = iso.split("-");
+      return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+    function esc(t) {
+      return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function hover(e) {
+      var rect = svg.getBoundingClientRect();
+      var sx = (e.clientX - rect.left) * g.width / rect.width;
+      var i = HubCharts.nearest(days, g.dayAt(sx)), p = pts[i];
+      if (i < 0) return;
+      var x = g.x(days[i]), y = g.y(p.rating);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("visibility", "visible");
+      var change = p.change === null ? "" : ' <span class="' + (p.change > 0 ? "up" : p.change < 0 ? "down" : "") + '">(' +
+        (p.change > 0 ? "+" : p.change < 0 ? "−" : "") + Math.abs(p.change) + ")</span>";
+      tip.innerHTML = "<strong>" + (p.match ? when(p.date) : "Hoje") + "</strong>" +
+        (p.match ? esc(p.match[0]) + "<br>" + esc(p.match[1]) + "<br>" : "") + "Rating " + p.rating + change;
+      tip.hidden = false;
+      var wrap = box.getBoundingClientRect();
+      var left = e.clientX - wrap.left + 14;
+      if (left + tip.offsetWidth > wrap.width) left = e.clientX - wrap.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + "px";
+      tip.style.top = Math.max(0, e.clientY - wrap.top - tip.offsetHeight / 2) + "px";
+    }
+    draw();
+    window.addEventListener("resize", draw);
+  })();
+</script>
+
+</body>
+</html>

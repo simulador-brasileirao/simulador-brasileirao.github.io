@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Espanha: ranking dos clubes, campeonatos com chances de título e próximos jogos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Futebol da Espanha · Futebol europeu">
+<meta property="og:description" content="Espanha: ranking dos clubes, campeonatos com chances de título e próximos jogos.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/europa/paises/espanha.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Futebol da Espanha · Futebol europeu">
+<meta name="twitter:description" content="Espanha: ranking dos clubes, campeonatos com chances de título e próximos jogos.">
+<title>Futebol da Espanha · Futebol europeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+  /* Scenario bar */
+  .scenario {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title strip clear" "status status status" "gen gen gen";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  /* Narrow screens: the status (plausibility and its label) and the buttons (up to four)
+     get rows of their own. */
+  @media (max-width: 1080px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title strip" "status status" "clear clear" "gen gen";
+    }
+  }
+  @media (max-width: 640px) {
+    .scenario {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title title" "status status" "clear clear" "strip strip" "gen gen";
+    }
+  }
+  .scenario-title { grid-area: title; font-weight: 600; white-space: nowrap; }
+  .gen { grid-area: gen; font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .gen b { color: var(--ink); }
+  .gen .pos { color: var(--up); font-weight: 600; }
+  .gen .neg { color: var(--down); font-weight: 600; }
+  .gen-flag { display: inline-block; margin-left: 3px; font-weight: 700; color: #b07a00; cursor: help; }
+  .gen-cell.pos { color: var(--up); font-weight: 600; }
+  .gen-cell.neg { color: var(--down); font-weight: 600; }
+  .status { grid-area: status; color: var(--ink-3); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .plaus { color: var(--ink-2); font-weight: 600; cursor: help; }
+  .plaus.low { color: var(--ink); }
+  .plaus.high { color: var(--ink-3); }
+  .plaus.low::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #fab219;
+    color: #1a1a19;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .scenario-actions { grid-area: clear; display: flex; gap: 6px; position: relative; }
+  @media (max-width: 1080px) { .scenario-actions { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (max-width: 640px) {
+    .scenario .status { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; white-space: normal; text-align: left; }
+    .scenario-actions { justify-content: flex-start; }
+    .scenario-actions .btn-clear { padding: 5px 10px; }
+  }
+  .share-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 6;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .share-pop label { font-weight: 600; }
+  .share-pop input {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .share-row a:hover { border-color: var(--ink-3); }
+  .strip { grid-area: strip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chips {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .hint { white-space: normal; }
+  .strip.overflowing .chips {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+  .strip-btn {
+    display: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+  .strip.overflowing .strip-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 2px 2px 9px;
+    font-size: 12px;
+  }
+  .chip b { font-weight: 700; }
+  .chip .draw-tag { color: var(--ink-2); }
+  .chip button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; color: var(--ink-2); line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--surface); }
+  .btn-clear {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btn-clear:hover { border-color: var(--ink-3); }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  .chip.hc { background: color-mix(in oklab, #fab219 22%, var(--surface)); }
+  .hc-pop { width: min(380px, calc(100vw - 32px)); }
+  .hc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+  .hc-form select { font: inherit; font-size: 13px; padding: 4px; }
+  .hc-form .hc-slider { grid-column: 1 / -1; }
+  .hc-form .hc-slider output { color: var(--ink); font-weight: 700; }
+  .hc-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-row { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .hc-sl { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .hc-sl .hc-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .hc-sl output { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 4.5em; }
+  .hc-reset { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 8px; font-size: 11px; color: var(--ink-2); }
+  .hc-toggle { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .hc-toggle:hover { text-decoration: underline; }
+  .hc-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; background: color-mix(in oklab, #fab219 22%, var(--surface)); color: var(--ink); text-transform: none; }
+  .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .summary .panel { padding: 16px 18px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .race { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .race li { display: grid; grid-template-columns: 110px 1fr 64px 62px; align-items: center; gap: 10px; }
+  .race .team { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .race .track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .race .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--prob); }
+  .race.rel .fill { background: var(--rel); }
+  .race .val { font-family: var(--display); font-weight: 700; font-size: 22px; text-align: right; line-height: 1; }
+  .race .delta { text-align: right; }
+  .empty { color: var(--ink-3); margin: 12px 0 0; }
+
+  /* Main grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th.l, td.l { text-align: left; }
+  /* Header cells moved by pinHeaders() to stay in view while their table scrolls past. */
+  table.pinned th { position: relative; z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  .heat.pinned th.l { z-index: 3; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.selected td { background: var(--accent-soft); }
+  .pos { width: 34px; text-align: center; font-weight: 600; color: var(--ink-2); }
+  .pos span { display: inline-block; min-width: 24px; padding: 1px 0; border-radius: 4px; }
+  .zone-top .pos span { box-shadow: inset 3px 0 0 var(--home); }
+  .gx-select { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 4px; color: var(--ink-2); }
+  /* Sortable columns: highest first on the first click, lowest first on the next; # restores the standings. */
+  th .sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th .sort:hover, th .sort:focus-visible { color: var(--ink); }
+  th .sort-icon { margin-left: 2px; padding: 2px; }
+  th .sort-icon::after { content: "⇅"; }
+  th[aria-sort="descending"] .sort::after { content: " ▼"; }
+  th[aria-sort="ascending"] .sort::after { content: " ▲"; }
+  th[aria-sort] .sort-icon::after { content: none; }
+  th[aria-sort="descending"] .sort-icon::before { content: "▼"; }
+  th[aria-sort="ascending"] .sort-icon::before { content: "▲"; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-rel .pos span { box-shadow: inset 3px 0 0 var(--rel); }
+  .teamcell { font-weight: 600; }
+  .pts { font-weight: 600; }
+  .pts-add { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--accent); }
+  .prob-cell { min-width: 86px; }
+  .pv { font-weight: 500; }
+  .pv.zero { color: var(--ink-3); }
+  .bar { height: 4px; background: var(--surface-2); margin-top: 4px; margin-left: auto; width: 72px; border-radius: 0 2px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--prob); border-radius: 0 2px 2px 0; }
+  .rel-col .bar i { background: var(--rel); }
+  .delta { font-size: 12px; font-weight: 600; min-height: 1em; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 16px 14px; color: var(--ink-3); font-size: 12px; }
+  .table-legend span::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 6px; vertical-align: -2px; }
+  .lg-top::before { background: var(--home); }
+  .lg-rel::before { background: var(--rel); }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  /* Heatmap */
+  /* Cells share the panel width (at least 24px each), so all 20 positions fit on a desktop screen. */
+  .heat td.cell { padding: 0; min-width: 24px; height: 30px; text-align: center; font-size: 12px; border: 2px solid var(--surface); }
+  .heat th.n { text-align: center; padding: 6px 0; font-size: 10px; letter-spacing: 0; }
+  .heat td.teamcell { padding: 6px 8px 6px 4px; }
+  /* Team names stay visible when the table scrolls sideways (phones). */
+  .heat th.l, .heat td.teamcell { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .heat tbody tr { cursor: default; }
+  .heat tbody tr:hover td.cell { filter: brightness(0.96); }
+
+  /* Key matches */
+  .km-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; font-size: 13px; }
+  .km-controls label { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .km-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  .km-seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .km-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  #km-gx-select, #hist-gx-select, #pts-gx-select { font-size: 13px; padding: 3px 4px; }
+  .km-summary { margin: 0; padding: 0 16px 10px; font-size: 14px; color: var(--ink-2); }
+  .km-summary b { color: var(--ink); }
+  .km-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 6px; }
+  .km { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .km-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .km-rank { font-weight: 700; color: var(--ink-3); min-width: 1.6em; }
+  .km-match { font-weight: 700; }
+  .km-when { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  .km-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--ink-2); }
+  .km-tag.other { background: var(--accent-soft); color: var(--accent); }
+  .km-impact { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .km-impact b { font-size: 16px; color: var(--ink); }
+  .km-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .km-out { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+  .km-out:hover { border-color: var(--ink-3); }
+  .km-out .t { font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .km-out .v { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .km-out .v.up { color: var(--up); }
+  .km-out .v.down { color: var(--down); }
+  .km-out .p { font-size: 11px; color: var(--ink-3); }
+  .km-out .vrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .km-out .dv { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .km-out .dv.up { color: var(--up); }
+  .km-out .dv.down { color: var(--down); }
+  .km-out svg { display: block; width: 100%; height: 30px; margin-top: 4px; }
+  .km-out.best { box-shadow: inset 0 3px 0 var(--up); }
+  .km-out.worst { box-shadow: inset 0 3px 0 var(--down); }
+  .km-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); line-height: 1; }
+  .km-out svg rect.b { fill: var(--seq-hi); }
+  .km-out svg rect.bg { fill: var(--surface-2); }
+  .km-more { margin: 4px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-weight: 600; color: var(--ink-2); }
+  @media (max-width: 480px) { .km-out .v { font-size: 17px; } .km-out { padding: 5px 6px; } }
+
+  /* Points evolution chart */
+  .evo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 10px; font-size: 12px; }
+  .evo-controls .lbl { color: var(--ink-3); margin-right: 4px; }
+  .evo-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .evo-chip.on { color: var(--ink); font-weight: 600; border-width: 2px; padding: 1px 8px; }
+  .evo-chip.s1 { border-color: var(--s1); }
+  .evo-chip.s2 { border-color: var(--s2); }
+  .evo-chip.s3 { border-color: var(--s3); }
+  .evo-chip.s4 { border-color: var(--s4); }
+  .evo-chip.s5 { border-color: var(--s5); }
+  .evo-chip.s6 { border-color: var(--s6); }
+  .evo-chip.s7 { border-color: var(--s7); }
+  .evo-chip.s8 { border-color: var(--s8); }
+  .evo-wrap { position: relative; padding: 0 8px; }
+  .evo-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .evo-wrap text { font-family: var(--body); font-size: 11px; fill: var(--ink-3); }
+  .evo-wrap text.lbl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+  .evo-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 170px;
+    z-index: 2;
+  }
+  .str-table td.l { font-weight: 600; }
+  .str-table tbody tr { cursor: default; }
+  .str-table .sub { color: var(--ink-3); font-size: 12px; }
+  #pts-need .sub { font-weight: 400; white-space: normal; }
+  @media (max-width: 640px) { #pts-need th, #pts-need td { padding-left: 4px; padding-right: 4px; } }
+  .evo-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .evo-tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+  .evo-tip strong { display: block; margin-bottom: 4px; }
+  .evo-tip .games { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .evo-tip .games .late { color: var(--rel); font-weight: 600; }
+
+  /* Fixtures */
+  .fixtures-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); max-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+  @media (max-width: 1080px) { .fixtures-panel { position: static; max-height: none; } }
+  .fx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 16px 10px; }
+  .autofill {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+  }
+  .autofill label { color: var(--ink-2); }
+  .autofill input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .autofill output { font-weight: 600; min-width: 3ch; }
+  .autofill .btn-apply {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .autofill .btn-apply:disabled { opacity: 0.45; cursor: default; }
+  .autofill .af-preview { color: var(--ink-3); font-size: 12px; flex-basis: 100%; }
+  .autofill .af-title { font-weight: 600; color: var(--ink); }
+  .autofill .af-modes { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 6px; padding: 2px; }
+  .autofill .af-modes button { border: 0; background: transparent; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .autofill .af-modes button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .autofill .af-threshold { display: inline-flex; align-items: center; gap: 8px; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .lg-h::before { background: var(--home); }
+  .lg-d::before { background: var(--draw); }
+  .lg-a::before { background: var(--away); }
+  .fx-list { overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .round-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 4px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-head h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+  .round-head span { color: var(--ink-3); font-size: 12px; }
+  .round { display: flex; flex-direction: column; gap: 8px; }
+  .fx { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .fx.is-fixed { border-color: var(--accent); background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface)); }
+  .fx-date { font-size: 12px; color: var(--ink-3); text-transform: capitalize; }
+  /* A match already played: the same three boxes, not clickable, the result highlighted. */
+  .fx.past .pick { cursor: default; }
+  .fx.past .pick:hover { border-color: var(--line); }
+  .fx.past .pick.hit, .fx.past .pick.hit:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .fx.past .pick.draw .t { font-weight: 700; color: var(--ink); }
+  .fx.past .pick.hit .p { color: var(--ink); font-weight: 600; }
+  .picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .pick {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pick.draw { text-align: center; min-width: 76px; }
+  .pick.away { text-align: right; }
+  .pick .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick.draw .t { font-weight: 500; color: var(--ink-2); }
+  .pick .p { font-size: 12px; color: var(--ink-2); }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[aria-pressed="true"] .t, .pick[aria-pressed="true"] .p { color: var(--accent-ink); }
+  .fx.is-fixed .pick[aria-pressed="false"] { opacity: 0.55; }
+  .fx-bar { display: flex; gap: 2px; height: 8px; }
+  .fx-bar i { display: block; height: 100%; }
+  .fx-bar .h { background: var(--home); border-radius: 4px 0 0 4px; }
+  .fx-bar .d { background: var(--draw); }
+  .fx-bar .a { background: var(--away); border-radius: 0 4px 4px 0; }
+  .fx-foot { font-size: 12px; color: var(--ink-3); align-items: baseline; }
+
+  footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+  .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bt-link:hover { text-decoration: underline; }
+  .meta.home { margin-bottom: 8px; }
+  footer h2 { font-size: 18px; margin-bottom: 6px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 480px) {
+    .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
+    .race .val { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i, .race .fill { transition: width 0.25s ease; }
+  }
+</style>
+
+<style>
+  /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
+  .hub .top { align-items: flex-start; }
+  .hub a { color: var(--accent); }
+  .hub .hub-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub-featured strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hub-featured strong::after { content: "\00a0→"; }
+  .hub-featured span { color: var(--ink-2); }
+  .hub .hub-featured:hover { border-color: var(--ink); }
+  .home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .hub .home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hub .home-card:hover { border-color: var(--ink); }
+  .home-card strong { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .home-card strong::after { content: "\00a0→"; }
+  .home-card .status { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .home-card .label { margin-top: 6px; color: var(--ink-3); font-size: 13px; }
+  .home-card .row { display: flex; justify-content: space-between; gap: 12px; }
+  .home-card .row b { font-weight: 600; white-space: nowrap; }
+  .pl-search { position: relative; max-width: 420px; }
+  .pl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .pl-found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+  .pl-found[hidden] { display: none; }
+  .pl-found button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; padding: 7px 10px; }
+  .pl-found button:hover, .pl-found button:focus { background: var(--surface-2); }
+  .pl-found small { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
+  .pl-found .note { margin: 0; padding: 8px 10px; }
+  .hub-more { font-weight: 600; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hub-pick {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--surface);
+  }
+  .hub-pick small { font-weight: 500; color: var(--ink-3); }
+  .hub-pick:hover { border-color: var(--ink-3); }
+  .hub-comp { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-comp h2 { margin: 0; }
+  .hub-comp h2 .country { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--ink-3); }
+  .hub-comp h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 10px 0 0; }
+  .hub-comp p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+  .hub-comp .note { font-size: 13px; color: var(--ink-3); }
+  .hub-comp .stale { color: var(--down); font-weight: 600; }
+  .hub-matches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .hub .pick, .hub .pick:hover { cursor: default; border-color: var(--line); }
+  .hub .fx.past .pick.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .hub-table { max-width: 720px; }
+  .hub-table th { white-space: normal; vertical-align: bottom; }
+  .hub-table .under { display: none; }
+  .hub-table td.part { color: var(--ink-2); }
+  .hub-table td.total { font-weight: 600; }
+  #ranking-table { max-width: 900px; }
+  #rank-wrap { max-width: 900px; }
+  .hub-table td.rank { color: var(--ink-3); width: 2.5em; }
+  .hub-table td.club { font-weight: 600; white-space: normal; }
+  .hub-table td.league { color: var(--ink-2); font-size: 13px; }
+  .hub-table td.chg.up { color: var(--up); }
+  .hub-table td.chg.down { color: var(--down); }
+  .hub tbody tr { cursor: default; }
+  .hub tbody tr:hover td { background: transparent; }
+  .hub-filter { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .hub footer h2 { font-family: var(--display); }
+  @media (max-width: 640px) {
+    .hub-table .league, .hub-table .country, #ranking-table .chg { display: none; }
+    .hub-table .under { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .hub-table th, .hub-table td { padding-left: 4px; padding-right: 4px; }
+    .hub-table th { font-size: 10px; letter-spacing: 0; }
+    .hub-table td.rank { width: 1.8em; }
+    .hub-matches { grid-template-columns: 1fr; }
+  }
+</style><style>
+  /* Cup page: on top of the simulator's and the hub's styles. */
+  .cup .top { align-items: flex-start; }
+  .cup .back { font-weight: 600; text-decoration: none; }
+  .cup-table { max-width: 900px; }
+  .cup-table td.club { font-weight: 600; white-space: normal; }
+  .cup-table td.cp { font-variant-numeric: tabular-nums; }
+  .cup-table td.cp.cp-hi { font-weight: 600; }
+  .cup-table td.cp.cp-zero { color: var(--ink-3); }
+  .cup-table .few { color: var(--ink-3); font-weight: 400; }
+  .cup-champion strong { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .cup-round { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .cup-tie { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+  .cup-tie .tie-when { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .cup-tie table { width: 100%; border-collapse: collapse; }
+  .cup-tie td { padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .cup-tie td.tie-club { font-weight: 600; text-align: left; white-space: normal; padding-right: 8px; }
+  .cup-tie td.tie-g { width: 2em; text-align: center; }
+  .cup-tie td.tie-ch { width: 3.5em; text-align: right; color: var(--ink-2); }
+  .cup-tie tr.tie-won td { color: var(--up); }
+  .cup-tie tr.tie-lost td.tie-club { color: var(--ink-3); font-weight: 500; }
+  .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
+  .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
+  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup-games td.l { white-space: normal; }
+  .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .cup-group h3 { margin-top: 0; }
+  .cup-group table { width: 100%; }
+  .cup-group td.club { font-weight: 600; white-space: normal; }
+  .cup-group tr.grp-in td.grp-pos { color: var(--up); font-weight: 600; }
+  .cup-group details { margin-top: 6px; }
+  .cup-group summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .cup-games { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .cup-games td { padding: 4px 2px; border-top: 1px solid var(--line); vertical-align: top; }
+  .cup-games td.g-date { color: var(--ink-3); white-space: nowrap; }
+  .cup-games td.g-score { text-align: center; white-space: nowrap; font-weight: 600; }
+  .cup-games td.g-ch { white-space: nowrap; color: var(--ink-2); text-align: right; }
+  .cup-games .g-before { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cup-games .g-before strong { color: var(--ink-2); }
+  #cup-hist-wrap { max-width: 900px; }
+  #cup-hist-stage .evo-chip { cursor: pointer; }
+  .cup-hist-more { margin-top: 8px; }
+  .cup-hist-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  #cup-hist-table td, #cup-hist-table th { font-variant-numeric: tabular-nums; }
+  #cup-hist-table td.l { font-weight: 600; white-space: normal; }
+  /* Interactive pages (src/hub/interactive.py) */
+  .cup-table td .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; padding: 8px 0; }
+  .cup .tour-games .fx { background: var(--surface); }
+  .hub .tour-games button.pick:enabled { cursor: pointer; }
+  .hub .tour-games button.pick:enabled:hover { border-color: var(--ink-3); }
+  .hub .tour-games button.pick[aria-pressed="true"] { border-color: var(--accent); cursor: pointer; }
+  .country-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .hub .country-cards .hub-featured { grid-column: auto; margin: 0; }
+  .cup-table .where { display: block; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+  .country-comp { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
+  .tie-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .tie-picks .fx { padding: 6px; gap: 4px; }
+  .tie-picks .pick { padding: 3px 6px; }
+  .tie-picks .pick.draw { min-width: 62px; }
+  .hub .tie-picks button.pick:enabled { cursor: pointer; }
+  .hub .tie-picks button.pick[aria-pressed="true"] { border-color: var(--accent); }
+  .cup-tie td.tie-ch .delta { display: block; min-height: 0; white-space: nowrap; }
+  .tour-round { border-top: 1px solid var(--line); padding: 8px 0; }
+  .tour-round summary { cursor: pointer; font-weight: 600; }
+  .tour-round summary small { color: var(--ink-3); font-weight: 400; }
+  .tour-bar { position: sticky; bottom: 0; z-index: 5; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14); border-color: var(--accent); }
+  .tour-bar[hidden] { display: none; }
+  .tour-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .tour-actions { display: inline-flex; gap: 6px; }
+  .tour-actions button:disabled { opacity: 0.45; cursor: default; }
+  .tour-lead { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .tour-lead .lbl { color: var(--ink-3); }
+  .tour-lead .tour-club { white-space: nowrap; }
+  .tour-lead .delta { margin-left: 4px; }
+  @media (max-width: 640px) {
+    .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
+    .tour-actions .btn-clear { padding: 4px 9px; }
+    .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
+    .cup-table th, .cup-table td { padding-left: 3px; padding-right: 3px; }
+    .cup-table th { font-size: 10px; letter-spacing: 0; }
+    .cup-group .wdl { display: none; }
+    .cup-games td.g-ch .fx-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app hub cup country" data-country="ESP"><header class="top"><div><a class="eyebrow back" href="/europa/">← Futebol europeu</a><h1>Espanha</h1><p class="meta">Nível da Espanha: 1701 (a média dos clubes da primeira divisão), o 2º entre 6 países. Atualizado em 26 dez 2026.</p></div></header><section class="panel hub-comp"><h2>Campeonatos</h2><div class="country-cards"><a class="hub-featured" href="/europa/laliga/"><strong>LaLiga 2026-27</strong><span>Chances de cada clube, tabelas e jogos</span></a></div><p class="note">Sem página própria: LaLiga 2. Os jogos estão nas listas abaixo.</p></section><section class="panel hub-comp"><h2>Ranking dos clubes</h2><div class="scroll"><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th class="l league">Liga</th><th>Rating</th><th class="chg" title="Variação nos últimos 30 dias">30 dias</th><th title="Lugar no ranking da Europa">Europa</th></tr></thead><tbody><tr><td class="rank">1</td><td class="l club"><a href="/europa/clubes/barcelona-8634.html">Barcelona</a></td><td class="l league">LaLiga</td><td>2176</td><td class="chg up">+41</td><td>2º</td></tr><tr><td class="rank">2</td><td class="l club"><a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a></td><td class="l league">LaLiga</td><td>2137</td><td class="chg up">+23</td><td>4º</td></tr><tr><td class="rank">3</td><td class="l club"><a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a></td><td class="l league">LaLiga</td><td>1921</td><td class="chg up">+1</td><td>11º</td></tr><tr><td class="rank">4</td><td class="l club"><a href="/europa/clubes/real-betis-8603.html">Real Betis</a></td><td class="l league">LaLiga</td><td>1833</td><td class="chg down">−6</td><td>24º</td></tr><tr><td class="rank">5</td><td class="l club"><a href="/europa/clubes/villarreal-10205.html">Villarreal</a></td><td class="l league">LaLiga</td><td>1807</td><td class="chg up">+57</td><td>28º</td></tr><tr><td class="rank">6</td><td class="l club"><a href="/europa/clubes/athletic-club-8315.html">Athletic Club</a></td><td class="l league">LaLiga</td><td>1739</td><td class="chg up">+60</td><td>38º</td></tr><tr><td class="rank">7</td><td class="l club"><a href="/europa/clubes/sevilla-8302.html">Sevilla</a></td><td class="l league">LaLiga</td><td>1664</td><td class="chg up">+55</td><td>49º</td></tr><tr><td class="rank">8</td><td class="l club"><a href="/europa/clubes/real-sociedad-8560.html">Real Sociedad</a></td><td class="l league">LaLiga</td><td>1660</td><td class="chg down">−14</td><td>50º</td></tr><tr><td class="rank">9</td><td class="l club"><a href="/europa/clubes/valencia-10267.html">Valencia</a></td><td class="l league">LaLiga</td><td>1645</td><td class="chg up">+16</td><td>56º</td></tr><tr><td class="rank">10</td><td class="l club"><a href="/europa/clubes/celta-vigo-9910.html">Celta Vigo</a></td><td class="l league">LaLiga</td><td>1641</td><td class="chg down">−9</td><td>58º</td></tr><tr><td class="rank">11</td><td class="l club"><a href="/europa/clubes/rayo-vallecano-8370.html">Rayo Vallecano</a></td><td class="l league">LaLiga</td><td>1639</td><td class="chg up">+16</td><td>60º</td></tr><tr><td class="rank">12</td><td class="l club"><a href="/europa/clubes/deportivo-alaves-9866.html">Deportivo Alavés</a></td><td class="l league">LaLiga</td><td>1637</td><td class="chg up">+43</td><td>62º</td></tr><tr><td class="rank">13</td><td class="l club"><a href="/europa/clubes/castellon-10279.html">Castellón</a></td><td class="l league">LaLiga 2</td><td>1634</td><td class="chg up">+57</td><td>64º</td></tr><tr><td class="rank">14</td><td class="l club"><a href="/europa/clubes/espanyol-8558.html">Espanyol</a></td><td class="l league">LaLiga</td><td>1620</td><td class="chg up">+31</td><td>69º</td></tr><tr><td class="rank">15</td><td class="l club"><a href="/europa/clubes/mallorca-8661.html">Mallorca</a></td><td class="l league">LaLiga 2</td><td>1602</td><td class="chg up">+13</td><td>73º</td></tr><tr><td class="rank">16</td><td class="l club"><a href="/europa/clubes/osasuna-8371.html">Osasuna</a></td><td class="l league">LaLiga</td><td>1593</td><td class="chg up">+12</td><td>76º</td></tr><tr><td class="rank">17</td><td class="l club"><a href="/europa/clubes/girona-7732.html">Girona</a></td><td class="l league">LaLiga 2</td><td>1581</td><td class="chg down">−9</td><td>79º</td></tr><tr><td class="rank">18</td><td class="l club"><a href="/europa/clubes/racing-santander-8696.html">Racing Santander</a></td><td class="l league">LaLiga</td><td>1579</td><td class="chg up">+9</td><td>80º</td></tr><tr><td class="rank">19</td><td class="l club"><a href="/europa/clubes/almeria-9865.html">Almería</a></td><td class="l league">LaLiga 2</td><td>1578</td><td class="chg down">−18</td><td>81º</td></tr><tr><td class="rank">20</td><td class="l club"><a href="/europa/clubes/getafe-8305.html">Getafe</a></td><td class="l league">LaLiga</td><td>1577</td><td class="chg down">−2</td><td>82º</td></tr></tbody></table></div><details class="cup-hist-more"><summary>Os outros 26 clubes</summary><div class="scroll"><table class="hub-table"><thead><tr><th>#</th><th class="l">Clube</th><th class="l league">Liga</th><th>Rating</th><th class="chg" title="Variação nos últimos 30 dias">30 dias</th><th title="Lugar no ranking da Europa">Europa</th></tr></thead><tbody><tr><td class="rank">21</td><td class="l club"><a href="/europa/clubes/levante-8581.html">Levante</a></td><td class="l league">LaLiga</td><td>1574</td><td class="chg down">−21</td><td>83º</td></tr><tr><td class="rank">22</td><td class="l club"><a href="/europa/clubes/deportivo-a-coruna-9783.html">Deportivo A Coruña</a></td><td class="l league">LaLiga</td><td>1558</td><td class="chg up">+20</td><td>89º</td></tr><tr><td class="rank">23</td><td class="l club"><a href="/europa/clubes/elche-10268.html">Elche</a></td><td class="l league">LaLiga</td><td>1555</td><td class="chg down">−13</td><td>90º</td></tr><tr><td class="rank">24</td><td class="l club"><a href="/europa/clubes/eibar-8372.html">Eibar</a></td><td class="l league">LaLiga 2</td><td>1545</td><td class="chg up">+24</td><td>94º</td></tr><tr><td class="rank">25</td><td class="l club"><a href="/europa/clubes/burgos-cf-7876.html">Burgos CF</a></td><td class="l league">LaLiga 2</td><td>1528</td><td class="chg up">+12</td><td>103º</td></tr><tr><td class="rank">26</td><td class="l club"><a href="/europa/clubes/las-palmas-8306.html">Las Palmas</a></td><td class="l league">LaLiga 2</td><td>1506</td><td class="chg down">−9</td><td>111º</td></tr><tr><td class="rank">27</td><td class="l club"><a href="/europa/clubes/real-oviedo-8670.html">Real Oviedo</a></td><td class="l league">LaLiga 2</td><td>1477</td><td class="chg up">+5</td><td>125º</td></tr><tr><td class="rank">28</td><td class="l club"><a href="/europa/clubes/malaga-9864.html">Málaga</a></td><td class="l league">LaLiga</td><td>1465</td><td class="chg down">−16</td><td>131º</td></tr><tr><td class="rank">29</td><td class="l club"><a href="/europa/clubes/cordoba-7869.html">Córdoba</a></td><td class="l league">LaLiga 2</td><td>1453</td><td class="chg up">+28</td><td>136º</td></tr><tr><td class="rank">30</td><td class="l club"><a href="/europa/clubes/granada-7878.html">Granada</a></td><td class="l league">LaLiga 2</td><td>1453</td><td class="chg down">−2</td><td>137º</td></tr><tr><td class="rank">31</td><td class="l club"><a href="/europa/clubes/sporting-gijon-9869.html">Sporting Gijón</a></td><td class="l league">LaLiga 2</td><td>1448</td><td class="chg up">+21</td><td>140º</td></tr><tr><td class="rank">32</td><td class="l club"><a href="/europa/clubes/albacete-8393.html">Albacete</a></td><td class="l league">LaLiga 2</td><td>1417</td><td class="chg up">+33</td><td>155º</td></tr><tr><td class="rank">33</td><td class="l club"><a href="/europa/clubes/sabadell-4033.html">Sabadell</a></td><td class="l league">LaLiga 2</td><td>1407</td><td class="chg up">+28</td><td>160º</td></tr><tr><td class="rank">34</td><td class="l club"><a href="/europa/clubes/fc-andorra-494050.html">FC Andorra</a></td><td class="l league">LaLiga 2</td><td>1405</td><td class="chg up">+52</td><td>162º</td></tr><tr><td class="rank">35</td><td class="l club"><a href="/europa/clubes/real-valladolid-10281.html">Real Valladolid</a></td><td class="l league">LaLiga 2</td><td>1392</td><td class="chg up">+49</td><td>167º</td></tr><tr><td class="rank">36</td><td class="l club"><a href="/europa/clubes/cd-mirandes-4032.html">CD Mirandés</a></td><td class="l league">LaLiga 2</td><td>1371</td><td class="chg up">+14</td><td>174º</td></tr><tr><td class="rank">37</td><td class="l club"><a href="/europa/clubes/tenerife-9867.html">Tenerife</a></td><td class="l league">LaLiga 2</td><td>1367</td><td class="chg up">+9</td><td>176º</td></tr><tr><td class="rank">38</td><td class="l club"><a href="/europa/clubes/celta-fortuna-161743.html">Celta Fortuna</a></td><td class="l league">LaLiga 2</td><td>1365</td><td class="chg down">−6</td><td>177º</td></tr><tr><td class="rank">39</td><td class="l club"><a href="/europa/clubes/eldense-8288.html">Eldense</a></td><td class="l league">LaLiga 2</td><td>1363</td><td class="chg up">+35</td><td>180º</td></tr><tr><td class="rank">40</td><td class="l club"><a href="/europa/clubes/leganes-7854.html">Leganés</a></td><td class="l league">LaLiga 2</td><td>1360</td><td class="chg down">−15</td><td>185º</td></tr><tr><td class="rank">41</td><td class="l club"><a href="/europa/clubes/sd-huesca-96925.html">SD Huesca</a></td><td class="l league">LaLiga 2</td><td>1317</td><td class="chg up">+14</td><td>201º</td></tr><tr><td class="rank">42</td><td class="l club"><a href="/europa/clubes/real-sociedad-b-161744.html">Real Sociedad B</a></td><td class="l league">LaLiga 2</td><td>1305</td><td class="chg up">+12</td><td>211º</td></tr><tr><td class="rank">43</td><td class="l club"><a href="/europa/clubes/ad-ceuta-fc-357259.html">AD Ceuta FC</a></td><td class="l league">LaLiga 2</td><td>1304</td><td class="chg down">−2</td><td>212º</td></tr><tr><td class="rank">44</td><td class="l club"><a href="/europa/clubes/cadiz-8385.html">Cádiz</a></td><td class="l league">LaLiga 2</td><td>1304</td><td class="chg down">−13</td><td>213º</td></tr><tr><td class="rank">45</td><td class="l club"><a href="/europa/clubes/real-zaragoza-8394.html">Real Zaragoza</a></td><td class="l league">LaLiga 2</td><td>1282</td><td class="chg up">+14</td><td>227º</td></tr><tr><td class="rank">46</td><td class="l club"><a href="/europa/clubes/cultural-leonesa-1753.html">Cultural Leonesa</a></td><td class="l league">LaLiga 2</td><td>1279</td><td class="chg up">+14</td><td>229º</td></tr></tbody></table></div></details><p class="note">Clubes com pelo menos 5 jogos e algum jogo no último ano. <a href="/europa/ranking/">Ranking da Europa</a>.</p></section><section class="panel hub-comp"><h2>Nas copas</h2><h3><a href="/europa/champions-league/">Champions League 2026-27</a></h3><p><a href="/europa/clubes/barcelona-8634.html">Barcelona</a>, <a href="/europa/clubes/real-madrid-8633.html">Real Madrid</a>, <a href="/europa/clubes/atletico-madrid-9906.html">Atlético Madrid</a>, <a href="/europa/clubes/real-betis-8603.html">Real Betis</a>, <a href="/europa/clubes/villarreal-10205.html">Villarreal</a>.</p><p class="note">Os clubes que já aparecem na lista de jogos de cada copa.</p></section><section class="panel hub-comp"><h2>Próximos jogos</h2><div class="hub-matches"><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">sáb 2 jan · 10h00 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Rayo Vallecano</span><span class="p">22%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">24%</span></div><div class="pick away"><span class="t">Atlético Madrid</span><span class="p">54%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:22"></i><i class="d" style="flex:24"></i><i class="a" style="flex:54"></i></div><div class="fx-foot"><span>Placar médio previsto 1,1 – 1,8</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">sáb 2 jan · 10h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Eibar</span><span class="p">62%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">23%</span></div><div class="pick away"><span class="t">Real Sociedad B</span><span class="p">15%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:62"></i><i class="d" style="flex:23"></i><i class="a" style="flex:15"></i></div><div class="fx-foot"><span>Placar médio previsto 1,9 – 0,8</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">sáb 2 jan · 12h15 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Levante</span><span class="p">40%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">27%</span></div><div class="pick away"><span class="t">Valencia</span><span class="p">33%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:40"></i><i class="d" style="flex:27"></i><i class="a" style="flex:33"></i></div><div class="fx-foot"><span>Placar médio previsto 1,4 – 1,2</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">sáb 2 jan · 12h15 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Girona</span><span class="p">51%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">30%</span></div><div class="pick away"><span class="t">Sabadell</span><span class="p">19%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:51"></i><i class="d" style="flex:30"></i><i class="a" style="flex:19"></i></div><div class="fx-foot"><span>Placar médio previsto 1,3 – 0,7</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">sáb 2 jan · 14h30 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Real Sociedad</span><span class="p">54%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">22%</span></div><div class="pick away"><span class="t">Osasuna</span><span class="p">24%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:54"></i><i class="d" style="flex:22"></i><i class="a" style="flex:24"></i></div><div class="fx-foot"><span>Placar médio previsto 2,0 – 1,2</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">sáb 2 jan · 14h30 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Real Valladolid</span><span class="p">39%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">27%</span></div><div class="pick away"><span class="t">Burgos CF</span><span class="p">34%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:39"></i><i class="d" style="flex:27"></i><i class="a" style="flex:34"></i></div><div class="fx-foot"><span>Placar médio previsto 1,3 – 1,2</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">sáb 2 jan · 17h00 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Espanyol</span><span class="p">13%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">18%</span></div><div class="pick away"><span class="t">Barcelona</span><span class="p">69%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:13"></i><i class="d" style="flex:18"></i><i class="a" style="flex:69"></i></div><div class="fx-foot"><span>Placar médio previsto 0,9 – 2,3</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">sáb 2 jan · 17h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Granada</span><span class="p">38%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">26%</span></div><div class="pick away"><span class="t">Almería</span><span class="p">36%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:38"></i><i class="d" style="flex:26"></i><i class="a" style="flex:36"></i></div><div class="fx-foot"><span>Placar médio previsto 1,4 – 1,3</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">dom 3 jan · 10h00 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Villarreal</span><span class="p">49%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">23%</span></div><div class="pick away"><span class="t">Sevilla</span><span class="p">28%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:49"></i><i class="d" style="flex:23"></i><i class="a" style="flex:28"></i></div><div class="fx-foot"><span>Placar médio previsto 1,9 – 1,4</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">dom 3 jan · 10h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Córdoba</span><span class="p">53%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">21%</span></div><div class="pick away"><span class="t">FC Andorra</span><span class="p">26%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:53"></i><i class="d" style="flex:21"></i><i class="a" style="flex:26"></i></div><div class="fx-foot"><span>Placar médio previsto 2,2 – 1,5</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">dom 3 jan · 12h15 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Real Madrid</span><span class="p">82%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">13%</span></div><div class="pick away"><span class="t">Getafe</span><span class="p">5%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:82"></i><i class="d" style="flex:13"></i><i class="a" style="flex:5"></i></div><div class="fx-foot"><span>Placar médio previsto 2,5 – 0,5</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">dom 3 jan · 12h15 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Cádiz</span><span class="p">38%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">26%</span></div><div class="pick away"><span class="t">Albacete</span><span class="p">36%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:38"></i><i class="d" style="flex:26"></i><i class="a" style="flex:36"></i></div><div class="fx-foot"><span>Placar médio previsto 1,4 – 1,4</span></div></article></div></div><details class="cup-hist-more"><summary>Mais 10 jogos</summary><div class="hub-matches"><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">dom 3 jan · 14h30 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Málaga</span><span class="p">33%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">26%</span></div><div class="pick away"><span class="t">Elche</span><span class="p">41%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:33"></i><i class="d" style="flex:26"></i><i class="a" style="flex:41"></i></div><div class="fx-foot"><span>Placar médio previsto 1,3 – 1,5</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">dom 3 jan · 14h30 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Racing Santander</span><span class="p">27%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">22%</span></div><div class="pick away"><span class="t">Athletic Club</span><span class="p">51%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:22"></i><i class="a" style="flex:51"></i></div><div class="fx-foot"><span>Placar médio previsto 1,4 – 2,0</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">dom 3 jan · 14h30 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Las Palmas</span><span class="p">48%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">27%</span></div><div class="pick away"><span class="t">Tenerife</span><span class="p">25%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:27"></i><i class="a" style="flex:25"></i></div><div class="fx-foot"><span>Placar médio previsto 1,5 – 1,0</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">dom 3 jan · 14h30 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Real Oviedo</span><span class="p">21%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">28%</span></div><div class="pick away"><span class="t">Castellón</span><span class="p">51%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:21"></i><i class="d" style="flex:28"></i><i class="a" style="flex:51"></i></div><div class="fx-foot"><span>Placar médio previsto 0,8 – 1,4</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">dom 3 jan · 17h00 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Celta Vigo</span><span class="p">46%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">29%</span></div><div class="pick away"><span class="t">Deportivo A Coruña</span><span class="p">25%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:46"></i><i class="d" style="flex:29"></i><i class="a" style="flex:25"></i></div><div class="fx-foot"><span>Placar médio previsto 1,3 – 0,9</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">dom 3 jan · 17h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Mallorca</span><span class="p">48%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">31%</span></div><div class="pick away"><span class="t">Sporting Gijón</span><span class="p">21%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:31"></i><i class="a" style="flex:21"></i></div><div class="fx-foot"><span>Placar médio previsto 1,2 – 0,7</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">seg 4 jan · 15h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Leganés</span><span class="p">43%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">25%</span></div><div class="pick away"><span class="t">Celta Fortuna</span><span class="p">32%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:43"></i><i class="d" style="flex:25"></i><i class="a" style="flex:32"></i></div><div class="fx-foot"><span>Placar médio previsto 1,6 – 1,3</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">seg 4 jan · 17h00 · Rodada 18</div><div class="picks"><div class="pick home"><span class="t">Real Betis</span><span class="p">50%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">24%</span></div><div class="pick away"><span class="t">Deportivo Alavés</span><span class="p">26%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:24"></i><i class="a" style="flex:26"></i></div><div class="fx-foot"><span>Placar médio previsto 1,8 – 1,2</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx"><div class="fx-date">seg 4 jan · 17h00 · Rodada 20</div><div class="picks"><div class="pick home"><span class="t">Eldense</span><span class="p">62%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">21%</span></div><div class="pick away"><span class="t">AD Ceuta FC</span><span class="p">17%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:62"></i><i class="d" style="flex:21"></i><i class="a" style="flex:17"></i></div><div class="fx-foot"><span>Placar médio previsto 2,1 – 1,0</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx"><div class="fx-date">sex 8 jan · 17h00 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Elche</span><span class="p">45%</span></div><div class="pick draw"><span class="t">Empate</span><span class="p">32%</span></div><div class="pick away"><span class="t">Getafe</span><span class="p">23%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:45"></i><i class="d" style="flex:32"></i><i class="a" style="flex:23"></i></div><div class="fx-foot"><span>Placar médio previsto 1,1 – 0,7</span></div></article></div></div></details></section><section class="panel hub-comp"><h2>Resultados recentes</h2><p class="note">Últimos 7 dias, com as chances antes de cada jogo.</p><div class="hub-matches"><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">seg 21 dez · 17h00 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Athletic Club</span><span class="p">42%</span></div><div class="pick draw"><span class="t">2 – 1</span><span class="p">Empate 26%</span></div><div class="pick away"><span class="t">Real Betis</span><span class="p">32%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:26"></i><i class="a" style="flex:32"></i></div><div class="fx-foot"><span>Placar médio previsto 1,5 – 1,3</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">seg 21 dez · 16h30 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Celta Fortuna</span><span class="p">42%</span></div><div class="pick draw"><span class="t">1 – 3</span><span class="p">Empate 25%</span></div><div class="pick away hit"><span class="t">Eldense</span><span class="p">33%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:42"></i><i class="d" style="flex:25"></i><i class="a" style="flex:33"></i></div><div class="fx-foot"><span>Placar médio previsto 1,5 – 1,4</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">dom 20 dez · 17h00 · Rodada 19</div><div class="picks"><div class="pick home hit"><span class="t">Castellón</span><span class="p">61%</span></div><div class="pick draw"><span class="t">1 – 0</span><span class="p">Empate 24%</span></div><div class="pick away"><span class="t">Granada</span><span class="p">15%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:61"></i><i class="d" style="flex:24"></i><i class="a" style="flex:15"></i></div><div class="fx-foot"><span>Placar médio previsto 1,7 – 0,7</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">dom 20 dez · 17h00 · Rodada 17</div><div class="picks"><div class="pick home"><span class="t">Deportivo A Coruña</span><span class="p">12%</span></div><div class="pick draw"><span class="t">0 – 3</span><span class="p">Empate 18%</span></div><div class="pick away hit"><span class="t">Real Madrid</span><span class="p">70%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:12"></i><i class="d" style="flex:18"></i><i class="a" style="flex:70"></i></div><div class="fx-foot"><span>Placar médio previsto 0,9 – 2,4</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">dom 20 dez · 14h30 · Rodada 19</div><div class="picks"><div class="pick home hit"><span class="t">Sporting Gijón</span><span class="p">48%</span></div><div class="pick draw"><span class="t">3 – 0</span><span class="p">Empate 28%</span></div><div class="pick away"><span class="t">Leganés</span><span class="p">24%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:48"></i><i class="d" style="flex:28"></i><i class="a" style="flex:24"></i></div><div class="fx-foot"><span>Placar médio previsto 1,4 – 0,9</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">dom 20 dez · 14h30 · Rodada 19</div><div class="picks"><div class="pick home hit"><span class="t">FC Andorra</span><span class="p">49%</span></div><div class="pick draw"><span class="t">1 – 0</span><span class="p">Empate 23%</span></div><div class="pick away"><span class="t">Cádiz</span><span class="p">28%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:49"></i><i class="d" style="flex:23"></i><i class="a" style="flex:28"></i></div><div class="fx-foot"><span>Placar médio previsto 1,9 – 1,3</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">dom 20 dez · 14h30 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Getafe</span><span class="p">31%</span></div><div class="pick draw"><span class="t">1 – 0</span><span class="p">Empate 31%</span></div><div class="pick away"><span class="t">Levante</span><span class="p">38%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:31"></i><i class="a" style="flex:38"></i></div><div class="fx-foot"><span>Placar médio previsto 1,0 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">dom 20 dez · 14h30 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Deportivo Alavés</span><span class="p">50%</span></div><div class="pick draw"><span class="t">2 – 0</span><span class="p">Empate 25%</span></div><div class="pick away"><span class="t">Elche</span><span class="p">25%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:50"></i><i class="d" style="flex:25"></i><i class="a" style="flex:25"></i></div><div class="fx-foot"><span>Placar médio previsto 1,6 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">dom 20 dez · 12h15 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Tenerife</span><span class="p">38%</span></div><div class="pick draw hit"><span class="t">0 – 0</span><span class="p">Empate 29%</span></div><div class="pick away"><span class="t">Real Oviedo</span><span class="p">33%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:38"></i><i class="d" style="flex:29"></i><i class="a" style="flex:33"></i></div><div class="fx-foot"><span>Placar médio previsto 1,2 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">dom 20 dez · 12h15 · Rodada 17</div><div class="picks"><div class="pick home"><span class="t">Celta Vigo</span><span class="p">27%</span></div><div class="pick draw"><span class="t">0 – 2</span><span class="p">Empate 27%</span></div><div class="pick away hit"><span class="t">Atlético Madrid</span><span class="p">46%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:27"></i><i class="a" style="flex:46"></i></div><div class="fx-foot"><span>Placar médio previsto 1,1 – 1,4</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">dom 20 dez · 10h00 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Albacete</span><span class="p">29%</span></div><div class="pick draw hit"><span class="t">1 – 1</span><span class="p">Empate 31%</span></div><div class="pick away"><span class="t">Mallorca</span><span class="p">40%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:29"></i><i class="d" style="flex:31"></i><i class="a" style="flex:40"></i></div><div class="fx-foot"><span>Placar médio previsto 0,9 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">dom 20 dez · 10h00 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Rayo Vallecano</span><span class="p">55%</span></div><div class="pick draw"><span class="t">3 – 2</span><span class="p">Empate 24%</span></div><div class="pick away"><span class="t">Málaga</span><span class="p">21%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:55"></i><i class="d" style="flex:24"></i><i class="a" style="flex:21"></i></div><div class="fx-foot"><span>Placar médio previsto 1,8 – 1,0</span></div></article></div></div><details class="cup-hist-more"><summary>Mais 9 jogos</summary><div class="hub-matches"><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">sáb 19 dez · 17h00 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Almería</span><span class="p">60%</span></div><div class="pick draw"><span class="t">1 – 3</span><span class="p">Empate 21%</span></div><div class="pick away hit"><span class="t">Real Valladolid</span><span class="p">19%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:60"></i><i class="d" style="flex:21"></i><i class="a" style="flex:19"></i></div><div class="fx-foot"><span>Placar médio previsto 2,1 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">sáb 19 dez · 17h00 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Barcelona</span><span class="p">90%</span></div><div class="pick draw"><span class="t">3 – 0</span><span class="p">Empate 6%</span></div><div class="pick away"><span class="t">Real Sociedad</span><span class="p">4%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:90"></i><i class="d" style="flex:6"></i><i class="a" style="flex:4"></i></div><div class="fx-foot"><span>Placar médio previsto 4,4 – 1,1</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">sáb 19 dez · 14h30 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">Real Sociedad B</span><span class="p">31%</span></div><div class="pick draw hit"><span class="t">2 – 2</span><span class="p">Empate 22%</span></div><div class="pick away"><span class="t">Córdoba</span><span class="p">47%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:22"></i><i class="a" style="flex:47"></i></div><div class="fx-foot"><span>Placar médio previsto 1,6 – 1,9</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">sáb 19 dez · 14h30 · Rodada 19</div><div class="picks"><div class="pick home hit"><span class="t">Burgos CF</span><span class="p">31%</span></div><div class="pick draw"><span class="t">3 – 1</span><span class="p">Empate 30%</span></div><div class="pick away"><span class="t">Girona</span><span class="p">39%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:31"></i><i class="d" style="flex:30"></i><i class="a" style="flex:39"></i></div><div class="fx-foot"><span>Placar médio previsto 1,0 – 1,2</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">sáb 19 dez · 14h30 · Rodada 17</div><div class="picks"><div class="pick home"><span class="t">Osasuna</span><span class="p">27%</span></div><div class="pick draw"><span class="t">1 – 3</span><span class="p">Empate 24%</span></div><div class="pick away hit"><span class="t">Villarreal</span><span class="p">49%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:27"></i><i class="d" style="flex:24"></i><i class="a" style="flex:49"></i></div><div class="fx-foot"><span>Placar médio previsto 1,3 – 1,8</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">sáb 19 dez · 12h15 · Rodada 19</div><div class="picks"><div class="pick home"><span class="t">AD Ceuta FC</span><span class="p">20%</span></div><div class="pick draw"><span class="t">0 – 2</span><span class="p">Empate 24%</span></div><div class="pick away hit"><span class="t">Eibar</span><span class="p">56%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:20"></i><i class="d" style="flex:24"></i><i class="a" style="flex:56"></i></div><div class="fx-foot"><span>Placar médio previsto 0,9 – 1,7</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">sáb 19 dez · 12h15 · Rodada 17</div><div class="picks"><div class="pick home"><span class="t">Valencia</span><span class="p">41%</span></div><div class="pick draw"><span class="t">0 – 2</span><span class="p">Empate 31%</span></div><div class="pick away hit"><span class="t">Espanyol</span><span class="p">28%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:41"></i><i class="d" style="flex:31"></i><i class="a" style="flex:28"></i></div><div class="fx-foot"><span>Placar médio previsto 1,1 – 0,9</span></div></article></div><div><div class="country-comp">LaLiga 2</div><article class="fx past"><div class="fx-date">sáb 19 dez · 10h00 · Rodada 19</div><div class="picks"><div class="pick home hit"><span class="t">Sabadell</span><span class="p">35%</span></div><div class="pick draw"><span class="t">2 – 1</span><span class="p">Empate 32%</span></div><div class="pick away"><span class="t">Las Palmas</span><span class="p">33%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:35"></i><i class="d" style="flex:32"></i><i class="a" style="flex:33"></i></div><div class="fx-foot"><span>Placar médio previsto 1,0 – 0,9</span></div></article></div><div><div class="country-comp">LaLiga</div><article class="fx past"><div class="fx-date">sáb 19 dez · 10h00 · Rodada 17</div><div class="picks"><div class="pick home hit"><span class="t">Sevilla</span><span class="p">60%</span></div><div class="pick draw"><span class="t">4 – 0</span><span class="p">Empate 19%</span></div><div class="pick away"><span class="t">Racing Santander</span><span class="p">21%</span></div></div><div class="fx-bar" aria-hidden="true"><i class="h" style="flex:60"></i><i class="d" style="flex:19"></i><i class="a" style="flex:21"></i></div><div class="fx-foot"><span>Placar médio previsto 2,4 – 1,4</span></div></article></div></div></details></section><footer><p>Outros países: <a href="/europa/paises/alemanha.html">Alemanha</a> · <a href="/europa/paises/franca.html">França</a> · <a href="/europa/paises/inglaterra.html">Inglaterra</a> · <a href="/europa/paises/italia.html">Itália</a> · <a href="/europa/paises/portugal.html">Portugal</a>.</p></footer></div>
+</body>
+</html>
