@@ -346,6 +346,7 @@
   .fx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
 
   /* Summary */
+  .page-warning { margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--rel); border-radius: 8px; background: var(--surface); font-size: 14px; }
   .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
   .summary .panel { padding: 16px 18px; }
@@ -374,7 +375,7 @@
   .tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; background: var(--surface-2); border-radius: 8px; padding: 3px; }
   .tabs button { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
   .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-  .scroll { overflow-x: auto; padding: 0 8px 8px; }
+  .scroll { position: relative; overflow-x: auto; padding: 0 8px 8px; }
 
   table { border-collapse: collapse; width: 100%; }
   th {
@@ -630,13 +631,34 @@
   footer { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
   .bt-link { color: var(--accent); font-weight: 600; text-decoration: none; }
   .bt-link:hover { text-decoration: underline; }
-  .meta.home { margin-bottom: 8px; }
+  .meta.home { margin-bottom: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
   footer h2 { font-size: 18px; margin-bottom: 6px; }
   footer p { margin: 0 0 8px; }
 
+  .other-league #odds .prob-cell { min-width: 68px; }
+  .other-league.more-chances #odds .prob-cell { min-width: 60px; }
+  .other-league.more-chances #odds th, .other-league.more-chances #odds td { padding-left: 5px; padding-right: 5px; }
+  .other-league.more-chances #odds th { letter-spacing: 0; }
+  .other-league.more-chances #odds th button { white-space: normal; }
+  @media (min-width: 900px) {
+    .other-league .race li { grid-template-columns: 170px 1fr 64px 72px; }
+    .other-league.has-promotion .race li { grid-template-columns: 120px 1fr 56px 44px; }
+  }
   @media (max-width: 480px) {
     .race li { grid-template-columns: 92px 1fr 56px 52px; gap: 8px; }
     .race .val { font-size: 19px; }
+    /* Other leagues have longer names and a column more */
+    .other-league #odds .teamcell, .other-league .race .team { white-space: normal; line-height: 1.2; }
+    .other-league #odds .prob-cell { min-width: 42px; }
+    .other-league #odds .prob-cell .bar { width: 38px; }
+    .other-league.more-chances #odds .prob-cell { min-width: 34px; }
+    .other-league.more-chances #odds .prob-cell .bar { width: 32px; }
+    .other-league.more-chances #odds th, .other-league.more-chances #odds td { padding-left: 2px; padding-right: 2px; }
+    .other-league.more-chances #odds th { font-size: 10px; }
+    .other-league.more-chances #odds .gx-select { width: 40px; }
+    .other-league #odds .gx-select { width: 46px; padding: 2px 0; }
+    .other-league #odds th { letter-spacing: 0; }
+    .other-league #odds th, .other-league #odds td { padding-left: 3px; padding-right: 3px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .bar i, .race .fill { transition: width 0.25s ease; }
@@ -832,7 +854,7 @@
     <div>
       <a class="eyebrow back" href="/">← Futebol sul-americano e europeu</a>
       <h1>Copa do Brasil 2026</h1>
-      <p class="meta">Campeão: Palmeiras. Atualizado em 27 dez 2026.</p>
+      <p class="meta">Campeão: Palmeiras. Atualizado em 28 dez 2026.</p>
       <p class="meta">Outras edições: <a href="/copa-do-brasil/">2027</a>.</p>
     </div>
   </header>
