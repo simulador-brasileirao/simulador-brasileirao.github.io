@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="Ranking dos clubes brasileiros pelos títulos, em que os antigos valem menos: escolha a taxa de desconto e o peso de cada competição.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Títulos com desconto">
+<meta property="og:description" content="Ranking dos clubes brasileiros pelos títulos, em que os antigos valem menos: escolha a taxa de desconto e o peso de cada competição.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/historia/titulos.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Títulos com desconto">
+<meta name="twitter:description" content="Ranking dos clubes brasileiros pelos títulos, em que os antigos valem menos: escolha a taxa de desconto e o peso de cada competição.">
+<title>Títulos com desconto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+
+  .app a { color: var(--accent); }
+  .app .back { font-weight: 600; text-decoration: none; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+/* On top of the site's colours and header (history_pages.py). */
+.app { --mute: var(--ink-2); --track: var(--surface-2); }
+.top > div { max-width: 80ch; }
+.lab { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; display: block; }
+.ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 40px; }
+.app .seg, .pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.app .seg { background: none; border: 0; padding: 0; width: auto; }
+.pre { margin-top: 6px; }
+.app .seg button, .pre button { font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.pre button { min-height: 34px; padding: 0 10px; font-size: 13px; }
+.app .seg button[aria-pressed=true], .pre button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rate, .fl { display: flex; align-items: center; gap: 14px; }
+.rate output, .fl output { font: 700 26px/1 var(--display); color: var(--accent); min-width: 3.4ch; white-space: nowrap; }
+.rate output { font-size: 46px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); height: 40px; }
+.fold summary { cursor: pointer; font-weight: 600; margin-top: 18px; min-height: 28px; }
+.fx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.fx label { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 13px; font-weight: 600; min-width: 0; }
+.fx span { display: flex; align-items: flex-start; gap: 6px; line-height: 1.25; overflow-wrap: anywhere; }
+.fx i { margin-top: 2px; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.fx input, #sn, #at { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-height: 40px; }
+.fx input { font: 600 16px var(--body); width: 100%; padding: 0 10px; }
+.hint { font-size: 12px; color: var(--ink-3); margin: 6px 0 0; }
+.chks { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.chk input { width: 18px; height: 18px; accent-color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.facts div { font-size: 13px; color: var(--ink-2); }
+.facts b { display: block; font: 700 26px/1.1 var(--display); color: var(--ink); white-space: nowrap; }
+.rh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 4px; }
+.rh h2 { white-space: nowrap; }
+#sn, #at { font: 700 22px/1 var(--display); padding: 0 8px; }
+#sn { width: 3.4em; text-align: center; padding: 0 4px; }
+.note { color: var(--ink-2); font-size: 13px; margin: 4px 0 14px; max-width: 90ch; }
+.leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: 13px; }
+.leg span { display: flex; align-items: center; gap: 6px; }
+.leg i { width: 12px; height: 12px; border-radius: 3px; }
+.rank { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 2.2em 10em minmax(0, 1fr) 5em; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.row:hover { background: var(--surface-2); }
+.row .pos { width: auto; font: 700 20px var(--display); color: var(--ink-3); text-align: right; }
+.nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk { height: 20px; display: flex; gap: 2px; position: relative; }
+.pen, .hatch { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 6px) !important; opacity: .65; }
+.pen { position: absolute; top: 0; bottom: 0; border-radius: 0 4px 4px 0; transition: left .45s ease, width .45s ease; }
+.sg { height: 100%; transition: width .45s ease; flex: none; }
+.sg1 { background: var(--s1); } .sg2 { background: var(--s2); } .sg3 { background: var(--s3); } .sg4 { background: var(--s4); }
+.sg5 { background: var(--s5); } .sg6 { background: var(--s6); } .sg7 { background: var(--s7); } .sg8 { background: var(--s8); }
+.trk > span:last-child { border-radius: 0 4px 4px 0; }
+.val { font: 700 22px var(--display); text-align: right; white-space: nowrap; }
+.cnt { display: block; font: 500 12px var(--body); color: var(--ink-3); }
+.tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; box-shadow: var(--shadow); max-width: 320px; display: none; z-index: 9; }
+.tip b { font-size: 15px; }
+.tip p { margin: 6px 0 0; }
+.tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.n small { display: block; color: var(--ink-3); font-size: 12px; }
+.yrs { color: var(--ink-2); font-size: 12px; }
+.more { margin-top: 14px; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.hfig { position: relative; height: clamp(300px, 42vw, 420px); margin-top: 6px; }
+.hfig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.chips button { font-weight: 600; font-size: 13px; min-height: 34px; padding: 0 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; gap: 6px; }
+.chips button i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.chips button[aria-pressed=true] { border-color: var(--ink); }
+.htab { max-height: 440px; overflow: auto; border: 1px solid var(--line); margin-top: 18px; }
+.htab th, .htab td { padding: 6px 8px; }
+.htab td.cl { white-space: nowrap; font-size: 13px; }
+.htab td.cl small { display: block; color: var(--ink-2); font-size: 12px; }
+.htab thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.htab .yc { position: sticky; left: 0; background: var(--surface); z-index: 2; font-weight: 600; }
+.htab thead .yc { z-index: 3; }
+.rk1 { background: color-mix(in srgb, var(--accent) 34%, transparent); font-weight: 700; }
+.rk2 { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.rk3 { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.method p { max-width: 80ch; margin: 0 0 12px; color: var(--ink-2); }
+.method h2 { margin-bottom: 8px; }
+.method b { color: var(--ink); }
+code { font-size: 13px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.scroll { overflow-x: auto; }
+.stack th { vertical-align: bottom; line-height: 1.25; }
+.stack th.n { min-width: 5em; }
+@media (min-width: 601px) { .stack td.yrs { min-width: 26em; } }
+@media (max-width: 760px) { .ctl { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .row { grid-template-columns: 1.6em 7em minmax(0, 1fr) 4.2em; gap: 8px; }
+  .nm { font-size: 13px; }
+  .val { font-size: 19px; }
+}
+@media (max-width: 600px) {
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; }
+  .stack td { display: flow-root; border: 0; padding: 3px 0 3px 9.5em; text-align: start; }
+  .stack td::before { content: attr(data-l); float: left; width: 9em; margin-left: -9.5em; white-space: normal; overflow-wrap: anywhere; color: var(--ink-3); }
+  .stack td:empty { display: none; }
+  .stack td.n small { display: inline; margin-left: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg, .pen { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div>
+ <a class="eyebrow back" href="/">← Futebol sul-americano e europeu</a>
+ <h1>Títulos com desconto</h1>
+ <p class="meta">Cada título vale <code>peso × 1 ÷ (1 + taxa)<sup>anos atrás</sup></code>, com 2026 como referência. O peso diz quanto vale um título de cada competição. Taxa zero e peso 1 em tudo dá a contagem simples. Veja também as <a href="/historia/campanhas.html">melhores campanhas</a>.</p>
+</div></header>
+
+<section class="panel" aria-label="Critérios do ranking">
+ <div class="ctl">
+  <div>
+   <span class="lab" id="eraL">Período (vale para todas as competições)</span>
+   <div class="seg" role="group" aria-labelledby="eraL" id="era">
+    <button data-v="0">Todos</button>
+    <button data-v="1971">De 1971 em diante</button>
+    <button data-v="2003">Pontos corridos (2003–)</button>
+   </div>
+   <details class="fold" open><summary>Pesos e descontos por divisão</summary>
+   <span class="lab" style="margin:18px 0 8px">Peso de cada competição</span>
+   <div class="fx">
+    <label for="x1"><span><i style="background:var(--s1)"></i>Brasileiro</span><input type="number" id="x1" min="0" max="10" step="0.25" value="0.75" inputmode="decimal"></label>
+    <label for="x2"><span><i style="background:var(--s2)"></i>Copa do Brasil</span><input type="number" id="x2" min="0" max="10" step="0.25" value="0.25" inputmode="decimal"></label>
+    <label for="x3"><span><i style="background:var(--s3)"></i>Libertadores</span><input type="number" id="x3" min="0" max="10" step="0.25" value="1" inputmode="decimal"></label>
+    <label for="x4"><span><i style="background:var(--s4)"></i>Intercontinental/<wbr>Mundial</span><input type="number" id="x4" min="0" max="10" step="0.25" value="2" inputmode="decimal"></label>
+    <label for="x5"><span><i style="background:var(--s5)"></i>Copa do Mundo de Clubes</span><input type="number" id="x5" min="0" max="10" step="0.25" value="3" inputmode="decimal"></label>
+    <label for="x6"><span><i style="background:var(--s6)"></i>Estaduais</span><input type="number" id="x6" min="0" max="10" step="0.05" value="0.05" inputmode="decimal"></label>
+    <label for="x7"><span><i style="background:var(--s7)"></i>Sul-Americana</span><input type="number" id="x7" min="0" max="10" step="0.25" value="0.25" inputmode="decimal"></label>
+    <label for="x12"><span><i style="background:var(--s8)"></i>Supercopa do Brasil</span><input type="number" id="x12" min="0" max="10" step="0.05" value="0.05" inputmode="decimal"></label>
+    <label for="x13"><span><i style="background:var(--s8)"></i>Copa dos Campeões</span><input type="number" id="x13" min="0" max="10" step="0.05" value="0.15" inputmode="decimal"></label>
+    <label for="x14"><span><i style="background:var(--s8)"></i>Recopa Sul-Americana</span><input type="number" id="x14" min="0" max="10" step="0.05" value="0.1" inputmode="decimal"></label>
+   </div>
+   <p class="hint">Peso 0 tira a competição da conta.</p>
+   <div class="pre" style="margin-top:10px"><button type="button" id="pFolha">Pesos do Ranking Folha</button><button type="button" id="pDef">Voltar ao padrão</button></div>
+   <p class="hint" style="margin-top:4px">Os pesos da Folha usam as proporções do Ranking Folha só para títulos, sem taxa, sem bônus e sem descontos por divisão (detalhes nos critérios).</p>
+   <span class="lab" style="margin:18px 0 8px">Desconto por ano fora da Série A (B e C desde 1988; D e sem divisão desde 2009)</span>
+   <div class="fx">
+    <label for="x8"><span><i class="hatch"></i>Ano na Série B</span><input type="number" id="x8" min="0" max="10" step="0.05" value="1" inputmode="decimal"></label>
+    <label for="x9"><span><i class="hatch"></i>Ano na Série C</span><input type="number" id="x9" min="0" max="10" step="0.05" value="2" inputmode="decimal"></label>
+    <label for="x10"><span><i class="hatch"></i>Ano na Série D</span><input type="number" id="x10" min="0" max="10" step="0.05" value="3" inputmode="decimal"></label>
+    <label for="x11"><span><i class="hatch"></i>Ano sem divisão</span><input type="number" id="x11" min="0" max="10" step="0.05" value="4" inputmode="decimal"></label>
+   </div>
+   </details>
+  </div>
+  <div>
+   <label class="lab" for="r">Taxa de desconto anual</label>
+   <div class="rate"><input type="range" id="r" min="0" max="25" step="0.5" value="10"><output id="rv" for="r">5%</output></div>
+   <div class="pre" id="pre"><button data-v="0">0%</button><button data-v="2">2%</button><button data-v="5">5%</button><button data-v="10">10%</button><button data-v="20">20%</button></div>
+   <label class="lab" for="fl" style="margin:18px 0 0">Valor mínimo de um título antigo (em relação a um de 2026)</label>
+   <div class="fl"><input type="range" id="fl" min="0" max="1" step="0.05" value="0.2"><output id="flv" for="fl">20%</output></div>
+   <p class="hint" style="margin-top:0">0% desliga o piso. Vale também para os descontos por divisão.</p>
+   <details class="fold" open><summary>Bônus e títulos em disputa</summary>
+   <label class="lab" for="bn" style="margin:18px 0 0">Bônus por título seguido na mesma competição</label>
+   <div class="fl"><input type="range" id="bn" min="0" max="0.5" step="0.05" value="0.1"><output id="bnv" for="bn">10%</output></div>
+   <p class="hint" style="margin-top:0">Com 10%, títulos em sequência valem 1; 1,1; 1,21… Nos estaduais, conta a sequência no mesmo estado.</p>
+   <label class="lab" for="yb" style="margin:18px 0 0">Bônus por mais de um título grande no mesmo ano</label>
+   <div class="fl"><input type="range" id="yb" min="0" max="0.5" step="0.05" value="0.1"><output id="ybv" for="yb">0%</output></div>
+   <p class="hint" style="margin-top:0">Entram Brasileiro, Copa do Brasil, Libertadores, Sul-Americana e Copa do Mundo de Clubes. No ano, o título de maior peso vale o normal; com 10%, o segundo vale 1,1 vez o peso e o terceiro 1,21.</p>
+   <label class="lab" for="lb" style="margin:18px 0 0">Bônus para o maior campeão da competição</label>
+   <div class="fl"><input type="range" id="lb" min="0" max="0.5" step="0.05" value="0.1"><output id="lbv" for="lb">10%</output></div>
+   <p class="hint" style="margin-top:0">Brasileiro, Copa do Brasil, Libertadores e Intercontinental/Mundial. Com 10%, o título que deixa o clube isolado na frente vale 1,1; o segundo título de vantagem, 1,21. Em empate na ponta, o último título de cada líder ganha 10% dividido pelo número de líderes. Não soma com os outros bônus: vale o maior.</p>
+   <span class="lab" style="margin:18px 0 0">Títulos em disputa (Brasileiro)</span>
+   <div class="chks">
+    <label class="chk"><input type="checkbox" id="s87" checked> 1987: Sport</label>
+    <label class="chk"><input type="checkbox" id="f87" checked> 1987: Flamengo</label>
+   </div>
+   <span class="lab" style="margin:10px 0 0">Títulos em disputa (mundiais)</span>
+   <div class="chks">
+    <label class="chk"><input type="checkbox" id="p51"> 1951: Palmeiras (Copa Rio)</label>
+    <label class="chk"><input type="checkbox" id="f52"> 1952: Fluminense (Copa Rio)</label>
+    <label class="chk"><input type="checkbox" id="c00" checked> 2000: Corinthians</label>
+   </div>
+   <span class="lab" style="margin:10px 0 0">Equivalência em disputa</span>
+   <div class="chks">
+    <label class="chk"><input type="checkbox" id="cmb" checked> Copa Conmebol (1992–99) como Sul-Americana</label>
+    <label class="chk"><input type="checkbox" id="mer" checked> Copa Mercosul (1998–2001) como Sul-Americana</label>
+   </div>
+   </details>
+  </div>
+ </div>
+ <div class="facts" id="facts"></div>
+</section>
+
+<section class="panel">
+ <div class="rh"><h2>Ranking em</h2><select id="at" aria-label="Ano do ranking"></select></div>
+ <p class="note" id="atn" hidden></p>
+ <label class="chk" style="margin:0 0 6px"><input type="checkbox" id="onlyn" checked> Só clubes que já ganharam título nacional ou internacional</label>
+ <p class="note">Clique numa barra para ver os anos e o peso de cada título.</p>
+ <div class="leg"><span><i style="background:var(--s1)"></i>Brasileiro</span><span><i style="background:var(--s2)"></i>Copa do Brasil</span><span><i style="background:var(--s3)"></i>Libertadores</span><span><i style="background:var(--s4)"></i>Intercontinental/Mundial</span><span><i style="background:var(--s5)"></i>Copa do Mundo de Clubes</span><span><i style="background:var(--s6)"></i>Estaduais</span><span><i style="background:var(--s7)"></i>Sul-Americana</span><span><i style="background:var(--s8)"></i>Supercopa, Copa dos Campeões e Recopa</span><span><i class="hatch"></i>Desconto por divisão</span></div>
+ <ol class="rank" id="rank"></ol>
+ <button class="more" id="more" type="button"></button>
+</section>
+
+<section class="panel">
+ <h2>Pontuação ano a ano</h2>
+ <p class="note">Valor de cada clube ao fim de cada ano, como se aquele ano fosse a referência: com os mesmos pesos, taxa, piso e filtros, contando só o que veio até ali. Escolha até 6 clubes para o gráfico. O trecho tracejado no fim é 2027, em andamento: os títulos e rebaixamentos perdem mais um ano de valor, ainda sem nenhum título nem rebaixamento de 2027. A tabela mostra o ranking de cada ano, do 1º ao último, com a pontuação embaixo do nome; clubes sem nenhum título ou ano descontado até aquele ano ficam de fora.</p>
+ <div class="chips" id="chips"></div>
+ <div class="hfig" id="hfig"><svg id="hsvg" role="img" aria-label="Pontuação ano a ano dos clubes escolhidos"></svg></div>
+ <div class="htab"><table><thead id="hth"></thead><tbody id="htb"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <div class="rh"><h2>Melhores sequências de</h2><input type="number" id="sn" min="1" max="100" step="1" value="1" inputmode="numeric" aria-label="Número de anos"><h2 id="snl">ano</h2></div>
+ <p class="note">Os períodos de anos seguidos que mais renderam para um clube: os títulos ganhos no período, com o bônus por títulos seguidos, menos os anos em divisão inferior. Tudo é descontado com o último ano do período como referência, com a mesma taxa e o mesmo piso do ranking; com taxa zero, nada é descontado. Cada período começa num ano com título, e um mesmo clube não aparece com períodos que se sobrepõem. Valem os mesmos pesos, períodos e filtros do ranking. Clique numa barra para ver os títulos.</p>
+ <ol class="rank" id="seas"></ol>
+ <button class="more" id="mores" type="button"></button>
+</section>
+
+<section class="panel">
+ <h2>Tabela <span id="tby"></span></h2>
+ <p class="note">Valor descontado já multiplicado pelo peso; embaixo, o número de títulos.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Clube</th><th class="n">Brasileiro</th><th class="n">Copa do Brasil</th><th class="n">Libertadores</th><th class="n">Intercont./Mundial</th><th class="n">Copa do Mundo de Clubes</th><th class="n">Estaduais</th><th class="n">Sul-Americana</th><th class="n">Supercopa</th><th class="n">Copa dos Campeões</th><th class="n">Recopa</th><th class="n">Divisões</th><th class="n">Total</th><th>Anos</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <button class="more" id="more2" type="button"></button>
+</section>
+
+<section class="panel method">
+ <h2>Critérios</h2>
+ <p><b>Brasileiro, período "Todos":</b> inclui o Torneio dos Campeões de 1937 (Atlético-MG), reconhecido pela CBF em 2023, e a unificação de 2010: Taça Brasil (1959–68) e Robertão (1967–70). Em 1967 e 1968 houve dois campeões (Palmeiras levou os dois de 1967; em 1968, Botafogo e Santos). A Copa João Havelange (2000) conta para o Vasco.</p>
+ <p><b>1987:</b> por padrão, Sport (campeão oficial da CBF, confirmado pelo STF) e Flamengo (Copa União) contam um título cada.</p>
+ <p><b>2026:</b> Flamengo campeão brasileiro (empate por 1 a 1 com o Palmeiras na 36ª rodada, em 21/11); Palmeiras campeão da Libertadores (1 a 0 no Estudiantes, em 28/11) e da Copa do Brasil (2 a 1 no Grêmio, em 6/12). A Sul-Americana de 2026 não teve finalista brasileiro.</p>
+ <p><b>Copa do Brasil:</b> desde 1989; a edição de 2020, decidida em 2021, conta como 2020. <b>Libertadores:</b> só os títulos de clubes brasileiros, desde 1962.</p>
+ <p><b>Intercontinental/Mundial:</b> a disputa anual entre o campeão sul-americano e o europeu, em seus dois formatos: a Copa Intercontinental (1960–2004: Santos 1962 e 1963, Flamengo 1981, Grêmio 1983, São Paulo 1992 e 1993; desde 2017 a FIFA trata esses vencedores como campeões mundiais) e o Mundial de Clubes anual da FIFA (2005–2023: São Paulo 2005, Internacional 2006, Corinthians 2012). Nenhum brasileiro ganhou a nova Copa Intercontinental da FIFA (2024–). <b>Copa do Mundo de Clubes:</b> os torneios em formato de Copa do Mundo, com vários clubes por continente: 2000, vencido pelo Corinthians, e 2025, com 32 clubes, sem campeão brasileiro.</p>
+ <p><b>Mundiais em disputa:</b> a Copa Rio de 1951 (Palmeiras) e a de 1952 (Fluminense) não são reconhecidas pela FIFA como Mundial; por padrão ficam fora; se ligadas, entram com o peso do Intercontinental/Mundial. O Mundial de 2000 do Corinthians é oficial da FIFA, mas costuma ser contestado porque o clube entrou como campeão brasileiro, sem ter vencido a Libertadores. Fora as Copas Rio, os títulos em disputa começam valendo.</p>
+ <p><b>Estaduais:</b> Paulista, Carioca, Mineiro, Gaúcho, Paranaense, Pernambucano, Baiano e Catarinense, desde a primeira edição de cada um, todos com o mesmo peso. Em anos de ligas divididas ou título dividido, conta cada campeão reconhecido (por exemplo, Paulista de 1913 a 1916 e de 1926 a 1929, Carioca de 1933 a 1936, Mineiro de 1932 e 1956, Baiano de 1938 e 1999, Paranaense de 1980 e 2002). O Paulista de 1933 e 1934 inclui Albion e Juventus, reconhecidos pela FPF em 2021; o Carioca de 1979 teve duas edições, ambas do Flamengo. O Mineiro de 1926 conta só para o Atlético, como na FMF. Nomes antigos foram unificados (Palestra Itália de SP e MG como Palmeiras e Cruzeiro, Comerciário como Criciúma); homônimos de outros estados levam a sigla (América-RJ, Botafogo-BA, o Paysandu carioca de 1912 como Paysandu-RJ). Fontes: Wikipédia e RSSSF; todos os estaduais de 2026 já terminaram e estão incluídos.</p>
+ <p><b>Sul-Americana</b> (desde 2002): Internacional 2008, São Paulo 2012, Chapecoense 2016, Athletico-PR 2018 e 2021. Nenhum brasileiro venceu em 2025 (Lanús sobre o Atlético-MG) nem em 2026 (final entre Boca Juniors e América do México). A <b>Copa Conmebol</b> (1992–99) é tratada por muitos como antecessora da Sul-Americana, mas a Conmebol não junta as duas; por padrão entra com o peso da Sul-Americana e pode ser desligada: Atlético-MG 1992 e 1997, Botafogo 1993, São Paulo 1994, Santos 1998. A <b>Copa Mercosul</b> (1998–2001) foi substituída pela Sul-Americana em 2002, junto com a Merconorte (que não tinha clubes brasileiros); a equivalência também é contestada e funciona igual: Palmeiras 1998, Flamengo 1999, Vasco 2000 (em 2001 o campeão foi o San Lorenzo).</p>
+ <p><b>Período:</b> o corte de 1971 ou 2003 vale para todas as competições.</p>
+ <p><b>Série B e Série C:</b> cada ano de um clube fora da primeira divisão, desde 1988, desconta o peso escolhido, com a mesma taxa e o mesmo piso dos títulos. Desde 2009, quando passou a existir a Série D, um ano na Série D também desconta, e um ano fora de todas as quatro divisões desconta ainda mais; antes de 2009, ano sem disputar o Brasileiro não conta (como o São Paulo em 1979). Fora das Séries A, B e C desde 2009: Paulista (Série D em 2009, sem divisão de 2010 a 2026), Santo André (Série D em 2013 e de 2021 a 2024, sem divisão de 2014 a 2020 e em 2025–26), Juventude (Série D de 2011 a 2013) e Chapecoense (Série D em 2009). Para 2027 só entram as Séries A, B e C já definidas. Levantamento feito para os clubes com título nacional ou continental (os 12 grandes mais Bahia, Sport, Athletico, Coritiba, Guarani, Criciúma, Juventude, Chapecoense, Santo André, Paulista, Paysandu e America-RJ); os demais clubes não têm esse desconto. Na Copa João Havelange de 2000, o Módulo Amarelo conta como Série B e os módulos Verde e Branco como Série C; em 1993 não houve Série B. Cada ano numa divisão inferior é tratado como um rebaixamento e conta no ano anterior, quando o clube caiu ou não conseguiu subir: um ano na Série B em 2027 desconta em 2026. As tabelas mostram o ano em que a divisão foi disputada. As divisões de 2027 já definidas — Botafogo, Internacional e Chapecoense (rebaixados em 2026), Sport e Criciúma na Série B, Guarani e Paysandu na Série C — já descontam em 2026. Fonte: páginas de cada temporada das Séries B e C na Wikipédia. No ranking, a parte hachurada no fim da barra é o desconto.</p>
+<p><b>Divisão inferior só desconta depois de divisão superior:</b> um ano na Série B só desconta se o clube já tinha jogado a primeira divisão; na Série C, se já tinha jogado a A ou a B; na D, se já tinha jogado A, B ou C; e um ano sem divisão, se já tinha jogado qualquer uma delas. Conta como primeira divisão qualquer participação no campeonato nacional desde 1959 (Taça Brasil, Robertão ou Brasileiro). Com isso, só o Paulista deixa de descontar alguns anos (Série C de 1997 a 2001 e Série B de 2002 a 2007): os outros clubes com desconto já tinham jogado a primeira divisão antes de 1988 — Juventude em 1977, Chapecoense em 1978 e Santo André em 1984, nas edições inchadas daquela época.</p>
+<p><b>Entrada no ranking:</b> de 1971 em diante, um clube só aparece no ranking (e na tabela ano a ano) a partir do ano da sua primeira participação na primeira divisão nacional. Antes de 1971 não há esse filtro. Clubes que nunca jogaram a primeira divisão, como Paulista, Ituano e Brusque, saem do ranking de 1971 em diante. Fonte: lista de participações no campeonato nacional do RSSSF Brasil.</p>
+ <p><b>Supercopa do Brasil e Copa dos Campeões:</b> as outras competições nacionais da CBF que o ge conta na lista de títulos nacionais. Supercopa: Grêmio 1990, Corinthians 1991 e 2026, Flamengo 2020, 2021 e 2025, Atlético-MG 2022, Palmeiras 2023, São Paulo 2024. Copa dos Campeões: America-RJ 1982 (Torneio dos Campeões), Palmeiras 2000, Flamengo 2001, Paysandu 2002. <b>Recopa Sul-Americana:</b> São Paulo 1993 e 1994, Grêmio 1996 e 2018, Cruzeiro 1998, Internacional 2007 e 2011, Santos 2012, Corinthians 2013, Atlético-MG 2014, Flamengo 2020, Palmeiras 2022, Fluminense 2024 (em 2025 e 2026 venceram Racing e Lanús). Com elas, Paysandu e America-RJ entram entre os clubes com título nacional, e seus anos fora da Série A também foram levantados.</p>
+ <p><b>Bônus por título seguido:</b> quando um clube ganha a mesma competição em edições seguidas, o segundo título vale (1 + bônus), o terceiro (1 + bônus)², e assim por diante; a sequência zera quando outro clube ganha. Nos estaduais a sequência é contada dentro de cada estado; Sul-Americana, Copa Conmebol e Copa Mercosul formam uma única sequência. Em anos com dois títulos do mesmo clube na mesma competição (Palmeiras no Brasileiro de 1967, Flamengo no Carioca de 1979), o segundo conta como seguido. Títulos desligados ou fora do período escolhido não entram na sequência. Nas competições internacionais, como só os campeões brasileiros estão na base, a sequência exige títulos em anos consecutivos (o Internacional de 2006 e 2010 na Libertadores, por exemplo, não é sequência).</p>
+<p><b>Bônus por mais de um título grande no ano:</b> entram Brasileiro, Copa do Brasil, Libertadores, Sul-Americana e Copa do Mundo de Clubes. O Intercontinental/Mundial fica de fora, porque só o disputa quem ganhou a Libertadores; Supercopa, Copa dos Campeões e Recopa também, porque dependem de títulos anteriores. Os títulos grandes do clube no ano são ordenados por peso: o de maior peso vale o normal, o segundo vale (1 + bônus), o terceiro (1 + bônus)². Um segundo título na mesma competição no mesmo ano (como o Palmeiras no Brasileiro de 1967) não conta aqui, só no bônus de sequência. Os dois bônus se multiplicam.</p>
+<p><b>Pesos do Ranking Folha:</b> o botão aplica as proporções do Ranking Folha nacional, convertidas para a escala da página (25 pontos da Folha = 0,75): Brasileiro 0,75 (a Folha dá 20 ao Robertão e 15 à Taça Brasil; aqui todos valem 0,75), Copa do Brasil 0,45, Libertadores 1,05, Intercontinental/Mundial 0,9 (30 pontos; a Folha dá 40 aos Mundiais da FIFA desde 2000, aqui só a Copa do Mundo de Clubes de 2000 fica com 1,2), Sul-Americana, Conmebol e Mercosul 0,45, Copa dos Campeões 0,21 e Recopa 0,15. A Supercopa do Brasil e as Copas Rio ficam fora, como na Folha. Os estaduais valem 0,3, o peso de Paulista e Carioca; a Folha dá menos aos outros estados (MG e RS 0,21; BA, PE, PR e SC 0,18), o que a página não distingue. Taxa, piso, bônus e descontos por divisão ficam zerados. A Folha também pontua vices, que não entram aqui.</p>
+<p><b>Bônus para o maior campeão:</b> vale para Brasileiro, Copa do Brasil, Libertadores e Intercontinental/Mundial (nas internacionais, a contagem é só entre clubes brasileiros). Se um clube tem mais títulos que todos os outros, o título que o deixou isolado na frente vale (1 + bônus) do normal, o seguinte (1 + bônus)², e assim por diante até a vantagem atual. Em empate na ponta, o último título de cada líder ganha o bônus dividido pelo número de líderes. A liderança é a do ano de referência: no ranking de um ano passado e no gráfico ano a ano, vale quem liderava naquele ano. Esse bônus não soma com o de sequência nem com o de mais de um título no ano: o título fica com o maior dos dois.</p>
+ <p><b>Meia-vida</b> é o número de anos em que um título passa a valer metade: <code>ln 2 ÷ ln(1 + taxa)</code>.</p>
+</section>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+<script>
+/* The page of titles with a discount (titles.html). The titles are typed in below: at the end of
+   each season add the new champions, move REF to it and add the next season's divisions to DIV.
+   No build step: this file goes into the page as it is (src/hub/history_pages.py). */
+/* Phones show the table as cards: each cell gets its column's heading. */
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const BR=[[1937,"Atlético-MG"],[1959,"Bahia"],[1960,"Palmeiras"],[1961,"Santos"],[1962,"Santos"],[1963,"Santos"],[1964,"Santos"],[1965,"Santos"],[1966,"Cruzeiro"],[1967,"Palmeiras"],[1967,"Palmeiras"],[1968,"Botafogo"],[1968,"Santos"],[1969,"Palmeiras"],[1970,"Fluminense"],
+[1971,"Atlético-MG"],[1972,"Palmeiras"],[1973,"Palmeiras"],[1974,"Vasco"],[1975,"Internacional"],[1976,"Internacional"],[1977,"São Paulo"],[1978,"Guarani"],[1979,"Internacional"],[1980,"Flamengo"],[1981,"Grêmio"],[1982,"Flamengo"],[1983,"Flamengo"],[1984,"Fluminense"],[1985,"Coritiba"],[1986,"São Paulo"],[1987,"Sport","s87"],[1987,"Flamengo","f87"],[1988,"Bahia"],[1989,"Vasco"],
+[1990,"Corinthians"],[1991,"São Paulo"],[1992,"Flamengo"],[1993,"Palmeiras"],[1994,"Palmeiras"],[1995,"Botafogo"],[1996,"Grêmio"],[1997,"Vasco"],[1998,"Corinthians"],[1999,"Corinthians"],[2000,"Vasco"],[2001,"Athletico-PR"],[2002,"Santos"],
+[2003,"Cruzeiro"],[2004,"Santos"],[2005,"Corinthians"],[2006,"São Paulo"],[2007,"São Paulo"],[2008,"São Paulo"],[2009,"Flamengo"],[2010,"Fluminense"],[2011,"Corinthians"],[2012,"Fluminense"],[2013,"Cruzeiro"],[2014,"Cruzeiro"],[2015,"Corinthians"],[2016,"Palmeiras"],[2017,"Corinthians"],[2018,"Palmeiras"],[2019,"Flamengo"],[2020,"Flamengo"],[2021,"Atlético-MG"],[2022,"Palmeiras"],[2023,"Palmeiras"],[2024,"Botafogo"],[2025,"Flamengo"],[2026,"Flamengo"]];
+const CB=[[1989,"Grêmio"],[1990,"Flamengo"],[1991,"Criciúma"],[1992,"Internacional"],[1993,"Cruzeiro"],[1994,"Grêmio"],[1995,"Corinthians"],[1996,"Cruzeiro"],[1997,"Grêmio"],[1998,"Palmeiras"],[1999,"Juventude"],[2000,"Cruzeiro"],[2001,"Grêmio"],[2002,"Corinthians"],[2003,"Cruzeiro"],[2004,"Santo André"],[2005,"Paulista"],[2006,"Flamengo"],[2007,"Fluminense"],[2008,"Sport"],[2009,"Corinthians"],[2010,"Santos"],[2011,"Vasco"],[2012,"Palmeiras"],[2013,"Flamengo"],[2014,"Atlético-MG"],[2015,"Palmeiras"],[2016,"Grêmio"],[2017,"Cruzeiro"],[2018,"Cruzeiro"],[2019,"Athletico-PR"],[2020,"Palmeiras"],[2021,"Atlético-MG"],[2022,"Flamengo"],[2023,"São Paulo"],[2024,"Flamengo"],[2025,"Corinthians"],[2026,"Palmeiras"]];
+const LIB=[[1962,"Santos"],[1963,"Santos"],[1976,"Cruzeiro"],[1981,"Flamengo"],[1983,"Grêmio"],[1992,"São Paulo"],[1993,"São Paulo"],[1995,"Grêmio"],[1997,"Cruzeiro"],[1998,"Vasco"],[1999,"Palmeiras"],[2005,"São Paulo"],[2006,"Internacional"],[2010,"Internacional"],[2011,"Santos"],[2012,"Corinthians"],[2013,"Atlético-MG"],[2017,"Grêmio"],[2019,"Flamengo"],[2020,"Palmeiras"],[2021,"Palmeiras"],[2022,"Flamengo"],[2023,"Fluminense"],[2024,"Botafogo"],[2025,"Flamengo"],[2026,"Palmeiras"]];
+const INT=[[1951,"Palmeiras","p51"],[1952,"Fluminense","f52"],[1962,"Santos"],[1963,"Santos"],[1981,"Flamengo"],[1983,"Grêmio"],[1992,"São Paulo"],[1993,"São Paulo"],[2005,"São Paulo"],[2006,"Internacional"],[2012,"Corinthians"]];
+const MUN=[[2000,"Corinthians","c00"]];
+const SUP=[[1990,"Grêmio"],[1991,"Corinthians"],[2020,"Flamengo"],[2021,"Flamengo"],[2022,"Atlético-MG"],[2023,"Palmeiras"],[2024,"São Paulo"],[2025,"Flamengo"],[2026,"Corinthians"]];
+const CDC=[[1982,"America-RJ"],[2000,"Palmeiras"],[2001,"Flamengo"],[2002,"Paysandu"]];
+const REC=[[1993,"São Paulo"],[1994,"São Paulo"],[1996,"Grêmio"],[1998,"Cruzeiro"],[2007,"Internacional"],[2011,"Internacional"],[2012,"Santos"],[2013,"Corinthians"],[2014,"Atlético-MG"],[2018,"Grêmio"],[2020,"Flamengo"],[2022,"Palmeiras"],[2024,"Fluminense"]];
+const SULA=[[1992,"Atlético-MG","cmb"],[1993,"Botafogo","cmb"],[1994,"São Paulo","cmb"],[1997,"Atlético-MG","cmb"],[1998,"Santos","cmb"],[1998,"Palmeiras","mer"],[1999,"Flamengo","mer"],[2000,"Vasco","mer"],[2008,"Internacional"],[2012,"São Paulo"],[2016,"Chapecoense"],[2018,"Athletico-PR"],[2021,"Athletico-PR"]];
+const DIV=[[1988,"Juventude","B"],[1988,"Santo André","C"],[1989,"America-RJ","B"],[1989,"Criciúma","B"],[1989,"Juventude","B"],[1989,"Paysandu","B"],[1989,"Santo André","B"],[1990,"America-RJ","C"],[1990,"Athletico-PR","B"],[1990,"Coritiba","B"],[1990,"Criciúma","B"],[1990,"Guarani","B"],[1990,"Juventude","B"],[1990,"Paysandu","C"],[1990,"Sport","B"],[1991,"America-RJ","B"],[1991,"Coritiba","B"],[1991,"Criciúma","B"],[1991,"Guarani","B"],[1991,"Juventude","B"],[1991,"Paysandu","B"],[1992,"Chapecoense","C"],[1992,"Coritiba","B"],[1992,"Criciúma","B"],[1992,"Grêmio","B"],[1994,"America-RJ","C"],[1994,"Athletico-PR","B"],[1994,"Coritiba","B"],[1994,"Juventude","B"],[1994,"Santo André","C"],[1995,"America-RJ","C"],[1995,"Athletico-PR","B"],[1995,"Chapecoense","C"],[1995,"Coritiba","B"],[1995,"Santo André","C"],[1996,"Chapecoense","C"],[1996,"Paysandu","B"],[1997,"America-RJ","C"],[1997,"Chapecoense","C"],[1997,"Paulista","C"],[1997,"Paysandu","B"],[1998,"America-RJ","C"],[1998,"Bahia","B"],[1998,"Chapecoense","C"],[1998,"Criciúma","B"],[1998,"Fluminense","B"],[1998,"Paysandu","B"],[1998,"Santo André","C"],[1999,"Bahia","B"],[1999,"Criciúma","B"],[1999,"Fluminense","C"],[1999,"Paysandu","B"],[2000,"America-RJ","B"],[2000,"Criciúma","B"],[2000,"Paulista","C"],[2000,"Paysandu","B"],[2000,"Santo André","C"],[2001,"America-RJ","C"],[2001,"Criciúma","B"],[2001,"Paulista","C"],[2001,"Paysandu","B"],[2001,"Santo André","C"],[2002,"America-RJ","C"],[2002,"Criciúma","B"],[2002,"Paulista","B"],[2002,"Santo André","C"],[2002,"Sport","B"],[2003,"America-RJ","C"],[2003,"Botafogo","B"],[2003,"Palmeiras","B"],[2003,"Paulista","B"],[2003,"Santo André","C"],[2003,"Sport","B"],[2004,"America-RJ","C"],[2004,"Bahia","B"],[2004,"Paulista","B"],[2004,"Santo André","B"],[2004,"Sport","B"],[2005,"Bahia","B"],[2005,"Criciúma","B"],[2005,"Grêmio","B"],[2005,"Guarani","B"],[2005,"Paulista","B"],[2005,"Santo André","B"],[2005,"Sport","B"],[2006,"America-RJ","C"],[2006,"Atlético-MG","B"],[2006,"Bahia","C"],[2006,"Coritiba","B"],[2006,"Criciúma","C"],[2006,"Guarani","B"],[2006,"Paulista","B"],[2006,"Paysandu","B"],[2006,"Santo André","B"],[2006,"Sport","B"],[2007,"America-RJ","C"],[2007,"Bahia","C"],[2007,"Chapecoense","C"],[2007,"Coritiba","B"],[2007,"Criciúma","B"],[2007,"Guarani","C"],[2007,"Paulista","B"],[2007,"Paysandu","C"],[2007,"Santo André","B"],[2008,"Bahia","B"],[2008,"Corinthians","B"],[2008,"Criciúma","B"],[2008,"Guarani","C"],[2008,"Juventude","B"],[2008,"Paulista","C"],[2008,"Paysandu","C"],[2008,"Santo André","B"],[2009,"America-RJ","N"],[2009,"Bahia","B"],[2009,"Chapecoense","D"],[2009,"Criciúma","C"],[2009,"Guarani","B"],[2009,"Juventude","B"],[2009,"Paulista","D"],[2009,"Paysandu","C"],[2009,"Vasco","B"],[2010,"America-RJ","D"],[2010,"Bahia","B"],[2010,"Chapecoense","C"],[2010,"Coritiba","B"],[2010,"Criciúma","C"],[2010,"Juventude","C"],[2010,"Paulista","N"],[2010,"Paysandu","C"],[2010,"Santo André","B"],[2010,"Sport","B"],[2011,"America-RJ","N"],[2011,"Chapecoense","C"],[2011,"Criciúma","B"],[2011,"Guarani","B"],[2011,"Juventude","D"],[2011,"Paulista","N"],[2011,"Paysandu","C"],[2011,"Santo André","C"],[2011,"Sport","B"],[2012,"America-RJ","N"],[2012,"Athletico-PR","B"],[2012,"Chapecoense","C"],[2012,"Criciúma","B"],[2012,"Guarani","B"],[2012,"Juventude","D"],[2012,"Paulista","N"],[2012,"Paysandu","C"],[2012,"Santo André","C"],[2013,"America-RJ","N"],[2013,"Chapecoense","B"],[2013,"Guarani","C"],[2013,"Juventude","D"],[2013,"Palmeiras","B"],[2013,"Paulista","N"],[2013,"Paysandu","B"],[2013,"Santo André","D"],[2013,"Sport","B"],[2014,"America-RJ","N"],[2014,"Guarani","C"],[2014,"Juventude","C"],[2014,"Paulista","N"],[2014,"Paysandu","C"],[2014,"Santo André","N"],[2014,"Vasco","B"],[2015,"America-RJ","N"],[2015,"Bahia","B"],[2015,"Botafogo","B"],[2015,"Criciúma","B"],[2015,"Guarani","C"],[2015,"Juventude","C"],[2015,"Paulista","N"],[2015,"Paysandu","B"],[2015,"Santo André","N"],[2016,"America-RJ","N"],[2016,"Bahia","B"],[2016,"Criciúma","B"],[2016,"Guarani","C"],[2016,"Juventude","C"],[2016,"Paulista","N"],[2016,"Paysandu","B"],[2016,"Santo André","N"],[2016,"Vasco","B"],[2017,"America-RJ","N"],[2017,"Criciúma","B"],[2017,"Guarani","B"],[2017,"Internacional","B"],[2017,"Juventude","B"],[2017,"Paulista","N"],[2017,"Paysandu","B"],[2017,"Santo André","N"],[2018,"America-RJ","N"],[2018,"Coritiba","B"],[2018,"Criciúma","B"],[2018,"Guarani","B"],[2018,"Juventude","B"],[2018,"Paulista","N"],[2018,"Paysandu","B"],[2018,"Santo André","N"],[2019,"America-RJ","N"],[2019,"Coritiba","B"],[2019,"Criciúma","B"],[2019,"Guarani","B"],[2019,"Juventude","C"],[2019,"Paulista","N"],[2019,"Paysandu","C"],[2019,"Santo André","N"],[2019,"Sport","B"],[2020,"America-RJ","N"],[2020,"Chapecoense","B"],[2020,"Criciúma","C"],[2020,"Cruzeiro","B"],[2020,"Guarani","B"],[2020,"Juventude","B"],[2020,"Paulista","N"],[2020,"Paysandu","C"],[2020,"Santo André","N"],[2021,"America-RJ","N"],[2021,"Botafogo","B"],[2021,"Coritiba","B"],[2021,"Criciúma","C"],[2021,"Cruzeiro","B"],[2021,"Guarani","B"],[2021,"Paulista","N"],[2021,"Paysandu","C"],[2021,"Santo André","D"],[2021,"Vasco","B"],[2022,"America-RJ","N"],[2022,"Bahia","B"],[2022,"Chapecoense","B"],[2022,"Criciúma","B"],[2022,"Cruzeiro","B"],[2022,"Grêmio","B"],[2022,"Guarani","B"],[2022,"Paulista","N"],[2022,"Paysandu","C"],[2022,"Santo André","D"],[2022,"Sport","B"],[2022,"Vasco","B"],[2023,"America-RJ","N"],[2023,"Chapecoense","B"],[2023,"Criciúma","B"],[2023,"Guarani","B"],[2023,"Juventude","B"],[2023,"Paulista","N"],[2023,"Paysandu","C"],[2023,"Santo André","D"],[2023,"Sport","B"],[2024,"America-RJ","N"],[2024,"Chapecoense","B"],[2024,"Coritiba","B"],[2024,"Guarani","B"],[2024,"Paulista","N"],[2024,"Paysandu","B"],[2024,"Santo André","D"],[2024,"Santos","B"],[2024,"Sport","B"],[2025,"America-RJ","N"],[2025,"Athletico-PR","B"],[2025,"Chapecoense","B"],[2025,"Coritiba","B"],[2025,"Criciúma","B"],[2025,"Guarani","C"],[2025,"Paulista","N"],[2025,"Paysandu","B"],[2025,"Santo André","N"],[2026,"America-RJ","D"],[2026,"Criciúma","B"],[2026,"Guarani","C"],[2026,"Juventude","B"],[2026,"Paulista","N"],[2026,"Paysandu","C"],[2026,"Santo André","N"],[2026,"Sport","B"],[2027,"Botafogo","B"],[2027,"Chapecoense","B"],[2027,"Criciúma","B"],[2027,"Guarani","C"],[2027,"Internacional","B"],[2027,"Paysandu","C"],[2027,"Sport","B"]];
+const DL=['B','C','D','N'],DN={B:'Série B',C:'Série C',D:'Série D',N:'Sem divisão'},DS={B:'B',C:'C',D:'D',N:'fora'};
+const NAT=new Set([BR,CB,LIB,INT,MUN,SULA,SUP,CDC,REC].flat().map(a=>a[1]));
+const EST=[[1902,"SPAC",0,"SP"],[1903,"SPAC",0,"SP"],[1904,"SPAC",0,"SP"],[1905,"Paulistano",0,"SP"],[1906,"Germânia",0,"SP"],[1907,"Internacional-SP",0,"SP"],[1908,"Paulistano",0,"SP"],[1909,"AA das Palmeiras",0,"SP"],[1910,"AA das Palmeiras",0,"SP"],[1911,"SPAC",0,"SP"],[1912,"Americano-SP",0,"SP"],[1913,"Americano-SP",0,"SP"],[1913,"Paulistano",0,"SP"],[1914,"Corinthians",0,"SP"],[1914,"São Bento",0,"SP"],[1915,"Germânia",0,"SP"],[1915,"AA das Palmeiras",0,"SP"],[1916,"Corinthians",0,"SP"],[1916,"Paulistano",0,"SP"],[1917,"Paulistano",0,"SP"],[1918,"Paulistano",0,"SP"],[1919,"Paulistano",0,"SP"],[1920,"Palmeiras",0,"SP"],[1921,"Paulistano",0,"SP"],[1922,"Corinthians",0,"SP"],[1923,"Corinthians",0,"SP"],[1924,"Corinthians",0,"SP"],[1925,"São Bento",0,"SP"],[1926,"Palmeiras",0,"SP"],[1926,"Paulistano",0,"SP"],[1927,"Palmeiras",0,"SP"],[1927,"Paulistano",0,"SP"],[1928,"Internacional-SP",0,"SP"],[1928,"Corinthians",0,"SP"],[1929,"Paulistano",0,"SP"],[1929,"Corinthians",0,"SP"],[1930,"Corinthians",0,"SP"],[1931,"São Paulo",0,"SP"],[1932,"Palmeiras",0,"SP"],[1933,"Palmeiras",0,"SP"],[1933,"Albion",0,"SP"],[1934,"Palmeiras",0,"SP"],[1934,"Juventus-SP",0,"SP"],[1935,"Santos",0,"SP"],[1935,"Portuguesa",0,"SP"],[1936,"Palmeiras",0,"SP"],[1936,"Portuguesa",0,"SP"],[1937,"Corinthians",0,"SP"],[1938,"Corinthians",0,"SP"],[1939,"Corinthians",0,"SP"],[1940,"Palmeiras",0,"SP"],[1941,"Corinthians",0,"SP"],[1942,"Palmeiras",0,"SP"],[1943,"São Paulo",0,"SP"],[1944,"Palmeiras",0,"SP"],[1945,"São Paulo",0,"SP"],[1946,"São Paulo",0,"SP"],[1947,"Palmeiras",0,"SP"],[1948,"São Paulo",0,"SP"],[1949,"São Paulo",0,"SP"],[1950,"Palmeiras",0,"SP"],[1951,"Corinthians",0,"SP"],[1952,"Corinthians",0,"SP"],[1953,"São Paulo",0,"SP"],[1954,"Corinthians",0,"SP"],[1955,"Santos",0,"SP"],[1956,"Santos",0,"SP"],[1957,"São Paulo",0,"SP"],[1958,"Santos",0,"SP"],[1959,"Palmeiras",0,"SP"],[1960,"Santos",0,"SP"],[1961,"Santos",0,"SP"],[1962,"Santos",0,"SP"],[1963,"Palmeiras",0,"SP"],[1964,"Santos",0,"SP"],[1965,"Santos",0,"SP"],[1966,"Palmeiras",0,"SP"],[1967,"Santos",0,"SP"],[1968,"Santos",0,"SP"],[1969,"Santos",0,"SP"],[1970,"São Paulo",0,"SP"],[1971,"São Paulo",0,"SP"],[1972,"Palmeiras",0,"SP"],[1973,"Santos",0,"SP"],[1973,"Portuguesa",0,"SP"],[1974,"Palmeiras",0,"SP"],[1975,"São Paulo",0,"SP"],[1976,"Palmeiras",0,"SP"],[1977,"Corinthians",0,"SP"],[1978,"Santos",0,"SP"],[1979,"Corinthians",0,"SP"],[1980,"São Paulo",0,"SP"],[1981,"São Paulo",0,"SP"],[1982,"Corinthians",0,"SP"],[1983,"Corinthians",0,"SP"],[1984,"Santos",0,"SP"],[1985,"São Paulo",0,"SP"],[1986,"Inter de Limeira",0,"SP"],[1987,"São Paulo",0,"SP"],[1988,"Corinthians",0,"SP"],[1989,"São Paulo",0,"SP"],[1990,"Bragantino",0,"SP"],[1991,"São Paulo",0,"SP"],[1992,"São Paulo",0,"SP"],[1993,"Palmeiras",0,"SP"],[1994,"Palmeiras",0,"SP"],[1995,"Corinthians",0,"SP"],[1996,"Palmeiras",0,"SP"],[1997,"Corinthians",0,"SP"],[1998,"São Paulo",0,"SP"],[1999,"Corinthians",0,"SP"],[2000,"São Paulo",0,"SP"],[2001,"Corinthians",0,"SP"],[2002,"Ituano",0,"SP"],[2003,"Corinthians",0,"SP"],[2004,"São Caetano",0,"SP"],[2005,"São Paulo",0,"SP"],[2006,"Santos",0,"SP"],[2007,"Santos",0,"SP"],[2008,"Palmeiras",0,"SP"],[2009,"Corinthians",0,"SP"],[2010,"Santos",0,"SP"],[2011,"Santos",0,"SP"],[2012,"Santos",0,"SP"],[2013,"Corinthians",0,"SP"],[2014,"Ituano",0,"SP"],[2015,"Santos",0,"SP"],[2016,"Santos",0,"SP"],[2017,"Corinthians",0,"SP"],[2018,"Corinthians",0,"SP"],[2019,"Corinthians",0,"SP"],[2020,"Palmeiras",0,"SP"],[2021,"São Paulo",0,"SP"],[2022,"Palmeiras",0,"SP"],[2023,"Palmeiras",0,"SP"],[2024,"Palmeiras",0,"SP"],[2025,"Corinthians",0,"SP"],[2026,"Palmeiras",0,"SP"],[1906,"Fluminense",0,"RJ"],[1907,"Botafogo",0,"RJ"],[1907,"Fluminense",0,"RJ"],[1908,"Fluminense",0,"RJ"],[1909,"Fluminense",0,"RJ"],[1910,"Botafogo",0,"RJ"],[1911,"Fluminense",0,"RJ"],[1912,"Botafogo",0,"RJ"],[1912,"Paysandu-RJ",0,"RJ"],[1913,"America-RJ",0,"RJ"],[1914,"Flamengo",0,"RJ"],[1915,"Flamengo",0,"RJ"],[1916,"America-RJ",0,"RJ"],[1917,"Fluminense",0,"RJ"],[1918,"Fluminense",0,"RJ"],[1919,"Fluminense",0,"RJ"],[1920,"Flamengo",0,"RJ"],[1921,"Flamengo",0,"RJ"],[1922,"America-RJ",0,"RJ"],[1923,"Vasco",0,"RJ"],[1924,"Fluminense",0,"RJ"],[1924,"Vasco",0,"RJ"],[1925,"Flamengo",0,"RJ"],[1926,"São Cristóvão",0,"RJ"],[1927,"Flamengo",0,"RJ"],[1928,"America-RJ",0,"RJ"],[1929,"Vasco",0,"RJ"],[1930,"Botafogo",0,"RJ"],[1931,"America-RJ",0,"RJ"],[1932,"Botafogo",0,"RJ"],[1933,"Botafogo",0,"RJ"],[1933,"Bangu",0,"RJ"],[1934,"Botafogo",0,"RJ"],[1934,"Vasco",0,"RJ"],[1935,"Botafogo",0,"RJ"],[1935,"America-RJ",0,"RJ"],[1936,"Vasco",0,"RJ"],[1936,"Fluminense",0,"RJ"],[1937,"Fluminense",0,"RJ"],[1938,"Fluminense",0,"RJ"],[1939,"Flamengo",0,"RJ"],[1940,"Fluminense",0,"RJ"],[1941,"Fluminense",0,"RJ"],[1942,"Flamengo",0,"RJ"],[1943,"Flamengo",0,"RJ"],[1944,"Flamengo",0,"RJ"],[1945,"Vasco",0,"RJ"],[1946,"Fluminense",0,"RJ"],[1947,"Vasco",0,"RJ"],[1948,"Botafogo",0,"RJ"],[1949,"Vasco",0,"RJ"],[1950,"Vasco",0,"RJ"],[1951,"Fluminense",0,"RJ"],[1952,"Vasco",0,"RJ"],[1953,"Flamengo",0,"RJ"],[1954,"Flamengo",0,"RJ"],[1955,"Flamengo",0,"RJ"],[1956,"Vasco",0,"RJ"],[1957,"Botafogo",0,"RJ"],[1958,"Vasco",0,"RJ"],[1959,"Fluminense",0,"RJ"],[1960,"America-RJ",0,"RJ"],[1961,"Botafogo",0,"RJ"],[1962,"Botafogo",0,"RJ"],[1963,"Flamengo",0,"RJ"],[1964,"Fluminense",0,"RJ"],[1965,"Flamengo",0,"RJ"],[1966,"Bangu",0,"RJ"],[1967,"Botafogo",0,"RJ"],[1968,"Botafogo",0,"RJ"],[1969,"Fluminense",0,"RJ"],[1970,"Vasco",0,"RJ"],[1971,"Fluminense",0,"RJ"],[1972,"Flamengo",0,"RJ"],[1973,"Fluminense",0,"RJ"],[1974,"Flamengo",0,"RJ"],[1975,"Fluminense",0,"RJ"],[1976,"Fluminense",0,"RJ"],[1977,"Vasco",0,"RJ"],[1978,"Flamengo",0,"RJ"],[1979,"Flamengo",0,"RJ"],[1979,"Flamengo",0,"RJ"],[1980,"Fluminense",0,"RJ"],[1981,"Flamengo",0,"RJ"],[1982,"Vasco",0,"RJ"],[1983,"Fluminense",0,"RJ"],[1984,"Fluminense",0,"RJ"],[1985,"Fluminense",0,"RJ"],[1986,"Flamengo",0,"RJ"],[1987,"Vasco",0,"RJ"],[1988,"Vasco",0,"RJ"],[1989,"Botafogo",0,"RJ"],[1990,"Botafogo",0,"RJ"],[1991,"Flamengo",0,"RJ"],[1992,"Vasco",0,"RJ"],[1993,"Vasco",0,"RJ"],[1994,"Vasco",0,"RJ"],[1995,"Fluminense",0,"RJ"],[1996,"Flamengo",0,"RJ"],[1997,"Botafogo",0,"RJ"],[1998,"Vasco",0,"RJ"],[1999,"Flamengo",0,"RJ"],[2000,"Flamengo",0,"RJ"],[2001,"Flamengo",0,"RJ"],[2002,"Fluminense",0,"RJ"],[2003,"Vasco",0,"RJ"],[2004,"Flamengo",0,"RJ"],[2005,"Fluminense",0,"RJ"],[2006,"Botafogo",0,"RJ"],[2007,"Flamengo",0,"RJ"],[2008,"Flamengo",0,"RJ"],[2009,"Flamengo",0,"RJ"],[2010,"Botafogo",0,"RJ"],[2011,"Flamengo",0,"RJ"],[2012,"Fluminense",0,"RJ"],[2013,"Botafogo",0,"RJ"],[2014,"Flamengo",0,"RJ"],[2015,"Vasco",0,"RJ"],[2016,"Vasco",0,"RJ"],[2017,"Flamengo",0,"RJ"],[2018,"Botafogo",0,"RJ"],[2019,"Flamengo",0,"RJ"],[2020,"Flamengo",0,"RJ"],[2021,"Flamengo",0,"RJ"],[2022,"Fluminense",0,"RJ"],[2023,"Fluminense",0,"RJ"],[2024,"Flamengo",0,"RJ"],[2025,"Flamengo",0,"RJ"],[2026,"Flamengo",0,"RJ"],[1915,"Atlético-MG",0,"MG"],[1916,"América-MG",0,"MG"],[1917,"América-MG",0,"MG"],[1918,"América-MG",0,"MG"],[1919,"América-MG",0,"MG"],[1920,"América-MG",0,"MG"],[1921,"América-MG",0,"MG"],[1922,"América-MG",0,"MG"],[1923,"América-MG",0,"MG"],[1924,"América-MG",0,"MG"],[1925,"América-MG",0,"MG"],[1926,"Atlético-MG",0,"MG"],[1927,"Atlético-MG",0,"MG"],[1928,"Cruzeiro",0,"MG"],[1929,"Cruzeiro",0,"MG"],[1930,"Cruzeiro",0,"MG"],[1931,"Atlético-MG",0,"MG"],[1932,"Atlético-MG",0,"MG"],[1932,"Villa Nova",0,"MG"],[1933,"Villa Nova",0,"MG"],[1934,"Villa Nova",0,"MG"],[1935,"Villa Nova",0,"MG"],[1936,"Atlético-MG",0,"MG"],[1937,"Siderúrgica",0,"MG"],[1938,"Atlético-MG",0,"MG"],[1939,"Atlético-MG",0,"MG"],[1940,"Cruzeiro",0,"MG"],[1941,"Atlético-MG",0,"MG"],[1942,"Atlético-MG",0,"MG"],[1943,"Cruzeiro",0,"MG"],[1944,"Cruzeiro",0,"MG"],[1945,"Cruzeiro",0,"MG"],[1946,"Atlético-MG",0,"MG"],[1947,"Atlético-MG",0,"MG"],[1948,"América-MG",0,"MG"],[1949,"Atlético-MG",0,"MG"],[1950,"Atlético-MG",0,"MG"],[1951,"Villa Nova",0,"MG"],[1952,"Atlético-MG",0,"MG"],[1953,"Atlético-MG",0,"MG"],[1954,"Atlético-MG",0,"MG"],[1955,"Atlético-MG",0,"MG"],[1956,"Atlético-MG",0,"MG"],[1956,"Cruzeiro",0,"MG"],[1957,"América-MG",0,"MG"],[1958,"Atlético-MG",0,"MG"],[1959,"Cruzeiro",0,"MG"],[1960,"Cruzeiro",0,"MG"],[1961,"Cruzeiro",0,"MG"],[1962,"Atlético-MG",0,"MG"],[1963,"Atlético-MG",0,"MG"],[1964,"Siderúrgica",0,"MG"],[1965,"Cruzeiro",0,"MG"],[1966,"Cruzeiro",0,"MG"],[1967,"Cruzeiro",0,"MG"],[1968,"Cruzeiro",0,"MG"],[1969,"Cruzeiro",0,"MG"],[1970,"Atlético-MG",0,"MG"],[1971,"América-MG",0,"MG"],[1972,"Cruzeiro",0,"MG"],[1973,"Cruzeiro",0,"MG"],[1974,"Cruzeiro",0,"MG"],[1975,"Cruzeiro",0,"MG"],[1976,"Atlético-MG",0,"MG"],[1977,"Cruzeiro",0,"MG"],[1978,"Atlético-MG",0,"MG"],[1979,"Atlético-MG",0,"MG"],[1980,"Atlético-MG",0,"MG"],[1981,"Atlético-MG",0,"MG"],[1982,"Atlético-MG",0,"MG"],[1983,"Atlético-MG",0,"MG"],[1984,"Cruzeiro",0,"MG"],[1985,"Atlético-MG",0,"MG"],[1986,"Atlético-MG",0,"MG"],[1987,"Cruzeiro",0,"MG"],[1988,"Atlético-MG",0,"MG"],[1989,"Atlético-MG",0,"MG"],[1990,"Cruzeiro",0,"MG"],[1991,"Atlético-MG",0,"MG"],[1992,"Cruzeiro",0,"MG"],[1993,"América-MG",0,"MG"],[1994,"Cruzeiro",0,"MG"],[1995,"Atlético-MG",0,"MG"],[1996,"Cruzeiro",0,"MG"],[1997,"Cruzeiro",0,"MG"],[1998,"Cruzeiro",0,"MG"],[1999,"Atlético-MG",0,"MG"],[2000,"Atlético-MG",0,"MG"],[2001,"América-MG",0,"MG"],[2002,"Caldense",0,"MG"],[2003,"Cruzeiro",0,"MG"],[2004,"Cruzeiro",0,"MG"],[2005,"Ipatinga",0,"MG"],[2006,"Cruzeiro",0,"MG"],[2007,"Atlético-MG",0,"MG"],[2008,"Cruzeiro",0,"MG"],[2009,"Cruzeiro",0,"MG"],[2010,"Atlético-MG",0,"MG"],[2011,"Cruzeiro",0,"MG"],[2012,"Atlético-MG",0,"MG"],[2013,"Atlético-MG",0,"MG"],[2014,"Cruzeiro",0,"MG"],[2015,"Atlético-MG",0,"MG"],[2016,"América-MG",0,"MG"],[2017,"Atlético-MG",0,"MG"],[2018,"Cruzeiro",0,"MG"],[2019,"Cruzeiro",0,"MG"],[2020,"Atlético-MG",0,"MG"],[2021,"Atlético-MG",0,"MG"],[2022,"Atlético-MG",0,"MG"],[2023,"Atlético-MG",0,"MG"],[2024,"Atlético-MG",0,"MG"],[2025,"Atlético-MG",0,"MG"],[2026,"Cruzeiro",0,"MG"],[1919,"Brasil de Pelotas",0,"RS"],[1920,"Guarany de Bagé",0,"RS"],[1921,"Grêmio",0,"RS"],[1922,"Grêmio",0,"RS"],[1925,"Bagé",0,"RS"],[1926,"Grêmio",0,"RS"],[1927,"Internacional",0,"RS"],[1928,"Americano-RS",0,"RS"],[1929,"Cruzeiro-RS",0,"RS"],[1930,"Pelotas",0,"RS"],[1931,"Grêmio",0,"RS"],[1932,"Grêmio",0,"RS"],[1933,"São Paulo-RS",0,"RS"],[1934,"Internacional",0,"RS"],[1935,"9º Regimento",0,"RS"],[1936,"Rio Grande",0,"RS"],[1937,"Grêmio Santanense",0,"RS"],[1938,"Guarany de Bagé",0,"RS"],[1939,"Rio-Grandense",0,"RS"],[1940,"Internacional",0,"RS"],[1941,"Internacional",0,"RS"],[1942,"Internacional",0,"RS"],[1943,"Internacional",0,"RS"],[1944,"Internacional",0,"RS"],[1945,"Internacional",0,"RS"],[1946,"Grêmio",0,"RS"],[1947,"Internacional",0,"RS"],[1948,"Internacional",0,"RS"],[1949,"Grêmio",0,"RS"],[1950,"Internacional",0,"RS"],[1951,"Internacional",0,"RS"],[1952,"Internacional",0,"RS"],[1953,"Internacional",0,"RS"],[1954,"Renner",0,"RS"],[1955,"Internacional",0,"RS"],[1956,"Grêmio",0,"RS"],[1957,"Grêmio",0,"RS"],[1958,"Grêmio",0,"RS"],[1959,"Grêmio",0,"RS"],[1960,"Grêmio",0,"RS"],[1961,"Internacional",0,"RS"],[1962,"Grêmio",0,"RS"],[1963,"Grêmio",0,"RS"],[1964,"Grêmio",0,"RS"],[1965,"Grêmio",0,"RS"],[1966,"Grêmio",0,"RS"],[1967,"Grêmio",0,"RS"],[1968,"Grêmio",0,"RS"],[1969,"Internacional",0,"RS"],[1970,"Internacional",0,"RS"],[1971,"Internacional",0,"RS"],[1972,"Internacional",0,"RS"],[1973,"Internacional",0,"RS"],[1974,"Internacional",0,"RS"],[1975,"Internacional",0,"RS"],[1976,"Internacional",0,"RS"],[1977,"Grêmio",0,"RS"],[1978,"Internacional",0,"RS"],[1979,"Grêmio",0,"RS"],[1980,"Grêmio",0,"RS"],[1981,"Internacional",0,"RS"],[1982,"Internacional",0,"RS"],[1983,"Internacional",0,"RS"],[1984,"Internacional",0,"RS"],[1985,"Grêmio",0,"RS"],[1986,"Grêmio",0,"RS"],[1987,"Grêmio",0,"RS"],[1988,"Grêmio",0,"RS"],[1989,"Grêmio",0,"RS"],[1990,"Grêmio",0,"RS"],[1991,"Internacional",0,"RS"],[1992,"Internacional",0,"RS"],[1993,"Grêmio",0,"RS"],[1994,"Internacional",0,"RS"],[1995,"Grêmio",0,"RS"],[1996,"Grêmio",0,"RS"],[1997,"Internacional",0,"RS"],[1998,"Juventude",0,"RS"],[1999,"Grêmio",0,"RS"],[2000,"Caxias",0,"RS"],[2001,"Grêmio",0,"RS"],[2002,"Internacional",0,"RS"],[2003,"Internacional",0,"RS"],[2004,"Internacional",0,"RS"],[2005,"Internacional",0,"RS"],[2006,"Grêmio",0,"RS"],[2007,"Grêmio",0,"RS"],[2008,"Internacional",0,"RS"],[2009,"Internacional",0,"RS"],[2010,"Grêmio",0,"RS"],[2011,"Internacional",0,"RS"],[2012,"Internacional",0,"RS"],[2013,"Internacional",0,"RS"],[2014,"Internacional",0,"RS"],[2015,"Internacional",0,"RS"],[2016,"Internacional",0,"RS"],[2017,"Novo Hamburgo",0,"RS"],[2018,"Grêmio",0,"RS"],[2019,"Grêmio",0,"RS"],[2020,"Grêmio",0,"RS"],[2021,"Grêmio",0,"RS"],[2022,"Grêmio",0,"RS"],[2023,"Grêmio",0,"RS"],[2024,"Grêmio",0,"RS"],[2025,"Internacional",0,"RS"],[2026,"Grêmio",0,"RS"],[1915,"Internacional-PR",0,"PR"],[1916,"Coritiba",0,"PR"],[1917,"América-PR",0,"PR"],[1918,"Britânia",0,"PR"],[1919,"Britânia",0,"PR"],[1920,"Britânia",0,"PR"],[1921,"Britânia",0,"PR"],[1922,"Britânia",0,"PR"],[1923,"Britânia",0,"PR"],[1924,"Palestra Itália-PR",0,"PR"],[1925,"Athletico-PR",0,"PR"],[1926,"Palestra Itália-PR",0,"PR"],[1927,"Coritiba",0,"PR"],[1928,"Britânia",0,"PR"],[1929,"Athletico-PR",0,"PR"],[1930,"Athletico-PR",0,"PR"],[1931,"Coritiba",0,"PR"],[1932,"Palestra Itália-PR",0,"PR"],[1933,"Coritiba",0,"PR"],[1934,"Athletico-PR",0,"PR"],[1935,"Coritiba",0,"PR"],[1936,"Athletico-PR",0,"PR"],[1937,"Ferroviário-PR",0,"PR"],[1938,"Ferroviário-PR",0,"PR"],[1939,"Coritiba",0,"PR"],[1940,"Athletico-PR",0,"PR"],[1941,"Coritiba",0,"PR"],[1942,"Coritiba",0,"PR"],[1943,"Athletico-PR",0,"PR"],[1944,"Ferroviário-PR",0,"PR"],[1945,"Athletico-PR",0,"PR"],[1946,"Coritiba",0,"PR"],[1947,"Coritiba",0,"PR"],[1948,"Ferroviário-PR",0,"PR"],[1949,"Athletico-PR",0,"PR"],[1950,"Ferroviário-PR",0,"PR"],[1951,"Coritiba",0,"PR"],[1952,"Coritiba",0,"PR"],[1953,"Ferroviário-PR",0,"PR"],[1954,"Coritiba",0,"PR"],[1955,"Monte Alegre",0,"PR"],[1956,"Coritiba",0,"PR"],[1957,"Coritiba",0,"PR"],[1958,"Athletico-PR",0,"PR"],[1959,"Coritiba",0,"PR"],[1960,"Coritiba",0,"PR"],[1961,"Comercial-PR",0,"PR"],[1962,"Londrina",0,"PR"],[1963,"Grêmio Maringá",0,"PR"],[1964,"Grêmio Maringá",0,"PR"],[1965,"Ferroviário-PR",0,"PR"],[1966,"Ferroviário-PR",0,"PR"],[1967,"Água Verde",0,"PR"],[1968,"Coritiba",0,"PR"],[1969,"Coritiba",0,"PR"],[1970,"Athletico-PR",0,"PR"],[1971,"Coritiba",0,"PR"],[1972,"Coritiba",0,"PR"],[1973,"Coritiba",0,"PR"],[1974,"Coritiba",0,"PR"],[1975,"Coritiba",0,"PR"],[1976,"Coritiba",0,"PR"],[1977,"Grêmio Maringá",0,"PR"],[1978,"Coritiba",0,"PR"],[1979,"Coritiba",0,"PR"],[1980,"Cascavel",0,"PR"],[1980,"Colorado",0,"PR"],[1981,"Londrina",0,"PR"],[1982,"Athletico-PR",0,"PR"],[1983,"Athletico-PR",0,"PR"],[1984,"Pinheiros-PR",0,"PR"],[1985,"Athletico-PR",0,"PR"],[1986,"Coritiba",0,"PR"],[1987,"Pinheiros-PR",0,"PR"],[1988,"Athletico-PR",0,"PR"],[1989,"Coritiba",0,"PR"],[1990,"Athletico-PR",0,"PR"],[1991,"Paraná",0,"PR"],[1992,"Londrina",0,"PR"],[1993,"Paraná",0,"PR"],[1994,"Paraná",0,"PR"],[1995,"Paraná",0,"PR"],[1996,"Paraná",0,"PR"],[1997,"Paraná",0,"PR"],[1998,"Athletico-PR",0,"PR"],[1999,"Coritiba",0,"PR"],[2000,"Athletico-PR",0,"PR"],[2001,"Athletico-PR",0,"PR"],[2002,"Iraty",0,"PR"],[2002,"Athletico-PR",0,"PR"],[2003,"Coritiba",0,"PR"],[2004,"Coritiba",0,"PR"],[2005,"Athletico-PR",0,"PR"],[2006,"Paraná",0,"PR"],[2007,"Paranavaí",0,"PR"],[2008,"Coritiba",0,"PR"],[2009,"Athletico-PR",0,"PR"],[2010,"Coritiba",0,"PR"],[2011,"Coritiba",0,"PR"],[2012,"Coritiba",0,"PR"],[2013,"Coritiba",0,"PR"],[2014,"Londrina",0,"PR"],[2015,"Operário-PR",0,"PR"],[2016,"Athletico-PR",0,"PR"],[2017,"Coritiba",0,"PR"],[2018,"Athletico-PR",0,"PR"],[2019,"Athletico-PR",0,"PR"],[2020,"Athletico-PR",0,"PR"],[2021,"Londrina",0,"PR"],[2022,"Coritiba",0,"PR"],[2023,"Athletico-PR",0,"PR"],[2024,"Athletico-PR",0,"PR"],[2025,"Operário-PR",0,"PR"],[2026,"Operário-PR",0,"PR"],[1915,"Flamengo de Recife",0,"PE"],[1916,"Sport",0,"PE"],[1917,"Sport",0,"PE"],[1918,"América-PE",0,"PE"],[1919,"América-PE",0,"PE"],[1920,"Sport",0,"PE"],[1921,"América-PE",0,"PE"],[1922,"América-PE",0,"PE"],[1923,"Sport",0,"PE"],[1924,"Sport",0,"PE"],[1925,"Sport",0,"PE"],[1926,"Torre",0,"PE"],[1927,"América-PE",0,"PE"],[1928,"Sport",0,"PE"],[1929,"Torre",0,"PE"],[1930,"Torre",0,"PE"],[1931,"Santa Cruz",0,"PE"],[1932,"Santa Cruz",0,"PE"],[1933,"Santa Cruz",0,"PE"],[1934,"Náutico",0,"PE"],[1935,"Santa Cruz",0,"PE"],[1936,"Tramways",0,"PE"],[1937,"Tramways",0,"PE"],[1938,"Sport",0,"PE"],[1939,"Náutico",0,"PE"],[1940,"Santa Cruz",0,"PE"],[1941,"Sport",0,"PE"],[1942,"Sport",0,"PE"],[1943,"Sport",0,"PE"],[1944,"América-PE",0,"PE"],[1945,"Náutico",0,"PE"],[1946,"Santa Cruz",0,"PE"],[1947,"Santa Cruz",0,"PE"],[1948,"Sport",0,"PE"],[1949,"Sport",0,"PE"],[1950,"Náutico",0,"PE"],[1951,"Náutico",0,"PE"],[1952,"Náutico",0,"PE"],[1953,"Sport",0,"PE"],[1954,"Náutico",0,"PE"],[1955,"Sport",0,"PE"],[1956,"Sport",0,"PE"],[1957,"Santa Cruz",0,"PE"],[1958,"Sport",0,"PE"],[1959,"Santa Cruz",0,"PE"],[1960,"Náutico",0,"PE"],[1961,"Sport",0,"PE"],[1962,"Sport",0,"PE"],[1963,"Náutico",0,"PE"],[1964,"Náutico",0,"PE"],[1965,"Náutico",0,"PE"],[1966,"Náutico",0,"PE"],[1967,"Náutico",0,"PE"],[1968,"Náutico",0,"PE"],[1969,"Santa Cruz",0,"PE"],[1970,"Santa Cruz",0,"PE"],[1971,"Santa Cruz",0,"PE"],[1972,"Santa Cruz",0,"PE"],[1973,"Santa Cruz",0,"PE"],[1974,"Náutico",0,"PE"],[1975,"Sport",0,"PE"],[1976,"Santa Cruz",0,"PE"],[1977,"Sport",0,"PE"],[1978,"Santa Cruz",0,"PE"],[1979,"Santa Cruz",0,"PE"],[1980,"Sport",0,"PE"],[1981,"Sport",0,"PE"],[1982,"Sport",0,"PE"],[1983,"Santa Cruz",0,"PE"],[1984,"Náutico",0,"PE"],[1985,"Náutico",0,"PE"],[1986,"Santa Cruz",0,"PE"],[1987,"Santa Cruz",0,"PE"],[1988,"Sport",0,"PE"],[1989,"Náutico",0,"PE"],[1990,"Santa Cruz",0,"PE"],[1991,"Sport",0,"PE"],[1992,"Sport",0,"PE"],[1993,"Santa Cruz",0,"PE"],[1994,"Sport",0,"PE"],[1995,"Santa Cruz",0,"PE"],[1996,"Sport",0,"PE"],[1997,"Sport",0,"PE"],[1998,"Sport",0,"PE"],[1999,"Sport",0,"PE"],[2000,"Sport",0,"PE"],[2001,"Náutico",0,"PE"],[2002,"Náutico",0,"PE"],[2003,"Sport",0,"PE"],[2004,"Náutico",0,"PE"],[2005,"Santa Cruz",0,"PE"],[2006,"Sport",0,"PE"],[2007,"Sport",0,"PE"],[2008,"Sport",0,"PE"],[2009,"Sport",0,"PE"],[2010,"Sport",0,"PE"],[2011,"Santa Cruz",0,"PE"],[2012,"Santa Cruz",0,"PE"],[2013,"Santa Cruz",0,"PE"],[2014,"Sport",0,"PE"],[2015,"Santa Cruz",0,"PE"],[2016,"Santa Cruz",0,"PE"],[2017,"Sport",0,"PE"],[2018,"Náutico",0,"PE"],[2019,"Sport",0,"PE"],[2020,"Salgueiro",0,"PE"],[2021,"Náutico",0,"PE"],[2022,"Náutico",0,"PE"],[2023,"Sport",0,"PE"],[2024,"Sport",0,"PE"],[2025,"Sport",0,"PE"],[2026,"Sport",0,"PE"],[1905,"Internacional de Cricket",0,"BA"],[1906,"São Salvador",0,"BA"],[1907,"São Salvador",0,"BA"],[1908,"Vitória",0,"BA"],[1909,"Vitória",0,"BA"],[1910,"Santos Dumont",0,"BA"],[1911,"SC Bahia (1911)",0,"BA"],[1912,"Atlético-BA",0,"BA"],[1913,"Fluminense-BA",0,"BA"],[1914,"Internacional-BA",0,"BA"],[1915,"Fluminense-BA",0,"BA"],[1916,"República",0,"BA"],[1917,"Ypiranga-BA",0,"BA"],[1918,"Ypiranga-BA",0,"BA"],[1919,"Botafogo-BA",0,"BA"],[1920,"Ypiranga-BA",0,"BA"],[1921,"Ypiranga-BA",0,"BA"],[1922,"Botafogo-BA",0,"BA"],[1923,"Botafogo-BA",0,"BA"],[1924,"AAB",0,"BA"],[1925,"Ypiranga-BA",0,"BA"],[1926,"Botafogo-BA",0,"BA"],[1927,"Bahiano de Tênis",0,"BA"],[1928,"Ypiranga-BA",0,"BA"],[1929,"Ypiranga-BA",0,"BA"],[1930,"Botafogo-BA",0,"BA"],[1931,"Bahia",0,"BA"],[1932,"Ypiranga-BA",0,"BA"],[1933,"Bahia",0,"BA"],[1934,"Bahia",0,"BA"],[1935,"Botafogo-BA",0,"BA"],[1936,"Bahia",0,"BA"],[1937,"Galícia",0,"BA"],[1938,"Bahia",0,"BA"],[1938,"Botafogo-BA",0,"BA"],[1939,"Ypiranga-BA",0,"BA"],[1940,"Bahia",0,"BA"],[1941,"Galícia",0,"BA"],[1942,"Galícia",0,"BA"],[1943,"Galícia",0,"BA"],[1944,"Bahia",0,"BA"],[1945,"Bahia",0,"BA"],[1946,"Guarany-BA",0,"BA"],[1947,"Bahia",0,"BA"],[1948,"Bahia",0,"BA"],[1949,"Bahia",0,"BA"],[1950,"Bahia",0,"BA"],[1951,"Ypiranga-BA",0,"BA"],[1952,"Bahia",0,"BA"],[1953,"Vitória",0,"BA"],[1954,"Bahia",0,"BA"],[1955,"Vitória",0,"BA"],[1956,"Bahia",0,"BA"],[1957,"Vitória",0,"BA"],[1958,"Bahia",0,"BA"],[1959,"Bahia",0,"BA"],[1960,"Bahia",0,"BA"],[1961,"Bahia",0,"BA"],[1962,"Bahia",0,"BA"],[1963,"Fluminense de Feira",0,"BA"],[1964,"Vitória",0,"BA"],[1965,"Vitória",0,"BA"],[1966,"Leônico",0,"BA"],[1967,"Bahia",0,"BA"],[1968,"Galícia",0,"BA"],[1969,"Fluminense de Feira",0,"BA"],[1970,"Bahia",0,"BA"],[1971,"Bahia",0,"BA"],[1972,"Vitória",0,"BA"],[1973,"Bahia",0,"BA"],[1974,"Bahia",0,"BA"],[1975,"Bahia",0,"BA"],[1976,"Bahia",0,"BA"],[1977,"Bahia",0,"BA"],[1978,"Bahia",0,"BA"],[1979,"Bahia",0,"BA"],[1980,"Vitória",0,"BA"],[1981,"Bahia",0,"BA"],[1982,"Bahia",0,"BA"],[1983,"Bahia",0,"BA"],[1984,"Bahia",0,"BA"],[1985,"Vitória",0,"BA"],[1986,"Bahia",0,"BA"],[1987,"Bahia",0,"BA"],[1988,"Bahia",0,"BA"],[1989,"Vitória",0,"BA"],[1990,"Vitória",0,"BA"],[1991,"Bahia",0,"BA"],[1992,"Vitória",0,"BA"],[1993,"Bahia",0,"BA"],[1994,"Bahia",0,"BA"],[1995,"Vitória",0,"BA"],[1996,"Vitória",0,"BA"],[1997,"Vitória",0,"BA"],[1998,"Bahia",0,"BA"],[1999,"Bahia",0,"BA"],[1999,"Vitória",0,"BA"],[2000,"Vitória",0,"BA"],[2001,"Bahia",0,"BA"],[2002,"Vitória",0,"BA"],[2003,"Vitória",0,"BA"],[2004,"Vitória",0,"BA"],[2005,"Vitória",0,"BA"],[2006,"Colo Colo",0,"BA"],[2007,"Vitória",0,"BA"],[2008,"Vitória",0,"BA"],[2009,"Vitória",0,"BA"],[2010,"Vitória",0,"BA"],[2011,"Bahia de Feira",0,"BA"],[2012,"Bahia",0,"BA"],[2013,"Vitória",0,"BA"],[2014,"Bahia",0,"BA"],[2015,"Bahia",0,"BA"],[2016,"Vitória",0,"BA"],[2017,"Vitória",0,"BA"],[2018,"Bahia",0,"BA"],[2019,"Bahia",0,"BA"],[2020,"Bahia",0,"BA"],[2021,"Atlético de Alagoinhas",0,"BA"],[2022,"Atlético de Alagoinhas",0,"BA"],[2023,"Bahia",0,"BA"],[2024,"Vitória",0,"BA"],[2025,"Bahia",0,"BA"],[2026,"Bahia",0,"BA"],[1924,"Avaí",0,"SC"],[1925,"Externato",0,"SC"],[1926,"Avaí",0,"SC"],[1927,"Avaí",0,"SC"],[1928,"Avaí",0,"SC"],[1929,"Caxias-SC",0,"SC"],[1930,"Avaí",0,"SC"],[1931,"Lauro Müller",0,"SC"],[1932,"Figueirense",0,"SC"],[1934,"Atlético Catarinense",0,"SC"],[1935,"Figueirense",0,"SC"],[1936,"Figueirense",0,"SC"],[1937,"Figueirense",0,"SC"],[1938,"CIP",0,"SC"],[1939,"Figueirense",0,"SC"],[1940,"Ypiranga-SC",0,"SC"],[1941,"Figueirense",0,"SC"],[1942,"Avaí",0,"SC"],[1943,"Avaí",0,"SC"],[1944,"Avaí",0,"SC"],[1945,"Avaí",0,"SC"],[1947,"América-SC",0,"SC"],[1948,"América-SC",0,"SC"],[1949,"Olímpico",0,"SC"],[1950,"Carlos Renaux",0,"SC"],[1951,"América-SC",0,"SC"],[1952,"América-SC",0,"SC"],[1953,"Carlos Renaux",0,"SC"],[1954,"Caxias-SC",0,"SC"],[1955,"Caxias-SC",0,"SC"],[1956,"Operário-SC",0,"SC"],[1957,"Hercílio Luz",0,"SC"],[1958,"Hercílio Luz",0,"SC"],[1959,"Paula Ramos",0,"SC"],[1960,"Metropol",0,"SC"],[1961,"Metropol",0,"SC"],[1962,"Metropol",0,"SC"],[1963,"Marcílio Dias",0,"SC"],[1964,"Olímpico",0,"SC"],[1965,"Internacional-SC",0,"SC"],[1966,"Perdigão",0,"SC"],[1967,"Metropol",0,"SC"],[1968,"Criciúma",0,"SC"],[1969,"Metropol",0,"SC"],[1970,"Ferroviário-SC",0,"SC"],[1971,"América-SC",0,"SC"],[1972,"Figueirense",0,"SC"],[1973,"Avaí",0,"SC"],[1974,"Figueirense",0,"SC"],[1975,"Avaí",0,"SC"],[1976,"Joinville",0,"SC"],[1977,"Chapecoense",0,"SC"],[1978,"Joinville",0,"SC"],[1979,"Joinville",0,"SC"],[1980,"Joinville",0,"SC"],[1981,"Joinville",0,"SC"],[1982,"Joinville",0,"SC"],[1983,"Joinville",0,"SC"],[1984,"Joinville",0,"SC"],[1985,"Joinville",0,"SC"],[1986,"Criciúma",0,"SC"],[1987,"Joinville",0,"SC"],[1988,"Avaí",0,"SC"],[1989,"Criciúma",0,"SC"],[1990,"Criciúma",0,"SC"],[1991,"Criciúma",0,"SC"],[1992,"Brusque",0,"SC"],[1993,"Criciúma",0,"SC"],[1994,"Figueirense",0,"SC"],[1995,"Criciúma",0,"SC"],[1996,"Chapecoense",0,"SC"],[1997,"Avaí",0,"SC"],[1998,"Criciúma",0,"SC"],[1999,"Figueirense",0,"SC"],[2000,"Joinville",0,"SC"],[2001,"Joinville",0,"SC"],[2002,"Figueirense",0,"SC"],[2003,"Figueirense",0,"SC"],[2004,"Figueirense",0,"SC"],[2005,"Criciúma",0,"SC"],[2006,"Figueirense",0,"SC"],[2007,"Chapecoense",0,"SC"],[2008,"Figueirense",0,"SC"],[2009,"Avaí",0,"SC"],[2010,"Avaí",0,"SC"],[2011,"Chapecoense",0,"SC"],[2012,"Avaí",0,"SC"],[2013,"Criciúma",0,"SC"],[2014,"Figueirense",0,"SC"],[2015,"Figueirense",0,"SC"],[2016,"Chapecoense",0,"SC"],[2017,"Chapecoense",0,"SC"],[2018,"Figueirense",0,"SC"],[2019,"Avaí",0,"SC"],[2020,"Chapecoense",0,"SC"],[2021,"Avaí",0,"SC"],[2022,"Brusque",0,"SC"],[2023,"Criciúma",0,"SC"],[2024,"Criciúma",0,"SC"],[2025,"Avaí",0,"SC"],[2026,"Barra",0,"SC"]];
+const COMPS=[["Brasileiro",BR,"BR"],["Copa do Brasil",CB,"CB"],["Libertadores",LIB,"LIB"],["Intercontinental/Mundial",INT,"INT"],["Copa do Mundo de Clubes",MUN,"CMC"],["Estaduais",EST,"EST"],["Sul-Americana",SULA,"SULA"],["Supercopa do Brasil",SUP,"SUP"],["Copa dos Campeões",CDC,"CDC"],["Recopa Sul-Americana",REC,"REC"]];
+const FA={"America-RJ":1961,"América-MG":1971,"Athletico-PR":1959,"Atlético-MG":1959,"Avaí":1974,"Bahia":1959,"Bangu":1967,"Botafogo":1962,"Bragantino":1990,"Brasil de Pelotas":1978,"Caldense":1979,"Caxias":1976,"Chapecoense":1978,"Colorado":1978,"Comercial-PR":1962,"Corinthians":1967,"Coritiba":1960,"Criciúma":1979,"Cruzeiro":1960,"Ferroviário-PR":1966,"Figueirense":1973,"Flamengo":1964,"Fluminense":1960,"Fluminense de Feira":1964,"Galícia":1981,"Grêmio":1959,"Grêmio Maringá":1964,"Guarani":1973,"Hercílio Luz":1959,"Inter de Limeira":1979,"Internacional":1962,"Internacional-SC":1966,"Ipatinga":2008,"Joinville":1977,"Juventude":1977,"Juventus-SP":1983,"Leônico":1967,"Londrina":1963,"Metropol":1961,"Náutico":1961,"Novo Hamburgo":1979,"Olímpico":1965,"Operário-PR":1979,"Palmeiras":1960,"Paraná":1993,"Paula Ramos":1960,"Paysandu":1960,"Perdigão":1967,"Pinheiros-PR":1968,"Portuguesa":1967,"Santa Cruz":1960,"Santo André":1984,"Santos":1959,"Siderúrgica":1965,"Sport":1959,"São Caetano":2000,"São Paulo":1967,"São Paulo-RS":1979,"Vasco":1959,"Villa Nova":1978,"Vitória":1965},ok=(t,y)=>y<1971||(FA[t]??1e9)<=y;
+const TR={B:2,C:3,D:4,N:5},DOK=DIV.filter(([y,t,d])=>Math.min(FA[t]<y?1:9,...DIV.filter(e=>e[1]===t&&e[0]<y).map(e=>TR[e[2]]))<TR[d]);
+const BIG=new Set([0,1,2,4,6]),LBC=[0,1,2,3];let KEPT=[],LBV=0,LMC=new Map();
+function LM(at){if(LMC.has(at))return LMC.get(at);const R=new Map();
+ if(LBV>0)for(const ci of LBC){const L=KEPT.filter(e=>e.ci===ci&&e.y<=at).sort((a,b)=>a.y-b.y);const by={};for(const e of L)(by[e.t]??=[]).push(e);
+  const cs=Object.entries(by).map(([t,a])=>[t,a.length]).sort((a,b)=>b[1]-a[1]);if(!cs.length)continue;const M=cs[0][1],ld=cs.filter(c=>c[1]===M);
+  if(ld.length>1){for(const [t] of ld)R.set(by[t][M-1],1+LBV/ld.length)}
+  else{const M2=cs[1]?.[1]??0;by[cs[0][0]].forEach((e,i)=>{if(i+1>M2)R.set(e,Math.pow(1+LBV,i+1-M2))})}}
+ LMC.set(at,R);return R}
+const CC=[1,2,3,4,5,6,7,8,8,8];
+const PART=new Set([2,3,4,6,9]);
+const REF=2026,$=id=>document.getElementById(id),IDS=['onlyn','r','fl','bn','yb','lb','x8','x9','x10','x11','x12','x13','x14','x1','x2','x3','x4','x5','x6','x7','cmb','mer','s87','f87','p51','f52','c00'];
+let TT=[],SS=[],allS=false,EV=[],SEL=null,era=0,data=[],all=false,AT=REF,CLUBS=[];const TOP=25;
+const fmt=(x,d)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+try{const s=JSON.parse(localStorage.getItem('titulos-desconto')||'{}');if(s.era)era=s.era;for(const id of IDS)if(s[id]!=null){const el=$(id);el.type==='checkbox'?el.checked=s[id]:el.value=s[id]}}catch(e){}
+const XID=['x1','x2','x3','x4','x5','x6','x7','x12','x13','x14','x8','x9','x10','x11'];
+const fx=i=>{const v=parseFloat(String($(XID[i]).value).replace(',','.'));return isFinite(v)&&v>0?v:0};
+function calc(at,any){
+ EV=[];TT=[];
+ const r=+$('r').value/100,fl=+$('fl').value,m={},disc=y=>Math.max(fl,Math.pow(1+r,-(at-y)));
+ const mk=t=>m[t]??={t,v:0,g:0,p:0,n:0,c:COMPS.map(()=>({v:0,ys:[]})),P:{B:{v:0,ys:[]},C:{v:0,ys:[]},D:{v:0,ys:[]},N:{v:0,ys:[]}}};
+ const bn=+$('bn').value,kept=[];
+ COMPS.forEach(([,list],ci)=>{const x=fx(ci);if(!x)return;
+  for(const [y,t,k,uf] of list){if(y<era||(k&&!$(k).checked))continue;kept.push({y,t,ci,x,tr:ci+'|'+(uf||'')})}});
+ const TY={},TC={};
+ for(const e of kept){(TY[e.tr]??=new Set()).add(e.y);(TC[e.tr+'#'+e.t]??=[]).push(e)}
+ const TS={};for(const tr in TY)TS[tr]=[...TY[tr]].sort((a,b)=>a-b);
+ for(const key in TC){const L=TC[key].sort((a,b)=>a.y-b.y),ys=TS[L[0].tr];let k=0;
+  L.forEach((e,i)=>{if(i){const pe=L[i-1].y,j=ys.indexOf(e.y),prev=PART.has(e.ci)?e.y-1:(j>0?ys[j-1]:null);k=(pe===e.y||pe===prev)?k+1:0}e.k=k})}
+ const yb=+$('yb').value,BY={};
+ for(const e of kept){e.j=0;if(BIG.has(e.ci))(BY[e.t+'|'+e.y]??=[]).push(e)}
+ for(const L of Object.values(BY)){L.sort((a,b)=>b.x-a.x||a.ci-b.ci);const seen=new Set();let j=0;for(const e of L){if(seen.has(e.ci))continue;seen.add(e.ci);e.j=j++}}
+ for(const e of kept)e.sm=Math.pow(1+bn,e.k)*Math.pow(1+yb,e.j);
+ KEPT=kept;LBV=+$('lb').value;LMC=new Map();const lmA=LM(at);
+ for(const o of kept){const {y,t,ci,x,k,j,sm}=o;
+   const xx=x*sm;EV.push([y,t,xx]);TT.push([y,t,ci,xx,k,j,o]);if(y>at)continue;const w=x*Math.max(sm,lmA.get(o)??1)*disc(y),e=mk(t);
+   e.g+=w;e.n++;e.c[ci].v+=w;e.c[ci].ys.push([y,w])}
+ const WD={B:fx(10),C:fx(11),D:fx(12),N:fx(13)};
+ for(const [y,t,d] of DOK){const c=y-1,x=WD[d];if(!x||c<era)continue;EV.push([c,t,-x]);TT.push([c,t,-1,-x,d]);
+  if(c>at)continue;
+  const w=x*disc(c),e=mk(t),q=e.P[d];e.p+=w;q.v+=w;q.ys.push([y,w])}
+ for(const e of Object.values(m))e.v=e.g-e.p;
+ if(!any)for(const t in m)if(!ok(t,at))delete m[t];
+ if($('onlyn').checked){const na=new Set([BR,CB,LIB,INT,MUN,SULA,SUP,CDC,REC].flat().filter(a=>a[0]<=at).map(a=>a[1]));for(const t in m)if(!na.has(t))delete m[t]}
+ data=Object.values(m).sort((a,b)=>b.v-a.v||b.n-a.n||a.t.localeCompare(b.t));
+ return r;
+}
+function render(){
+ if(AT<Math.max(era,1902))AT=Math.max(era,1902);
+ calc(REF,1);CLUBS=data.map(x=>x.t);
+ const r=calc(AT),allInt=r===0&&COMPS.every((_,i)=>Number.isInteger(fx(i))),d=allInt&&[10,11,12,13].every(i=>Number.isInteger(fx(i)))?0:2,max=Math.max(1e-9,...data.map(x=>x.g));
+ $('flv').textContent=fmt(+$('fl').value*100,0)+'%';$('bnv').textContent=fmt(+$('bn').value*100,0)+'%';$('ybv').textContent=fmt(+$('yb').value*100,0)+'%';$('lbv').textContent=fmt(+$('lb').value*100,0)+'%';
+ $('rv').textContent=fmt(r*100,r*100%1?1:0)+'%';
+ for(const b of $('era').children)b.setAttribute('aria-pressed',+b.dataset.v===era);
+ const a0=Math.max(era,1902);if($('at').dataset.a0!=String(a0)){let o='';for(let y=REF;y>=a0;y--)o+=`<option>${y}</option>`;$('at').innerHTML=o;$('at').dataset.a0=a0}
+ $('at').value=AT;$('tby').textContent=AT===REF?'':'em '+AT;
+ const atn=$('atn');atn.hidden=AT===REF;atn.textContent=AT===REF?'':`Como estaria o ranking ao fim de ${AT}: só títulos e anos de divisão até ${AT}, com ${AT} como referência do desconto.${$('onlyn').checked?` Aparecem só clubes que tinham título nacional ou internacional até ${AT}.`:''}`;
+ for(const b of $('pre').children)b.setAttribute('aria-pressed',+b.dataset.v===r*100);
+ let pos=0,prev=null;
+ const shown=all?data:data.slice(0,TOP);
+ for(const id of ['more','more2']){const b=$(id);b.hidden=data.length<=TOP;b.textContent=all?`Mostrar só os ${TOP} primeiros`:`Mostrar todos os ${data.length} clubes`}
+ $('rank').innerHTML=shown.length?shown.map((x,i)=>{if(prev===null||Math.abs(x.v-prev)>1e-9)pos=i+1;prev=x.v;
+  const gv={};x.c.forEach((c,ci)=>{gv[CC[ci]]=(gv[CC[ci]]||0)+c.v});const segs=Object.keys(gv).sort((a,b)=>a-b).map(k=>gv[k]>0?`<span class="sg sg${k}" style="width:calc(${(gv[k]/max*100).toFixed(3)}% - 2px)"></span>`:'').join('');
+  const pp=Math.min(x.p,x.g),ov=pp>0?`<span class="pen" style="left:${((x.g-pp)/max*100).toFixed(3)}%;width:${(pp/max*100).toFixed(3)}%"></span>`:'';
+  return `<li class="row" data-i="${i}" tabindex="0"><span class="pos">${pos}</span><span class="nm">${x.t}</span><span class="trk">${segs}${ov}</span><span class="val">${fmt(x.v,d)}<span class="cnt">${x.n} título${x.n>1?'s':''}</span></span></li>`}).join(''):'<li class="note">Nenhum título com esses filtros.</li>';
+ $('tb').innerHTML=shown.map(x=>`<tr><td>${x.t}</td>${x.c.map(c=>`<td class="n">${c.ys.length?fmt(c.v,3)+`<small>${c.ys.length}</small>`:''}</td>`).join('')}<td class="n">${x.p>0?'−'+fmt(x.p,3)+`<small>${DL.filter(k=>x.P[k].ys.length).map(k=>x.P[k].ys.length+' '+DS[k]).join(' · ')}</small>`:''}</td><td class="n"><b>${fmt(x.v,3)}</b><small>${x.n}</small></td><td class="yrs">${[...x.c.map((c,ci)=>c.ys.length?`${COMPS[ci][2]}: ${c.ys.map(a=>a[0]).join(', ')}`:''),...DL.map(k=>x.P[k].ys.length?DN[k]+': '+x.P[k].ys.map(a=>a[0]).join(', '):'')].filter(Boolean).join('<br>')}</td></tr>`).join('');
+ const top=data[0],sec=data[1],hl=r>0?Math.log(2)/Math.log(1+r):null;
+ $('facts').innerHTML=(top?`<div>Líder<b>${top.t} ${fmt(top.v,d)}</b></div>`:'')+
+  (sec?`<div>Vantagem sobre ${sec.t}<b>${fmt(top.v-sec.v,d)}</b></div>`:'')+
+  `<div>Meia-vida de um título<b>${hl?fmt(hl,1)+' anos':'infinita'}</b></div>`+
+  `<div>Um título de ${AT-26} vale ${AT===REF?'hoje':'em '+AT}<b>${fmt(Math.max(+$('fl').value,Math.pow(1+r,-26)),3)} do de ${AT}</b></div>`;
+ hist();seasons();
+ try{const s={era};for(const id of IDS){const el=$(id);s[id]=el.type==='checkbox'?el.checked:el.value}localStorage.setItem('titulos-desconto',JSON.stringify(s))}catch(e){}
+}
+for(const id of IDS)$(id).addEventListener('input',render);
+$('at').addEventListener('change',()=>{AT=+$('at').value;render()});
+$('era').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;era=+b.dataset.v;render()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('r').value=b.dataset.v;render()});
+for(const id of ['more','more2'])$(id).addEventListener('click',()=>{all=!all;render()});
+function seasons(){
+ const na=$('onlyn').checked?new Map():null;
+ if(na)for(const [y,t] of [BR,CB,LIB,INT,MUN,SULA,SUP,CDC,REC].flat())na.set(t,Math.min(na.get(t)??1e9,y));
+ const n=Math.max(1,Math.min(100,Math.round(+$('sn').value)||1));$('snl').textContent=n>1?'anos':'ano';
+ const r=+$('r').value/100,fl=+$('fl').value,disc=a=>Math.max(fl,Math.pow(1+r,-a));
+ const byc={};for(const [y,t,ci,xx,k,j,o] of TT)(byc[t]??=[]).push([y,ci,xx,k,j,o]);
+ const W=[];for(const t in byc){const L=byc[t].sort((a,b)=>a[0]-b[0]);
+  for(const y0 of new Set(L.filter(a=>a[1]>=0).map(a=>a[0]))){const y1=Math.min(y0+n-1,REF);if(!ok(t,y1)||(na&&!((na.get(t)??1e9)<=y1)))continue;
+   const LMy=LM(y1),I=L.filter(a=>a[0]>=y0&&a[0]<=y1).map(([y,ci,xx,k,j,o])=>{const lm=o?LMy.get(o)??1:1,ld=o&&lm>o.sm;return [ci,(ld?o.x*lm:xx)*disc(y1-y),k,y,ld?0:j,ld]});
+   const g=I.filter(a=>a[0]>=0),p=I.filter(a=>a[0]<0);
+   W.push({t,y:y0,y1,g:g.reduce((s,a)=>s+a[1],0),p:-p.reduce((s,a)=>s+a[1],0),nt:g.length,L:I})}}
+ for(const w of W)w.v=w.g-w.p;
+ W.sort((a,b)=>b.v-a.v||b.nt-a.nt||a.y-b.y);
+ const used={};SS=[];for(const w of W){const u=used[w.t]??=[];if(u.some(([a,b])=>w.y<=b&&a<=w.y+n-1))continue;u.push([w.y,w.y+n-1]);SS.push(w)}
+ const N=20,M=100,sh=SS.slice(0,allS?M:N),mx=Math.max(1e-9,...sh.map(x=>x.g));
+ const b=$('mores');b.hidden=SS.length<=N;b.textContent=allS?`Mostrar só os ${N} primeiros`:`Mostrar os ${Math.min(M,SS.length)} primeiros`;
+ let pos=0,prev=null;
+ $('seas').innerHTML=sh.length?sh.map((x,i)=>{if(prev===null||Math.abs(x.v-prev)>1e-9)pos=i+1;prev=x.v;
+  const gv={};for(const [ci,w] of x.L)if(ci>=0)gv[CC[ci]]=(gv[CC[ci]]||0)+w;
+  const segs=Object.keys(gv).sort((a,b)=>a-b).map(k=>`<span class="sg sg${k}" style="width:calc(${(gv[k]/mx*100).toFixed(3)}% - 2px)"></span>`).join('');
+  const pp=Math.min(x.p,x.g),ov=pp>0?`<span class="pen" style="left:${((x.g-pp)/mx*100).toFixed(3)}%;width:${(pp/mx*100).toFixed(3)}%"></span>`:'';
+  return `<li class="row" data-s="${i}" tabindex="0"><span class="pos">${pos}</span><span class="nm">${x.t}<span class="cnt">${x.y1>x.y?x.y+'–'+x.y1:x.y}</span></span><span class="trk">${segs}${ov}</span><span class="val">${fmt(x.v,2)}<span class="cnt">${x.nt} título${x.nt>1?'s':''}</span></span></li>`}).join(''):'<li class="note">Nenhum título com esses filtros.</li>'}
+function showS(el,x,y){const it=SS[+el.dataset.s];if(!it)return;
+ const one=it.y1===it.y,L=it.L.slice().sort((a,b)=>a[3]-b[3]||b[0]-a[0]);let h=`<b>${it.t} ${one?it.y:it.y+'–'+it.y1}</b> · ${fmt(it.v,3)}`;
+ const ic=a=>a[0]<0?'<i class="hatch"></i>':`<i style="background:var(--s${CC[a[0]]})"></i>`;
+ if(one)h+=L.map(a=>`<p>${ic(a)}${a[0]<0?DN[a[2]]+' em '+(a[3]+1):COMPS[a[0]][0]}: ${a[1]<0?'−'+fmt(-a[1],3):fmt(a[1],3)}${a[5]?' <small>(maior campeão)</small>':a[0]>=0&&a[2]?` <small>(${a[2]+1}º seguido)</small>`:''}${!a[5]&&a[0]>=0&&a[4]&&+$('yb').value?` <small>(${a[4]+1}º grande do ano)</small>`:''}</p>`).join('');
+ else{const G={};for(const a of L)(G[a[3]]??=[]).push(a);h+=Object.keys(G).map(y=>{const v=G[y].reduce((s,a)=>s+a[1],0);return `<p style="margin:3px 0 0"><b>${y}</b> ${v<0?'−'+fmt(-v,2):fmt(v,2)} · ${G[y].map(a=>ic(a)+(a[0]<0?(DS[a[2]]==='fora'?'sem divisão':'Série '+DS[a[2]])+' em '+(a[3]+1):COMPS[a[0]][2])).join(' ')}</p>`}).join('')}
+ tip.innerHTML=h;
+ tip.style.display='block';const W=tip.offsetWidth,H=tip.offsetHeight;
+ tip.style.left=Math.min(Math.max(8,x+14),innerWidth-W-8)+'px';tip.style.top=(y+H+20>innerHeight?Math.max(8,y-H-12):y+16)+'px'}
+const tip=$('tip'),rank=$('rank'),seas=$('seas');
+seas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.row');el?showS(el,e.clientX,e.clientY):tip.style.display='none'});
+seas.addEventListener('click',e=>tapRow(e.target.closest('.row'),showS,e));
+seas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none'});
+seas.addEventListener('focusin',e=>{const el=e.target.closest('.row');if(el){const b=el.getBoundingClientRect();showS(el,b.left+40,b.bottom-10)}});
+seas.addEventListener('focusout',()=>tip.style.display='none');
+$('mores').addEventListener('click',()=>{allS=!allS;seasons()});
+$('sn').addEventListener('input',seasons);
+function show(el,x,y){const it=data[+el.dataset.i];if(!it)return;
+ tip.innerHTML=`<b>${it.t}</b> · ${fmt(it.v,3)}`+it.c.map((c,ci)=>c.ys.length?`<p><i style="background:var(--s${CC[ci]})"></i>${COMPS[ci][0]} ${fmt(c.v,3)}<br>${ci===5?c.ys.length+' títulos: '+c.ys.map(a=>a[0]).join(', '):c.ys.map(([yy,w])=>`${yy}: ${fmt(w,3)}`).join(' · ')}</p>`:'').join('')+DL.map(k=>[DN[k],it.P[k]]).map(([lb,q])=>q.ys.length?`<p><i class="hatch"></i>${lb} −${fmt(q.v,3)}<br>${q.ys.length} anos: ${q.ys.map(a=>a[0]).join(', ')}</p>`:'').join('');
+ tip.style.display='block';const W=tip.offsetWidth,H=tip.offsetHeight;
+ tip.style.left=Math.min(Math.max(8,x+14),innerWidth-W-8)+'px';tip.style.top=(y+H+20>innerHeight?Math.max(8,y-H-12):y+16)+'px'}
+rank.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.row');el?show(el,e.clientX,e.clientY):tip.style.display='none'});
+let CUR=null;const hideTip=()=>{tip.style.display='none';CUR=null};
+const tapRow=(el,f,e)=>{if(!el)return;if(CUR===el&&tip.style.display==='block'){hideTip();return}f(el,e.clientX,e.clientY);CUR=el};
+rank.addEventListener('click',e=>tapRow(e.target.closest('.row'),show,e));
+document.addEventListener('click',e=>{if(!e.target.closest('#rank .row,#seas .row,#hfig'))hideTip()});
+rank.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none'});
+rank.addEventListener('focusin',e=>{const el=e.target.closest('.row');if(el){const b=el.getBoundingClientRect();show(el,b.left+40,b.bottom-10)}});
+rank.addEventListener('focusout',()=>tip.style.display='none');
+const HC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s7)'],HS={};
+function hist(){
+ const r=+$('r').value/100,fl=+$('fl').value,clubs=CLUBS.filter(t=>ok(t,REF)||EV.some(e=>e[1]===t&&e[0]<1971));
+ if(!SEL)SEL=clubs.slice(0,5);
+ SEL=SEL.filter(t=>clubs.includes(t));
+ for(const t of Object.keys(HS))if(!SEL.includes(t))delete HS[t];
+ for(const t of SEL)if(HS[t]==null){const used=new Set(Object.values(HS));HS[t]=[0,1,2,3,4,5].find(i=>!used.has(i))}
+ $('chips').innerHTML=clubs.map(t=>`<button type="button" data-t="${t}" aria-pressed="${SEL.includes(t)}"><i style="${SEL.includes(t)?'background:'+HC[HS[t]]:''}"></i>${t}</button>`).join('');
+ const ev=EV.filter(e=>clubs.includes(e[1]));
+ if(!ev.length){$('hsvg').innerHTML='';$('hth').innerHTML='';$('htb').innerHTML='';return}
+ const y0=Math.min(...ev.map(e=>e[0])),Y=[];for(let y=y0;y<=REF+1;y++)Y.push(y);
+ const S={};for(const t of clubs)S[t]=Y.map(()=>0);
+ for(const [y,t,x] of ev)for(let i=y-y0;i<Y.length;i++)S[t][i]+=x*Math.max(fl,Math.pow(1+r,-(Y[i]-y)));
+ Y.forEach((yy,i)=>{for(const [e,lm] of LM(Math.min(yy,REF)))if(lm>e.sm&&S[e.t])S[e.t][i]+=e.x*(lm-e.sm)*Math.max(fl,Math.pow(1+r,-(yy-e.y)))});
+ for(const t of clubs)Y.forEach((y,i)=>{if(!ok(t,y))S[t][i]=null});
+ const lead=Y.map((_,i)=>clubs.reduce((b,t)=>S[t][i]!=null&&(S[b][i]==null||S[t][i]>S[b][i])?t:b,clubs[0]));
+ HD={Y,S,lead};drawH();
+ const first={};for(const [y,t] of ev)first[t]=Math.min(first[t]??9999,y);
+ const RK=Y.map((y,i)=>clubs.filter(t=>first[t]<=y&&S[t][i]!=null).sort((a,b)=>S[b][i]-S[a][i]||a.localeCompare(b)));
+ $('hth').innerHTML=`<tr><th class="yc">Ano</th>${clubs.map((_,j)=>`<th>${j+1}º</th>`).join('')}</tr>`;
+ $('htb').innerHTML=Y.map((y,i)=>i).filter(i=>Y[i]<=REF).reverse().map(i=>`<tr><td class="yc">${Y[i]}</td>${clubs.map((_,j)=>{const t=RK[i][j];return t?`<td class="cl${j<3?' rk'+(j+1):''}" title="${t} em ${Y[i]}: ${fmt(S[t][i],2)}">${t}<small>${fmt(S[t][i],2)}</small></td>`:'<td></td>'}).join('')}</tr>`).join('');
+}
+let HD=null;
+function drawH(){
+ const sv=$('hsvg'),W=sv.clientWidth,H=sv.clientHeight;if(!HD||!W)return;
+ const {Y,S}=HD,narrow=W<520,ml=narrow?30:40,mr=narrow?8:96,mt=10,mb=26,iw=W-ml-mr,ih=H-mt-mb;
+ const vals=SEL.flatMap(t=>S[t]).filter(v=>v!=null);let lo=Math.min(0,...vals),hi=Math.max(0.01,...vals);
+ const st=(()=>{const raw=(hi-lo)/5,p=Math.pow(10,Math.floor(Math.log10(raw))),k=raw/p;return (k<=1?1:k<=2?2:k<=5?5:10)*p})();
+ lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const X=i=>ml+i/(Y.length-1)*iw,Yp=v=>mt+(hi-v)/(hi-lo)*ih;
+ let g='';for(let v=lo;v<=hi+1e-9;v+=st)g+=`<line x1="${ml}" x2="${ml+iw}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9?'stroke-width="1.5" stroke="var(--mute)"':''}/><text x="${ml-6}" y="${Yp(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v,st<1?1:0)}</text>`;
+ const step=Y.length>60?(narrow?40:20):(narrow?20:10);
+ for(let i=0;i<Y.length;i++)if(Y[i]%step===0)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${Y[i]}</text>`;
+ const ends=[];
+ const nL=Y.length-1;g+=`<rect x="${X(nL-1)}" y="${mt}" width="${X(nL)-X(nL-1)}" height="${ih}" fill="var(--line)" opacity=".35"/>`;
+ for(const t of SEL){const c=HC[HS[t]],P=S[t];g+=`<path d="${P.slice(0,nL).map((v,i)=>v==null?'':((i&&P[i-1]!=null)?'L':'M')+X(i).toFixed(1)+','+Yp(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+  if(P[nL-1]!=null&&P[nL]!=null)g+=`<path d="M${X(nL-1).toFixed(1)},${Yp(P[nL-1]).toFixed(1)}L${X(nL).toFixed(1)},${Yp(P[nL]).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 3"/>`;
+  ends.push({t,y:Yp(P[nL]),c})}
+ if(!narrow){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+  for(const e of ends)g+=`<circle cx="${X(Y.length-1)}" cy="${Yp(S[e.t][Y.length-1])}" r="4" fill="var(--bg)" stroke="${e.c}" stroke-width="2"/><text x="${ml+iw+8}" y="${e.y+4}" font-size="13" font-weight="600" fill="var(--ink)">${e.t}</text>`}
+ g+=`<line id="hx" y1="${mt}" y2="${mt+ih}" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/><rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" id="hhit"/>`;
+ sv.innerHTML=g;
+ const hit=$('hhit'),hx=$('hx');
+ const mv=e=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(Y.length-1,Math.round((e.clientX-b.left-ml)/iw*(Y.length-1))));
+  hx.setAttribute('x1',X(i));hx.setAttribute('x2',X(i));hx.setAttribute('opacity',1);
+  const rows=SEL.map(t=>[t,S[t][i]]).filter(a=>a[1]!=null).sort((a,b)=>b[1]-a[1]);
+  tip.innerHTML=`<b>${Y[i]}${Y[i]>REF?' (em andamento)':''}</b>`+rows.map(([t,v])=>`<p style="margin:3px 0 0"><i style="background:${HC[HS[t]]}"></i>${t}: ${fmt(v,2)}</p>`).join('');
+  tip.style.display='block';const W2=tip.offsetWidth,H2=tip.offsetHeight;tip.style.left=Math.min(Math.max(8,e.clientX+14),innerWidth-W2-8)+'px';tip.style.top=(e.clientY+H2+20>innerHeight?Math.max(8,e.clientY-H2-12):e.clientY+16)+'px'};
+ hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);
+ hit.addEventListener('pointerleave',()=>{hx.setAttribute('opacity',0);tip.style.display='none'});
+}
+const hro=new ResizeObserver(drawH);hro.observe($('hfig'));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+ if(SEL.includes(t))SEL=SEL.filter(x=>x!==t);else if(SEL.length<6)SEL=[...SEL,t];else return;hist()});
+const PDEF=Object.fromEntries(IDS.filter(id=>id!=='onlyn').map(id=>{const e=$(id);return [id,e.type==='checkbox'?e.defaultChecked:e.defaultValue]}));
+const PFOLHA={x1:0.75,x2:0.45,x3:1.05,x4:0.9,x5:1.2,x6:0.3,x7:0.45,x12:0,x13:0.21,x14:0.15,x8:0,x9:0,x10:0,x11:0,r:0,fl:0,bn:0,yb:0,lb:0,s87:true,f87:true,p51:false,f52:false,c00:true,cmb:true,mer:true};
+const applyP=P=>{for(const id in P){const e=$(id);if(!e)continue;if(e.type==='checkbox')e.checked=!!P[id];else e.value=P[id]}era=0;render()};
+$('pFolha').addEventListener('click',()=>applyP(PFOLHA));
+$('pDef').addEventListener('click',()=>applyP(PDEF));
+render();
+if(matchMedia('(max-width:760px)').matches)for(const d of document.querySelectorAll('.fold'))d.open=false;
+}
+</script>
+</body>
+</html>

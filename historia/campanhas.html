@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="O aproveitamento por temporada dos times que jogaram Brasileirão, Copa do Brasil e Libertadores no mesmo ano, de 1989 a 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Melhores campanhas">
+<meta property="og:description" content="O aproveitamento por temporada dos times que jogaram Brasileirão, Copa do Brasil e Libertadores no mesmo ano, de 1989 a 2026.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/historia/campanhas.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Melhores campanhas">
+<meta name="twitter:description" content="O aproveitamento por temporada dos times que jogaram Brasileirão, Copa do Brasil e Libertadores no mesmo ano, de 1989 a 2026.">
+<title>Melhores campanhas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+
+  .app a { color: var(--accent); }
+  .app .back { font-weight: 600; text-decoration: none; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+/* On top of the site's colours and header (history_pages.py). */
+.app { --acc: var(--accent); --v: var(--accent); --e: color-mix(in srgb, var(--accent) 40%, var(--surface)); --d: var(--ink-3); --x: var(--rel); }
+.top > div { max-width: 80ch; }
+.app p { margin: 0; max-width: 75ch; }
+.panel p { color: var(--ink-2); }
+h3, .n { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.1; margin: 0; }
+.mut { color: var(--ink-3); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; align-items: center; }
+.app .seg button { min-height: 36px; }
+.app .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.bar select, .bar input { font: inherit; font-weight: 600; min-height: 42px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; max-width: 100%; }
+#ch { display: block; width: 100%; height: clamp(330px, 44vw, 460px); overflow: visible; }
+#ch text { fill: var(--ink-2); font: 500 13px var(--body); }
+#ch .b { fill: var(--ink); font-weight: 600; font-size: 14px; }
+#ch circle { cursor: pointer; }
+#tip { min-height: 24px; margin-top: 8px; font-weight: 600; }
+.ex { display: grid; gap: 26px; margin-top: 20px; }
+.ex .h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 4px 24px; margin-bottom: 8px; }
+.ex .n { font-size: 28px; font-weight: 700; }
+.ex .n small { font: 500 14px var(--body); }
+.st { display: flex; gap: 2px; height: 44px; border-radius: 6px; overflow: hidden; font-weight: 600; }
+.st span { display: grid; place-items: center; white-space: nowrap; min-width: 0; font-size: 13px; }
+.v { background: var(--v); color: var(--accent-ink); }
+.e { background: var(--e); }
+.d { background: var(--d); color: var(--surface); }
+.x { background: var(--x); color: var(--surface); }
+.ex p { margin-top: 8px; }
+.app .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px 56px; }
+.row { display: grid; grid-template-columns: 56px 1fr 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.row b { font-weight: 600; }
+.rec { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
+.rec .n { font-size: 40px; font-weight: 700; color: var(--accent); }
+.two h2 { margin-bottom: 8px; }
+.two p { margin-bottom: 12px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th { padding: 0; text-align: right; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+th button { width: 100%; font-weight: 600; background: none; border: 0; text-align: inherit; padding: 10px 6px; white-space: nowrap; }
+th:nth-child(-n+3), td:nth-child(-n+3) { text-align: left; }
+th.k { padding: 8px 6px; }
+td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { color: var(--ink-3); }
+td small { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+td:nth-child(3), td:nth-child(4) { font-weight: 600; }
+td:nth-child(3) { white-space: nowrap; }
+td:nth-child(4) small { font-weight: 400; }
+#tabela + p { margin-bottom: 14px; }
+#more { margin-top: 14px; font-weight: 600; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.met { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px 48px; margin-top: 16px; }
+.met h3 { margin-bottom: 4px; }
+.foot { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+/* Phones: the overall share fits beside the club, the three competitions scroll. */
+@media (max-width: 520px) {
+  table { min-width: 540px; }
+  td, th button, th.k { padding-left: 4px; padding-right: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div>
+<a class="eyebrow back" href="/">← Futebol sul-americano e europeu</a>
+<h1>Melhores campanhas</h1>
+<p class="meta">O aproveitamento por temporada de quem jogou Brasileirão, Copa do Brasil e Libertadores no mesmo ano. Mesmo considerando jogos não disputados como derrotas, o melhor aproveitamento em uma temporada é do Atlético-MG em 2021: 74,9%. Contando só os jogos disputados, foram 76,1%. A comparação reúne as 127 campanhas, de 1989 a 2026, de times que jogaram as três competições no mesmo ano. Veja também os <a href="/historia/titulos.html">títulos com desconto</a>.</p>
+</div></header>
+
+<section class="panel" aria-label="Aproveitamento por ano">
+<div class="bar">
+<div class="seg" role="group" aria-label="Critério"><button id="m0" data-m="0" aria-pressed="false">Só jogos disputados</button><button id="m1" data-m="1" aria-pressed="true">Eliminação vale derrota</button></div>
+<select id="club" aria-label="Destacar clube"><option value="">Destacar o líder de cada ano</option></select>
+</div>
+<svg id="ch" role="img" aria-label="Aproveitamento geral de cada time por ano. A tabela abaixo traz os mesmos números."></svg>
+<div id="tip" aria-live="polite">Toque em um ponto para ver o time.</div>
+</section>
+
+<section class="panel">
+<h2 id="conta">Como a conta funciona</h2>
+<p style="margin-top:12px">Aproveitamento é a soma dos pontos ganhos dividida pelos pontos disputados: 3 por vitória, 1 por empate. O problema é o mata-mata. Quem cai cedo joga menos, e os jogos que faltaram somem da conta. Por isso há dois critérios, e 2026 mostra a diferença.</p>
+<div class="ex">
+<div><div class="h"><h3>Flamengo 2026</h3><div class="n">71,2% <small>vira</small> 61,7%</div></div>
+<div class="st"><span class="v" style="width:53.333%">32 vitórias</span><span class="e" style="width:25%">15 emp.</span><span class="d" style="width:8.334%">5 d.</span><span class="x" style="width:13.333%">8 elim.</span></div>
+<p>Foram 111 pontos em 52 jogos. Caiu na semifinal da Libertadores, então faltou a final. Caiu na quinta fase da Copa do Brasil, então faltaram 7 jogos. No segundo critério, esses 8 contam como derrota.</p></div>
+<div><div class="h"><h3>Palmeiras 2026</h3><div class="n">65,6% <small>continua</small> 65,6%</div></div>
+<div class="st"><span class="v" style="width:56.667%">34 vitórias</span><span class="e" style="width:26.667%">16 emp.</span><span class="d" style="width:16.666%">10 d.</span></div>
+<p>Foram 118 pontos em 60 jogos. Chegou às duas finais e jogou tudo o que havia para jogar. Por isso passa o Flamengo quando eliminação vale derrota.</p></div>
+</div></section>
+
+<section class="panel two">
+<div><h2 id="muda">O critério troca o líder em 7 dos 25 anos</h2><p>Líder é o time com maior aproveitamento geral entre os que jogaram as três competições naquele ano.</p><div class="row mut"><span>Ano</span><span>Só disputados</span><span>Eliminação vale derrota</span></div><div id="sw"></div></div>
+<div><h2 id="rec">As melhores campanhas em cada competição</h2><p>Só entre as 127 campanhas da tabela, contando os jogos disputados.</p>
+<div class="rec"><div class="n">94,9%</div><div><h3>Libertadores</h3>Flamengo 2022: 12 vitórias e 1 empate em 13 jogos</div></div>
+<div class="rec"><div class="n">90,0%</div><div><h3>Copa do Brasil</h3>Atlético-MG 2021: 9 vitórias e 1 derrota em 10 jogos</div></div>
+<div class="rec"><div class="n">78,9%</div><div><h3>Brasileiro</h3>Flamengo 2019: 28 vitórias, 6 empates e 4 derrotas em 38 jogos</div></div></div>
+</section>
+
+<section class="panel">
+<h2 id="tabela">Todas as campanhas</h2>
+<p style="margin-top:12px">Toque no nome de uma coluna para ordenar. O número é a posição entre as 127 campanhas na ordem escolhida. Abaixo de cada porcentagem estão vitórias, empates e derrotas.</p>
+<div class="bar"><div class="seg" role="group" aria-label="Critério da tabela"><button id="t0" data-m="0" aria-pressed="false">Só jogos disputados</button><button id="t1" data-m="1" aria-pressed="true">Eliminação vale derrota</button></div>
+<input id="q" type="search" placeholder="Time ou ano" aria-label="Filtrar por time ou ano"></div>
+<div id="cnt" class="mut" aria-live="polite"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela de campanhas"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+<button id="more"></button>
+</section>
+
+<section class="panel">
+<h2 id="metodo">O que entra e o que fica de fora</h2>
+<div class="met">
+<div><h3>Quem entra</h3><p>Times que jogaram a Série A, a Libertadores e a Copa do Brasil na mesma temporada. Estaduais, Sul-Americana e Mundial não contam.</p></div>
+<div><h3>Geral não é média</h3><p>O geral soma os pontos das três e divide pelo total disputado. O Brasileiro pesa mais porque tem mais jogos.</p></div>
+<div><h3>Vitória sempre vale 3</h3><p>Até 1994 valia 2 no Brasil. O valor único permite comparar as épocas, mas muda os números oficiais daqueles anos.</p></div>
+<div><h3>Pênaltis são empate</h3><p>Gol na prorrogação conta no resultado. Disputa de pênaltis, não.</p></div>
+<div><h3>Como contar a eliminação</h3><p>O total é o que um finalista jogaria a partir da fase em que o time entrou. Cair na segunda fase prévia da Libertadores hoje custa 15 derrotas. Jogo de volta dispensado por classificação na ida não conta.</p></div>
+<div><h3>Brasileiro com mata-mata</h3><p>Até 2000, a eliminação no Brasileiro também pesa. A referência é o número de jogos do campeão.</p></div>
+<div><h3>Anos sem ninguém</h3><p>A Copa do Brasil nasceu em 1989. De 2001 a 2012, quem ia à Libertadores ficava fora dela. Em 1992, só o Criciúma jogou as duas, e não estava na Série A.</p></div>
+<div><h3>Resultado oficial</h3><p>Vale a decisão de tribunal. Chapecoense x Lanús (2017) e Santos x Independiente (2018) contam como derrota dos brasileiros. Chapecoense x Atlético-MG (2016) é derrota dos dois.</p></div>
+<div><h3>Temporada, não calendário</h3><p>As três competições de 2020 terminaram em 2021 e contam como 2020.</p></div>
+</div>
+<div class="foot"><p><b>Fonte e limites.</b> Dados compilados da Wikipédia em <a href="https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol">português</a> e em <a href="https://en.wikipedia.org/wiki/Campeonato_Brasileiro_S%C3%A9rie_A">inglês</a>, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>. As duas versões foram comparadas e, onde divergiam, o número foi refeito pelos placares. Fora da Wikipédia, só a campanha do Palmeiras na Libertadores de 2016 a 2026 foi conferida, com dados do clube. Os anos até 2000 têm regulamentos irregulares e são os mais sujeitos a erro.</p><p style="margin-top:10px" class="mut">Dados até 15 de dezembro de 2026.</p></div>
+</section>
+</div>
+<script>
+/* The page of the best seasons (campaigns.html). D has one row per club and season: year, club,
+   wins, draws and losses in the Brasileirão, the Libertadores and the Copa do Brasil, then the
+   matches missed by going out early in each. The page's text repeats some of its numbers:
+   tests/test_hub/test_history_pages.py checks them. */
+{
+const D=[[2026,"Flamengo",24,10,4,7,5,0,1,0,1,0,1,7],[2026,"Palmeiras",21,12,5,7,3,3,6,1,2,0,0,0],[2026,"Cruzeiro",22,6,10,3,3,2,2,3,1,0,5,3],[2026,"Fluminense",18,9,11,4,4,4,1,2,1,0,1,5],[2026,"Bahia",16,12,10,1,0,1,0,0,2,0,15,7],[2026,"Corinthians",12,11,15,4,4,2,3,0,1,0,3,5],[2026,"Mirassol",11,11,16,4,2,2,1,2,1,0,5,5],[2026,"Botafogo",11,10,17,1,1,2,1,0,1,0,13,7],[2025,"Flamengo",23,10,5,8,3,2,3,0,1,0,0,6],[2025,"Palmeiras",23,7,8,10,1,2,2,0,2,0,0,6],[2025,"Botafogo",17,12,9,5,0,3,3,2,1,0,5,4],[2025,"Bahia",17,9,12,4,3,3,4,1,1,0,7,4],[2025,"Corinthians",12,11,15,2,1,1,8,1,1,0,13,0],[2025,"São Paulo",14,9,15,4,4,2,3,0,1,0,3,6],[2025,"Internacional",11,11,16,3,2,3,2,1,1,0,5,6],[2025,"Fortaleza",11,10,17,2,3,3,0,2,0,0,5,8],[2024,"Botafogo",23,10,5,8,6,3,2,1,1,0,0,6],[2024,"Palmeiras",22,7,9,4,3,1,2,1,1,0,5,6],[2024,"Flamengo",20,10,8,4,2,4,8,1,1,0,3,0],[2024,"São Paulo",17,8,13,5,4,1,3,2,1,0,3,4],[2024,"Atlético-MG",11,14,13,8,2,3,4,3,3,0,0,0],[2024,"Fluminense",12,10,16,6,2,2,2,1,1,0,3,6],[2024,"Grêmio",12,9,17,4,1,3,1,3,0,0,5,6],[2024,"Bragantino",10,14,14,0,3,1,1,1,2,0,13,6],[2023,"Palmeiras",20,10,8,7,4,1,2,1,3,0,1,4],[2023,"Flamengo",19,9,10,4,2,2,6,2,2,0,5,0],[2023,"Atlético-MG",19,9,10,5,4,3,2,1,1,0,5,6],[2023,"Fluminense",16,8,14,8,3,2,2,1,1,0,0,6],[2023,"Internacional",15,10,13,6,4,2,2,0,2,0,1,6],[2023,"Athletico-PR",14,14,10,5,1,2,2,0,4,0,5,4],[2023,"Fortaleza",15,9,14,1,1,2,3,0,1,0,13,6],[2023,"Corinthians",12,14,12,2,1,3,4,0,4,0,7,2],[2022,"Palmeiras",23,12,3,8,3,1,3,0,1,0,1,6],[2022,"Flamengo",18,8,12,12,1,0,6,3,1,0,0,0],[2022,"Fluminense",21,7,10,3,0,1,5,2,1,0,13,2],[2022,"Athletico-PR",16,10,12,6,4,3,4,1,1,0,0,4],[2022,"Atlético-MG",15,13,10,4,5,1,3,0,1,0,3,6],[2022,"Corinthians",18,11,9,2,5,3,4,4,2,0,3,0],[2022,"Fortaleza",15,10,13,3,2,3,3,1,2,0,5,4],[2022,"América-MG",15,8,15,1,4,5,4,1,1,0,7,4],[2022,"Bragantino",11,11,16,1,2,3,1,0,1,0,7,8],[2021,"Atlético-MG",26,6,6,7,5,0,9,0,1,0,1,0],[2021,"Flamengo",21,8,9,9,3,1,6,1,1,0,0,2],[2021,"Palmeiras",20,6,12,9,3,1,1,0,1,0,0,8],[2021,"Fluminense",15,9,14,5,4,1,2,0,4,0,3,4],[2021,"São Paulo",11,15,12,4,4,2,3,1,2,0,3,4],[2021,"Santos",12,14,12,4,2,4,3,0,3,0,7,4],[2021,"Internacional",12,12,14,3,3,2,1,0,1,0,5,8],[2021,"Grêmio",12,7,19,2,0,2,3,1,2,0,13,4],[2020,"Flamengo",21,8,9,5,2,1,2,0,2,0,5,4],[2020,"Palmeiras",15,13,10,10,2,1,6,2,0,0,0,0],[2020,"Internacional",20,10,8,5,4,3,3,0,1,0,5,4],[2020,"Grêmio",14,17,7,5,3,2,5,1,2,0,3,0],[2020,"São Paulo",18,12,8,2,1,3,2,3,1,0,7,2],[2020,"Santos",14,12,12,8,3,2,0,1,1,0,0,6],[2020,"Athletico-PR",15,8,15,3,2,3,0,0,2,0,5,6],[2020,"Corinthians",13,12,13,1,0,1,0,1,1,0,15,6],[2019,"Flamengo",28,6,4,7,3,3,2,2,0,0,0,4],[2019,"Palmeiras",21,11,6,7,1,2,3,0,1,0,3,4],[2019,"Grêmio",19,8,11,6,2,4,3,2,1,0,1,2],[2019,"Internacional",16,9,13,6,3,1,5,0,3,0,3,0],[2019,"Athletico-PR",18,10,10,3,0,5,4,3,1,0,5,0],[2019,"São Paulo",17,12,9,0,1,1,0,0,2,0,15,6],[2019,"Atlético-MG",13,9,16,4,2,4,2,1,1,0,7,4],[2019,"Cruzeiro",7,15,16,5,2,1,1,2,3,0,5,2],[2018,"Palmeiras",23,11,4,8,2,2,2,3,1,0,2,2],[2018,"Grêmio",18,12,8,8,2,2,2,1,1,0,2,4],[2018,"Flamengo",21,9,8,3,4,1,2,3,1,0,6,2],[2018,"Cruzeiro",14,11,13,4,3,3,5,2,1,0,4,0],[2018,"Santos",13,11,14,3,2,3,2,0,2,0,6,4],[2018,"Corinthians",11,11,16,4,1,3,4,2,2,0,6,0],[2018,"Vasco",10,13,15,4,2,4,1,0,1,0,8,6],[2018,"Chapecoense",11,11,16,0,0,2,0,2,2,0,16,4],[2017,"Grêmio",18,8,12,10,2,2,5,0,1,0,0,2],[2017,"Santos",17,12,9,5,4,1,3,0,1,0,4,4],[2017,"Palmeiras",19,6,13,5,1,2,1,2,1,0,6,4],[2017,"Flamengo",15,11,12,3,0,3,3,4,1,0,8,0],[2017,"Atlético-MG",14,12,12,4,2,2,2,0,2,0,6,4],[2017,"Botafogo",14,11,13,7,3,4,2,2,2,0,4,2],[2017,"Chapecoense",15,9,14,2,1,3,0,1,1,0,8,6],[2017,"Athletico-PR",14,9,15,5,2,5,1,1,2,0,6,4],[2016,"Palmeiras",24,8,6,2,2,2,1,1,2,0,8,4],[2016,"Atlético-MG",17,11,10,6,2,2,2,4,2,0,4,0],[2016,"Corinthians",15,10,13,4,3,1,2,1,1,0,6,4],[2016,"Grêmio",14,11,13,3,2,3,4,3,1,0,6,0],[2016,"São Paulo",14,10,14,5,4,5,1,0,1,0,2,6],[2015,"Corinthians",24,9,5,5,2,3,0,0,2,0,6,6],[2015,"Atlético-MG",21,6,11,3,1,4,0,1,1,0,6,6],[2015,"Internacional",17,9,12,7,2,3,2,1,1,0,2,4],[2015,"São Paulo",18,8,12,5,0,3,2,1,3,0,6,2],[2015,"Cruzeiro",15,10,13,5,2,3,0,0,2,0,4,6],[2014,"Cruzeiro",24,8,6,4,3,3,4,1,3,0,4,0],[2014,"Atlético-MG",17,11,10,3,4,1,6,0,2,0,6,0],[2014,"Grêmio",17,10,11,5,2,1,0,0,1,0,6,7],[2014,"Athletico-PR",15,9,14,4,0,4,1,0,1,0,8,6],[2014,"Flamengo",14,10,14,2,1,3,4,0,2,0,8,2],[2014,"Botafogo",9,7,22,3,1,4,2,0,2,0,8,4],[2013,"Atlético-MG",15,12,11,9,2,3,0,1,1,0,0,6],[2013,"Grêmio",18,11,9,4,2,4,1,3,2,0,6,2],[2013,"Corinthians",11,17,10,4,2,2,1,2,1,0,6,4],[2013,"Fluminense",12,10,16,4,3,3,1,0,1,0,4,6],[2000,"Athletico-PR",11,6,9,6,1,1,0,1,1,6,6,6],[2000,"Palmeiras",11,9,8,7,3,4,0,2,2,4,0,4],[2000,"Atlético-MG",7,6,11,4,1,5,0,5,1,8,4,2],[2000,"Juventude",7,5,12,2,1,3,0,0,2,8,8,6],[2000,"Corinthians",4,4,16,7,2,3,0,0,2,8,2,6],[1999,"Corinthians",18,5,6,6,1,3,2,2,2,0,4,6],[1999,"Palmeiras",8,7,6,7,2,5,6,3,1,8,0,2],[1999,"Vasco",10,8,6,0,1,1,4,0,1,5,6,6],[1998,"Vasco",9,7,7,7,5,2,3,4,1,9,0,2],[1998,"Cruzeiro",14,9,9,0,1,1,5,2,2,0,6,0],[1998,"Grêmio",11,6,9,5,2,3,1,1,2,6,4,6],[1997,"Grêmio",7,10,8,6,0,4,5,5,0,8,4,0],[1997,"Cruzeiro",6,10,9,7,1,6,0,1,1,8,0,8],[1996,"Grêmio",14,6,9,3,1,2,5,2,1,0,2,2],[1996,"Corinthians",7,11,5,7,1,2,2,2,1,6,4,4],[1996,"Botafogo",7,7,9,2,2,4,1,2,1,6,6,6],[1995,"Palmeiras",14,3,6,6,1,3,2,2,0,4,4,6],[1995,"Grêmio",9,4,10,8,4,2,4,3,3,4,0,0],[1994,"Palmeiras",20,6,5,3,1,4,2,2,0,0,6,6],[1993,"São Paulo",9,8,3,4,2,2,2,2,2,2,0,4],[1993,"Flamengo",6,8,6,5,2,3,4,2,2,2,4,2],[1993,"Internacional",5,4,5,0,3,3,2,1,1,8,8,6],[1991,"Corinthians",8,8,3,1,5,2,3,2,1,4,6,4],[1990,"Grêmio",11,7,5,1,3,2,1,3,0,2,8,6],[1989,"Bahia",4,7,7,5,4,1,3,0,3,1,4,4],[1989,"Internacional",4,5,9,6,2,4,1,2,1,1,2,6]];
+const $=i=>document.getElementById(i),P=(v,e,d,n)=>(3*v+e)/(3*(v+e+d+n)),pc=x=>(100*x).toFixed(1).replace('.',',')+'%';
+const R=D.map(r=>{const [y,t,a,b,c,f,g,h,i,j,k,x,w,z]=r,G=[a+f+i,b+g+j,c+h+k],W=[G,[a,b,c],[f,g,h],[i,j,k]],N=[x+w+z,x,w,z];
+ return{y,t,W,N,p:[W.map(q=>P(...q,0)),W.map((q,n)=>P(...q,N[n]))]}});
+let m=1,club='',sk='0',dir=-1,all=false,sel=null;
+const best=(y,m)=>R.filter(r=>r.y===y).reduce((a,b)=>b.p[m][0]>a.p[m][0]?b:a),Y=[...new Set(R.map(r=>r.y))];
+[...new Set(R.map(r=>r.t))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(t=>$('club').add(new Option(t,t)));
+$('sw').innerHTML=Y.filter(y=>best(y,0)!==best(y,1)).map(y=>{const a=best(y,0),b=best(y,1);return`<div class="row"><span>${y}</span><span><b>${a.t}</b> ${pc(a.p[0][0])}</span><span><b>${b.t}</b> ${pc(b.p[1][0])}</span></div>`}).join('');
+const desc=r=>`${r.t} ${r.y}: ${pc(r.p[m][0])} (${r.W[0].join('-')}${m&&r.N[0]?` e ${r.N[0]} por eliminação`:''})`;
+function draw(){const s=$('ch'),w=s.clientWidth,h=s.clientHeight;if(!w)return;const L=40,T=22,B=30,n=w<560,gap=n?22:70,st=(w-L-12-gap)/24;
+ const X=y=>L+8+(y<=2000?(y-1989)*st:11*st+gap+(y-2013)*st),yy=v=>T+(0.8-v)/(0.8-0.15)*(h-T-B);
+ const lead=new Set(Y.map(y=>best(y,m))),hi=r=>club?r.t===club:lead.has(r);
+ let o=[.25,.5,.75].map(v=>`<line x1="${L}" x2="${w}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)" stroke-width="${v===.5?2:1}"/><text x="0" y="${yy(v)+5}">${v*100}%</text>`).join('');
+ o+=(n?[1989,2000,2013,2026]:[1989,1993,1997,2000,2013,2017,2021,2026]).map(y=>`<text x="${X(y)}" y="${h-6}" text-anchor="${y===2026?'end':y===2000&&n?'end':y===2013&&n?'start':'middle'}">${y}</text>`).join('');
+ if(!n){const g=(X(2000)+X(2013))/2;o+=`<text x="${g}" y="${T+12}" text-anchor="middle">2001 a 2012:</text><text x="${g}" y="${T+30}" text-anchor="middle">ninguém</text><text x="${g}" y="${T+48}" text-anchor="middle">jogou as três</text>`}
+ const S=[...R].sort((a,b)=>hi(a)-hi(b));
+ if(club){const q=R.filter(hi).sort((a,b)=>a.y-b.y);for(let i=1;i<q.length;i++)if(q[i].y-q[i-1].y===1)o+=`<line x1="${X(q[i-1].y)}" y1="${yy(q[i-1].p[m][0])}" x2="${X(q[i].y)}" y2="${yy(q[i].p[m][0])}" stroke="var(--acc)" stroke-width="2.5"/>`}
+ o+=S.map(r=>{const k=R.indexOf(r),c=hi(r);return`<circle data-k="${k}" cx="${X(r.y)}" cy="${yy(r.p[m][0])}" r="${(n?4:6)+(c?1.5:0)+(sel===r?2:0)}" fill="${c?'var(--acc)':'var(--ink)'}" fill-opacity="${c?1:.28}" ${sel===r?'stroke="var(--ink)" stroke-width="3"':''}/>`}).join('');
+ const lab=(r,dx,dy,a)=>`<text class="b" x="${X(r.y)+dx}" y="${yy(r.p[m][0])+dy}" text-anchor="${a}">${r.t} ${r.y}</text>`,Q=(club?R.filter(hi):[...R]).sort((a,b)=>b.p[m][0]-a.p[m][0]);
+ const top=Q[0],low=Q[Q.length-1],an=y=>X(y)>w-90?'end':X(y)<L+80?'start':'middle';
+ o+=lab(top,0,-13,an(top.y));if(Q.length>1)o+=lab(low,0,23,an(low.y));if(!club&&!n)o+=lab(Q[1],-12,5,'end');
+ s.innerHTML=o}
+function table(){const nz=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),q=nz($('q').value.trim());
+ const v=r=>sk==='y'?r.y:sk==='t'?r.t:r.p[m][+sk];
+ const O=[...R].sort((a,b)=>{const A=v(a),B=v(b);return(typeof A==='string'?A.localeCompare(B,'pt'):A-B)*dir||b.y-a.y||b.p[m][0]-a.p[m][0]}),F=O.filter(r=>nz(r.t+' '+r.y).includes(q));
+ $('hd').innerHTML='<th scope="col" class="k" aria-label="Posição">#</th>'+[['y','Ano'],['t','Time'],['0','Geral'],['1','Brasileiro'],['2','Libertadores'],['3','Copa do Brasil']].map(([k,l])=>`<th scope="col" aria-sort="${k===sk?(dir>0?'ascending':'descending'):'none'}"><button id="s${k}" data-k="${k}">${l}${k===sk?(dir>0?' ↑':' ↓'):''}</button></th>`).join('');
+ const S=all?F:F.slice(0,20);
+ $('tb').innerHTML=S.map(r=>`<tr><td>${O.indexOf(r)+1}</td><td>${r.y}</td><td>${r.t}</td>${r.p[m].map((x,i)=>`<td>${pc(x)}<small>${r.W[i].join('-')}${m&&r.N[i]?' +'+r.N[i]+' elim.':''}</small></td>`).join('')}</tr>`).join('')||'<tr><td colspan="7">Nenhuma campanha com esse filtro.</td></tr>';
+ $('cnt').textContent=`Mostrando ${S.length} de ${F.length} ${F.length===1?'campanha':'campanhas'}`+(m?'. “+ elim.” são as derrotas somadas por eliminação.':'');
+ $('more').hidden=F.length<=20;$('more').textContent=all?'Mostrar só 20':`Mostrar todas as ${F.length}`}
+function mode(k){m=k;for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m===m);$('tip').textContent=sel?desc(sel):'Toque em um ponto para ver o time.';draw();table()}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>mode(+b.dataset.m);
+$('club').onchange=e=>{club=e.target.value;sel=null;$('tip').textContent=club?`${club}: ${R.filter(r=>r.t===club).length} ${R.filter(r=>r.t===club).length===1?'campanha':'campanhas'} com as três competições.`:'Toque em um ponto para ver o time.';draw()};
+const pick=e=>{const b=$('ch').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let w=null,d=24;for(const c of $('ch').querySelectorAll('circle')){const z=Math.hypot(c.getAttribute('cx')-x,c.getAttribute('cy')-y);if(z<d){d=z;w=R[c.dataset.k]}}if(w&&w!==sel){sel=w;$('tip').textContent=desc(w);draw()}};
+$('ch').addEventListener('click',pick);$('ch').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e)});
+$('hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sk)dir=-dir;else{sk=k;dir=k==='t'?1:-1}table();$('s'+k).focus()};
+$('q').oninput=()=>{all=false;table()};$('more').onclick=()=>{all=!all;table()};
+const ro=new ResizeObserver(draw);ro.observe($('ch'));mode(1);
+}
+</script>
+</body>
+</html>

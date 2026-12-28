@@ -622,6 +622,7 @@
   /* Hub page: on top of the simulator's styles (src/what_if/template.html head). */
   .hub .top { align-items: flex-start; }
   .hub a { color: var(--accent); }
+  .hub .unbroken { white-space: nowrap; }
   .hub .hub-featured {
     grid-column: 1 / -1;
     display: flex;
