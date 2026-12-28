@@ -785,7 +785,7 @@
   .cup .cup-tbd { color: var(--ink-3); font-weight: 400; }
   .cup-tie .tie-foot { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
   .cup > *, .cup .hub-comp > *, .cup-group { min-width: 0; }
-  .cup .scroll, .cup-group details { overflow-x: auto; }
+  .cup .scroll, .cup-group, .cup-group details { overflow-x: auto; }
   .cup-games td.l { white-space: normal; }
   .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
   .cup-group h3 { margin-top: 0; }
@@ -837,7 +837,27 @@
   .tour-lead .lbl { color: var(--ink-3); }
   .tour-lead .tour-club { white-space: nowrap; }
   .tour-lead .delta { margin-left: 4px; }
+  /* The fuller league pages (src/hub/phased_page.py) */
+  .ph-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+  .ph-head h2 { margin: 0; }
+  .ph-model { display: flex; flex-direction: column; gap: 6px; }
+  .cup .seg button, .cup .tabs button, .cup .km-out, .cup .evo-chip { cursor: pointer; }
+  .ph-views .evo-controls, .ph-views .km-controls, .ph-views .km-summary, .ph-views .km-list { padding-left: 0; padding-right: 0; }
+  .ph-views .evo-controls select, .ph-views .km-controls select { font: inherit; max-width: 220px; }
+  .ph-busy { opacity: 0.5; }
+  .ph-views .str-table { max-width: 640px; }
+  .ph-bar-cell { width: 45%; min-width: 120px; }
+  .ph-bar { position: relative; height: 14px; }
+  .ph-bar i { position: absolute; top: 4px; bottom: 4px; border-radius: 3px; background: var(--prob); }
+  .ph-bar i.wide { opacity: 0.3; min-width: 2px; }
+  .ph-bar i.half { opacity: 0.75; }
+  .ph-bar i.mean { top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+  .km-out .chance { font-size: 11px; color: var(--ink-3); }
+  .cup button.km-out[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
   @media (max-width: 640px) {
+    .tour-round .cup-games td.g-ch { white-space: normal; font-size: 12px; }
+    .ph-bar-head, .ph-bar-cell { display: none; }
+    .ph-views .str-table td.l { white-space: normal; }
     .tour-bar .chips, .tour-lead .tour-club:nth-child(n + 5) { display: none; }
     .tour-actions .btn-clear { padding: 4px 9px; }
     .cup-table .c-grp, .cup-table .c-rating, .cup-table .c-first, .cup-table .c-next { display: none; }
