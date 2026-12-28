@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<meta name="description" content="E se o Brasileirão fosse no sistema suíço? Simule com o número de rodadas que quiser, com a força dos times fixa ou não, e compare com os pontos corridos: chances, inversões e justiça.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Brasileirão no sistema suíço">
+<meta property="og:description" content="E se o Brasileirão fosse no sistema suíço? Simule com o número de rodadas que quiser, com a força dos times fixa ou não, e compare com os pontos corridos: chances, inversões e justiça.">
+<meta property="og:url" content="https://simulador-brasileirao.github.io/serie-a/suico.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brasileirão no sistema suíço">
+<meta name="twitter:description" content="E se o Brasileirão fosse no sistema suíço? Simule com o número de rodadas que quiser, com a força dos times fixa ou não, e compare com os pontos corridos: chances, inversões e justiça.">
+<title>Brasileirão no sistema suíço</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --surface-2: #eef1ed;
+    --ink: #111713;
+    --ink-2: #465049;
+    --ink-3: #6b766e;
+    --line: #dbe1da;
+    --accent: #0f6a3f;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefe3;
+    --home: #2a78d6;
+    --away: #eb6834;
+    --draw: #b9c0b8;
+    --prob: #2a78d6;
+    --rel: #e34948;
+    --up: #0a7a33;
+    --down: #c2362f;
+    --seq-hi: #104281;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --s6: #008300;
+    --s7: #4a3aa7;
+    --s8: #e34948;
+    --shadow: 0 1px 2px rgba(17, 23, 19, 0.06), 0 4px 16px rgba(17, 23, 19, 0.05);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1310;
+      --surface: #151b17;
+      --surface-2: #1c241f;
+      --ink: #edf2ee;
+      --ink-2: #b3beb6;
+      --ink-3: #87928b;
+      --line: #29332d;
+      --accent: #43c27f;
+      --accent-ink: #06170d;
+      --accent-soft: #1d3a2a;
+      --home: #3987e5;
+      --away: #d95926;
+      --draw: #58615a;
+      --prob: #3987e5;
+      --rel: #e66767;
+      --up: #5fd08a;
+      --down: #ff7d73;
+      --seq-hi: #3987e5;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --s6: #008300;
+      --s7: #9085e9;
+      --s8: #e66767;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1310;
+    --surface: #151b17;
+    --surface-2: #1c241f;
+    --ink: #edf2ee;
+    --ink-2: #b3beb6;
+    --ink-3: #87928b;
+    --line: #29332d;
+    --accent: #43c27f;
+    --accent-ink: #06170d;
+    --accent-soft: #1d3a2a;
+    --home: #3987e5;
+    --away: #d95926;
+    --draw: #58615a;
+    --prob: #3987e5;
+    --rel: #e66767;
+    --up: #5fd08a;
+    --down: #ff7d73;
+    --seq-hi: #3987e5;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 16px;
+    padding-block: 0 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 4px 0 8px;
+    text-wrap: balance;
+  }
+  .meta { color: var(--ink-2); margin: 0; }
+  #dates-note { max-width: 60ch; }  /* wraps, so the model picker stays beside the title */
+  .model { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .model-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; width: fit-content; }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .model-note { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .mix { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5ch; align-items: center; gap: 4px 10px; font-size: 13px; }
+  .mix label { color: var(--ink-2); }
+  .mix input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mix output { font-weight: 600; text-align: right; }
+
+
+  .app a { color: var(--accent); }
+  .app .back { font-weight: 600; text-decoration: none; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+/* On top of the site's colours and header (swiss_page.py). */
+.top > div { max-width: 80ch; }
+.app p { margin: 0; max-width: 75ch; }
+.app .panel p { color: var(--ink-2); }
+.app .panel p.lead { color: var(--ink); font-size: 16px; }
+.panel { display: flex; flex-direction: column; gap: 12px; }
+.app .note { font-size: 13px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.1; margin: 0 0 4px; }
+.controls { flex-flow: row wrap; gap: 14px 28px; align-items: end; }
+.controls .note { flex-basis: 100%; }
+.field { display: grid; gap: 6px; font-weight: 600; }
+.field input[type=range] { width: min(320px, 74vw); height: 36px; margin: 0; accent-color: var(--accent); }
+.app select, .plain { font: inherit; font-weight: 600; min-height: 40px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+.app .seg button { min-height: 34px; }
+.app .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 4px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.chart text { fill: var(--ink-2); font: 12px var(--body); }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 6px 10px; font-size: 13px; white-space: nowrap; z-index: 2; }
+.tip b { display: block; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.scroll { overflow-x: auto; }
+.tab { width: 100%; border-collapse: collapse; }
+.tab th, .tab td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tab th { font-size: 12px; font-weight: 600; color: var(--ink-3); vertical-align: bottom; }
+.tab .l { text-align: left; }
+.tab small { display: block; color: var(--ink-3); font-size: 12px; }
+.tab td b { font-weight: 600; }
+.clubs td:first-child { font-weight: 600; }
+.plain { cursor: pointer; }
+summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; font-size: 13px; }
+.app .rounds p { color: var(--ink); }
+.rounds em { font-style: normal; color: var(--ink-3); }
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+@media (max-width: 760px) {
+  .three { grid-template-columns: minmax(0, 1fr); }
+  .tab th, .tab td { padding: 6px 5px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div>
+<a class="eyebrow back" href="/serie-a/">← Simulador do Brasileirão</a>
+<h1>Brasileirão no sistema suíço</h1>
+<p class="meta">No suíço, cada rodada junta times com pontuação parecida, e ninguém precisa enfrentar todo mundo. Aqui o campeonato de 2027 é jogado milhares de vezes nos dois formatos, com a força de cada time no simulador. Forças de antes da primeira rodada.</p>
+</div></header>
+
+<section class="panel controls" aria-label="Opções">
+<label class="field" for="rounds"><span>Rodadas do suíço: <output id="rounds-out"></output></span><input id="rounds" type="range" min="8" max="36" step="1"></label>
+<div class="field"><span id="force-label">Força dos times</span><div class="seg" role="group" aria-labelledby="force-label"><button data-sd="0" type="button">Fixa</button><button data-sd="1" type="button">Incerta</button></div></div>
+<label class="field" for="gx"><span>Entre os primeiros</span><select id="gx"></select></label>
+<p class="note" id="force-note"></p>
+<p class="note" id="progress" role="status"></p>
+</section>
+
+<section class="panel" id="justica">
+<h2>Qual formato é mais justo?</h2>
+<p class="lead" id="fair-lead"></p>
+<div class="bar"><div class="seg" role="group" aria-label="Medida de justiça"><button data-measure="inversions" type="button">Inversões</button><button data-measure="weighted" type="button">Com peso pela força</button></div></div>
+<p class="note" id="measure-note"></p>
+<div class="legend" id="fair-legend"></div>
+<div class="chart" id="fair-chart"></div>
+<div class="scroll"><table class="tab"><thead><tr><th class="l">Formato</th><th>Jogos por time</th><th>Inversões (de 190)</th><th>Com peso</th><th>O mais forte é campeão</th><th>Dos 4 mais fracos, caem</th><th>Jogos repetidos</th></tr></thead><tbody id="formats"></tbody></table></div>
+</section>
+
+<section class="panel" id="forca">
+<h2>Quanto vale ser mais forte?</h2>
+<p>As chances de um time conforme a sua força, com os outros 19 como estão.</p>
+<div class="bar"><label for="who">Time</label><select id="who"></select></div>
+<div class="legend" id="power-legend"></div>
+<div class="three" id="power-charts"></div>
+<div class="scroll"><table class="tab"><thead><tr id="power-head"></tr></thead><tbody id="power"></tbody></table></div>
+<p class="note">Força +10%: o time marca 10% mais gols do que o time médio marcaria contra o mesmo adversário, e sofre na proporção inversa (dividido por 1,10).</p>
+</section>
+
+<section class="panel" id="clubes">
+<h2>Chances de cada time</h2>
+<p class="note">Em cima, no suíço; embaixo, nas 38 rodadas atuais. Os dois começam do zero: o que já foi jogado em 2027 conta só para a força. Por isso as chances podem diferir das do simulador.</p>
+<div class="scroll"><table class="tab clubs"><thead><tr><th class="l">Time</th><th>Força</th><th>Título</th><th id="gx-head"></th><th>Rebaixamento</th><th>Posição média</th></tr></thead><tbody id="clubs"></tbody></table></div>
+</section>
+
+<section class="panel" id="exemplo">
+<h2>Um campeonato sorteado</h2>
+<div class="bar"><div class="seg" role="group" aria-label="Formato do exemplo"><button data-format="swiss" type="button">Suíço</button><button data-format="drawn" type="button">38 rodadas</button></div><button class="plain" id="again" type="button">Sortear outro</button></div>
+<p id="sample-lead"></p>
+<div class="scroll"><table class="tab"><thead><tr><th>#</th><th class="l">Time</th><th>Pontos</th><th>Vitórias</th><th>Saldo</th><th>Força</th><th>Ordem de força</th></tr></thead><tbody id="sample"></tbody></table></div>
+<details><summary>Rodada a rodada</summary><div class="rounds" id="sample-rounds"></div></details>
+</section>
+
+<section class="panel" id="metodo">
+<h2>Como a conta é feita</h2>
+<div class="method">
+<div><h3>Emparelhamento</h3><p>A cada rodada, os times são ordenados por pontos, vitórias, saldo e gols marcados. Os jogos escolhidos são os de menor diferença de pontos. Entre times com os mesmos pontos, a metade de cima pega a de baixo.</p></div>
+<div><h3>Jogo repetido</h3><p>Dois times se enfrentam no máximo duas vezes, a segunda no campo do outro. Repetir um jogo só compensa para evitar uma diferença de 4 pontos ou mais.</p></div>
+<div><h3>Mando</h3><p>Joga em casa quem teve menos jogos em casa. Se empatar, quem acabou de jogar fora; depois, o mais bem colocado.</p></div>
+<div><h3>Primeira rodada</h3><p>Vale a tabela do ano anterior, com os promovidos no fim, do mais forte ao mais fraco.</p></div>
+<div><h3>Força</h3><p>É a média dos modelos xG e Mercado do simulador, a metade de cada um. “Fixa” usa essa força em todos os campeonatos. “Incerta” sorteia, em cada campeonato, um desvio para cada time (de 12,5% para mais ou para menos, em geral), que vale do começo ao fim. É assim que o simulador faz.</p></div>
+<div><h3>Inversões</h3><p>Uma inversão é um par de times em que o mais fraco terminou na frente. É também o número de trocas entre vizinhos que põe a tabela na ordem da força. São 190 pares, então um sorteio puro daria 95.</p></div>
+<div><h3>Inversões com peso</h3><p>Cada par vale a diferença de força entre os dois times. O resultado é a parte dessa diferença que ficou invertida: 0% é a ordem perfeita e 50% é um sorteio.</p></div>
+<div><h3>Tabela cortada</h3><p>Para separar o efeito do suíço do efeito de jogar menos, há um terceiro formato: uma tabela sorteada antes, com turno e returno, interrompida no mesmo número de rodadas.</p></div>
+<div><h3>Até 36 rodadas</h3><p>Com 37 ou 38, às vezes não sobra um jeito de emparelhar todos sem um terceiro jogo entre os mesmos times.</p></div>
+<div><h3>Desempate final</h3><p>Pontos, vitórias, saldo e gols marcados; depois, sorteio. O confronto direto e os cartões não entram.</p></div>
+</div>
+</section>
+</div>
+<script id="swiss-data" type="application/json">{"teams":["Athletico-PR","Atlético-MG","Bahia","Bragantino","Corinthians","Coritiba","Cruzeiro","Flamengo","Fluminense","Fortaleza","Grêmio","Juventude","Mirassol","Novorizontino","Palmeiras","Santos","São Paulo","Vasco","Vila Nova","Vitória"],"home":0.35696,"away":-0.00035,"att":[-0.02782,-0.06189,0.09821,0.08004,-0.06972,-0.20691,0.1187,0.35546,0.05181,-0.03875,-0.13098,-0.05267,-0.04467,0.01435,0.16942,0.06624,-0.07622,0.07085,-0.14342,-0.17206],"def":[0.02987,-0.0107,-0.08894,-0.05255,0.13676,-0.20773,0.0525,0.31841,0.093,-0.03567,-0.1542,-0.04849,-0.06682,0.01321,0.23166,-0.02659,0.04971,0.0397,-0.13202,-0.14113],"rho":-0.0672,"shared":[[7,8],[8,7]],"shared_edge":0.35,"seed":[7,14,6,8,2,0,15,3,17,1,16,4,5,19,10,12,13,9,11,18],"sd":0.125,"season":"2027"}</script>
+<script id="swiss-engine">
+/**
+ * Seasons of the Brasileirão with Swiss pairings, simulated (browser, its worker and Node).
+ *
+ * The pairing rules are those of the replay of 2006-2025 this page grew out of: each round the
+ * clubs are ordered by the table and paired with someone close in points, a pair meets at most
+ * twice (the second time at the other ground) and a rematch costs as much as a points gap.
+ *
+ * A match's goals come from the site's models: log rates = the side's base + attack of one club -
+ * defence of the other, Dixon-Coles for the low scores. A club's strength is (attack + defence) / 2,
+ * in logs: raising it by s multiplies its goals by e^s and divides the opponent's by e^s.
+ *
+ * Every season has its own seed, so that two settings are compared on the same seasons' luck.
+ */
+(function (root) {
+  "use strict";
+
+  var MAX_STEPS = 60000;  // of the search for a first legal pairing
+  var MAX_GOALS = 15;
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function normal(rand) {
+    var u = 1 - rand(), v = rand();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  /**
+   * One score. The Dixon-Coles correction leaves each side's own goals Poisson, so the home goals
+   * are drawn first and the away goals given them. Returns home * 16 + away.
+   */
+  function drawScore(lh, la, rho, u, v) {
+    var i = 0, p = Math.exp(-lh), acc = p;
+    while (u > acc && i < MAX_GOALS) { i++; p *= lh / i; acc += p; }
+    var j = 0, q = Math.exp(-la);
+    var t0 = i === 0 ? 1 - lh * la * rho : i === 1 ? 1 + la * rho : 1;
+    var t1 = i === 0 ? 1 + lh * rho : i === 1 ? 1 - rho : 1;
+    acc = q * t0;
+    while (v > acc && j < MAX_GOALS) { j++; q *= la / j; acc += j === 1 ? q * t1 : q; }
+    return i * 16 + j;
+  }
+
+  /**
+   * A round's pairs, given the clubs in table order (order), their points and how many times each
+   * pair met (met[a * n + b]). Costs: the points gap squared; among clubs level on points, a
+   * little for not being half the group apart; penalty squared for a rematch. A first legal
+   * pairing is improved by swapping partners between two pairs until no swap helps.
+   * Returns [a, b, ...] with the better placed first in each pair, or null if none is legal.
+   */
+  function pairRound(order, points, met, penalty) {
+    var n = order.length, cost = new Float64Array(n * n), i, j, k;
+    var place = new Int32Array(n), size = new Int32Array(n);
+    for (i = 0; i < n; i = j) {
+      for (j = i; j < n && points[order[j]] === points[order[i]]; j++);
+      for (k = i; k < j; k++) { place[k] = k - i; size[k] = j - i; }
+    }
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j < n; j++) {
+        var a = order[i], b = order[j], times = met[a * n + b], gap = points[a] - points[b], c = Infinity;
+        if (times < 2) {
+          c = gap * gap;
+          if (gap === 0) { var half = size[i] / 2; c += 0.8 * Math.abs(Math.abs(place[i] - place[j]) - half) / half; }
+          if (times) c += penalty * penalty;
+        }
+        cost[i * n + j] = cost[j * n + i] = c;
+      }
+    }
+    var mate = new Int32Array(n).fill(-1), steps = 0;
+    // The club with the fewest legal partners left goes first (the better placed, when level):
+    // dead ends show at once.
+    var search = function (left) {
+      if (!left) return true;
+      var from = -1, fewest = Infinity;
+      for (var c = 0; c < n; c++) {
+        if (mate[c] >= 0) continue;
+        var legal = 0;
+        for (var o = 0; o < n; o++) if (o !== c && mate[o] < 0 && cost[c * n + o] < Infinity) legal++;
+        if (legal < fewest) { fewest = legal; from = c; }
+      }
+      var tried = 0;  // clubs already tried, as bits
+      for (;;) {
+        var best = -1, low = Infinity;
+        for (var x = 0; x < n; x++) {
+          if (x !== from && mate[x] < 0 && !(tried & (1 << x)) && cost[from * n + x] < low) { low = cost[from * n + x]; best = x; }
+        }
+        if (best < 0 || ++steps > MAX_STEPS) return false;
+        tried |= 1 << best;
+        mate[from] = best; mate[best] = from;
+        if (search(left - 2)) return true;
+        mate[from] = mate[best] = -1;
+      }
+    };
+    if (!search(n)) return null;
+    var pairs = [];
+    for (i = 0; i < n; i++) if (mate[i] > i) pairs.push(i, mate[i]);
+    for (var better = true, pass = 0; better && pass < 60; pass++) {
+      better = false;
+      for (var x = 0; x < n; x += 2) {
+        for (var y = x + 2; y < n; y += 2) {
+          var p = pairs[x], q = pairs[x + 1], r = pairs[y], s = pairs[y + 1];
+          var now = cost[p * n + q] + cost[r * n + s];
+          var one = cost[p * n + r] + cost[q * n + s], two = cost[p * n + s] + cost[q * n + r];
+          if (one < now - 1e-9 && one <= two) { pairs[x + 1] = r; pairs[y] = q; better = true; }
+          else if (two < now - 1e-9) { pairs[x + 1] = s; pairs[y] = q; pairs[y + 1] = r; better = true; }
+        }
+      }
+    }
+    var out = [];
+    for (x = 0; x < n; x += 2) out.push(order[Math.min(pairs[x], pairs[x + 1])], order[Math.max(pairs[x], pairs[x + 1])]);
+    return out;
+  }
+
+  /** A calendar drawn in advance: everyone against everyone, then again at the other ground. */
+  function drawnCalendar(n, rounds, rand) {
+    var circle = [], out = [], i, r;
+    for (i = 0; i < n; i++) circle.push(i);
+    for (i = n - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), t = circle[i]; circle[i] = circle[j]; circle[j] = t; }
+    for (r = 0; r < n - 1; r++) {
+      var games = [];
+      for (i = 0; i < n / 2; i++) {
+        // The club that stays put alternates grounds; the others do so by their place
+        var flip = i === 0 ? r % 2 : i % 2, a = circle[i], b = circle[n - 1 - i];
+        games.push(flip ? b : a, flip ? a : b);
+      }
+      out.push(games);
+      circle.splice(1, 0, circle.pop());
+    }
+    for (r = 0; r < n - 1; r++) {
+      var back = [];
+      for (i = 0; i < n; i += 2) back.push(out[r][i + 1], out[r][i]);
+      out.push(back);
+    }
+    return out.slice(0, rounds);
+  }
+
+  /**
+   * One season.
+   * @param league { home, away: log base rates; att, def: log strengths of each club; rho;
+   *   shared, shared_edge: matches [home, away] on a ground both clubs use, and the part of the
+   *   home advantage left in them (optional); seed: clubs in the order that pairs the first round and breaks its ties, or null: by lot }
+   * @param set { format: "swiss" or "drawn", rounds, penalty, sd: of each club's strength in the
+   *   season (0: fixed), record: keep the matches }
+   * @returns { order: clubs, best first; strength; points; won; gf; ga; rematches; games }, or
+   *   null if a Swiss round had no legal pairing
+   */
+  function playSeason(league, set, seed) {
+    var n = league.att.length, rand = mulberry32(Math.imul(seed + 1, 0x9e3779b1)), i;
+    var lot = new Float64Array(n), strength = new Float64Array(n), shock = new Float64Array(n);
+    for (i = 0; i < n; i++) {
+      lot[i] = rand();
+      shock[i] = normal(rand) * set.sd;
+      strength[i] = (league.att[i] + league.def[i]) / 2 + shock[i];
+    }
+    var start = new Int32Array(n), drawn = new Float64Array(n);
+    for (i = 0; i < n; i++) drawn[i] = rand();
+    if (league.seed) league.seed.forEach(function (club, place) { start[club] = place; });
+    else drawn.forEach(function (v, club) { for (var o = 0; o < n; o++) if (drawn[o] < v) start[club]++; });
+    var points = new Int32Array(n), won = new Int32Array(n), gf = new Int32Array(n), ga = new Int32Array(n);
+    var sorted = function (last) {
+      var out = [];
+      for (var c = 0; c < n; c++) out.push(c);
+      return out.sort(function (a, b) {
+        return points[b] - points[a] || won[b] - won[a] || (gf[b] - ga[b]) - (gf[a] - ga[a]) || gf[b] - gf[a] || last[a] - last[b];
+      });
+    };
+    var rematches = 0, games = [], shared = {};
+    (league.shared || []).forEach(function (m) { shared[m[0] * n + m[1]] = true; });
+    var play = function (h, a, round, again) {
+      var d = shock[h] - shock[a];
+      var home = shared[h * n + a] ? league.away + league.shared_edge * (league.home - league.away) : league.home;
+      var s = drawScore(Math.exp(home + league.att[h] - league.def[a] + d),
+        Math.exp(league.away + league.att[a] - league.def[h] - d), league.rho, rand(), rand());
+      var x = s >> 4, y = s & 15;
+      gf[h] += x; ga[h] += y; gf[a] += y; ga[a] += x;
+      if (x > y) { points[h] += 3; won[h]++; } else if (x < y) { points[a] += 3; won[a]++; } else { points[h]++; points[a]++; }
+      if (set.record) games[round].push({ home: h, away: a, score: [x, y], again: again });
+    };
+    var r, k;
+    if (set.format === "drawn") {
+      drawnCalendar(n, set.rounds, rand).forEach(function (list, round) {
+        games.push([]);
+        if (round >= n - 1) rematches += n / 2;
+        for (k = 0; k < n; k += 2) play(list[k], list[k + 1], round, round >= n - 1);
+      });
+    } else {
+      var met = new Uint8Array(n * n), hosted = new Uint8Array(n * n);
+      var balance = new Int32Array(n), last = new Int32Array(n);  // home minus away; 1 home, -1 away
+      for (r = 0; r < set.rounds; r++) {
+        var pairs = pairRound(sorted(start), points, met, set.penalty);
+        if (!pairs) return null;
+        games.push([]);
+        for (k = 0; k < n; k += 2) {
+          var h = pairs[k], a = pairs[k + 1], again = met[h * n + a] > 0;
+          // At home: in a rematch who was away; else who had fewer home games, then who was
+          // away in the last round, then the better placed.
+          var swap = again ? hosted[h * n + a] > 0
+            : balance[a] !== balance[h] ? balance[a] < balance[h] : last[a] < last[h];
+          if (swap) { var t = h; h = a; a = t; }
+          if (again) rematches++;
+          met[h * n + a]++; met[a * n + h]++; hosted[h * n + a] = 1;
+          balance[h]++; balance[a]--; last[h] = 1; last[a] = -1;
+          play(h, a, r, again);
+        }
+      }
+    }
+    return { order: sorted(lot), strength: strength, points: points, won: won, gf: gf, ga: ga, rematches: rematches, games: games };
+  }
+
+  /**
+   * How far a table is from the order of the clubs' strength. inversions: pairs of clubs in which
+   * the weaker ended above, which is how many swaps of neighbours it takes to put the table in
+   * order. weighted: the same with each pair counting as much as the difference in (log) strength
+   * between its clubs, as a share of all pairs': 0 is the order of strength, 0.5 a draw by lot.
+   */
+  function fairness(order, strength) {
+    var inversions = 0, wrong = 0, all = 0;
+    for (var i = 0; i < order.length; i++) {
+      for (var j = i + 1; j < order.length; j++) {
+        var gap = strength[order[j]] - strength[order[i]];  // over 0: the one below is stronger
+        if (gap > 0) { inversions++; wrong += gap; }
+        all += Math.abs(gap);
+      }
+    }
+    return { inversions: inversions, weighted: all ? wrong / all : 0 };
+  }
+
+  /** An empty count of seasons, for run() to add to. */
+  function tally(n) {
+    return { n: n, seasons: 0, failed: 0, places: new Array(n * n).fill(0), points: new Array(n).fill(0),
+      strongest: 0, weakest: 0, inversions: 0, inversions2: 0, weighted: 0, weighted2: 0, rematches: 0 };
+  }
+
+  /**
+   * Adds the seasons from..to-1 to a tally: places[club * n + place], points, and how the table
+   * compares with the clubs' strength in that season: strongest (the strongest was champion),
+   * weakest (how many of the `down` weakest went down), fairness() (and its squares, for the
+   * margin of the average).
+   */
+  function run(league, set, from, to, into, down) {
+    var n = league.att.length;
+    for (var s = from; s < to; s++) {
+      var season = playSeason(league, set, s);
+      if (!season) { into.failed++; continue; }
+      into.seasons++;
+      into.rematches += season.rematches;
+      var z = season.strength, fair = fairness(season.order, z);
+      into.inversions += fair.inversions; into.inversions2 += fair.inversions * fair.inversions;
+      into.weighted += fair.weighted; into.weighted2 += fair.weighted * fair.weighted;
+      for (var place = 0; place < n; place++) {
+        var club = season.order[place], rank = 0;
+        into.places[club * n + place]++;
+        into.points[club] += season.points[club];
+        if (place > 0 && place < n - down) continue;
+        for (var o = 0; o < n; o++) if (z[o] > z[club]) rank++;
+        if (place === 0 && rank === 0) into.strongest++;
+        if (place >= n - down && rank >= n - down) into.weakest++;
+      }
+    }
+    return into;
+  }
+
+  /** A club's chance of ending in the places from..to-1 (from 0). */
+  function chance(count, club, from, to) {
+    var sum = 0;
+    for (var p = from; p < to; p++) sum += count.places[club * count.n + p];
+    return count.seasons ? sum / count.seasons : 0;
+  }
+
+  /** A club's strength, in logs: 0 is the average club. */
+  function strengthOf(league, club) { return (league.att[club] + league.def[club]) / 2; }
+
+  /** The league with one club's strength set to a value (in logs), attack and defence alike. */
+  function withStrength(league, club, value) {
+    var by = value - strengthOf(league, club), att = league.att.slice(), def = league.def.slice();
+    att[club] += by; def[club] += by;
+    return Object.assign({}, league, { att: att, def: def });
+  }
+
+  /** A league of clubs all alike, the first round by lot. */
+  function levelLeague(league) {
+    var zero = league.att.map(function () { return 0; });
+    return Object.assign({}, league, { att: zero, def: zero.slice(), shared: [], seed: null });
+  }
+
+  var api = { chance: chance, drawScore: drawScore, drawnCalendar: drawnCalendar, fairness: fairness, levelLeague: levelLeague,
+    pairRound: pairRound, playSeason: playSeason, run: run, strengthOf: strengthOf, tally: tally, withStrength: withStrength };
+  root.SwissEngine = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof self !== "undefined" ? self : globalThis);
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var E = window.SwissEngine, DATA = JSON.parse(document.getElementById("swiss-data").textContent);
+  var TEAMS = DATA.teams, N = TEAMS.length, DOWN = 4, CURRENT = 38, PENALTY = 4;
+  var SEASONS = { formats: 5000, rounds: 3000, power: 2000 }, BATCH = 250, FIRST = 500;
+  var STEPS = [-30, -20, -10, 0, 10, 20, 30, 40, 50];  // strengths of the curve, in %
+  var ROUNDS = [];
+  for (var r0 = 8; r0 <= 36; r0 += 2) ROUNDS.push(r0);
+  var COLOR = { swiss: "var(--s1)", current: "var(--s2)", drawn: "var(--s3)" };
+  var state = { rounds: 23, fixed: true, gx: 4, measure: "inversions", club: null, format: "swiss", sample: 1 };
+  var results = { formats: null, rounds: null, power: null };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- text ----------
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(x, d) { return x.toFixed(d).replace(".", ","); }
+  function pct(p) {
+    if (p <= 0) return "–";
+    if (p < 0.005) return "<1%";
+    if (p > 0.995 && p < 1) return ">99%";
+    return Math.round(100 * p) + "%";
+  }
+  function signed(x) { var v = Math.round(x); return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v); }
+  function power(z) { return signed(100 * (Math.exp(z) - 1)) + "%"; }
+
+  // ---------- simulation, in one worker per section ----------
+  function workerMain() {
+    // Messages: { league(s), jobs: [{ key, league, set, scale }], seasons, batch, first, down }
+    onmessage = function (e) {
+      var m = e.data, tallies = m.jobs.map(function (j) { return self.SwissEngine.tally(j.league.att.length); });
+      for (var done = 0; done < m.seasons; done += m.batch) {
+        m.jobs.forEach(function (j, i) {
+          self.SwissEngine.run(j.league, j.set, done * j.scale, (done + m.batch) * j.scale, tallies[i], m.down);
+        });
+        if (done + m.batch >= m.first) postMessage({ done: done + m.batch, tallies: tallies });
+      }
+    };
+  }
+  var source = URL.createObjectURL(new Blob([$("swiss-engine").textContent, "(" + workerMain + ")();"], { type: "text/javascript" }));
+  var workers = {}, progress = {};
+  function start(name, jobs) {
+    if (workers[name]) workers[name].terminate();
+    results[name] = null;
+    progress[name] = 0;
+    var worker = workers[name] = new Worker(source), total = SEASONS[name];
+    worker.onmessage = function (e) {
+      if (workers[name] !== worker) return;
+      progress[name] = e.data.done / total;
+      results[name] = {};
+      jobs.forEach(function (j, i) { results[name][j.key] = e.data.tallies[i]; });
+      if (e.data.done >= total) worker.terminate();
+      showProgress();
+      draw[name]();
+    };
+    worker.onerror = function () { $("progress").textContent = "A simulação falhou neste navegador. Recarregue a página para tentar de novo."; };
+    worker.postMessage({ seasons: total, batch: BATCH, first: FIRST, down: DOWN,
+      jobs: jobs.map(function (j) { return { league: j.league || DATA, set: j.set, scale: j.scale || 1 }; }) });
+    showProgress();
+    waiting(name);
+  }
+  function showProgress() {
+    var all = Object.keys(progress).map(function (k) { return progress[k]; });
+    var share = all.reduce(function (a, b) { return a + b; }, 0) / all.length;
+    $("progress").textContent = share < 1 ? "Simulando: " + Math.floor(100 * share) + "%. Os números se ajustam até o fim."
+      : "Pronto: " + SEASONS.formats.toLocaleString("pt-BR") + " campeonatos por formato, " + SEASONS.rounds.toLocaleString("pt-BR")
+        + " por ponto do primeiro gráfico e " + SEASONS.power.toLocaleString("pt-BR") + " por ponto dos outros.";
+  }
+  function waiting(name) {
+    if (name === "rounds") { $("fair-lead").textContent = "Simulando…"; }
+  }
+  function setting(format, rounds) {
+    return { format: format, rounds: rounds, penalty: PENALTY, sd: state.fixed ? 0 : DATA.sd };
+  }
+  function startFormats() {
+    start("formats", [
+      { key: "swiss", set: setting("swiss", state.rounds) },
+      { key: "drawn", set: setting("drawn", state.rounds) },
+      { key: "current", set: setting("drawn", CURRENT) },
+    ]);
+  }
+  function startRounds() {
+    var jobs = [{ key: "current", set: setting("drawn", CURRENT), scale: 4 }];
+    ROUNDS.forEach(function (r) {
+      jobs.push({ key: "swiss" + r, set: setting("swiss", r) }, { key: "drawn" + r, set: setting("drawn", r) });
+    });
+    start("rounds", jobs);
+  }
+  function startPower() {
+    var level = state.club === null, base = level ? E.levelLeague(DATA) : DATA, club = level ? 0 : state.club, jobs = [];
+    STEPS.forEach(function (s) {
+      var league = E.withStrength(base, club, Math.log(1 + s / 100));
+      jobs.push({ key: "swiss" + s, league: league, set: setting("swiss", state.rounds) },
+        { key: "current" + s, league: league, set: setting("drawn", CURRENT) });
+    });
+    start("power", jobs);
+  }
+
+  // ---------- charts ----------
+  /**
+   * Lines over shared x values. spec: { x: [...], series: [{ name, color, values, dash }], y: [low,
+   * high, step], format, xFormat, mark: x of a vertical line, markText, title, height, aria }.
+   */
+  function lineChart(box, spec) {
+    var W = Math.max(260, box.clientWidth), H = spec.height, ml = 40, mr = 12, mt = spec.title ? 30 : 16, mb = 26;
+    var x0 = spec.x[0], x1 = spec.x[spec.x.length - 1];
+    var X = function (v) { return ml + (v - x0) / (x1 - x0) * (W - ml - mr); };
+    var Y = function (v) { return mt + (spec.y[1] - v) / (spec.y[1] - spec.y[0]) * (H - mt - mb); };
+    var out = [];
+    if (spec.title) out.push('<text x="0" y="13" style="font-weight:600;fill:var(--ink)">' + esc(spec.title) + "</text>");
+    for (var g = spec.y[0]; g <= spec.y[1] + 1e-9; g += spec.y[2]) {
+      out.push('<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="var(--line)"/>',
+        '<text x="' + (ml - 6) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + spec.format(g, true) + "</text>");
+    }
+    var every = Math.ceil(spec.x.length * 40 / (W - ml - mr));
+    spec.x.forEach(function (v, i) {
+      if (i % every === 0) out.push('<text x="' + X(v) + '" y="' + (H - 6) + '" text-anchor="middle">' + spec.xFormat(v) + "</text>");
+    });
+    if (spec.mark !== undefined && spec.mark >= x0 && spec.mark <= x1) {
+      var right = X(spec.mark) > W - 130;
+      out.push('<line x1="' + X(spec.mark) + '" x2="' + X(spec.mark) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="var(--ink-3)"/>',
+        '<text x="' + (X(spec.mark) + (right ? -5 : 5)) + '" y="' + (mt + 10) + '"' + (right ? ' text-anchor="end"' : "") + ">" + esc(spec.markText) + "</text>");
+    }
+    spec.series.forEach(function (s) {
+      var d = s.values.map(function (v, i) { return (i ? "L" : "M") + X(spec.x[i]).toFixed(1) + "," + Y(v).toFixed(1); }).join("");
+      out.push('<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round"' + (s.dash ? ' stroke-dasharray="6 4"' : "") + "/>");
+    });
+    out.push('<line class="cross" y1="' + mt + '" y2="' + (H - mb) + '" stroke="var(--ink-2)" visibility="hidden"/>');
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="img" aria-label="' + esc(spec.aria) + '">' + out.join("") + '</svg><div class="tip" hidden></div>';
+    var svg = box.firstChild, tip = box.lastChild, cross = svg.querySelector(".cross");
+    svg.addEventListener("pointermove", show);
+    svg.addEventListener("pointerdown", show);
+    svg.addEventListener("pointerleave", function () { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+    function show(e) {
+      var at = e.clientX - svg.getBoundingClientRect().left, k = 0;
+      spec.x.forEach(function (v, i) { if (Math.abs(X(v) - at) < Math.abs(X(spec.x[k]) - at)) k = i; });
+      cross.setAttribute("x1", X(spec.x[k])); cross.setAttribute("x2", X(spec.x[k])); cross.setAttribute("visibility", "visible");
+      tip.innerHTML = "<b>" + esc(spec.tipTitle(spec.x[k])) + "</b>" + spec.series.map(function (s) { return "<div>" + esc(s.name) + ": " + spec.format(s.values[k]) + "</div>"; }).join("");
+      tip.hidden = false;
+      var left = X(spec.x[k]) + 10;
+      tip.style.left = Math.max(0, left + tip.offsetWidth > W ? left - tip.offsetWidth - 20 : left) + "px";
+      tip.style.top = mt + "px";
+    }
+  }
+  function legend(id, items) {
+    $(id).innerHTML = items.map(function (i) { return '<span><i style="background:' + i[1] + '"></i>' + esc(i[0]) + "</span>"; }).join("");
+  }
+
+  // ---------- sections ----------
+  var MEASURES = {
+    inversions: { note: "Pares de times em que o mais fraco terminou na frente, de 190. Menos é mais justo.", format: function (v, axis) { return num(v, axis ? 0 : 1); }, near: 1 },
+    weighted: { note: "O mesmo, mas trocar dois times de força parecida pesa pouco e trocar o melhor com o pior pesa muito. 0% é a ordem perfeita e 50%, um sorteio.", format: function (v, axis) { return num(100 * v, axis ? 0 : 1) + "%"; }, near: 0.005 },
+  };
+  function mean(t, key) { return t[key] / t.seasons; }
+  /** Twice the standard error of the average of a measure. */
+  function margin(t, key) { var m = mean(t, key); return 2 * Math.sqrt(Math.max(0, t[key + "2"] / t.seasons - m * m) / t.seasons); }
+
+  function drawRounds() {
+    var R = results.rounds;
+    if (!R) return;
+    var key = state.measure, M = MEASURES[key], now = mean(R.current, key);
+    var swiss = ROUNDS.map(function (r) { return mean(R["swiss" + r], key); });
+    var drawn = ROUNDS.map(function (r) { return mean(R["drawn" + r], key); });
+    var close = ROUNDS.filter(function (r, i) { return swiss.slice(i).every(function (v) { return v - now < M.near; }); })[0];
+    var gap = drawn.map(function (v, i) { return Math.abs(v - swiss[i]); });
+    var alike = Math.max.apply(null, gap) < 2 * M.near;
+    var unit = key === "inversions" ? "1 inversão" : "0,5 ponto percentual";
+    $("fair-lead").textContent = (close
+      ? "O suíço só fica a menos de " + unit + " do formato atual a partir de " + close + " rodadas, quase as 38 de hoje."
+      : "Nem com 36 rodadas o suíço chega a menos de " + unit + " do formato atual.")
+      + (alike ? " O que decide é o número de jogos: com as mesmas rodadas, o suíço e uma tabela sorteada antes dão quase o mesmo resultado." : "")
+      + (progress.rounds < 1 ? " (Resultado parcial.)" : "");
+    if (close && close < 32) $("fair-lead").textContent = $("fair-lead").textContent.replace(", quase as 38 de hoje", "");
+    $("measure-note").textContent = M.note;
+    var step = key === "inversions" ? 10 : 0.05, top = Math.ceil(Math.max(swiss[0], drawn[0]) / step) * step;
+    lineChart($("fair-chart"), {
+      x: ROUNDS, height: 300, y: [0, top, step], format: M.format, xFormat: String,
+      tipTitle: function (r) { return r + " rodadas"; }, mark: state.rounds, markText: state.rounds + " rodadas",
+      aria: "Injustiça da tabela final conforme o número de rodadas, no suíço e na tabela cortada, e a do formato atual. A tabela abaixo traz os números da rodada escolhida.",
+      series: [
+        { name: "38 rodadas (atual)", color: COLOR.current, values: ROUNDS.map(function () { return now; }) },
+        { name: "Tabela cortada", color: COLOR.drawn, values: drawn, dash: true },
+        { name: "Suíço", color: COLOR.swiss, values: swiss },
+      ],
+    });
+  }
+
+  function drawFormats() {
+    var R = results.formats;
+    if (!R) return;
+    $("formats").innerHTML = [["Suíço", R.swiss, state.rounds], ["Tabela cortada", R.drawn, state.rounds], ["38 rodadas (atual)", R.current, CURRENT]].map(function (f) {
+      var t = f[1];
+      return '<tr><td class="l">' + f[0] + "</td><td>" + f[2] + '</td><td style="white-space:nowrap"><b>' + num(mean(t, "inversions"), 1) + "</b> ± " + num(margin(t, "inversions"), 1)
+        + "</td><td><b>" + num(100 * mean(t, "weighted"), 1) + "%</b></td><td>" + pct(mean(t, "strongest")) + "</td><td>" + num(mean(t, "weakest"), 1)
+        + "</td><td>" + Math.round(mean(t, "rematches")) + "</td></tr>";
+    }).join("");
+    $("gx-head").textContent = "G" + state.gx;
+    var order = TEAMS.map(function (_, i) { return i; }).sort(function (a, b) { return E.strengthOf(DATA, b) - E.strengthOf(DATA, a); });
+    var zones = [[0, 1], [0, state.gx], [N - DOWN, N]];
+    var place = function (t, c) { var s = 0; for (var p = 0; p < N; p++) s += (p + 1) * E.chance(t, c, p, p + 1); return s; };
+    $("clubs").innerHTML = order.map(function (c) {
+      return '<tr><td class="l">' + esc(TEAMS[c]) + "</td><td>" + power(E.strengthOf(DATA, c)) + "</td>"
+        + zones.map(function (z) { return "<td><b>" + pct(E.chance(R.swiss, c, z[0], z[1])) + "</b><small>" + pct(E.chance(R.current, c, z[0], z[1])) + "</small></td>"; }).join("")
+        + "<td><b>" + num(place(R.swiss, c), 1) + "</b><small>" + num(place(R.current, c), 1) + "</small></td></tr>";
+    }).join("");
+  }
+
+  function drawPower() {
+    var R = results.power, club = state.club === null ? 0 : state.club;
+    if (!R) return;
+    var zones = [["Título", 0, 1], ["G" + state.gx, 0, state.gx], ["Rebaixamento", N - DOWN, N]];
+    var values = function (format, z) { return STEPS.map(function (s) { return E.chance(R[format + s], club, z[1], z[2]); }); };
+    var axis = function (p) { return Math.round(100 * p) + "%"; };
+    var own = state.club === null ? undefined : 100 * (Math.exp(E.strengthOf(DATA, club)) - 1);
+    var box = $("power-charts");
+    if (box.children.length !== 3) box.innerHTML = '<div class="chart"></div><div class="chart"></div><div class="chart"></div>';
+    zones.forEach(function (z, i) {
+      lineChart(box.children[i], {
+        x: STEPS, height: 220, y: [0, 1, 0.25], format: function (p, a) { return a ? axis(p) : pct(p); }, xFormat: signed, title: z[0],
+        tipTitle: function (s) { return "Força " + signed(s) + "%"; }, mark: own, markText: "hoje: " + (own === undefined ? "" : signed(own) + "%"),
+        aria: z[0] + ": chance conforme a força do time, em porcentagem acima ou abaixo da média. A tabela abaixo traz os números.",
+        series: [
+          { name: "38 rodadas", color: COLOR.current, values: values("current", z) },
+          { name: "Suíço", color: COLOR.swiss, values: values("swiss", z) },
+        ],
+      });
+    });
+    $("power-head").innerHTML = '<th class="l">Força</th>' + zones.map(function (z) { return "<th>" + z[0] + "</th>"; }).join("");
+    $("power").innerHTML = STEPS.map(function (s, k) {
+      return '<tr><td class="l">' + signed(s) + "%</td>" + zones.map(function (z) {
+        return "<td><b>" + pct(values("swiss", z)[k]) + "</b><small>" + pct(values("current", z)[k]) + "</small></td>";
+      }).join("") + "</tr>";
+    }).join("");
+  }
+
+  function drawSample() {
+    var rounds = state.format === "swiss" ? state.rounds : CURRENT, set = Object.assign(setting(state.format, rounds), { record: true });
+    var season = E.playSeason(DATA, set, 1e6 + state.sample);
+    while (!season) season = E.playSeason(DATA, set, 1e6 + ++state.sample);
+    var z = season.strength, fair = E.fairness(season.order, z), rank = [];
+    for (var c = 0; c < N; c++) { rank[c] = 1; for (var o = 0; o < N; o++) if (z[o] > z[c]) rank[c]++; }
+    var champion = season.order[0];
+    $("sample-lead").textContent = TEAMS[champion] + " é campeão, com a " + (rank[champion] > 1 ? rank[champion] + "ª " : "") + "maior força. Esta tabela tem " + fair.inversions
+      + " inversões" + (state.format === "swiss" ? " e " + season.rematches + " jogos repetidos." : ".");
+    $("sample").innerHTML = season.order.map(function (c, i) {
+      return "<tr><td>" + (i + 1) + '</td><td class="l">' + esc(TEAMS[c]) + "</td><td><b>" + season.points[c] + "</b></td><td>" + season.won[c]
+        + "</td><td>" + signed(season.gf[c] - season.ga[c]) + "</td><td>" + power(z[c]) + "</td><td>" + rank[c] + "º</td></tr>";
+    }).join("");
+    $("sample-rounds").innerHTML = season.games.map(function (games, r) {
+      return "<div><h3>Rodada " + (r + 1) + "</h3>" + games.map(function (g) {
+        return "<p>" + esc(TEAMS[g.home]) + " " + g.score[0] + " × " + g.score[1] + " " + esc(TEAMS[g.away]) + (g.again && state.format === "swiss" ? " <em>(repetido)</em>" : "") + "</p>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  var draw = { formats: drawFormats, rounds: drawRounds, power: drawPower };
+
+  // ---------- controls ----------
+  function press(attribute, value) {
+    document.querySelectorAll("[data-" + attribute + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset[attribute] === value)); });
+  }
+  function onPress(attribute, act) {
+    document.querySelectorAll("[data-" + attribute + "]").forEach(function (b) { b.addEventListener("click", function () { act(b.dataset[attribute]); press(attribute, b.dataset[attribute]); }); });
+  }
+  function forceNote() {
+    $("force-note").textContent = state.fixed
+      ? "Fixa: cada time tem a mesma força em todos os campeonatos simulados, nos dois formatos. O que muda é só a sorte dos jogos."
+      : "Incerta: cada campeonato sorteia um desvio para a força de cada time, porque ninguém a conhece ao certo. A justiça é medida pela força sorteada.";
+  }
+  for (var g = 2; g <= 12; g++) $("gx").add(new Option("G" + g, g));
+  $("gx").value = state.gx;
+  var middle = TEAMS.map(function (_, i) { return i; }).sort(function (a, b) { return Math.abs(E.strengthOf(DATA, a)) - Math.abs(E.strengthOf(DATA, b)); })[0];
+  state.club = middle;
+  $("who").add(new Option("Um time contra 19 iguais", ""));
+  TEAMS.forEach(function (t, i) { $("who").add(new Option(t, i)); });
+  $("who").value = state.club;
+  $("rounds").value = state.rounds;
+  $("rounds-out").textContent = state.rounds;
+  press("sd", "0"); press("measure", state.measure); press("format", state.format);
+  legend("fair-legend", [["Suíço", COLOR.swiss], ["Tabela cortada no mesmo número de rodadas", COLOR.drawn], ["38 rodadas (atual)", COLOR.current]]);
+  legend("power-legend", [["Suíço (em cima, na tabela)", COLOR.swiss], ["38 rodadas (embaixo)", COLOR.current]]);
+
+  $("rounds").addEventListener("input", function (e) { $("rounds-out").textContent = e.target.value; });
+  $("rounds").addEventListener("change", function (e) {
+    state.rounds = +e.target.value;
+    startFormats(); startPower(); drawRounds(); drawSample();
+  });
+  onPress("sd", function (v) {
+    if (state.fixed === (v === "0")) return;
+    state.fixed = v === "0";
+    forceNote(); startAll(); drawSample();
+  });
+  onPress("measure", function (v) { state.measure = v; $("measure-note").textContent = MEASURES[v].note; drawRounds(); });
+  onPress("format", function (v) { state.format = v; drawSample(); });
+  $("gx").addEventListener("change", function (e) { state.gx = +e.target.value; drawFormats(); drawPower(); });
+  $("who").addEventListener("change", function (e) { state.club = e.target.value === "" ? null : +e.target.value; startPower(); });
+  $("again").addEventListener("click", function () { state.sample++; drawSample(); });
+  var width = 0;
+  new ResizeObserver(function () {
+    if ($("fair-chart").clientWidth === width) return;
+    width = $("fair-chart").clientWidth; drawRounds(); drawPower();
+  }).observe($("fair-chart"));
+  function startAll() { startFormats(); startRounds(); startPower(); }
+  forceNote();
+  $("measure-note").textContent = MEASURES[state.measure].note;
+  drawSample();
+  startAll();
+})();
+</script>
+</body>
+</html>

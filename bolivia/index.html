@@ -676,6 +676,7 @@
       <p class="meta" id="dates-note" hidden></p>
       <p class="meta" id="seasons" hidden></p>
       <p class="meta"><a class="bt-link" id="backtest-link-top" hidden>Como o modelo se saiu em jogos passados →</a></p>
+      <p class="meta"><a class="bt-link" id="swiss-link" hidden>E se fosse no sistema suíço? →</a></p>
     </div>
     <div class="model" id="model-box">
       <span class="model-label" id="model-label">Modelo de previsão</span>
@@ -4889,6 +4890,11 @@
     home.href = DATA.hub_url;
     home.textContent = PAGE.hub;
     home.hidden = false;
+  }
+  if (DATA.swiss_url) {
+    var swiss = document.getElementById("swiss-link");
+    swiss.href = DATA.swiss_url;
+    swiss.hidden = false;
   }
   if (DATA.backtest_url) {
     ["backtest-link", "backtest-link-top"].forEach(function (id) {
